@@ -19,6 +19,13 @@ import StaffRosterManager from "../../components/portal/StaffRosterManager";
 import AttendanceShiftTracker from "../../components/portal/AttendanceShiftTracker";
 import ExpenseManagementHub from "../../components/portal/ExpenseManagementHub";
 import FirstLoginGate from "../../components/portal/FirstLoginGate";
+import InquiryPipelineManager from "../../components/portal/InquiryPipelineManager";
+import CustomerBookingsManager from "../../components/portal/CustomerBookingsManager";
+import RateMatrixManager from "../../components/portal/RateMatrixManager";
+import BillingGstManager from "../../components/portal/BillingGstManager";
+import AuditAlertCenter from "../../components/portal/AuditAlertCenter";
+import AuthorityDashboard from "../../components/portal/AuthorityDashboard";
+import LiveStreamQuadViewer from "../../components/portal/LiveStreamQuadViewer";
 
 export default function PortalPage() {
   const { t, language, setLanguage } = useTranslation();
@@ -387,7 +394,35 @@ export default function PortalPage() {
         <FirstLoginGate initialUser={session.user} onGateComplete={handleGateCompleted} />
       )}
 
-      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate"].includes(activeSection) && (
+      {activeSection === "inquiries" && (
+        <InquiryPipelineManager onConvertLead={() => setActiveSection("bookings")} />
+      )}
+
+      {activeSection === "bookings" && (
+        <CustomerBookingsManager onNavigateToInvoice={() => setActiveSection("billing")} />
+      )}
+
+      {activeSection === "rates" && (
+        <RateMatrixManager />
+      )}
+
+      {activeSection === "billing" && (
+        <BillingGstManager />
+      )}
+
+      {activeSection === "audit" && (
+        <AuditAlertCenter />
+      )}
+
+      {activeSection === "authority" && (
+        <AuthorityDashboard user={session.user} />
+      )}
+
+      {activeSection === "feeds" && (
+        <LiveStreamQuadViewer user={session.user} />
+      )}
+
+      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate", "inquiries", "bookings", "rates", "billing", "audit", "authority", "feeds"].includes(activeSection) && (
         <Card
           title={activeSection.toUpperCase()}
           subtitle="Module ready for live operations"

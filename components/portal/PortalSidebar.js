@@ -17,6 +17,8 @@ export const PORTAL_NAV_ITEMS = [
   { id: "attendance", labelKey: "portal.attendance", fallback: "Attendance", href: "/portal/attendance", shortcut: "F10", icon: "⏱️" },
   { id: "expenses", labelKey: "portal.expenses", fallback: "Expenses & Bills", href: "/portal/expenses", shortcut: "F12", icon: "💳" },
   { id: "audit", labelKey: "portal.audit", fallback: "Audit Chain", href: "/portal/audit", shortcut: "F11", icon: "🔒" },
+  { id: "authority", labelKey: "portal.authority", fallback: "Authority Observability", href: "/portal/authority", shortcut: "Alt+8", icon: "🏛️" },
+  { id: "feeds", labelKey: "portal.feeds", fallback: "Live CCTV Feeds", href: "/portal/feeds", shortcut: "Alt+9", icon: "📹" },
 ];
 
 export function PortalSidebar({
