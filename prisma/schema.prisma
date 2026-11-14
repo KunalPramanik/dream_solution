@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String          @id
+  name             String
+  role             String          // "owner" | "manager" | "staff"
+  mobile           String          @unique
+  altMobile        String?
+  email            String          @unique
+  active           Boolean         @default(true)
+  purpose          String?
+  workFrom         String?
+  workTo           String?
+  locId            String?
+  cameras          Int?
+  empType          String          @default("temporary") // "temporary" | "permanent"
+  joiningDate      String?
+  skills           String?
+  notes            String?
+  dob              String?
+  gender           String?
+  guardianName     String?
+  currentAddress   Json?
+  permanentAddress Json?
+  sameAddress      Boolean         @default(true)
+  emergencyContact Json?
+  bankDetails      Json?
+  photoUrl         String?
+  lastLogin        DateTime?
+  lastDevice       String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  documents        DocumentProof[]
+  logs             WorkLog[]
+}
+
+model DocumentProof {
+  id           String    @id
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  docType      String    // "Aadhaar" | "Voter ID" | "PAN" | "Driving Licence" | "Passport" | "Address proof" | "Police verification" | "Other"
+  docNumber    String?   // Masked (e.g. only last 4 digits for Aadhaar)
+  frontFileUrl String
+  backFileUrl  String?
+  issueDate    String?
+  expiryDate   String?
+  status       String    @default("Pending") // "Pending" | "Verified" | "Rejected"
+  rejectReason String?
+  verifiedAt   DateTime?
+  verifiedBy   String?
+  createdAt    DateTime  @default(now())
+}
+
+model StockItem {
+  id        String   @id
+  name      String
+  cat       String
+  qty       Int      @default(0)
+  barcode   String?
+  sim       String?
+  createdAt DateTime @default(now())
+}
+
+model StockIssue {
+  id        String   @id
+  itemId    String
+  itemName  String
+  to        String   // staff ID or "client"
+  toName    String
+  qty       Int      @default(1)
+  returned  Int      @default(0)
+  advance   Float    @default(0)
+  note      String?
+  date      String
+  createdAt DateTime @default(now())
+}
+
+model WorkLocation {
+  id        String   @id
+  name      String
+  lat       Float
+  lng       Float
+  r         Float    @default(50)
+  createdAt DateTime @default(now())
+}
+
+model Booking {
+  id            String   @id
+  name          String
+  mobile        String
+  email         String?
+  mode          String   // "Rent" | "Permanent"
+  scale         String   // "Single" | "Bulk"
+  rec           String   // "NVR" | "DVR" | "WiFi"
+  elec          String
+  items         Json
+  from          String?
+  to            String?
+  loc           String?
+  own           String?
+  sub           Float    @default(0)
+  dep           Float    @default(0)
+  adv           Float    @default(0)
+  status        String   @default("New") // "New" | "Confirmed" | "Active" | "Completed" | "Cancelled"
+  paymentStatus String   @default("Pending") // "Pending" | "Advance Paid" | "Fully Paid"
+  t             String
+  createdAt     DateTime @default(now())
+}
+
+model Request {
+  id        String   @id
+  type      String   // "Repair / Change" | "I am a technician" | "Company: work under Dream Solutions" | "Company: Dream Solutions works under us" | "Call back request"
+  name      String
+  mobile    String
+  email     String?
+  details   Json
+  status    String   @default("New") // "New" | "Contacted" | "Accepted" | "Closed"
+  t         String
+  createdAt DateTime @default(now())
+}
+
+model Invoice {
+  id         String   @id
+  date       String
+  client     String
+  mobile     String
+  purpose    String
+  items      Json
+  total      Float    @default(0)
+  payments   Json
+  lastRemind String?
+  createdAt  DateTime @default(now())
+}
+
+model WorkLog {
+  id        String   @id
+  emp       String
+  user      User?    @relation(fields: [emp], references: [id], onDelete: Cascade)
+  name      String
+  type      String   // "start" | "report" | "end"
+  t         String
+  lat       Float
+  lng       Float
+  d         Float
+  inside    Boolean
+  loc       String
+  photo     String?
+  note      String?
+  createdAt DateTime @default(now())
+}
+
+model StaffPresence {
+  id        String   @id // empId
+  name      String
+  t         String
+  lat       Float?
+  lng       Float?
+  d         Float?
+  inside    Boolean?
+  status    String   @default("Offline")
+  working   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model Alert {
+  id        String   @id
+  t         String
+  emp       String
+  name      String
+  kind      String
+  msg       String
+  seen      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model OtpRecord {
+  id        String   @id
+  contact   String
+  codeHash  String
+  purpose   String   @default("login") // "login" | "sensitive_action"
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model SessionToken {
+  id        String   @id
+  token     String   @unique
+  userId    String
+  role      String
+  name      String
+  device    String?
+  ip        String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id
+  userId    String
+  userName  String
+  action    String
+  targetId  String?
+  details   String?
+  ip        String?
+  createdAt DateTime @default(now())
+}
