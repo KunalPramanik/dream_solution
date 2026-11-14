@@ -409,7 +409,7 @@ export function InventoryStockManager({ user }) {
               <button
                 type="button"
                 onClick={() => setIsRegisterOpen(false)}
-                style={{ background: "transparent", border: "none", color: "#999", cursor: "pointer", fontSize: 18 }}
+                style={{ background: "transparent", border: "none", color: "var(--text-muted, #8A98AD)", cursor: "pointer", fontSize: 18 }}
               >
                 ✕
               </button>

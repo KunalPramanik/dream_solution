@@ -141,7 +141,7 @@ export function Switch({
             width: 20,
             height: 20,
             borderRadius: "50%",
-            background: "#FFFFFF",
+            background: "var(--color-surface-pure, #FFFFFF)",
             boxShadow: "var(--shadow-1)",
             transition: "left var(--duration-hover) var(--ease-standard)",
           }}

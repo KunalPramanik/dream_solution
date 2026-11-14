@@ -243,7 +243,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
         }}
       >
         <div style={{ flex: 1 }}>
-          <label style={{ fontSize: 11, color: "#8A98AD", display: "block", marginBottom: 4, fontFamily: "monospace" }}>
+          <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 4, fontFamily: "monospace" }}>
             [AUTO-FILL] POSTAL PIN CODE
           </label>
           <input
@@ -256,7 +256,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
               width: "100%",
               background: "#0A0E14",
               border: "1px solid rgba(255,255,255,0.12)",
-              color: "#2EE6D6",
+              color: "var(--color-primary, #2ee6d6)",
               padding: "8px 12px",
               borderRadius: 8,
               fontSize: 14,
@@ -266,16 +266,16 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
           />
         </div>
         {pinResolving && (
-          <span style={{ fontSize: 11, color: "#2EE6D6", fontFamily: "monospace" }}>
+          <span style={{ fontSize: 11, color: "var(--color-primary, #2ee6d6)", fontFamily: "monospace" }}>
             SEARCHING...
           </span>
         )}
         {policeStation && (
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: 11, color: "#8A98AD", display: "block", marginBottom: 4, fontFamily: "monospace" }}>
+            <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 4, fontFamily: "monospace" }}>
               POLICE STATION
             </label>
-            <div style={{ fontSize: 13, color: "#E8EEF7", fontFamily: "monospace" }}>{policeStation}</div>
+            <div style={{ fontSize: 13, color: "var(--text-primary, #e8eef7)", fontFamily: "monospace" }}>{policeStation}</div>
           </div>
         )}
       </div>
@@ -284,7 +284,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         {/* 1. State Selector */}
         <div>
-          <label style={{ fontSize: 12, color: "#8A98AD", display: "block", marginBottom: 6 }}>
+          <label style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 6 }}>
             State / UT (Pan-India)
           </label>
           <select
@@ -300,7 +300,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
               width: "100%",
               background: "#121823",
               border: "1px solid rgba(255,255,255,0.12)",
-              color: "#E8EEF7",
+              color: "var(--text-primary, #e8eef7)",
               padding: "10px 12px",
               borderRadius: 10,
               fontSize: 13,
@@ -316,7 +316,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
 
         {/* 2. District Selector */}
         <div>
-          <label style={{ fontSize: 12, color: "#8A98AD", display: "block", marginBottom: 6 }}>
+          <label style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 6 }}>
             District
           </label>
           <select
@@ -331,7 +331,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
               width: "100%",
               background: "#121823",
               border: "1px solid rgba(255,255,255,0.12)",
-              color: "#E8EEF7",
+              color: "var(--text-primary, #e8eef7)",
               padding: "10px 12px",
               borderRadius: 10,
               fontSize: 13,
@@ -348,7 +348,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
 
         {/* 3. Block / Municipality Selector */}
         <div>
-          <label style={{ fontSize: 12, color: "#8A98AD", display: "block", marginBottom: 6 }}>
+          <label style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 6 }}>
             Block / Municipality
           </label>
           <select
@@ -380,7 +380,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
 
         {/* 4. Village / Locality / Ward Selector */}
         <div>
-          <label style={{ fontSize: 12, color: "#8A98AD", display: "block", marginBottom: 6 }}>
+          <label style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 6 }}>
             Village / Gram Panchayat / Ward
           </label>
           <select
@@ -423,7 +423,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
               width: "100%",
               background: "#121823",
               border: "1px solid rgba(255,255,255,0.12)",
-              color: "#E8EEF7",
+              color: "var(--text-primary, #e8eef7)",
               padding: "10px 12px",
               borderRadius: 8,
               fontSize: 13,
@@ -447,7 +447,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
           style={{
             background: "none",
             border: "none",
-            color: "#2EE6D6",
+            color: "var(--color-primary, #2ee6d6)",
             fontSize: 12,
             fontFamily: "monospace",
             cursor: "pointer",
@@ -487,11 +487,11 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-              <h4 style={{ margin: 0, color: "#E8EEF7", fontSize: 16 }}>Add Missing Location</h4>
+              <h4 style={{ margin: 0, color: "var(--text-primary, #e8eef7)", fontSize: 16 }}>Add Missing Location</h4>
               <button
                 type="button"
                 onClick={() => setCustomModalOpen(false)}
-                style={{ background: "none", border: "none", color: "#8A98AD", fontSize: 18, cursor: "pointer" }}
+                style={{ background: "none", border: "none", color: "var(--text-muted, #8a98ad)", fontSize: 18, cursor: "pointer" }}
               >
                 &times;
               </button>
@@ -499,7 +499,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
 
             <form onSubmit={handleAddCustomLocation} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <div>
-                <label style={{ fontSize: 11, color: "#8A98AD", display: "block", marginBottom: 4 }}>
+                <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 4 }}>
                   Location Type
                 </label>
                 <select
@@ -509,7 +509,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
                     width: "100%",
                     background: "#0A0E14",
                     border: "1px solid rgba(255,255,255,0.12)",
-                    color: "#E8EEF7",
+                    color: "var(--text-primary, #e8eef7)",
                     padding: "8px 12px",
                     borderRadius: 8,
                     fontSize: 13,
@@ -524,7 +524,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
               </div>
 
               <div>
-                <label style={{ fontSize: 11, color: "#8A98AD", display: "block", marginBottom: 4 }}>
+                <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "block", marginBottom: 4 }}>
                   Official Name
                 </label>
                 <input
@@ -537,7 +537,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
                     width: "100%",
                     background: "#0A0E14",
                     border: "1px solid rgba(255,255,255,0.12)",
-                    color: "#E8EEF7",
+                    color: "var(--text-primary, #e8eef7)",
                     padding: "8px 12px",
                     borderRadius: 8,
                     fontSize: 13,
@@ -546,7 +546,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
               </div>
 
               {customSuccess && (
-                <div style={{ color: "#3DDC84", fontSize: 12, fontFamily: "monospace" }}>
+                <div style={{ color: "var(--color-success, #3ddc84)", fontSize: 12, fontFamily: "monospace" }}>
                   {customSuccess}
                 </div>
               )}
@@ -559,7 +559,7 @@ export default function CascadingGeoDropdown({ value, onChange, token }) {
                     flex: 1,
                     background: "rgba(255,255,255,0.06)",
                     border: "none",
-                    color: "#8A98AD",
+                    color: "var(--text-muted, #8a98ad)",
                     padding: "10px",
                     borderRadius: 8,
                     fontSize: 13,

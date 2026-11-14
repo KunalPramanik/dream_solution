@@ -296,8 +296,8 @@ export default function LiveSurveillanceMatrix() {
         <div
           style={{
             background: "rgba(0, 255, 136, 0.15)",
-            border: "1px solid #00ff88",
-            color: "#00ff88",
+            border: "1px solid var(--color-matrix-green, #00ff88)",
+            color: "var(--color-matrix-green, #00ff88)",
             padding: "8px 14px",
             borderRadius: 4,
             fontSize: 13,
@@ -495,7 +495,7 @@ export default function LiveSurveillanceMatrix() {
             <span style={{ color: "var(--mut)", display: "block", fontSize: 11 }}>
               SYSTEM TELEMETRY
             </span>
-            <span className="mono" style={{ color: "#00ff88", fontSize: 12 }}>
+            <span className="mono" style={{ color: "var(--color-matrix-green, #00ff88)", fontSize: 12 }}>
               ● {activeFeed.status}
             </span>
             <div style={{ color: "var(--mut)", fontSize: 11 }}>{activeFeed.telemetry}</div>

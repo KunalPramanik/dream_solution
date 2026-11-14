@@ -408,7 +408,7 @@ function BookingFormContent() {
                   height: 26,
                   borderRadius: "50%",
                   background: isDone ? "var(--success)" : isActive ? "var(--primary)" : "var(--surface-raised)",
-                  color: isDone || isActive ? "#000" : "var(--text-muted)",
+                  color: isDone || isActive ? "var(--text-inverse, #000000)" : "var(--text-muted)",
                   fontWeight: 700,
                   fontSize: 12,
                   display: "inline-flex",

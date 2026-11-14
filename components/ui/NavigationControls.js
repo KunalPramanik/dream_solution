@@ -156,7 +156,7 @@ export function Stepper({
                   : isCurrent
                   ? "var(--color-primary)"
                   : "var(--color-surface-2)",
-                color: isCompleted || isCurrent ? "#FFFFFF" : "var(--color-text-muted)",
+                color: isCompleted || isCurrent ? "var(--color-text-on-accent, #FFFFFF)" : "var(--color-text-muted)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",

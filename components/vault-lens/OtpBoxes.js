@@ -65,11 +65,11 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
             borderRadius: 8,
             background: "rgba(18, 24, 35, 0.9)",
             border: hasError
-              ? "2px solid #ff4d5e"
+              ? "2px solid var(--color-danger, #ff4d5e)"
               : digits[i]
-              ? "2px solid #2ee6d6"
-              : "1px solid rgba(255, 255, 255, 0.15)",
-            color: "#e8eef7",
+              ? "2px solid var(--color-primary, #2ee6d6)"
+              : "1px solid var(--border-subtle, rgba(255, 255, 255, 0.15))",
+            color: "var(--text-primary, #e8eef7)",
             boxShadow: digits[i] ? "0 0 12px rgba(46, 230, 214, 0.25)" : "none",
             outline: "none",
             transition: "all 0.15s ease",
