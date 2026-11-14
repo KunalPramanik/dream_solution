@@ -14,6 +14,7 @@ const suites = [
   "./sprint7-portal-business-modules.test.js",
   "./sprint8-mobile-billing-engine.test.js",
   "./sprint9-command-hub-and-alerts.test.js",
+  "./sprint10-design-polish-and-i18n.test.js",
   "./gate-state-machine.test.js",
   "./pin-policy.test.js",
   "./otp-engine.test.js",
