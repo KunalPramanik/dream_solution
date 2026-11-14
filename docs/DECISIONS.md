@@ -94,4 +94,29 @@
 - **Decision:** Webhook processing fails closed with 401 if webhook secrets are absent in non-demo mode. Signatures are verified using `crypto.timingSafeEqual`. Captured amounts are reconciled against expected integer paise invoice balances.
 - **Consequences:** Eliminates payment spoofing, timing attacks, and invoice underpayment fraud.
 
+---
+
+## ADR-013: Unified Semantic Token Architecture & Zero-Flash Theme Switching (UX-01)
+- **Status:** Accepted (Sprint 3)
+- **Context:** The portal was previously locked into dark mode with hardcoded hex styles, while light mode had broken contrast and unreadable text. In-component styling lacked semantic tokens.
+- **Decision:** Establish `styles/tokens.css` with semantic color tokens (`--color-*`), spacing (`--space-*`), radius (`--radius-*`), elevation shadows (`--shadow-*`), and z-index layers. Support `light`, `dark`, and `system` modes. Render an inline script in `<head>` before first paint to set `document.documentElement.dataset.theme`, eliminating Flash of Unstyled Content (FOUC). All pairs must pass WCAG AA contrast (≥4.5:1 text, ≥3:1 UI).
+- **Consequences:** Guaranteed legibility across all screens in both light and dark themes; no theme flicker on page load.
+
+---
+
+## ADR-014: Accessible Component Standard & Form Validation Contract (UX-02, UX-03, CLEAN-03)
+- **Status:** Accepted (Sprint 3)
+- **Context:** Component props previously used cryptic single-letter identifiers (`k, t, p, l, v, s`). Form fields lacked linked ARIA error descriptions, blur validation, skeleton loaders, and illustrated empty states.
+- **Decision:** Build a standardized component library in `components/ui/` featuring a shared `Field` wrapper that programmatically connects labels, hints, and error states via `aria-invalid` and `aria-describedby`. Provide token-colored SVG empty states and layout-matched skeleton loaders. Refactor legacy UI props to clear, semantic names.
+- **Consequences:** Full WCAG 2.1 AA accessibility compliance, keyboard navigation with visible focus rings, and readable, maintainable JSX.
+
+---
+
+## ADR-015: Hidden Portal Architecture & Public Cleanliness Isolation (Master Prompt §7)
+- **Status:** Accepted (Sprint 3)
+- **Context:** The proprietary administrative portal should remain completely invisible to the general public visiting the marketing website. Guessable paths (`/portal`, `/admin`, `/login`, `/dashboard`) and public manifest/service-worker banners could leak the portal's existence.
+- **Decision:** Mount the portal exclusively on a secret random base path (`PORTAL_BASE_PATH`, e.g. `/p-8f3k2x9q`). Next.js middleware returns standard 404 responses for guessable paths and attaches `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` to all portal routes. Remove PWA manifest and service worker registrations from public layout.
+- **Consequences:** Public visitors and search engine crawlers find zero evidence or links to the portal. Access requires knowing the secret path and passing multi-factor authentication.
+
+
 

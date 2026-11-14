@@ -12,7 +12,6 @@ const NAV_LINKS = [
   { href: "/live-feeds", label: "Live Feeds" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
-  { href: "/app", label: "Mobile App" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -25,7 +24,7 @@ export default function SiteHeader() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("ds_theme") || "light";
+      const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "light";
       setTheme(saved);
       document.documentElement.setAttribute("data-theme", saved);
     } catch (e) {}
@@ -35,6 +34,7 @@ export default function SiteHeader() {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
     try {
+      window.localStorage.setItem("theme", next);
       window.localStorage.setItem("ds_theme", next);
       document.documentElement.setAttribute("data-theme", next);
     } catch (e) {}

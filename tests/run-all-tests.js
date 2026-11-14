@@ -4,9 +4,10 @@
  */
 
 const suites = [
-  // Sprint 1 & 2 Security Suites
+  // Sprint 1, 2, 3 Suites
   "./sprint1-data-layer.test.js",
   "./sprint2-security-hardening.test.js",
+  "./sprint3-design-system.test.js",
   "./gate-state-machine.test.js",
   "./pin-policy.test.js",
   "./otp-engine.test.js",

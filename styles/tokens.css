@@ -1,0 +1,161 @@
+/* M/S Dream Solutions Design Tokens (02_DESIGN_SYSTEM.md) */
+
+:root,
+:root[data-theme="light"] {
+  /* Surface & Background */
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #EEF1F5;
+  --color-surface-raised: #FFFFFF;
+
+  /* Borders (>=3:1 vs background) */
+  --color-border: #838E9F;
+  --color-border-strong: #5A687D;
+  --color-border-subtle: #CBD2DC;
+
+  /* Text & Typography (>=4.5:1 vs background) */
+  --color-text: #0F172A;
+  --color-text-muted: #475569;
+  --color-text-disabled: #6B7686;
+
+  /* Primary Brand Action */
+  --color-primary: #0B5FD1;
+  --color-primary-hover: #0A4FB0;
+  --color-on-primary: #FFFFFF;
+
+  /* Accent Highlight */
+  --color-accent: #0A7C74;
+
+  /* Semantic Feedback Statuses */
+  --color-success: #0F7B3F;
+  --color-success-bg: #E3F5EA;
+  --color-warning: #8A5300;
+  --color-warning-bg: #FFF1D6;
+  --color-danger: #C0262D;
+  --color-danger-bg: #FDE8E9;
+  --color-info: #0B5FD1;
+
+  /* Focus Indicator (2px ring + 2px offset) */
+  --color-focus-ring: #0B5FD1;
+
+  /* Chart Series (Color-Blind Safe) */
+  --color-chart-1: #0B5FD1;
+  --color-chart-2: #C2570C;
+  --color-chart-3: #0A7C74;
+  --color-chart-4: #7A3EC2;
+  --color-chart-5: #B3261E;
+  --color-chart-6: #5B6472;
+
+  /* Elevation Shadows */
+  --shadow-1: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-2: 0 4px 6px -1px rgba(15, 23, 42, 0.10), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --shadow-3: 0 10px 15px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  /* Surface & Background */
+  --color-bg: #0B0F17;
+  --color-surface: #121826;
+  --color-surface-2: #1A2233;
+  --color-surface-raised: #1F2940;
+
+  /* Borders */
+  --color-border: #566782;
+  --color-border-strong: #6C7A97;
+  --color-border-subtle: #3A4560;
+
+  /* Text & Typography */
+  --color-text: #E8EDF5;
+  --color-text-muted: #A3AEC2;
+  --color-text-disabled: #7E8AA3;
+
+  /* Primary Brand Action (Dark text on light blue) */
+  --color-primary: #5B9DFF;
+  --color-primary-hover: #7DB1FF;
+  --color-on-primary: #06101F;
+
+  /* Accent Highlight */
+  --color-accent: #2EE6D6;
+
+  /* Semantic Feedback Statuses */
+  --color-success: #4ADE80;
+  --color-success-bg: #0F2A1B;
+  --color-warning: #FBBF24;
+  --color-warning-bg: #33270A;
+  --color-danger: #FF7B7B;
+  --color-danger-bg: #3A1517;
+  --color-info: #5B9DFF;
+
+  /* Focus Indicator */
+  --color-focus-ring: #7DB1FF;
+
+  /* Chart Series */
+  --color-chart-1: #5B9DFF;
+  --color-chart-2: #FF9F4A;
+  --color-chart-3: #2EE6D6;
+  --color-chart-4: #B794F6;
+  --color-chart-5: #FF7B7B;
+  --color-chart-6: #A3AEC2;
+
+  /* Elevation Shadows */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 12px 28px rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
+}
+
+/* Global Scale Tokens Shared Across Themes */
+:root {
+  /* Spacing Scale (px) */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 32px;
+  --space-9: 40px;
+  --space-10: 48px;
+  --space-11: 64px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Z-Index Layers */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-drawer: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+
+  /* Animation & Motion */
+  --duration-hover: 120ms;
+  --duration-menu: 200ms;
+  --duration-modal: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Typography Stack */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

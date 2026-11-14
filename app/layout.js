@@ -2,7 +2,6 @@ import "./globals.css";
 import SceneLoader from "../components/SceneLoader";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
-import PWARegistration from "../components/PWARegistration";
 import { CO } from "../lib/data";
 
 export const metadata = {
@@ -24,10 +23,8 @@ export const metadata = {
   ],
   authors: [{ name: "Gopal Chakraborty (Proprietor)" }],
   creator: "M/S Dream Solutions",
-  manifest: "/manifest.json",
   icons: {
     icon: "/icon.png",
-    apple: "/icons/apple-touch-icon.png",
   },
   openGraph: {
     type: "website",
@@ -85,21 +82,23 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('theme')||localStorage.getItem('ds_theme')||'system';var d=s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Safe link for PWA */}
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body>
         <SceneLoader />
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
-        <PWARegistration />
       </body>
     </html>
   );

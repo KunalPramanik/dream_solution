@@ -9,6 +9,8 @@
     "test": "node tests/run-all-tests.js",
     "typecheck": "tsc --noEmit",
     "check:hygiene": "node scripts/check-hygiene.mjs",
+    "check:public-clean": "node scripts/check-public-clean.mjs",
+    "test:contrast": "node scripts/test-contrast.mjs",
     "bootstrap:owner": "node scripts/bootstrap-owner.js",
     "migrate:legacy": "node scripts/migrate-legacy-db.js",
     "prisma:generate": "prisma generate"

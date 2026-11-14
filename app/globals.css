@@ -1,42 +1,42 @@
-/* Core Variables & Tokens - Clean Light Theme by Default + Seamless Dark Theme */
+@import "../styles/tokens.css";
+
+/* Legacy Variable Mapping to Unified Design Tokens */
 :root, :root[data-theme="light"] {
-  --bg: #eaf1f6;
-  --fg: #06141f;
-  --mut: #496070;
-  --card: rgba(255, 255, 255, 0.94);
-  --card-solid: #ffffff;
-  --card-hover: #ffffff;
-  --line: rgba(0, 90, 130, 0.22);
-  --line-strong: rgba(0, 90, 130, 0.45);
-  --a: #006fa8;
-  --a-glow: rgba(0, 111, 168, 0.10);
-  --b: #c46a00;
-  --r: #d62839;
-  --g: #168a42;
-  --shadow: 0 8px 30px rgba(0, 30, 60, 0.08);
-  --header-bg: rgba(244, 248, 252, 0.94);
-  --radius: 6px;
-  color-scheme: light;
+  --bg: var(--color-bg);
+  --fg: var(--color-text);
+  --mut: var(--color-text-muted);
+  --card: var(--color-surface);
+  --card-solid: var(--color-surface);
+  --card-hover: var(--color-surface-2);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --a: var(--color-primary);
+  --a-glow: rgba(11, 95, 209, 0.12);
+  --b: var(--color-warning);
+  --r: var(--color-danger);
+  --g: var(--color-success);
+  --shadow: var(--shadow-2);
+  --header-bg: var(--color-surface);
+  --radius: var(--radius-md);
 }
 
 :root[data-theme="dark"] {
-  --bg: #04080c;
-  --fg: #e6f4ff;
-  --mut: #8aa0b4;
-  --card: rgba(10, 22, 34, 0.88);
-  --card-solid: #0c1a28;
-  --card-hover: rgba(14, 28, 44, 0.95);
-  --line: rgba(0, 229, 255, 0.22);
-  --line-strong: rgba(0, 229, 255, 0.45);
-  --a: #00e5ff;
-  --a-glow: rgba(0, 229, 255, 0.18);
-  --b: #ff9f1c;
-  --r: #ff3b4e;
-  --g: #25d366;
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --header-bg: rgba(4, 10, 16, 0.92);
-  --radius: 6px;
-  color-scheme: dark;
+  --bg: var(--color-bg);
+  --fg: var(--color-text);
+  --mut: var(--color-text-muted);
+  --card: var(--color-surface);
+  --card-solid: var(--color-surface);
+  --card-hover: var(--color-surface-2);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --a: var(--color-primary);
+  --a-glow: rgba(91, 157, 255, 0.2);
+  --b: var(--color-warning);
+  --r: var(--color-danger);
+  --g: var(--color-success);
+  --shadow: var(--shadow-2);
+  --header-bg: var(--color-surface);
+  --radius: var(--radius-md);
 }
 
 /* Reset & Box Model */
