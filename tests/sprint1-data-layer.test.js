@@ -253,7 +253,4 @@ async function runSprint1DataLayerTests() {
   console.log("=== ALL SPRINT 1 DATA LAYER TESTS PASSED (8/8) ===");
 }
 
-runSprint1DataLayerTests().catch((err) => {
-  console.error("Sprint 1 Data Layer Test Failed:", err);
-  process.exit(1);
-});
+await runSprint1DataLayerTests();

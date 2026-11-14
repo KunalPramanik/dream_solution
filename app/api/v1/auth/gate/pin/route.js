@@ -44,6 +44,8 @@ export async function POST(req) {
     const history = getPinHistory(user.id);
     const pinCheck = validatePin(newPin, {
       tempPin: user.tempPin,
+      tempPinHash: user.tempPinHash || user.pinHash,
+      salt: user.salt,
       history,
       phone: user.mobile,
       dob: user.dob,

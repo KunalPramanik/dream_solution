@@ -1,5 +1,6 @@
 import { session, uid, logAudit, readDB, writeDB } from "../../../lib/server";
 import { validateFileContent, stripExif, savePrivateFile, generateSignedDocUrl } from "../../../lib/storage";
+import { scanBufferSafety } from "../../../lib/security/file-validator.js";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,13 @@ export async function POST(req) {
     // Strip EXIF metadata
     const cleanBuffer = stripExif(buffer, check.mime);
 
-    // Save to private storage
+    // Safety scan for malware / embedded executables
+    const scan = scanBufferSafety(cleanBuffer);
+    if (!scan.clean) {
+      return Response.json({ error: "Malware signature detected in uploaded file." }, { status: 400 });
+    }
+
+    // Save to private storage (automatically AES-256-GCM envelope encrypted)
     const fileId = uid("DOC");
     await savePrivateFile(fileId, cleanBuffer, check.mime, check.ext);
 

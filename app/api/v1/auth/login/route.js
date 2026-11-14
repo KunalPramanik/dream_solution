@@ -1,8 +1,8 @@
 import crypto from "crypto";
-import { findUserByIdentifier, updateUser } from "../../../../../lib/auth/user-store.js";
+import { findUserByIdentifier, findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
 import { verifyPinHash } from "../../../../../lib/auth/pin-policy.js";
-import { verifyOtp } from "../../../../../lib/auth/otp-service.js";
-import { createSession } from "../../../../../lib/auth/jwt-session.js";
+import { verifyOtp, createOtp } from "../../../../../lib/auth/otp-service.js";
+import { createSession, signToken, verifyToken } from "../../../../../lib/auth/jwt-session.js";
 import { appendAuditLog } from "../../../../../lib/audit/hash-chain.js";
 import { computeGateProgress, GateState } from "../../../../../lib/auth/gate-state-machine.js";
 
@@ -11,7 +11,57 @@ const json = (data, init) => Response.json(data, init);
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { identifier, pin, otp, mode = "pin", deviceId = "default_device" } = body;
+    const { identifier, pin, otp, mode = "pin", deviceId = "default_device", tempToken } = body;
+
+    // Handle 2-Step OTP completion with tempToken (SPEC-05)
+    if (tempToken) {
+      const decodedTemp = verifyToken(tempToken);
+      if (!decodedTemp || decodedTemp.step !== "OWNER_2STEP_OTP") {
+        return json({ error: "Invalid or expired 2-step verification token." }, { status: 401 });
+      }
+      const ownerUser = findUserById(decodedTemp.sub);
+      if (!ownerUser) {
+        return json({ error: "User not found." }, { status: 404 });
+      }
+      if (!otp) {
+        return json({ error: "6-digit OTP code is required." }, { status: 400 });
+      }
+
+      const otpRes = verifyOtp(ownerUser.email, otp);
+      if (!otpRes.success) {
+        return json({ error: otpRes.error || "Invalid or expired OTP." }, { status: 401 });
+      }
+
+      // 2-Step OTP successful, issue full session
+      const session = createSession(ownerUser, decodedTemp.deviceId || deviceId, req.headers.get("user-agent") || "");
+      appendAuditLog({
+        actorId: ownerUser.id,
+        actorRole: ownerUser.role,
+        action: "OWNER_2STEP_LOGIN_SUCCESS",
+        entityType: "session",
+        entityId: ownerUser.id,
+        payload: { mode: "2step_otp", deviceId: decodedTemp.deviceId || deviceId },
+        ipAddress: req.headers.get("x-forwarded-for") || "127.0.0.1",
+      });
+
+      const isGateComplete = ownerUser.accountState === GateState.ACTIVE;
+      return json({
+        success: true,
+        user: {
+          id: ownerUser.id,
+          name: ownerUser.name,
+          role: ownerUser.role,
+          accountState: ownerUser.accountState,
+          progress: computeGateProgress(ownerUser.accountState),
+        },
+        tokens: {
+          accessToken: session.accessToken,
+          refreshToken: session.refreshToken,
+        },
+        gateRequired: !isGateComplete,
+        redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
+      });
+    }
 
     if (!identifier) {
       return json({ error: "Mobile number or email is required." }, { status: 400 });
@@ -44,8 +94,6 @@ export async function POST(req) {
       );
     }
 
-    let authSuccess = false;
-
     if (mode === "otp") {
       if (!otp) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
@@ -54,7 +102,6 @@ export async function POST(req) {
       if (!otpRes.success) {
         return json({ error: otpRes.error }, { status: 401 });
       }
-      authSuccess = true;
     } else {
       // PIN mode
       if (!pin) {
@@ -62,15 +109,15 @@ export async function POST(req) {
       }
 
       let isValidPin = false;
-      if (user.accountState === GateState.TEMP_PIN && user.tempPin) {
+      if (user.salt && user.pinHash) {
+        isValidPin = verifyPinHash(pin, user.salt, user.pinHash);
+      }
+      if (!isValidPin && user.accountState === GateState.TEMP_PIN && user.tempPin) {
         const bufA = Buffer.from(String(pin));
         const bufB = Buffer.from(String(user.tempPin));
         if (bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB)) {
           isValidPin = true;
         }
-      }
-      if (!isValidPin && user.salt && user.pinHash) {
-        isValidPin = verifyPinHash(pin, user.salt, user.pinHash);
       }
 
       if (!isValidPin) {
@@ -100,7 +147,28 @@ export async function POST(req) {
           );
         }
       }
-      authSuccess = true;
+
+      // SPEC-05: Owner 2-Step Login enforcement (email + PIN -> email OTP)
+      if (user.role === "owner") {
+        if (otp) {
+          // If OTP was provided in the initial payload, verify it immediately
+          const otpRes = verifyOtp(user.email, otp);
+          if (!otpRes.success) {
+            return json({ error: otpRes.error || "Invalid or expired OTP." }, { status: 401 });
+          }
+        } else {
+          // Dispatch email OTP and return 2-step challenge
+          await createOtp(user.email, "email");
+          return json({
+            success: true,
+            requiresOtp: true,
+            twoFactorRequired: true,
+            email: user.email.replace(/(.{2})(.*)(@.*)/, "$1***$3"),
+            message: "Two-step verification code sent to registered owner email.",
+            tempToken: signToken({ sub: user.id, step: "OWNER_2STEP_OTP", deviceId }, 300),
+          });
+        }
+      }
     }
 
     // Reset failed login count upon success

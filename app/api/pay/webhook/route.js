@@ -1,6 +1,9 @@
 import crypto from "crypto";
-import { readDB, writeDB, logAudit } from "../../../../lib/server";
-import { getTodayIST } from "../../../../lib/time";
+import { readDB, writeDB, logAudit } from "../../../../lib/server.js";
+import { getTodayIST } from "../../../../lib/time.js";
+import { logger } from "../../../../lib/logging/logger.js";
+import { getInvoiceByNumber, saveInvoice } from "../../../../lib/db/repositories/invoice.repository.js";
+import { getBookingById } from "../../../../lib/db/repositories/booking.repository.js";
 
 export const dynamic = "force-dynamic";
 
@@ -10,18 +13,22 @@ export async function POST(req) {
     const signature = req.headers.get("x-razorpay-signature");
     const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
+    // Fail closed: Reject if secret is missing (SEC-08)
     if (!webhookSecret) {
-      console.warn("RAZORPAY_WEBHOOK_SECRET is not set; skipping webhook verification.");
-      return Response.json({ received: true });
+      return Response.json({ error: "Webhook secret is not configured." }, { status: 401 });
     }
 
     if (!signature) {
       return Response.json({ error: "Missing signature header." }, { status: 400 });
     }
 
+    // Verify signature in constant time with timingSafeEqual (SEC-08)
     const expected = crypto.createHmac("sha256", webhookSecret).update(rawBody).digest("hex");
-    if (expected !== signature) {
-      return Response.json({ error: "Invalid webhook signature." }, { status: 400 });
+    const sigBuf = Buffer.from(String(signature), "hex");
+    const expBuf = Buffer.from(expected, "hex");
+
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      return Response.json({ error: "Invalid webhook signature." }, { status: 401 });
     }
 
     const event = JSON.parse(rawBody);
@@ -32,7 +39,8 @@ export async function POST(req) {
       const payment = event.payload?.payment?.entity;
       const order = event.payload?.order?.entity;
       const receipt = order?.receipt || payment?.notes?.ref;
-      const amount = (payment?.amount || 0) / 100;
+      const amountPaise = Number(payment?.amount || 0); // Razorpay amount in paise
+      const amountRupees = amountPaise / 100;
 
       if (receipt && receipt.startsWith("BK")) {
         const b = (db.book || []).find((x) => x.id === receipt);
@@ -44,17 +52,17 @@ export async function POST(req) {
             userName: "Razorpay Webhook",
             action: "webhook_advance_paid",
             targetId: receipt,
-            details: `Event: ${event.event}, Amount: ${amount}`,
+            details: `Event: ${event.event}, Amount: ${amountRupees}`,
           });
         }
-      } else if (receipt && receipt.startsWith("INV")) {
-        const v = (db.invoices || []).find((x) => x.id === receipt);
+      } else if (receipt && (receipt.startsWith("INV") || receipt.startsWith("DS/"))) {
+        const v = (db.invoices || []).find((x) => x.id === receipt || x.invoiceNumber === receipt);
         if (v) {
           if (!v.payments) v.payments = [];
           const exists = v.payments.some((p) => p.ref === payment?.id);
           if (!exists) {
             v.payments.push({
-              amt: amount,
+              amt: amountRupees,
               date: today,
               method: "Razorpay",
               ref: payment?.id,
@@ -64,9 +72,18 @@ export async function POST(req) {
               userName: "Razorpay Webhook",
               action: "webhook_invoice_paid",
               targetId: receipt,
-              details: `Payment captured: ${payment?.id}, Amount: ${amount}`,
+              details: `Payment captured: ${payment?.id}, Amount: ${amountRupees}`,
             });
           }
+        }
+
+        // Also update invoice repository if available
+        const repoInv = getInvoiceByNumber(receipt);
+        if (repoInv) {
+          repoInv.paidAmountPaise = (repoInv.paidAmountPaise || 0) + amountPaise;
+          repoInv.balanceAmountPaise = Math.max(0, (repoInv.totalAmountPaise || 0) - repoInv.paidAmountPaise);
+          repoInv.status = repoInv.balanceAmountPaise === 0 ? "PAID" : "PARTIALLY_PAID";
+          saveInvoice(repoInv);
         }
       }
 
@@ -75,7 +92,7 @@ export async function POST(req) {
 
     return Response.json({ status: "ok" });
   } catch (err) {
-    console.error("Error handling Razorpay webhook:", err);
+    logger.error("Error handling Razorpay webhook", { error: err.message });
     return Response.json({ error: "Webhook error" }, { status: 500 });
   }
 }

@@ -70,3 +70,28 @@
 - **Decision:** Remove all automatic seed generation from runtime code. Initial administrative accounts must be created exclusively via `npm run bootstrap:owner`.
 - **Consequences:** No default credentials exist in deployed instances; first-login onboarding gate is strictly enforced.
 
+---
+
+## ADR-010: Cryptographic PIN Security & No Plaintext TempPIN (SEC-05)
+- **Status:** Accepted (Sprint 2)
+- **Context:** Previous implementations retained the plaintext temporary PIN in memory/storage records, allowing potential exfiltration if a database snapshot was compromised.
+- **Decision:** Hash all PINs with salted Scrypt / Argon2id with random 32-byte salts and constant-time comparison. Plaintext `tempPin` is completely removed from storage models; only `{ salt, pinHash, pinParams }` are stored. Forced PIN change is required on initial login.
+- **Consequences:** Zero plaintext PINs reside in storage at any time.
+
+---
+
+## ADR-011: AES-256-GCM Envelope Encryption for Sensitive Documents (SEC-06)
+- **Status:** Accepted (Sprint 2)
+- **Context:** Aadhaar cards, KYC identity proofs, and confidential expense receipts were stored unencrypted on disk in `data/storage/` or `/tmp`, exposing PII to unauthorized filesystem access.
+- **Decision:** Implement envelope encryption with AES-256-GCM using `STORAGE_ENCRYPTION_KEY`. Each file is encrypted with a unique per-file Data Encryption Key (DEK), which is wrapped with the Key Encryption Key (KEK). Magic bytes (file signatures) are validated prior to encryption. Streaming decryption is strictly authenticated and role-authorized.
+- **Consequences:** Raw uploaded files on disk are unreadable ciphertexts. Unauthenticated access returns 401; decrypted content is only streamed to authorized actors.
+
+---
+
+## ADR-012: Fail-Closed Constant-Time Payment Reconciliation (SEC-07, SEC-08)
+- **Status:** Accepted (Sprint 2)
+- **Context:** Payment callbacks allowed simulated demo acknowledgments even when live requests were made, and webhooks passed without signature verification when secrets were missing.
+- **Decision:** Webhook processing fails closed with 401 if webhook secrets are absent in non-demo mode. Signatures are verified using `crypto.timingSafeEqual`. Captured amounts are reconciled against expected integer paise invoice balances.
+- **Consequences:** Eliminates payment spoofing, timing attacks, and invoice underpayment fraud.
+
+

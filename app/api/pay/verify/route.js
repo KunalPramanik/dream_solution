@@ -1,12 +1,21 @@
 import crypto from "crypto";
-import { readDB, writeDB, logAudit } from "../../../../lib/server";
-import { getTodayIST } from "../../../../lib/time";
+import { readDB, writeDB, logAudit } from "../../../../lib/server.js";
+import { getTodayIST } from "../../../../lib/time.js";
+import { logger } from "../../../../lib/logging/logger.js";
+import { getInvoiceByNumber, saveInvoice } from "../../../../lib/db/repositories/invoice.repository.js";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req) {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature, ref } = await req.json();
+    const {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+      ref,
+      amount,
+      amountPaise,
+    } = await req.json();
     const secret = process.env.RAZORPAY_KEY_SECRET;
 
     if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
@@ -18,48 +27,69 @@ export async function POST(req) {
       return Response.json({ ok: true, verified: false, demo: true, message: "Demo payment verified." });
     }
 
+    // Verify signature in constant time using timingSafeEqual (SEC-08)
     const payload = razorpay_order_id + "|" + razorpay_payment_id;
     const expected = crypto.createHmac("sha256", secret).update(payload).digest("hex");
+    const sigBuf = Buffer.from(String(razorpay_signature), "hex");
+    const expBuf = Buffer.from(expected, "hex");
 
-    if (expected !== razorpay_signature) {
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
       return Response.json({ error: "Invalid payment signature." }, { status: 400 });
     }
 
-    // Payment signature is valid! Update booking or invoice on server
+    // Payment signature is valid! Reconcile exact paid amount (SEC-07)
+    const paidPaise = Math.round(Number(amountPaise || (amount ? Number(amount) * 100 : 0)));
     const db = readDB();
     const today = getTodayIST();
 
     if (ref && String(ref).startsWith("BK")) {
       const b = (db.book || []).find((x) => x.id === ref);
       if (b) {
-        b.paymentStatus = "Advance Paid";
+        b.paymentStatus = paidPaise > 0 ? "Advance Paid" : b.paymentStatus;
         b.status = b.status === "New" ? "Confirmed" : b.status;
         logAudit(db, {
           userId: "PAYMENT_GATEWAY",
           userName: "Razorpay",
           action: "booking_advance_paid",
           targetId: ref,
-          details: `Order: ${razorpay_order_id}, Payment: ${razorpay_payment_id}`,
+          details: `Order: ${razorpay_order_id}, Payment: ${razorpay_payment_id}, Amount: ₹${(paidPaise / 100).toFixed(2)}`,
         });
       }
-    } else if (ref && String(ref).startsWith("INV")) {
-      const v = (db.invoices || []).find((x) => x.id === ref);
+    } else if (ref && (String(ref).startsWith("INV") || String(ref).startsWith("DS/"))) {
+      const v = (db.invoices || []).find((x) => x.id === ref || x.invoiceNumber === ref);
       if (v) {
         if (!v.payments) v.payments = [];
-        // fetch order amount or record payment
+        const remainingTotal = (v.total || 0) - v.payments.reduce((s, p) => s + +p.amt, 0);
+        // SEC-07: Never credit full balance if actual paid amount is smaller
+        const actualCreditedRupees = paidPaise > 0 ? paidPaise / 100 : remainingTotal;
+
         v.payments.push({
-          amt: v.total - v.payments.reduce((s, p) => s + +p.amt, 0),
+          amt: actualCreditedRupees,
           date: today,
           method: "Razorpay (Online)",
           ref: razorpay_payment_id,
         });
+
+        const newRemaining = remainingTotal - actualCreditedRupees;
+        v.status = newRemaining <= 0 ? "PAID" : "PARTIALLY_PAID";
+
         logAudit(db, {
           userId: "PAYMENT_GATEWAY",
           userName: "Razorpay",
           action: "invoice_payment_captured",
           targetId: ref,
-          details: `Payment: ${razorpay_payment_id}`,
+          details: `Payment: ${razorpay_payment_id}, Credited: ₹${actualCreditedRupees.toFixed(2)}, Remaining: ₹${Math.max(0, newRemaining).toFixed(2)}`,
         });
+      }
+
+      // Also reconcile repository record if available
+      const repoInv = getInvoiceByNumber(ref);
+      if (repoInv) {
+        const creditPaise = paidPaise > 0 ? paidPaise : repoInv.balanceAmountPaise || 0;
+        repoInv.paidAmountPaise = (repoInv.paidAmountPaise || 0) + creditPaise;
+        repoInv.balanceAmountPaise = Math.max(0, (repoInv.totalAmountPaise || 0) - repoInv.paidAmountPaise);
+        repoInv.status = repoInv.balanceAmountPaise === 0 ? "PAID" : "PARTIALLY_PAID";
+        saveInvoice(repoInv);
       }
     }
 
@@ -70,9 +100,10 @@ export async function POST(req) {
       verified: true,
       orderId: razorpay_order_id,
       paymentId: razorpay_payment_id,
+      amountPaise: paidPaise,
     });
   } catch (err) {
-    console.error("Error verifying payment:", err);
+    logger.error("Error verifying payment", { error: err.message });
     return Response.json({ error: "Payment verification failed." }, { status: 500 });
   }
 }
