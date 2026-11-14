@@ -256,7 +256,4 @@ async function run20GstTaxCases() {
   console.log("=== ALL 20 HAND-CALCULATED GST CASES VERIFIED WITH 100% PAISA ACCURACY ===\n");
 }
 
-run20GstTaxCases().catch((err) => {
-  console.error("20 GST Tax Cases failed:", err);
-  process.exit(1);
-});
+await run20GstTaxCases();

@@ -1,8 +1,12 @@
 import { registerVenue, listVenues, getVenueById } from "../../../../../lib/deployments/venue-registry.js";
-import { requireActiveGate } from "../../../../../lib/auth/gate-state-machine.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const venueId = searchParams.get("venueId");
     const district = searchParams.get("district");
@@ -25,14 +29,15 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
-    const authHeader = request.headers.get("authorization");
-    const userRole = request.headers.get("x-user-role") || "admin";
-    const actorId = request.headers.get("x-user-id") || "DS-OWNER-01";
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.DEO],
+    });
+    if (!auth.ok) return auth.response;
 
     const body = await request.json();
     const venue = registerVenue({
       ...body,
-      actorId,
+      actorId: auth.user.id,
     });
 
     return Response.json({ success: true, venue }, { status: 201 });

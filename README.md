@@ -58,14 +58,25 @@ A production-grade command center and management system built with **Next.js 14 
 
 ---
 
-## 2. Default Access Credentials
+## 2. Authentication & Initial Bootstrap
 
-| User Archetype | Login Identifier / Mobile | PIN | Role & Jurisdiction Scope |
-| :--- | :--- | :--- | :--- |
-| **Super Admin / Owner** | `dreamsolution97@gmail.com` *(or `owner`)* | `1997` | Pan-India / Statewide (All 23 Districts) |
-| **District Nodal Officer** | `9832009999` *(Dr. S. Roy - SDO)* | `5678` *(Initial: `1234`)* | Purba Bardhaman District Only |
-| **Block Nodal Officer** | `9832007777` *(BDO Office)* | `4321` *(Initial: `1234`)* | Memari I Block Only |
-| **Senior Field Tech** | `9832000001` *(Subrata Mondal)* | `1234` | Assigned Venue Booth Check-in & Fault Logging |
+Access to the M/S Dream Solutions management portal enforces strict Multi-Factor Authentication (PIN + OTP) with initial gate verification and zero hardcoded credentials.
+
+### Owner Bootstrap Process
+For fresh environments, initialize the Owner account securely via the CLI:
+
+```bash
+# Bootstrap the initial Super Admin / Owner account
+npm run bootstrap:owner
+```
+
+This interactive CLI command prompts for the Owner's registered email, phone number, and generates a one-time temporary initialization token. On first sign-in through the portal gate (`/portal/gate`), the user is forced to establish a secure custom PIN and verify email ownership before administrative dashboard access is granted.
+
+### Role & Jurisdiction Hierarchy
+- **Super Admin (Owner):** Full visibility across all 23 districts of West Bengal and global inventory.
+- **District Nodal Officer (SDO/DEO):** Scoped access strictly restricted to their assigned district.
+- **Block Nodal Officer (BDO):** Scoped access strictly restricted to their assigned block.
+- **Senior Field Technician:** Scoped strictly to their assigned polling booth, venue, or school hall.
 
 ---
 
@@ -97,21 +108,23 @@ The portal will be live at `http://localhost:3005/portal`.
 
 ## 4. Environment Configuration (`.env.example`)
 
+Copy `.env.example` to `.env.local` and configure your deployment parameters:
+
 ```env
 # Server Port
 PORT=3005
 
-# Owner / Super Admin Identity
-OWNER_PHONE=919832000000
-OWNER_EMAIL=dreamsolution97@gmail.com
-OWNER_PIN=1997
+# Owner / Super Admin Identity (Configured during bootstrap)
+OWNER_PHONE=
+OWNER_EMAIL=
 
-# Session Security & Salts
-AUTH_SECRET=dream-solutions-crypto-jwt-salt-2026-production-key
-CRON_SECRET=dream-solutions-cron-secret-key
+# Session Security & Salts (Generate with: openssl rand -base64 32)
+AUTH_SECRET=
+CRON_SECRET=
 
 # Storage Directory (default: ./data)
 DATA_DIR=./data
+STORAGE_DIR=./data/storage
 
 # Notification Hooks (Optional WhatsApp & SMS Gateways)
 WHATSAPP_API_KEY=

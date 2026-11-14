@@ -2,9 +2,16 @@ import {
   runPayroll,
   listPayrollRuns,
 } from "../../../../../lib/billing/job-pl-payroll.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const staffId = searchParams.get("staffId");
 
@@ -17,8 +24,13 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-OWNER-01";
+    const actorId = auth.user.id;
 
     const payroll = runPayroll({
       staffId: body.staffId,

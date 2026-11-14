@@ -8,12 +8,32 @@ import { AssetCategory } from "../lib/inventory/asset-schema.js";
 import { GET as getDashboardApi } from "../app/api/v1/authority/dashboard/route.js";
 import { GET as getCertApi, POST as postCertApi } from "../app/api/v1/authority/certificate/route.js";
 import { GET as getStreamsApi } from "../app/api/v1/authority/streams/route.js";
+import { signToken } from "../lib/auth/jwt-session.js";
+import { GateState } from "../lib/auth/gate-state-machine.js";
+import { updateUser } from "../lib/auth/user-store.js";
 
 async function runStreamsAndRollupTests() {
   console.log("=== RUNNING CCTV STREAMS & DASHBOARD ROLL-UP TESTS ===");
   _resetVenueStore();
   _resetStockStore();
   _resetManifestStore();
+
+  updateUser("DS-OWNER-01", { accountState: GateState.ACTIVE });
+
+  const deoToken = signToken({
+    sub: "DEO-BWN-99",
+    name: "Dr. S. Roy (SDO)",
+    role: Roles.DEO,
+    accountState: GateState.ACTIVE,
+    jurisdiction: { district: "Purba Bardhaman" },
+  });
+  const ownerToken = signToken({
+    sub: "DS-OWNER-01",
+    name: "Gopal Chakraborty",
+    role: Roles.OWNER,
+    accountState: GateState.ACTIVE,
+    jurisdiction: { allIndia: true },
+  });
 
   // 1. Setup Venues & Deployed Cameras
   const venueBurdwan = registerVenue({
@@ -80,9 +100,7 @@ async function runStreamsAndRollupTests() {
   // A. GET /api/v1/authority/dashboard
   const dashReq = new Request("http://localhost:3000/api/v1/authority/dashboard", {
     headers: {
-      "x-user-id": "DEO-BWN-99",
-      "x-user-role": Roles.DEO,
-      "x-user-jurisdiction": JSON.stringify({ district: "Purba Bardhaman" }),
+      Authorization: `Bearer ${deoToken}`,
     },
   });
   const dashRes = await getDashboardApi(dashReq);
@@ -94,7 +112,10 @@ async function runStreamsAndRollupTests() {
   // B. POST /api/v1/authority/certificate
   const certReq = new Request("http://localhost:3000/api/v1/authority/certificate", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-user-id": "DS-OWNER-01" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${ownerToken}`,
+    },
     body: JSON.stringify({
       authorityName: "Sri A. Banerjee",
       authorityRole: "District Election Officer",
@@ -121,9 +142,7 @@ async function runStreamsAndRollupTests() {
   // D. GET /api/v1/authority/streams
   const streamReq = new Request(`http://localhost:3000/api/v1/authority/streams?venueId=${venueBurdwan.venueId}`, {
     headers: {
-      "x-user-id": "DEO-BWN-99",
-      "x-user-role": Roles.DEO,
-      "x-user-jurisdiction": JSON.stringify({ district: "Purba Bardhaman" }),
+      Authorization: `Bearer ${deoToken}`,
     },
   });
   const streamRes = await getStreamsApi(streamReq);
@@ -135,7 +154,4 @@ async function runStreamsAndRollupTests() {
   console.log("=== ALL CCTV STREAMS & DASHBOARD ROLL-UP TESTS PASSED ===\n");
 }
 
-runStreamsAndRollupTests().catch((err) => {
-  console.error("Streams and roll-up test failure:", err);
-  process.exit(1);
-});
+await runStreamsAndRollupTests();

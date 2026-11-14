@@ -25,6 +25,10 @@ import { GET as getRepairsApi, POST as postRepairsApi } from "../app/api/v1/bill
 import { GET as getPoApi, POST as postPoApi } from "../app/api/v1/billing/purchase-orders/route.js";
 import { GET as getJobPlApi, POST as postJobPlApi } from "../app/api/v1/billing/job-pl/route.js";
 import { GET as getPayrollApi, POST as postPayrollApi } from "../app/api/v1/billing/payroll/route.js";
+import { signToken } from "../lib/auth/jwt-session.js";
+import { Roles } from "../lib/auth/rbac-rls.js";
+import { GateState } from "../lib/auth/gate-state-machine.js";
+import { updateUser } from "../lib/auth/user-store.js";
 
 async function runRepairsPayrollAndPlTests() {
   console.log("=== RUNNING REPAIRS, PAYROLL ADVANCE RECOVERY & JOB P&L TESTS ===");
@@ -33,6 +37,14 @@ async function runRepairsPayrollAndPlTests() {
   _resetJobAndPayrollStore();
   _resetInvoiceStore();
   _resetLedgerStore();
+
+  updateUser("DS-OWNER-01", { accountState: GateState.ACTIVE });
+
+  const ownerToken = signToken({
+    sub: "DS-OWNER-01",
+    role: Roles.OWNER,
+    accountState: GateState.ACTIVE,
+  });
 
   // 1. Vendor & Repair Ticket Lifecycle
   const vendor = registerVendor({
@@ -161,36 +173,38 @@ async function runRepairsPayrollAndPlTests() {
   console.log(`✓ Test 7 Passed: Payroll run ${payroll.payrollId} automatically recovered ₹4,000.00 advance from ₹8,000.00 earnings; advance ledger balance reconciled to ₹0.00.`);
 
   // 5. API Layer Checks
+  const authHeaders = { Authorization: `Bearer ${ownerToken}` };
+
   // A. Invoices API
-  const invRes = await getInvoicesApi(new Request("http://localhost:3000/api/v1/billing/invoices"));
+  const invRes = await getInvoicesApi(new Request("http://localhost:3000/api/v1/billing/invoices", { headers: authHeaders }));
   const invJson = await invRes.json();
   assert.strictEqual(invRes.status, 200);
   assert.ok(invJson.count >= 1);
   console.log("✓ API Test 1: GET /api/v1/billing/invoices returned 200.");
 
   // B. Ageing API
-  const ageRes = await getAgeingApi(new Request("http://localhost:3000/api/v1/billing/ageing"));
+  const ageRes = await getAgeingApi(new Request("http://localhost:3000/api/v1/billing/ageing", { headers: authHeaders }));
   const ageJson = await ageRes.json();
   assert.strictEqual(ageRes.status, 200);
   assert.ok(ageJson.report.buckets.current_0_30 !== undefined);
   console.log("✓ API Test 2: GET /api/v1/billing/ageing returned 200 with ageing buckets.");
 
   // C. Repairs API
-  const repRes = await getRepairsApi(new Request("http://localhost:3000/api/v1/billing/repairs?type=vendors"));
+  const repRes = await getRepairsApi(new Request("http://localhost:3000/api/v1/billing/repairs?type=vendors", { headers: authHeaders }));
   const repJson = await repRes.json();
   assert.strictEqual(repRes.status, 200);
   assert.ok(repJson.count >= 1);
   console.log("✓ API Test 3: GET /api/v1/billing/repairs returned 200.");
 
   // D. Job P&L API
-  const plRes = await getJobPlApi(new Request(`http://localhost:3000/api/v1/billing/job-pl?bookingId=${testBookingId}`));
+  const plRes = await getJobPlApi(new Request(`http://localhost:3000/api/v1/billing/job-pl?bookingId=${testBookingId}`, { headers: authHeaders }));
   const plJson = await plRes.json();
   assert.strictEqual(plRes.status, 200);
   assert.strictEqual(plJson.financialSummary.grossProfitPaise, 4900000);
   console.log("✓ API Test 4: GET /api/v1/billing/job-pl returned 200 with P&L analysis.");
 
   // E. Payroll API
-  const payRes = await getPayrollApi(new Request(`http://localhost:3000/api/v1/billing/payroll?staffId=${staffId}`));
+  const payRes = await getPayrollApi(new Request(`http://localhost:3000/api/v1/billing/payroll?staffId=${staffId}`, { headers: authHeaders }));
   const payJson = await payRes.json();
   assert.strictEqual(payRes.status, 200);
   assert.strictEqual(payJson.count, 1);
@@ -199,7 +213,4 @@ async function runRepairsPayrollAndPlTests() {
   console.log("=== ALL REPAIRS, PAYROLL ADVANCE RECOVERY & JOB P&L TESTS PASSED ===\n");
 }
 
-runRepairsPayrollAndPlTests().catch((err) => {
-  console.error("Repairs, payroll and P&L test failure:", err);
-  process.exit(1);
-});
+await runRepairsPayrollAndPlTests();

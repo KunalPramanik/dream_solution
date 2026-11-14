@@ -1,4 +1,5 @@
 import { readDB, writeDB, uid, notify } from "../../../lib/server";
+import { logger } from "../../../lib/logging/logger.js";
 
 const cbRateLimits = {};
 
@@ -75,15 +76,12 @@ export async function POST(req) {
 
     writeDB(db);
 
-    if (process.env.NODE_ENV !== "production") {
-      console.log(`\n======================================================`);
-      console.log(`[DIRECT OWNER NOTIFICATION - CALL BACK REQUEST]`);
-      console.log(`ID: ${id} | Client: ${cleanName} (${cleanMobile})`);
-      console.log(`Preferred Time: ${cleanTime}`);
-      if (cleanNote) console.log(`Note: ${cleanNote}`);
-      console.log(`Recipient: ${process.env.OWNER_EMAIL || "dreamsolution97@gmail.com"}`);
-      console.log(`======================================================\n`);
-    }
+    logger.info("Call back request received", {
+      id,
+      client: cleanName,
+      mobile: cleanMobile,
+      preferredTime: cleanTime,
+    });
 
     // 5. Notify owner
     await notify(

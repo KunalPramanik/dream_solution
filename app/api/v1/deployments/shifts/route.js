@@ -3,9 +3,13 @@ import {
   listShiftEvents,
   exportShiftComplianceCSV,
 } from "../../../../../lib/deployments/shift-tracker.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const staffId = searchParams.get("staffId");
     const venueId = searchParams.get("venueId");
@@ -31,8 +35,11 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || body.staffId;
+    const actorId = auth.user.id;
 
     const event = recordShiftEvent({
       ...body,

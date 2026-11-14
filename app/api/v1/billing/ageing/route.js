@@ -2,9 +2,16 @@ import {
   getReceivablesAgeingReport,
   generatePaymentReminder,
 } from "../../../../../lib/billing/invoice-service.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const invoiceNumber = searchParams.get("invoiceNumber");
 

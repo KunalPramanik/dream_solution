@@ -186,7 +186,4 @@ async function runShiftAndDispatchTests() {
   console.log("=== ALL SHIFT TRACKER, OFFLINE SYNC & INSTANT DISPATCH TESTS PASSED ===\n");
 }
 
-runShiftAndDispatchTests().catch((err) => {
-  console.error("Shift and dispatch test failure:", err);
-  process.exit(1);
-});
+await runShiftAndDispatchTests();

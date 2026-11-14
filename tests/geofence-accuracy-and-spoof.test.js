@@ -173,7 +173,4 @@ async function runGeofenceTests() {
   console.log("=== ALL GEOFENCE ACCURACY, SPOOF & OVERRIDE TESTS PASSED ===\n");
 }
 
-runGeofenceTests().catch((err) => {
-  console.error("Geofence test failure:", err);
-  process.exit(1);
-});
+await runGeofenceTests();

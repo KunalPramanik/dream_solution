@@ -1,7 +1,11 @@
 import { recordCheckIn, evaluateGeofence, listCheckIns } from "../../../../../lib/deployments/venue-registry.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const staffId = searchParams.get("staffId");
     const venueId = searchParams.get("venueId");
@@ -15,14 +19,18 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorRole = request.headers.get("x-user-role") || "technician";
+    const actorRole = auth.user.role;
     const ipAddress = request.headers.get("x-forwarded-for") || "127.0.0.1";
+    const staffId = body.staffId || auth.user.id;
 
     if (body.action === "evaluate_only") {
       const evaluation = evaluateGeofence({
         venueId: body.venueId,
-        staffId: body.staffId,
+        staffId,
         latitude: body.latitude,
         longitude: body.longitude,
         gpsAccuracyMeters: body.gpsAccuracyMeters,
@@ -32,7 +40,7 @@ export async function POST(request) {
     }
 
     const checkIn = recordCheckIn({
-      staffId: body.staffId,
+      staffId,
       venueId: body.venueId,
       latitude: body.latitude,
       longitude: body.longitude,

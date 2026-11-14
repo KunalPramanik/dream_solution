@@ -159,7 +159,4 @@ async function runManifestTests() {
   console.log("=== ALL MANIFEST LIFECYCLE & SCANNER TESTS PASSED ===\n");
 }
 
-runManifestTests().catch((err) => {
-  console.error("Manifest test failure:", err);
-  process.exit(1);
-});
+await runManifestTests();

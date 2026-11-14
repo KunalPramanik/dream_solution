@@ -180,7 +180,4 @@ async function runInvoiceLifecycleTests() {
   console.log("=== ALL INVOICE CONCURRENCY & LIFECYCLE TESTS PASSED ===\n");
 }
 
-runInvoiceLifecycleTests().catch((err) => {
-  console.error("Invoice lifecycle test failed:", err);
-  process.exit(1);
-});
+await runInvoiceLifecycleTests();

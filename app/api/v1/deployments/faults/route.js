@@ -4,9 +4,13 @@ import {
   listDispatchRequests,
   updateDispatchStatus,
 } from "../../../../../lib/deployments/on-site-fault.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const type = searchParams.get("type");
     const venueId = searchParams.get("venueId");
@@ -27,8 +31,11 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-TECH-01";
+    const actorId = auth.user.id;
 
     if (body.action === "update_dispatch") {
       const updated = updateDispatchStatus({

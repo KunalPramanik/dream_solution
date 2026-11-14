@@ -2,9 +2,16 @@ import {
   createPurchaseOrder,
   listPurchaseOrders,
 } from "../../../../../lib/billing/repairs-vendors.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const vendorId = searchParams.get("vendorId");
     const status = searchParams.get("status");
@@ -18,8 +25,13 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER],
+    });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-OWNER-01";
+    const actorId = auth.user.id;
 
     const po = createPurchaseOrder({
       vendorId: body.vendorId,

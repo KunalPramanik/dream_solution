@@ -99,7 +99,4 @@ async function runCertificateTests() {
   console.log("=== ALL COMPLIANCE CERTIFICATE ENGINE TESTS PASSED ===\n");
 }
 
-runCertificateTests().catch((err) => {
-  console.error("Certificate test failure:", err);
-  process.exit(1);
-});
+await runCertificateTests();

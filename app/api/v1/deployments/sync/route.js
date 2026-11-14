@@ -1,10 +1,14 @@
 import { processOfflineSyncBatch } from "../../../../../lib/deployments/shift-tracker.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const staffId = request.headers.get("x-user-id") || body.staffId;
-    const deviceId = request.headers.get("x-device-id") || body.deviceId || "UNKNOWN-DEVICE";
+    const staffId = auth.user.id;
+    const deviceId = body.deviceId || `DEVICE-${staffId}`;
 
     if (!body.events || !Array.isArray(body.events)) {
       return Response.json(

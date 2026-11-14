@@ -5,9 +5,14 @@ import {
   getVenueManifestSummary,
   listManifestItems,
 } from "../../../../../lib/deployments/manifest-allocator.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const venueId = searchParams.get("venueId");
     const district = searchParams.get("district");
@@ -27,8 +32,13 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-OWNER-01";
+    const actorId = auth.user.id;
 
     if (body.action === "verify_install") {
       const installed = verifyAndInstallItem({
@@ -41,7 +51,18 @@ export async function POST(request) {
       return Response.json({ success: true, item: installed });
     }
 
-    // Default action: allocate
+    // Default action: allocate requires OWNER, TECHNICAL_ADMIN, or STOCK_MANAGER
+    if (
+      auth.user.role !== Roles.OWNER &&
+      auth.user.role !== Roles.TECHNICAL_ADMIN &&
+      auth.user.role !== Roles.STOCK_MANAGER
+    ) {
+      return Response.json(
+        { error: "Insufficient permissions to allocate manifest items.", code: "FORBIDDEN" },
+        { status: 403 }
+      );
+    }
+
     const allocated = allocateManifestItem({
       venueId: body.venueId,
       assetSerial: body.assetSerial,
@@ -58,9 +79,14 @@ export async function POST(request) {
 
 export async function PATCH(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-TECH-01";
-    const actorRole = request.headers.get("x-user-role") || "technician";
+    const actorId = auth.user.id;
+    const actorRole = auth.user.role;
 
     const updated = transitionManifestStatus({
       manifestId: body.manifestId,

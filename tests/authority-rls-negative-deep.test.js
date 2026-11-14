@@ -231,7 +231,4 @@ async function runAuthorityRLSNegativeTests() {
   console.log("=== ALL DEEP AUTHORITY RLS & JURISDICTION ISOLATION TESTS PASSED ===\n");
 }
 
-runAuthorityRLSNegativeTests().catch((err) => {
-  console.error("Authority RLS Negative test failure:", err);
-  process.exit(1);
-});
+await runAuthorityRLSNegativeTests();

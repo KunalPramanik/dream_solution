@@ -5,6 +5,8 @@ import {
   listCertificates,
   generatePrintableHTML,
 } from "../../../../../lib/authority/compliance-certificate.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
@@ -30,6 +32,11 @@ export async function GET(request) {
       return Response.json({ success: true, certificate });
     }
 
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.DEO, Roles.BLOCK_OFFICER],
+    });
+    if (!auth.ok) return auth.response;
+
     const certificates = listCertificates({ scenario, district });
     return Response.json({ success: true, count: certificates.length, certificates });
   } catch (err) {
@@ -40,12 +47,18 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-OWNER-01";
 
     if (body.action === "verify") {
       const verification = verifyCertificate(body.certificateId);
       return Response.json({ success: true, ...verification });
     }
+
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.DEO],
+    });
+    if (!auth.ok) return auth.response;
+
+    const actorId = auth.user.id;
 
     // Default: generate certificate
     const certificate = generateComplianceCertificate({
@@ -60,6 +73,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, certificate }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "CERTIFICATE_GENERATION_FAILED" }, { status: 400 });
+    return Response.json({ error: err.message, code: "CERTIFICATE_GEN_ERROR" }, { status: 500 });
   }
 }

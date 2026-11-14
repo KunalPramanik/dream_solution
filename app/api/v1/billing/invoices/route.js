@@ -6,9 +6,16 @@ import {
   issueCreditNote,
   convertBookingToInvoice,
 } from "../../../../../lib/billing/invoice-service.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 export async function GET(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const invoiceNumber = searchParams.get("invoiceNumber");
     const clientName = searchParams.get("clientName");
@@ -32,8 +39,13 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
-    const actorId = request.headers.get("x-user-id") || "DS-OWNER-01";
+    const actorId = auth.user.id;
 
     if (body.action === "payment") {
       const result = recordInvoicePayment({
@@ -59,21 +71,19 @@ export async function POST(request) {
     if (body.action === "convert_booking") {
       const invoice = convertBookingToInvoice({
         bookingId: body.bookingId,
-        clientGstin: body.clientGstin,
-        placeOfSupply: body.placeOfSupply,
         actorId,
       });
       return Response.json({ success: true, invoice }, { status: 201 });
     }
 
-    // Default: create invoice
+    // Default: create direct invoice
     const invoice = createInvoice({
-      ...body,
-      issuedBy: actorId,
+      client: body.client,
+      items: body.items,
+      actorId,
     });
-
     return Response.json({ success: true, invoice }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "INVOICE_OPERATION_FAILED" }, { status: 400 });
+    return Response.json({ error: err.message, code: "INVOICE_CREATE_ERROR" }, { status: 500 });
   }
 }

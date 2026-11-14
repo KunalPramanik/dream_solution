@@ -1,4 +1,5 @@
 import { readDB, writeDB, notify, uid } from "../../../lib/server";
+import { logger } from "../../../lib/logging/logger.js";
 
 export const dynamic = "force-dynamic";
 
@@ -114,16 +115,13 @@ export async function POST(req) {
   });
   db.alerts = db.alerts.slice(0, 500);
 
-  if (process.env.NODE_ENV !== "production") {
-    console.log(`\n======================================================`);
-    console.log(`[DIRECT OWNER NOTIFICATION - M/S DREAM SOLUTIONS]`);
-    console.log(`Type: ${kind.toUpperCase()} | ID: ${id}`);
-    console.log(`Client: ${cleanName} | Mobile: ${cleanMobile}`);
-    console.log(`Summary: ${summary}`);
-    console.log(`Location: ${data.loc || data.addr || data.area || "Kasthasali / Purbasthali"}`);
-    console.log(`Recipient: ${process.env.OWNER_EMAIL || "dreamsolution97@gmail.com"}`);
-    console.log(`======================================================\n`);
-  }
+  logger.info("Direct notification recorded", {
+    type: kind.toUpperCase(),
+    id,
+    client: cleanName,
+    mobile: cleanMobile,
+    summary,
+  });
 
   writeDB(db);
 
