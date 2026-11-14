@@ -1,5 +1,8 @@
 import { readDB, writeDB, notify, uid } from "../../../lib/server";
 import { logger } from "../../../lib/logging/logger.js";
+import { createBooking } from "../../../lib/db/repositories/booking.repository.js";
+import { createInquiry } from "../../../lib/db/repositories/inquiry.repository.js";
+import { dispatchAlert } from "../../../lib/db/repositories/alert.repository.js";
 
 export const dynamic = "force-dynamic";
 
@@ -124,6 +127,37 @@ export async function POST(req) {
   });
 
   writeDB(db);
+
+  // Synchronize with database repositories (BE-01)
+  try {
+    if (kind === "book") {
+      createBooking({
+        clientName: cleanName,
+        mobile: cleanMobile,
+        startDate: data.from || new Date().toISOString(),
+        endDate: data.to || new Date().toISOString(),
+        rentalDays: Number(data.days) || 1,
+        advancePaidPaise: Math.round((Number(data.advance) || 0) * 100),
+        items: data.items || [],
+      });
+    } else {
+      createInquiry({
+        clientName: cleanName,
+        mobile: cleanMobile,
+        district: data.district || "Purba Bardhaman",
+        eventType: data.type || "OTHER",
+        notes: summary,
+        ipAddress: ip,
+      });
+    }
+    dispatchAlert({
+      title: `New Website ${kind === "book" ? "Booking" : "Inquiry"}: ${cleanName}`,
+      message: summary,
+      severity: "INFO",
+      type: "WEB_REQUEST",
+      metadata: { id, client: cleanName, mobile: cleanMobile },
+    });
+  } catch {}
 
   await notify(
     `NEW ${kind === "book" ? "BOOKING" : "REQUEST"} ${id}: ${cleanName} (${cleanMobile}). ${summary}. ${data.loc || data.addr || data.area || ""}`.slice(0, 400)

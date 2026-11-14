@@ -1,214 +1,693 @@
+// Prisma Schema for M/S Dream Solutions Management System
+// Database: PostgreSQL 16 with PostGIS extension
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+}
+
 generator client {
   provider = "prisma-client-js"
 }
 
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+// ==========================================
+// 1. IDENTITY, ROLES & GATE STATE MACHINE
+// ==========================================
+
+enum Role {
+  OWNER
+  TECHNICAL_ADMIN
+  STOCK_MANAGER
+  DEO
+  BLOCK_OFFICER
+  EXAM_SUPERINTENDENT
+  PUJA_ORGANIZER
+  TECHNICIAN
+}
+
+enum GateState {
+  TEMP_PIN
+  PIN_CHANGED
+  PROFILE_DRAFT
+  EMAIL_VERIFIED
+  ACTIVE
 }
 
 model User {
+  id                    String          @id @default(cuid())
+  name                  String
+  email                 String?         @unique
+  mobile                String?         @unique
+  role                  Role            @default(TECHNICIAN)
+  accountState          GateState       @default(TEMP_PIN)
+  pinHash               String
+  salt                  String
+  tempPin               String?
+  failedLoginAttempts   Int             @default(0)
+  lockoutUntil          DateTime?
+  profile               Json?
+  jurisdictionState     String          @default("West Bengal")
+  jurisdictionDistrict  String?
+  jurisdictionBlock     String?
+  jurisdictionVenueId   String?
+  jurisdictionAllIndia  Boolean         @default(false)
+  emailVerifiedAt       DateTime?
+  deviceBoundAt         DateTime?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  deviceSessions        DeviceSession[]
+  pinHistory            PinHistoryEntry[]
+
+  @@index([email])
+  @@index([mobile])
+  @@index([role])
+  @@index([jurisdictionDistrict])
+}
+
+model DeviceSession {
+  id         String   @id @default(uuid())
+  userId     String
+  deviceId   String
+  userAgent  String?
+  ipAddress  String?
+  lastActive DateTime @default(now())
+  revoked    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([deviceId])
+}
+
+model PinHistoryEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  salt      String
+  hash      String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ==========================================
+// 2. STAFF, KYC & ADVANCE LEDGER
+// ==========================================
+
+enum StaffPassType {
+  PERMANENT
+  TEMPORARY
+  OBSERVER
+}
+
+model StaffMember {
   id               String          @id
   name             String
-  role             String          // "owner" | "manager" | "staff"
+  fatherName       String?
   mobile           String          @unique
-  altMobile        String?
-  email            String          @unique
-  active           Boolean         @default(true)
-  purpose          String?
-  workFrom         String?
-  workTo           String?
-  locId            String?
-  cameras          Int?
-  empType          String          @default("temporary") // "temporary" | "permanent"
-  joiningDate      String?
-  skills           String?
-  notes            String?
-  dob              String?
-  gender           String?
-  guardianName     String?
-  currentAddress   Json?
-  permanentAddress Json?
-  sameAddress      Boolean         @default(true)
-  emergencyContact Json?
-  bankDetails      Json?
-  photoUrl         String?
-  lastLogin        DateTime?
-  lastDevice       String?
+  email            String?
+  passType         StaffPassType   @default(TEMPORARY)
+  role             Role            @default(TECHNICIAN)
+  activeDays       Int             @default(30)
+  validUntil       DateTime
+  extendedCount    Int             @default(0)
+  assignedDistrict String?
+  assignedVenueId  String?
+  dailyWagePaise   Int             @default(0)
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
-  documents        DocumentProof[]
-  logs             WorkLog[]
+
+  kyc              KycRecord?
+  advances         AdvanceLedgerEntry[]
+  payrollRuns      PayrollRun[]
+  shifts           ShiftEvent[]
+
+  @@index([mobile])
+  @@index([role])
+  @@index([assignedDistrict])
 }
 
-model DocumentProof {
+model KycRecord {
+  id             String       @id @default(cuid())
+  staffId        String       @unique
+  aadhaarMasked  String
+  aadhaarDocUrl  String?
+  panNumber      String?
+  photoUrl       String?
+  verified       Boolean      @default(false)
+  verifiedAt     DateTime?
+  verifiedBy     String?
+  createdAt      DateTime     @default(now())
+
+  staff          StaffMember  @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+}
+
+model AdvanceLedgerEntry {
+  id           String      @id
+  staffId      String
+  type         String
+  amountPaise  Int
+  balancePaise Int
+  notes        String?
+  actorId      String
+  createdAt    DateTime    @default(now())
+
+  staff        StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+  @@index([createdAt])
+}
+
+// ==========================================
+// 3. INVENTORY & STOCK DEPOT
+// ==========================================
+
+enum AssetCategory {
+  CCTV_CAMERA
+  POWER_ADAPTER
+  ROUTER_NETWORKING
+  RECORDING_STORAGE
+  DISPLAY_TERMINAL
+  ACCESSORY
+}
+
+enum AssetCondition {
+  BRAND_NEW
+  GOOD
+  MINOR_FAULT
+  UNDER_REPAIR
+  DAMAGED_SCRAP
+}
+
+enum DeploymentStatus {
+  IN_DEPOT
+  ALLOCATED
+  INSTALLED
+  RETURNED_DEPOT
+  IN_REPAIR
+  LOST
+}
+
+model Asset {
+  id                String            @id @default(cuid())
+  serialNumber      String            @unique
+  barcode           String            @unique
+  category          AssetCategory
+  brand             String
+  model             String
+  specs             Json?
+  purchaseCostPaise Int
+  dailyRentalPaise  Int
+  warrantyExpiry    String?
+  condition         AssetCondition    @default(BRAND_NEW)
+  deploymentStatus  DeploymentStatus  @default(IN_DEPOT)
+  currentVenueId    String?
+  district          String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  movements         StockMovement[]
+  manifestItems     ManifestItem[]
+  repairTickets     RepairTicket[]
+
+  @@index([serialNumber])
+  @@index([barcode])
+  @@index([category])
+  @@index([deploymentStatus])
+  @@index([currentVenueId])
+  @@index([district])
+}
+
+model StockMovement {
+  id           String   @id @default(cuid())
+  assetId      String
+  fromStatus   String
+  toStatus     String
+  fromLocation String?
+  toLocation   String?
+  actorId      String
+  reason       String?
+  createdAt    DateTime @default(now())
+
+  asset        Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@index([assetId])
+}
+
+model LossReport {
+  id                  String        @id
+  assetSerial         String
+  category            AssetCategory
+  costPaise           Int
+  venueId             String?
+  responsibleStaffId  String?
+  status              String        @default("REPORTED")
+  recoveryAmountPaise Int           @default(0)
+  reportedBy          String
+  approvedBy          String?
+  notes               String?
+  createdAt           DateTime      @default(now())
+
+  @@index([assetSerial])
+  @@index([status])
+}
+
+// ==========================================
+// 4. DEPLOYMENTS, VENUES & GEOFENCING
+// ==========================================
+
+enum DeploymentScenario {
+  ELECTIONS
+  BOARD_EXAMS
+  PUJA_EVENTS
+  HIGHWAY_SURVEILLANCE
+  FACTORY_COMMERCIAL
+  GOVERNMENT_FACILITY
+}
+
+model Venue {
+  id                   String             @id
+  name                 String
+  scenario             DeploymentScenario
+  district             String
+  block                String?
+  subDivision          String?
+  boothNo              String?
+  latitude             Float
+  longitude            Float
+  geofenceRadiusMeters Int                @default(100)
+  status               String             @default("ACTIVE")
+  actorId              String
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  manifestItems        ManifestItem[]
+  checkIns             GeofenceCheckIn[]
+  shifts               ShiftEvent[]
+  faults               OnSiteFault[]
+
+  @@index([district])
+  @@index([scenario])
+  @@index([status])
+}
+
+model ManifestItem {
   id           String    @id
-  userId       String
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  docType      String    // "Aadhaar" | "Voter ID" | "PAN" | "Driving Licence" | "Passport" | "Address proof" | "Police verification" | "Other"
-  docNumber    String?   // Masked (e.g. only last 4 digits for Aadhaar)
-  frontFileUrl String
-  backFileUrl  String?
-  issueDate    String?
-  expiryDate   String?
-  status       String    @default("Pending") // "Pending" | "Verified" | "Rejected"
-  rejectReason String?
-  verifiedAt   DateTime?
-  verifiedBy   String?
+  venueId      String
+  assetSerial  String
+  templateKey  String?
+  status       String    @default("ALLOCATED")
+  allocatedBy  String
+  installedBy  String?
+  scannedCode  String?
+  photoUrl     String?
+  notes        String?
+  installedAt  DateTime?
   createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  venue        Venue     @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  asset        Asset     @relation(fields: [assetSerial], references: [serialNumber], onDelete: Cascade)
+
+  @@index([venueId])
+  @@index([assetSerial])
+  @@index([status])
 }
 
-model StockItem {
-  id        String   @id
-  name      String
-  cat       String
-  qty       Int      @default(0)
-  barcode   String?
-  sim       String?
-  createdAt DateTime @default(now())
+model GeofenceCheckIn {
+  id                String   @id @default(cuid())
+  staffId           String
+  venueId           String
+  latitude          Float
+  longitude         Float
+  gpsAccuracyMeters Float
+  distanceMeters    Float
+  status            String
+  isMock            Boolean  @default(false)
+  override          Boolean  @default(false)
+  overrideReason    String?
+  actorRole         String?
+  ipAddress         String?
+  createdAt         DateTime @default(now())
+
+  venue             Venue    @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+  @@index([venueId])
+  @@index([createdAt])
 }
 
-model StockIssue {
-  id        String   @id
-  itemId    String
-  itemName  String
-  to        String   // staff ID or "client"
-  toName    String
-  qty       Int      @default(1)
-  returned  Int      @default(0)
-  advance   Float    @default(0)
-  note      String?
-  date      String
-  createdAt DateTime @default(now())
+model ShiftEvent {
+  id                String       @id @default(cuid())
+  clientEventId     String?
+  staffId           String
+  venueId           String
+  eventType         String
+  latitude          Float?
+  longitude         Float?
+  gpsAccuracyMeters Float?
+  offlineSynced     Boolean      @default(false)
+  deviceId          String?
+  notes             String?
+  timestamp         DateTime     @default(now())
+  createdAt         DateTime     @default(now())
+
+  staff             StaffMember  @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  venue             Venue        @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+  @@index([venueId])
+  @@index([clientEventId])
 }
 
-model WorkLocation {
-  id        String   @id
-  name      String
-  lat       Float
-  lng       Float
-  r         Float    @default(50)
-  createdAt DateTime @default(now())
+model OnSiteFault {
+  id          String   @id @default(cuid())
+  venueId     String
+  assetSerial String
+  faultStatus String
+  reportedBy  String
+  notes       String?
+  photoUrl    String?
+  isResolved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  venue       Venue    @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@index([venueId])
+  @@index([assetSerial])
 }
 
-model Booking {
-  id            String   @id
-  name          String
-  mobile        String
-  email         String?
-  mode          String   // "Rent" | "Permanent"
-  scale         String   // "Single" | "Bulk"
-  rec           String   // "NVR" | "DVR" | "WiFi"
-  elec          String
-  items         Json
-  from          String?
-  to            String?
-  loc           String?
-  own           String?
-  sub           Float    @default(0)
-  dep           Float    @default(0)
-  adv           Float    @default(0)
-  status        String   @default("New") // "New" | "Confirmed" | "Active" | "Completed" | "Cancelled"
-  paymentStatus String   @default("Pending") // "Pending" | "Advance Paid" | "Fully Paid"
-  t             String
-  createdAt     DateTime @default(now())
+model DispatchRequest {
+  id               String        @id
+  faultId          String?
+  venueId          String
+  assetCategory    AssetCategory
+  status           String        @default("PENDING_DISPATCH")
+  dispatchedSerial String?
+  notes            String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([venueId])
+  @@index([status])
 }
 
-model Request {
-  id        String   @id
-  type      String   // "Repair / Change" | "I am a technician" | "Company: work under Dream Solutions" | "Company: Dream Solutions works under us" | "Call back request"
-  name      String
-  mobile    String
-  email     String?
-  details   Json
-  status    String   @default("New") // "New" | "Contacted" | "Accepted" | "Closed"
-  t         String
-  createdAt DateTime @default(now())
+// ==========================================
+// 5. BILLING, GST INVOICES & COMMERCIAL
+// ==========================================
+
+model InvoiceSequence {
+  financialYear String   @id
+  currentNumber Int      @default(0)
+  updatedAt     DateTime @updatedAt
 }
 
 model Invoice {
-  id         String   @id
-  date       String
-  client     String
-  mobile     String
-  purpose    String
-  items      Json
-  total      Float    @default(0)
-  payments   Json
-  lastRemind String?
-  createdAt  DateTime @default(now())
+  id                     String        @id @default(cuid())
+  invoiceNumber          String        @unique
+  financialYear          String
+  bookingId              String?
+  clientName             String
+  clientGstin            String?
+  clientPan              String?
+  clientAddress          String?
+  placeOfSupplyStateCode String        @default("19")
+  taxableAmountPaise     Int
+  cgstPaise              Int
+  sgstPaise              Int
+  igstPaise              Int
+  totalGstPaise          Int
+  grossTotalPaise        Int
+  advanceDeductionPaise  Int           @default(0)
+  tdsDeductionPaise      Int           @default(0)
+  netPayablePaise        Int
+  paidAmountPaise        Int           @default(0)
+  status                 String        @default("ISSUED")
+  isGovernmentContract   Boolean       @default(false)
+  isRcm                  Boolean       @default(false)
+  dueDate                DateTime
+  actorId                String
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+
+  items                  InvoiceItem[]
+  payments               Payment[]
+
+  @@index([invoiceNumber])
+  @@index([financialYear])
+  @@index([status])
+  @@index([dueDate])
 }
 
-model WorkLog {
+model InvoiceItem {
+  id                 String   @id @default(cuid())
+  invoiceId          String
+  description        String
+  hsnSac             String   @default("998599")
+  quantity           Int      @default(1)
+  unitRatePaise      Int
+  gstRatePercent     Int      @default(18)
+  taxableAmountPaise Int
+  cgstPaise          Int
+  sgstPaise          Int
+  igstPaise          Int
+  totalAmountPaise   Int
+
+  invoice            Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+model Payment {
+  id             String   @id @default(cuid())
+  invoiceId      String
+  amountPaise    Int
+  paymentMethod  String
+  transactionRef String?
+  actorId        String
+  paidAt         DateTime @default(now())
+
+  invoice        Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+model CreditNote {
+  id            String   @id
+  invoiceNumber String
+  amountPaise   Int
+  reason        String
+  actorId       String
+  createdAt     DateTime @default(now())
+
+  @@index([invoiceNumber])
+}
+
+model Booking {
+  id                   String   @id
+  clientName           String
+  clientMobile         String
+  clientEmail          String?
+  eventType            String
+  venueDistrict        String
+  venueAddress         String?
+  startDate            DateTime
+  endDate              DateTime
+  allocatedCameraCount Int      @default(0)
+  packageKey           String?
+  totalAmountPaise     Int
+  advancePaidPaise     Int      @default(0)
+  balanceAmountPaise   Int
+  status               String   @default("CONFIRMED")
+  challanNumber        String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([status])
+  @@index([venueDistrict])
+}
+
+model Inquiry {
+  id            String   @id
+  clientName    String
+  mobile        String
+  email         String?
+  category      String
+  district      String?
+  details       String?
+  status        String   @default("NEW")
+  source        String   @default("WEBSITE")
+  duplicateHash String?
+  createdAt     DateTime @default(now())
+
+  @@index([mobile])
+  @@index([status])
+  @@index([duplicateHash])
+}
+
+model RateMatrixVersion {
+  version     String   @id
+  publishedAt DateTime @default(now())
+  isCurrent   Boolean  @default(false)
+  rates       Json
+  publishedBy String?
+}
+
+// ==========================================
+// 6. EXPENSES, REPAIRS, PAYROLL & VENDORS
+// ==========================================
+
+model Vendor {
   id        String   @id
-  emp       String
-  user      User?    @relation(fields: [emp], references: [id], onDelete: Cascade)
   name      String
-  type      String   // "start" | "report" | "end"
-  t         String
-  lat       Float
-  lng       Float
-  d         Float
-  inside    Boolean
-  loc       String
-  photo     String?
-  note      String?
+  category  String
+  phone     String
+  gstin     String?
+  address   String?
+  rating    Float    @default(5.0)
   createdAt DateTime @default(now())
+
+  repairTickets  RepairTicket[]
+  purchaseOrders PurchaseOrder[]
 }
 
-model StaffPresence {
-  id        String   @id // empId
-  name      String
-  t         String
-  lat       Float?
-  lng       Float?
-  d         Float?
-  inside    Boolean?
-  status    String   @default("Offline")
-  working   Boolean  @default(false)
-  updatedAt DateTime @updatedAt
+model RepairTicket {
+  id                 String   @id
+  assetSerial        String
+  vendorId           String
+  faultDescription   String
+  estimatedCostPaise Int
+  actualCostPaise    Int?
+  status             String   @default("OPEN")
+  vendorInvoiceNo    String?
+  priority           String   @default("NORMAL")
+  actorId            String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  asset              Asset    @relation(fields: [assetSerial], references: [serialNumber], onDelete: Cascade)
+  vendor             Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([assetSerial])
+  @@index([vendorId])
+  @@index([status])
 }
 
-model Alert {
+model PurchaseOrder {
+  id                   String   @id
+  vendorId             String
+  items                Json
+  totalCostPaise       Int
+  expectedDeliveryDate String?
+  status               String   @default("ISSUED")
+  actorId              String
+  createdAt            DateTime @default(now())
+
+  vendor               Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+}
+
+model JobExpense {
+  id              String   @id
+  staffId         String?
+  jobVenueId      String?
+  bookingId       String?
+  category        String
+  amountPaise     Int
+  description     String?
+  receiptPhotoUrl String?
+  status          String   @default("APPROVED")
+  actorId         String
+  createdAt       DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([jobVenueId])
+}
+
+model PayrollRun {
+  id                           String      @id
+  staffId                      String
+  daysWorked                   Int
+  dailyRatePaise               Int
+  grossEarningsPaise           Int
+  advanceRecoveryDeductedPaise Int         @default(0)
+  remainingAdvancePaise        Int         @default(0)
+  netPayablePaise              Int
+  bonusPaise                   Int         @default(0)
+  deductionsPaise              Int         @default(0)
+  notes                        String?
+  actorId                      String
+  createdAt                    DateTime    @default(now())
+
+  staff                        StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+}
+
+// ==========================================
+// 7. AUDIT CHAIN, ALERTS & SYSTEM PROFILE
+// ==========================================
+
+model AuditLogEntry {
+  id         String   @id
+  prevHash   String
+  hash       String
+  actorId    String
+  actorRole  String
+  action     String
+  entityType String
+  entityId   String?
+  payload    Json
+  ipAddress  String   @default("127.0.0.1")
+  timestamp  String
+  createdAt  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([action])
+  @@index([entityType])
+  @@index([createdAt])
+}
+
+model SystemAlert {
   id        String   @id
-  t         String
-  emp       String
-  name      String
-  kind      String
-  msg       String
+  title     String
+  message   String
+  severity  String   @default("INFO")
+  type      String
+  metadata  Json?
   seen      Boolean  @default(false)
   createdAt DateTime @default(now())
+
+  @@index([severity])
+  @@index([seen])
 }
 
-model OtpRecord {
-  id        String   @id
-  contact   String
-  codeHash  String
-  purpose   String   @default("login") // "login" | "sensitive_action"
-  attempts  Int      @default(0)
-  expiresAt DateTime
-  createdAt DateTime @default(now())
+model CompanyProfile {
+  id                  String   @id @default("default")
+  businessName        String   @default("M/S DREAM SOLUTIONS")
+  proprietorName      String   @default("Gopal Chakraborty")
+  gstin               String   @default("19ABCDE1234F1Z5")
+  pan                 String   @default("ABCDE1234F")
+  registeredAddress   String   @default("Kasthasali, Purbasthali, Purba Bardhaman, West Bengal - 713513")
+  branchOfficeAddress String   @default("City Center, Durgapur, Paschim Bardhaman - 713216")
+  phone               String   @default("9832000000")
+  email               String   @default("dreamsolution97@gmail.com")
+  websiteUrl          String   @default("https://dreamsolutions.in")
+  bankName            String?
+  bankAccountNumber   String?
+  bankIfsc            String?
+  upiId               String   @default("dreamsolutions@upi")
+  updatedAt           DateTime @updatedAt
 }
 
-model SessionToken {
-  id        String   @id
-  token     String   @unique
-  userId    String
-  role      String
-  name      String
-  device    String?
-  ip        String?
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-}
-
-model AuditLog {
-  id        String   @id
-  userId    String
-  userName  String
-  action    String
-  targetId  String?
-  details   String?
-  ip        String?
-  createdAt DateTime @default(now())
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
 }

@@ -8,9 +8,13 @@
     "start": "next start -p 3005",
     "test": "node tests/run-all-tests.js",
     "typecheck": "tsc --noEmit",
-    "check:hygiene": "node scripts/check-hygiene.mjs"
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "bootstrap:owner": "node scripts/bootstrap-owner.js",
+    "migrate:legacy": "node scripts/migrate-legacy-db.js",
+    "prisma:generate": "prisma generate"
   },
   "dependencies": {
+    "@prisma/client": "^7.10.1",
     "jspdf": "^2.5.2",
     "next": "14.2.15",
     "react": "18.3.1",
@@ -22,6 +26,7 @@
     "@types/node": "^20.14.0",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "prisma": "^8.0.0-rc.33",
     "typescript": "^5.5.4"
   }
 }

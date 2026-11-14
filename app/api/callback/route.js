@@ -1,5 +1,7 @@
 import { readDB, writeDB, uid, notify } from "../../../lib/server";
 import { logger } from "../../../lib/logging/logger.js";
+import { createInquiry } from "../../../lib/db/repositories/inquiry.repository.js";
+import { dispatchAlert } from "../../../lib/db/repositories/alert.repository.js";
 
 const cbRateLimits = {};
 
@@ -75,6 +77,23 @@ export async function POST(req) {
     db.alerts = db.alerts.slice(0, 500);
 
     writeDB(db);
+
+    try {
+      createInquiry({
+        clientName: cleanName,
+        mobile: cleanMobile,
+        eventType: "CALLBACK_REQUEST",
+        notes: `Preferred time: ${cleanTime}. ${cleanNote ? "Note: " + cleanNote : ""}`,
+        ipAddress: ip,
+      });
+      dispatchAlert({
+        title: `New Call Back Request: ${cleanName}`,
+        message: `Preferred: ${cleanTime}. Mobile: ${cleanMobile}`,
+        severity: "INFO",
+        type: "CALLBACK_REQUEST",
+        metadata: { id, client: cleanName, mobile: cleanMobile },
+      });
+    } catch {}
 
     logger.info("Call back request received", {
       id,

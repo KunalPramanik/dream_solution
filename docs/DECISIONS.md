@@ -37,3 +37,36 @@
 - **Context:** Environment variables were accessed directly through `process.env` throughout the codebase without validation, defaults verification, or type casting.
 - **Decision:** Implement `lib/config/env.js` utilizing Zod to validate all required environment variables on startup. In production, missing or insecure credentials crash the process immediately.
 - **Consequences:** Misconfigured deployments fail fast at startup rather than encountering runtime errors.
+
+---
+
+## ADR-006: PostgreSQL 16 + PostGIS & Prisma ORM Selection (SPEC-03)
+- **Status:** Accepted (Sprint 1)
+- **Context:** The application formerly stored state in ephemeral in-memory Maps and `data/db.json`, causing total data loss upon server restart or multi-instance deployment.
+- **Decision:** Select PostgreSQL 16 with PostGIS extension as the primary database, paired with Prisma as the Object-Relational Mapper (ORM).
+- **Consequences:** Provides ACID transactions, spatial geospatial indexing for geofenced polling stations/venues, and declarative schema migrations.
+
+---
+
+## ADR-007: Integer Paise Currency Representation (Paise Precision)
+- **Status:** Accepted (Sprint 1)
+- **Context:** Using JavaScript IEEE 754 floating point numbers for financial calculations causes rounding inaccuracies in commercial invoicing, GST tax schedules, and employee payroll.
+- **Decision:** All monetary fields in Prisma schemas and application code are represented strictly as 32-bit integers in **paise** (1 INR = 100 paise).
+- **Consequences:** Prevents fractional paisa discrepancies and guarantees 100% calculation accuracy for tax audits.
+
+---
+
+## ADR-008: Dual-Engine Repository Pattern
+- **Status:** Accepted (Sprint 1)
+- **Context:** The test suite and continuous integration environments must run deterministically and fast without requiring a running PostgreSQL daemon, while production runs on PostgreSQL.
+- **Decision:** Implement repository modules in `lib/db/repositories/` that interact with Prisma when `DATABASE_URL` is configured, while providing a persistent disk/memory repository adapter for test fixtures.
+- **Consequences:** Enables instantaneous, reliable CI testing and seamless production PostgreSQL operation.
+
+---
+
+## ADR-009: Removal of Automatic Hardcoded Seeding (BE-04, R2)
+- **Status:** Accepted (Sprint 1)
+- **Context:** Hardcoded seed accounts (`DS-OWNER-01`, `DS-DEO-PUR-01`, `DS-TECH-001`) with identical salt and hash values created credential collision and security vulnerabilities.
+- **Decision:** Remove all automatic seed generation from runtime code. Initial administrative accounts must be created exclusively via `npm run bootstrap:owner`.
+- **Consequences:** No default credentials exist in deployed instances; first-login onboarding gate is strictly enforced.
+

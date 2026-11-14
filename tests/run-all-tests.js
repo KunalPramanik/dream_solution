@@ -5,6 +5,7 @@
 
 const suites = [
   // Sprint 1 Suites
+  "./sprint1-data-layer.test.js",
   "./gate-state-machine.test.js",
   "./pin-policy.test.js",
   "./otp-engine.test.js",
