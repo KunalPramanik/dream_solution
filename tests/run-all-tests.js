@@ -13,6 +13,7 @@ const suites = [
   "./sprint6-staff-attendance-expenses.test.js",
   "./sprint7-portal-business-modules.test.js",
   "./sprint8-mobile-billing-engine.test.js",
+  "./sprint9-command-hub-and-alerts.test.js",
   "./gate-state-machine.test.js",
   "./pin-policy.test.js",
   "./otp-engine.test.js",
