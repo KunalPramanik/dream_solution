@@ -15,6 +15,10 @@ import { InventoryStockManager } from "../../components/portal/InventoryStockMan
 import { DeploymentsManager } from "../../components/portal/DeploymentsManager";
 import { LaptopConfigSheet } from "../../components/portal/LaptopConfigSheet";
 import { LossFaultDashboard } from "../../components/portal/LossFaultDashboard";
+import StaffRosterManager from "../../components/portal/StaffRosterManager";
+import AttendanceShiftTracker from "../../components/portal/AttendanceShiftTracker";
+import ExpenseManagementHub from "../../components/portal/ExpenseManagementHub";
+import FirstLoginGate from "../../components/portal/FirstLoginGate";
 
 export default function PortalPage() {
   const { t, language, setLanguage } = useTranslation();
@@ -367,7 +371,23 @@ export default function PortalPage() {
         <LossFaultDashboard user={session.user} />
       )}
 
-      {!["hub", "stock", "deployments", "manifest", "config", "loss"].includes(activeSection) && (
+      {activeSection === "roster" && (
+        <StaffRosterManager />
+      )}
+
+      {activeSection === "attendance" && (
+        <AttendanceShiftTracker />
+      )}
+
+      {activeSection === "expenses" && (
+        <ExpenseManagementHub activeRole={session.user?.role} currentEmployeeId={session.user?.id} />
+      )}
+
+      {activeSection === "gate" && (
+        <FirstLoginGate initialUser={session.user} onGateComplete={handleGateCompleted} />
+      )}
+
+      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate"].includes(activeSection) && (
         <Card
           title={activeSection.toUpperCase()}
           subtitle="Module ready for live operations"

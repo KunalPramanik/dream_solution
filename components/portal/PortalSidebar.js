@@ -15,6 +15,7 @@ export const PORTAL_NAV_ITEMS = [
   { id: "rates", labelKey: "portal.rates", fallback: "Rates & Tariffs", href: "/portal/rates", shortcut: "F8", icon: "💰" },
   { id: "billing", labelKey: "portal.billing", fallback: "Billing & GST", href: "/portal/billing", shortcut: "F9", icon: "🧾" },
   { id: "attendance", labelKey: "portal.attendance", fallback: "Attendance", href: "/portal/attendance", shortcut: "F10", icon: "⏱️" },
+  { id: "expenses", labelKey: "portal.expenses", fallback: "Expenses & Bills", href: "/portal/expenses", shortcut: "F12", icon: "💳" },
   { id: "audit", labelKey: "portal.audit", fallback: "Audit Chain", href: "/portal/audit", shortcut: "F11", icon: "🔒" },
 ];
 
