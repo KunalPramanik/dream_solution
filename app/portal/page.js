@@ -10,6 +10,11 @@ import { Badge } from "../../components/ui/Badge";
 import { KpiCard } from "../../components/ui/AnalyticsCards";
 import { EmptyState } from "../../components/ui/FeedbackStates";
 import { useTranslation, SUPPORTED_LANGUAGES } from "../../lib/i18n";
+import { ExecutiveCommandHub } from "../../components/portal/ExecutiveCommandHub";
+import { InventoryStockManager } from "../../components/portal/InventoryStockManager";
+import { DeploymentsManager } from "../../components/portal/DeploymentsManager";
+import { LaptopConfigSheet } from "../../components/portal/LaptopConfigSheet";
+import { LossFaultDashboard } from "../../components/portal/LossFaultDashboard";
 
 export default function PortalPage() {
   const { t, language, setLanguage } = useTranslation();
@@ -343,80 +348,26 @@ export default function PortalPage() {
     >
       {/* Dynamic Module Content View */}
       {activeSection === "hub" && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          {/* Top KPI Grid */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 16,
-            }}
-          >
-            <KpiCard
-              label="Active Deployments"
-              value="24"
-              delta={{ percent: 12, isPositive: true, text: "+3 this week" }}
-              sparklineData={[14, 16, 18, 19, 21, 24]}
-            />
-            <KpiCard
-              label="Total Cameras In Field"
-              value="340"
-              delta={{ percent: 8, isPositive: true, text: "99.4% uptime" }}
-              sparklineData={[280, 290, 310, 320, 340]}
-            />
-            <KpiCard
-              label="Verified Staff On Duty"
-              value="18"
-              delta={{ percent: 0, isPositive: true, text: "All geofenced" }}
-              sparklineData={[12, 14, 15, 18, 18]}
-            />
-            <KpiCard
-              label="Pending Audit Invariants"
-              value="0"
-              delta={{ percent: 100, isPositive: true, text: "Tamper-free" }}
-              sparklineData={[0, 0, 0, 0, 0]}
-            />
-          </div>
-
-          {/* Operational Status Panel */}
-          <Card
-            title="Operational Terminal Status"
-            subtitle={`Operator: ${session.user?.name} · Role: ${session.user?.role?.toUpperCase()} · State: ACTIVE`}
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: 14,
-                marginTop: 8,
-              }}
-            >
-              <div style={{ background: "var(--color-surface-2)", padding: 14, borderRadius: "var(--radius-md)" }}>
-                <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Assigned District:</div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "var(--color-primary)", marginTop: 4 }}>
-                  {session.user?.jurisdiction?.district || "Statewide Pan-India"}
-                </div>
-              </div>
-
-              <div style={{ background: "var(--color-surface-2)", padding: 14, borderRadius: "var(--radius-md)" }}>
-                <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Session Security:</div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "var(--color-success)", marginTop: 4 }}>
-                  AES-256-GCM + Rotated JWT
-                </div>
-              </div>
-
-              <div style={{ background: "var(--color-surface-2)", padding: 14, borderRadius: "var(--radius-md)" }}>
-                <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Audit Chain:</div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "var(--color-text)", marginTop: 4 }}>
-                  SHA-256 Hash Chained
-                </div>
-              </div>
-            </div>
-          </Card>
-        </div>
+        <ExecutiveCommandHub user={session.user} onNavigate={setActiveSection} />
       )}
 
-      {activeSection !== "hub" && (
+      {activeSection === "stock" && (
+        <InventoryStockManager user={session.user} />
+      )}
+
+      {(activeSection === "deployments" || activeSection === "manifest") && (
+        <DeploymentsManager user={session.user} />
+      )}
+
+      {activeSection === "config" && (
+        <LaptopConfigSheet />
+      )}
+
+      {activeSection === "loss" && (
+        <LossFaultDashboard user={session.user} />
+      )}
+
+      {!["hub", "stock", "deployments", "manifest", "config", "loss"].includes(activeSection) && (
         <Card
           title={activeSection.toUpperCase()}
           subtitle="Module ready for live operations"
