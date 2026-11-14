@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Icons } from "./UI";
 
 export default function PWARegistration() {
@@ -88,7 +89,7 @@ export default function PWARegistration() {
           className="hud"
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <img src="/icon.png" alt="App Icon" width={28} height={28} />
+            <Image src="/icon.png" alt="App Icon" width={28} height={28} />
             <span style={{ fontSize: 13, fontWeight: 600 }}>Install Dream Solutions App</span>
           </div>
           <div style={{ display: "flex", gap: 6 }}>

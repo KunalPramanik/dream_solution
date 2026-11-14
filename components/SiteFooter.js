@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { CO, ALL_PAGES, POLICY_LINKS, SERVICES } from "../lib/data";
 import { Icons } from "./UI";
@@ -25,7 +26,7 @@ export default function SiteFooter() {
         {/* Column 1: Company Info & Registered Identity */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h4 style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, fontSize: 16 }}>
-            <img src="/logo.png" alt="" width={18} height={24} style={{ verticalAlign: "middle" }} />
+            <Image src="/logo.png" alt="" width={18} height={24} style={{ verticalAlign: "middle" }} />
             {CO.name}
           </h4>
           <p style={{ margin: 0, lineHeight: 1.5, color: "var(--fg)", fontSize: 14 }}>

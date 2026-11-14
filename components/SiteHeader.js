@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Icons } from "./UI";
 import { CallbackModal } from "./CallbackModal";
@@ -75,7 +76,7 @@ export default function SiteHeader() {
         }}
       >
         <Link href="/" className="logo" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <img
+          <Image
             src="/logo.png"
             alt="Dream Solutions Logo"
             width={28}

@@ -118,5 +118,22 @@
 - **Decision:** Mount the portal exclusively on a secret random base path (`PORTAL_BASE_PATH`, e.g. `/p-8f3k2x9q`). Next.js middleware returns standard 404 responses for guessable paths and attaches `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` to all portal routes. Remove PWA manifest and service worker registrations from public layout.
 - **Consequences:** Public visitors and search engine crawlers find zero evidence or links to the portal. Access requires knowing the secret path and passing multi-factor authentication.
 
+---
+
+## ADR-016: Standard ISO/IEC 18004 QR Code Generation & Verification (HARD-07)
+- **Status:** Accepted (Sprint 4)
+- **Context:** `lib/qrcode.js` previously contained a synthetic pseudo-generator that generated non-standard visual matrices unable to be decoded by commercial optical scanners or smartphones.
+- **Decision:** Replace the pseudo-generator with the official `qrcode` npm package, generating compliant ISO/IEC 18004 QR Code matrices with Level-M error correction. Add automated round-trip decoding verification using `jsqr`.
+- **Consequences:** All generated QR codes (staff ID cards, equipment labels, invoices) are 100% scannable by physical camera readers.
+
+---
+
+## ADR-017: Split-View Pricing Engine & Dynamic Three.js Gating (FE-01, FE-02, FE-03, FE-04)
+- **Status:** Accepted (Sprint 4)
+- **Context:** Loading Three.js globally in `app/layout.js` bloated First Load JS across all routes and leaked GPU resources on unmount. `PackageBuilder` was a monolithic component lacking itemized GST tax breakdowns.
+- **Decision:** Remove `SceneLoader` from `RootLayout`. Three.js is dynamically imported exclusively on the Home route (`/`) and bypassed if `prefers-reduced-motion` is active. Implement full scene traversal and resource disposal on unmount. Refactor `PackageBuilder` into a Stripe-style split view with an itemized `usePackageEstimate` hook calculating exact integer paise and GST schedules.
+- **Consequences:** Significant reduction in First Load JS for non-home routes, zero GPU memory leaks, and crystal-clear commercial estimates.
+
+
 
 

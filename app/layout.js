@@ -1,5 +1,4 @@
 import "./globals.css";
-import SceneLoader from "../components/SceneLoader";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { CO } from "../lib/data";
@@ -95,7 +94,6 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <SceneLoader />
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />

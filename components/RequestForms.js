@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { F, Icons } from "./UI";
-import { uid, useForm } from "../lib/store";
+import { uid, useForm } from "../lib/form-utils";
 import { CO } from "../lib/data";
 
 const T = {

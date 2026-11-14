@@ -1,28 +1,28 @@
 import { Suspense } from "react";
 import { Head } from "../../components/UI";
-import PackageBuilder from "../../components/PackageBuilder";
+import BookingForm from "../../components/BookingForm";
 
 export const metadata = {
-  title: "Book CCTV Rental & Installation – M/S Dream Solutions",
-  description: "Book CCTV cameras, IT equipment, and surveillance systems with live availability and instant online estimate.",
+  title: "Book CCTV Rental & Installation Wizard – M/S Dream Solutions",
+  description: "4-Step online booking wizard for surveillance cameras, IT webcasting, and site security visits across West Bengal and Pan-India.",
 };
 
 export default function BookingPage() {
   return (
     <section>
       <Head
-        k="ONLINE BOOKING"
-        t="Book Your Security & IT System"
-        p="Select your cameras, storage, power backup, and technicians. Real-time availability check, instant transparent quotation, and secure advance booking."
+        k="ONLINE BOOKING WIZARD"
+        t="Confirm Your Surveillance & IT Service"
+        p="Fast 4-step booking: select your event sector, configure hardware channels, set location & schedule, and secure advance reservation."
       />
       <Suspense
         fallback={
           <div className="hud" style={{ textAlign: "center", padding: 40 }}>
-            <p className="mono">Loading booking configuration tools...</p>
+            <p className="mono">Loading booking wizard...</p>
           </div>
         }
       >
-        <PackageBuilder />
+        <BookingForm />
       </Suspense>
     </section>
   );

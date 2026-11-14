@@ -26,6 +26,12 @@ export default function Scene() {
   const [webglSupported, setWebglSupported] = useState(true);
 
   useEffect(() => {
+    // Respect user motion preferences
+    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setWebglSupported(false);
+      return;
+    }
+
     if (!checkWebGL()) {
       setWebglSupported(false);
       return;
@@ -35,6 +41,11 @@ export default function Scene() {
     if (!container) return;
 
     let R;
+    const handleContextLost = (e) => {
+      e.preventDefault();
+      setWebglSupported(false);
+    };
+
     try {
       R = new THREE.WebGLRenderer({
         antialias: !isLowEndDevice(),
@@ -45,6 +56,9 @@ export default function Scene() {
       R.setSize(window.innerWidth, window.innerHeight);
       R.toneMapping = THREE.ACESFilmicToneMapping;
       R.toneMappingExposure = 1.18;
+      if (R.domElement) {
+        R.domElement.addEventListener("webglcontextlost", handleContextLost, false);
+      }
       container.appendChild(R.domElement);
     } catch {
       setWebglSupported(false);
@@ -745,6 +759,29 @@ export default function Scene() {
 
     renderLoop();
 
+    const disposeNode = (node) => {
+      if (!node) return;
+      if (node.geometry) {
+        node.geometry.dispose();
+      }
+      if (node.material) {
+        if (Array.isArray(node.material)) {
+          node.material.forEach((m) => {
+            if (m.map) m.map.dispose();
+            m.dispose();
+          });
+        } else {
+          if (node.material.map) node.material.map.dispose();
+          node.material.dispose();
+        }
+      }
+    };
+
+    const disposeScene = (scene) => {
+      if (!scene) return;
+      scene.traverse(disposeNode);
+    };
+
     return () => {
       isRunning = false;
       if (animId) cancelAnimationFrame(animId);
@@ -752,10 +789,14 @@ export default function Scene() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       if (R) {
-        R.dispose();
-        if (R.domElement && R.domElement.parentNode) {
-          R.domElement.parentNode.removeChild(R.domElement);
+        if (R.domElement) {
+          R.domElement.removeEventListener("webglcontextlost", handleContextLost);
+          if (R.domElement.parentNode) {
+            R.domElement.parentNode.removeChild(R.domElement);
+          }
         }
+        disposeScene(S);
+        R.dispose();
       }
     };
   }, []);

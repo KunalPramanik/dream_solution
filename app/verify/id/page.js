@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Icons } from "../../../components/UI";
 
 export default function VerifyIdLookupPage() {
@@ -18,9 +19,11 @@ export default function VerifyIdLookupPage() {
   return (
     <div style={{ maxWidth: 460, margin: "60px auto", padding: 24 }} className="hud">
       <div style={{ textAlign: "center", borderBottom: "1px solid var(--line)", paddingBottom: 16, marginBottom: 20 }}>
-        <img
+        <Image
           src="/logo.png"
           alt="Dream Solutions Logo"
+          width={48}
+          height={66}
           style={{ width: 48, height: "auto", display: "inline-block", marginBottom: 8 }}
         />
         <h3 style={{ margin: 0, fontSize: 18, color: "var(--fg)" }}>M/S DREAM SOLUTIONS</h3>
