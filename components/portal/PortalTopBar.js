@@ -87,7 +87,7 @@ export function PortalTopBar({
       </button>
 
       {/* Controls: Theme, Language, Notifications, User */}
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
         {/* Language Switcher */}
         <select
           value={language}

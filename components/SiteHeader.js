@@ -23,6 +23,11 @@ export default function SiteHeader() {
   const [theme, setTheme] = useState("light");
   const menuRef = useRef(null);
 
+  // Portal views have their own dedicated topbar and shell
+  if (pathname?.startsWith("/portal")) {
+    return null;
+  }
+
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "light";
@@ -69,25 +74,53 @@ export default function SiteHeader() {
       <nav
         role="navigation"
         aria-label="Main Navigation"
+        className="site-nav"
         style={{
           paddingTop: "max(10px, env(safe-area-inset-top))",
-          paddingLeft: "max(5vw, env(safe-area-inset-left))",
-          paddingRight: "max(5vw, env(safe-area-inset-right))",
+          paddingLeft: "clamp(16px, 3.5vw, 40px)",
+          paddingRight: "clamp(16px, 3.5vw, 40px)",
+          gap: "clamp(12px, 2vw, 28px)",
+          alignItems: "center",
         }}
       >
-        <Link href="/" className="logo" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <Link
+          href="/"
+          className="logo"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            flexShrink: 0,
+            whiteSpace: "nowrap",
+            wordBreak: "keep-all",
+            marginRight: "auto",
+            textDecoration: "none",
+          }}
+        >
           <Image
             src="/logo.png"
             alt="Dream Solutions Logo"
             width={28}
             height={38}
-            style={{ objectFit: "contain", verticalAlign: "middle" }}
+            style={{ objectFit: "contain", verticalAlign: "middle", flexShrink: 0 }}
           />
-          <span style={{ letterSpacing: "0.06em" }}>DREAM SOLUTIONS</span>
+          <span style={{ letterSpacing: "0.06em", whiteSpace: "nowrap", wordBreak: "keep-all" }}>
+            DREAM SOLUTIONS
+          </span>
         </Link>
 
         {/* Desktop Links with Glassmorphism 3D Pills */}
-        <div className="desk-nav" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+        <div
+          className="desk-nav"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            flexShrink: 0,
+            whiteSpace: "nowrap",
+            wordBreak: "keep-all",
+          }}
+        >
           {NAV_LINKS.map(({ href, label }) => {
             const isActive = pathname === href;
             return (
@@ -108,6 +141,11 @@ export default function SiteHeader() {
                   transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
                   boxShadow: isActive ? "0 2px 12px -2px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15)" : "none",
                   transform: isActive ? "translateY(-1px)" : "none",
+                  whiteSpace: "nowrap",
+                  wordBreak: "keep-all",
+                  flexShrink: 0,
+                  display: "inline-flex",
+                  alignItems: "center",
                 }}
               >
                 {label}
@@ -129,6 +167,9 @@ export default function SiteHeader() {
               minHeight: 40,
               borderRadius: "6px",
               boxShadow: "0 2px 10px -2px rgba(0, 0, 0, 0.3)",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
             }}
           >
             <Icons.Phone width={14} height={14} /> Call Back
@@ -146,6 +187,9 @@ export default function SiteHeader() {
               alignItems: "center",
               borderRadius: "6px",
               boxShadow: "0 4px 18px -2px rgba(0, 229, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
             }}
           >
             Book Now
@@ -172,6 +216,9 @@ export default function SiteHeader() {
               minHeight: 40,
               margin: "0 0 0 8px",
               boxShadow: "var(--shadow)",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
             }}
           >
             {theme === "dark" ? (
@@ -200,34 +247,77 @@ export default function SiteHeader() {
           </button>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          type="button"
-          className="mob-menu-btn"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          style={{
-            background: "transparent",
-            border: "1px solid var(--line)",
-            color: "var(--fg)",
-            padding: 10,
-            minWidth: 44,
-            minHeight: 44,
-            display: "none",
-            alignItems: "center",
-            justifyContent: "center",
-            cursor: "pointer",
-          }}
-        >
-          {menuOpen ? <Icons.Close /> : (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          )}
-        </button>
+        {/* Mobile Actions: Theme Switcher & Hamburger Button */}
+        <div className="mob-actions" style={{ display: "none", alignItems: "center", gap: 8, flexShrink: 0 }}>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+            aria-label={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+            style={{
+              background: "var(--card-solid)",
+              border: "1px solid var(--line)",
+              color: "var(--fg)",
+              padding: "8px 10px",
+              borderRadius: "6px",
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minWidth: 40,
+              minHeight: 40,
+              flexShrink: 0,
+            }}
+          >
+            {theme === "dark" ? (
+              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#ff9f1c" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            ) : (
+              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--a)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="mob-menu-btn"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            style={{
+              background: "transparent",
+              border: "1px solid var(--line)",
+              color: "var(--fg)",
+              padding: 10,
+              minWidth: 44,
+              minHeight: 44,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              borderRadius: "6px",
+              flexShrink: 0,
+            }}
+          >
+            {menuOpen ? <Icons.Close /> : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Drawer Overlay */}

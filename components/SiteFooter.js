@@ -12,6 +12,11 @@ export default function SiteFooter() {
   const [callbackOpen, setCallbackOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
+  // Portal views have their own shell and footer
+  if (pathname?.startsWith("/portal")) {
+    return null;
+  }
+
   return (
     <>
       <footer

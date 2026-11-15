@@ -76,6 +76,7 @@ export function PortalNavRibbon({ activeSection, onSelectSection }) {
               fontWeight: isActive ? 600 : 500,
               cursor: "pointer",
               whiteSpace: "nowrap",
+              flexShrink: 0,
             }}
           >
             <span style={{ fontSize: 11, color: "var(--color-text-muted)", fontFamily: "var(--font-mono)" }}>

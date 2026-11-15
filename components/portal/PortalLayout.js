@@ -64,7 +64,7 @@ export function PortalLayout({
         />
 
         {/* Main Work Area */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", minWidth: 0 }}>
           {/* Top Bar */}
           <PortalTopBar
             user={user}
