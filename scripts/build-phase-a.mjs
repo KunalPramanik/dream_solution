@@ -18,7 +18,9 @@ const extraFiles = [
   'docs/analysis/BUG_LEDGER.md',
   'docs/analysis/ANALYSIS_REPORT.md',
   'scripts/verify-ledger.mjs',
-  'scripts/build-phase-a.mjs'
+  'scripts/build-phase-a.mjs',
+  'scripts/build-bug-ledger.mjs',
+  'scripts/build-route-map.mjs'
 ];
 for (const ef of extraFiles) {
   if (fs.existsSync(path.join(rootDir, ef)) && !gitFiles.includes(ef)) {

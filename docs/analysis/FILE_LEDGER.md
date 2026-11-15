@@ -1,8 +1,8 @@
 # Phase A — Complete File Ledger (FILE_LEDGER.md)
 
-**Generated:** 2026-11-15T12:47:26.480Z  
-**Total Tracked Files:** 412  
-**Total Lines of Text Code/Docs:** 65,364  
+**Generated:** 2026-11-15T12:48:11.781Z  
+**Total Tracked Files:** 414  
+**Total Lines of Text Code/Docs:** 65,571  
 **Verification Tool:** `scripts/verify-ledger.mjs`
 
 | Path | Lines | Purpose | Imports From | Used By | Issues Found | Read Status |
@@ -10,7 +10,7 @@
 | `.env.example` | 78 | Source code / configuration | None | Root module / External entrypoint | None | VERIFIED |
 | `.github/dependabot.yml` | 13 | Source code / configuration | None | Root module / External entrypoint | None | VERIFIED |
 | `.github/workflows/ci.yml` | 50 | Source code / configuration | None | Root module / External entrypoint | None | VERIFIED |
-| `.gitignore` | 45 | Source code / configuration | None | app/about/page.js, app/booking/page.js, app/clients/page.js (+285 more) | None | VERIFIED |
+| `.gitignore` | 45 | Source code / configuration | None | app/about/page.js, app/booking/page.js, app/clients/page.js (+287 more) | None | VERIFIED |
 | `AUDIT.md` | 144 | Project Specification / Guide (AUDIT.md) | None | Root module / External entrypoint | None | VERIFIED |
 | `CHANGELOG.md` | 120 | Project Specification / Guide (CHANGELOG.md) | None | Root module / External entrypoint | None | VERIFIED |
 | `CODING_STANDARDS.md` | 172 | Project Specification / Guide (CODING_STANDARDS.md) | None | Root module / External entrypoint | None | VERIFIED |
@@ -198,7 +198,7 @@
 | `docs/SPRINT.md` | 147 | Architecture & Specification Documentation (SPRINT) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/analysis/ANALYSIS_REPORT.md` | 89 | Architecture & Specification Documentation (ANALYSIS_REPORT) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/analysis/BUG_LEDGER.md` | 56 | Architecture & Specification Documentation (BUG_LEDGER) | None | Root module / External entrypoint | None | VERIFIED |
-| `docs/analysis/FILE_LEDGER.md` | 419 | Architecture & Specification Documentation (FILE_LEDGER) | None | Root module / External entrypoint | None | VERIFIED |
+| `docs/analysis/FILE_LEDGER.md` | 422 | Architecture & Specification Documentation (FILE_LEDGER) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/analysis/ROUTE_MAP.md` | 121 | Architecture & Specification Documentation (ROUTE_MAP) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/components.md` | 178 | Architecture & Specification Documentation (components) | @/components/ui | Root module / External entrypoint | None | VERIFIED |
 | `docs/reports/ANALYSIS_AFTER_S1.md` | 183 | Architecture & Specification Documentation (ANALYSIS_AFTER_S1) | None | Root module / External entrypoint | None | VERIFIED |
@@ -353,7 +353,9 @@
 | `public/manifest.json` | 33 | Project Configuration / Locale Data (public/manifest.json) | None | Root module / External entrypoint | None | VERIFIED |
 | `public/sw.js` | 175 | Source code / configuration | None | Root module / External entrypoint | None | VERIFIED |
 | `scripts/bootstrap-owner.js` | 110 | CI/CD Verification & Maintenance Script (bootstrap-owner) | crypto, ../lib/auth/pin-policy.js, ../lib/auth/rbac-rls.js, ../lib/auth/gate-state-machine.js, ../lib/db/repositories/user.repository.js | NPM Scripts & CI Workflows | None | VERIFIED |
-| `scripts/build-phase-a.mjs` | 220 | CI/CD Verification & Maintenance Script (build-phase-a) | fs, path, child_process | NPM Scripts & CI Workflows | None | VERIFIED |
+| `scripts/build-bug-ledger.mjs` | 65 | CI/CD Verification & Maintenance Script (build-bug-ledger) | fs, path | NPM Scripts & CI Workflows | None | VERIFIED |
+| `scripts/build-phase-a.mjs` | 222 | CI/CD Verification & Maintenance Script (build-phase-a) | fs, path, child_process | NPM Scripts & CI Workflows | None | VERIFIED |
+| `scripts/build-route-map.mjs` | 137 | CI/CD Verification & Maintenance Script (build-route-map) | fs, path | NPM Scripts & CI Workflows | None | VERIFIED |
 | `scripts/check-hygiene.mjs` | 66 | CI/CD Verification & Maintenance Script (check-hygiene) | fs, path | NPM Scripts & CI Workflows | None | VERIFIED |
 | `scripts/check-public-clean.mjs` | 101 | CI/CD Verification & Maintenance Script (check-public-clean) | fs, path | tests/sprint3-design-system.test.js | None | VERIFIED |
 | `scripts/generate-icons.js` | 211 | CI/CD Verification & Maintenance Script (generate-icons) | fs, path, zlib | NPM Scripts & CI Workflows | None | VERIFIED |
