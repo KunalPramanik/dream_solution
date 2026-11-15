@@ -83,6 +83,21 @@ An exhaustive scan across all 310 JS/TS source files confirmed zero mock data or
 - Resolved TS2451 variable collision by isolating UID generation in `lib/server.js`.
 - Verified `npm run typecheck` (`tsc --noEmit`) passes with 0 errors.
 
+### 3.7 Contact & Packages Re-Creation and Call Back Positioning
+- **Dedicated Contact & Technical Inquiry Page (`app/contact/page.js`):**
+  - Replaced the placeholder duplicate booking form with a 2-column Glassdoor/Stripe-style contact portal (`components/contact/ContactPageContent.js`).
+  - Integrated directly with `/api/v1/commercial/inquiries`, supporting real-time validation, honeypot anti-spam, 23 West Bengal district selection, instant reference ID generation, and WhatsApp confirmation.
+  - Featured direct channels: Managing Proprietor Gopal Chakraborty, official email addresses, emergency 4-hour SLA terms, and registered Purbasthali headquarters coordinates.
+- **Enhanced Packages Page & Popular Bundles Showcase (`app/packages/page.js`):**
+  - Added 5 pre-configured popular bundles (`components/packages/PopularPackagesShowcase.js`): Retail & Home 4-Cam Kit, Factory & Warehouse 8-Cam 4K Matrix, Election Booth Live Webcasting Unit, Examination Security Suite, and Enterprise IT Workstation Fleet.
+  - 1-click "Customize in Estimator ↓" pre-populates the interactive split-view pricing calculator with exact hardware channels, resolutions, and brands.
+  - Added a Government & Large Tenders custom architecture banner with direct callback dispatch.
+- **Request Call Back Positioning & Floating Quick Action:**
+  - In desktop header: Grouped logically as `[Navigation Links] -> [Theme Switcher] -> [Call Back (secondary)] -> [Book Now (primary)]`.
+  - In mobile header: Added a dedicated 1-tap `Call Back` phone button in `.mob-actions` so mobile users can request a call back instantly without navigating into the hamburger drawer.
+  - Added `<FloatingCallbackButton />` across all public pages (bottom-right viewport pill with pulsating beacon animation, opening `CallbackModal`).
+  - Added direct callback request action inside the sticky price summary in `PackagePriceSummary.js`.
+
 ---
 
 ## 4. Master Quality Gate Execution Logs
