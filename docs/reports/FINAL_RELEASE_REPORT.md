@@ -3,7 +3,7 @@
 **Release Version:** `v1.0.0-production`  
 **Certification Date:** 2026-11-15  
 **Git Branch:** `release/v1.0.0-production`  
-**Final Commit Hash:** `9b7759e`  
+**Final Commit Hash:** `96ffca0`  
 **Overall Status:** 🏆 **100% PRODUCTION READY (ALL 11 SPRINTS & GATES PASSED)**
 
 ---
@@ -58,6 +58,18 @@ An exhaustive scan across all 310 JS/TS source files confirmed zero mock data or
 - **4-Step First-Login Gate:** Forced state transitions ensure newly provisioned staff cannot access any portal modules until they complete PIN setup, profile KYC submission, email OTP verification, and device fingerprint binding.
 - **Data Protection:** Aadhaar numbers are masked to `XXXX-XXXX-NNNN` in memory and on disk. Uploaded identity documents are encrypted with AES-256-GCM.
 - **Jurisdiction RLS:** Strict row-level security predicates prevent District Election Officers (DEO) or venue authorities from querying records outside their assigned district code.
+
+### 3.4 Header Layout, Navigation Wrapping & Left-Side Spacing Resolution
+- **Root Cause Analysis:** 
+  1. A global `word-break: break-word` on `body` allowed words in flex containers to break mid-word (`HOM/E`, `SERVIC/ES`, `PACKAG/ES`, `Dar/k`) when horizontal space was constrained.
+  2. The desktop navigation container and items lacked `white-space: nowrap` and `flex-shrink: 0`.
+  3. The breakpoint in `globals.css` only collapsed the desktop nav at `<= 768px`. Between 769px and 1240px (tablets, laptops, scaled screens), 11 items were forced into insufficient width, crushing the left-side logo and breaking link text across lines.
+- **Permanent Fix Delivered:**
+  1. Replaced `word-break: break-word` on `body` with `overflow-wrap: break-word; word-break: normal;`.
+  2. Enforced `white-space: nowrap !important; word-break: keep-all !important; flex-shrink: 0 !important;` on `.logo`, `nav a`, `.desk-nav a`, `.desk-nav button`, `.desk-nav .btn`, and `.btn`.
+  3. Added `margin-right: auto` to `.logo` with proportional padding (`clamp(16px, 3.5vw, 40px)`), guaranteeing dedicated left-side branding space that cannot be crushed by navigation items.
+  4. Updated responsive breakpoints: Desktop nav cleanly collapses to mobile drawer at `<= 1080px`, with an intermediate compact tier (`1081px - 1260px`) for seamless landscape tablet and laptop viewports.
+  5. Isolated `/portal` views so the public header/footer never overlays portal management screens.
 
 ---
 
