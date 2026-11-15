@@ -63,13 +63,25 @@ An exhaustive scan across all 310 JS/TS source files confirmed zero mock data or
 - **Root Cause Analysis:** 
   1. A global `word-break: break-word` on `body` allowed words in flex containers to break mid-word (`HOM/E`, `SERVIC/ES`, `PACKAG/ES`, `Dar/k`) when horizontal space was constrained.
   2. The desktop navigation container and items lacked `white-space: nowrap` and `flex-shrink: 0`.
-  3. The breakpoint in `globals.css` only collapsed the desktop nav at `<= 768px`. Between 769px and 1240px (tablets, laptops, scaled screens), 11 items were forced into insufficient width, crushing the left-side logo and breaking link text across lines.
+  3. The breakpoint in `globals.css` only collapsed the desktop nav at `<= 1080px`. On standard laptops with 125% or 150% Windows display scaling (effective width 1092px - 1228px), 11 desktop items were crammed into insufficient horizontal width, crushing the left-side logo and breaking link text across two lines.
 - **Permanent Fix Delivered:**
   1. Replaced `word-break: break-word` on `body` with `overflow-wrap: break-word; word-break: normal;`.
-  2. Enforced `white-space: nowrap !important; word-break: keep-all !important; flex-shrink: 0 !important;` on `.logo`, `nav a`, `.desk-nav a`, `.desk-nav button`, `.desk-nav .btn`, and `.btn`.
-  3. Added `margin-right: auto` to `.logo` with proportional padding (`clamp(16px, 3.5vw, 40px)`), guaranteeing dedicated left-side branding space that cannot be crushed by navigation items.
-  4. Updated responsive breakpoints: Desktop nav cleanly collapses to mobile drawer at `<= 1080px`, with an intermediate compact tier (`1081px - 1260px`) for seamless landscape tablet and laptop viewports.
-  5. Isolated `/portal` views so the public header/footer never overlays portal management screens.
+  2. Enforced universal text-wrap protection: `white-space: nowrap !important; word-break: keep-all !important; overflow-wrap: normal !important; hyphens: none !important; flex-shrink: 0 !important;` on `.site-nav *`, `.desk-nav *`, `nav *`, `.logo *`, and all link spans.
+  3. Set responsive mobile drawer breakpoint to `<= 1200px` (with an ultra-compact tier for `1201px - 1380px`), guaranteeing comfortable spacing without squeezing.
+  4. Unified left and right container margins using universal design token `--site-pad-x: clamp(16px, 3.5vw, 44px)` across `nav`, `section`, `.hero`, and `footer` so all headings, cards, and logos share the exact same left coordinate.
+  5. Isolated `/portal` views so public headers/footers never conflict with portal management views.
+
+### 3.5 3D WebGL Welcome Intro ("Welcome to Dream Solutions")
+- Integrated real-time Three.js WebGL scene (`components/WelcomeIntro3D.js`) mounted in `app/layout.js`.
+- Features a rotating metallic surveillance core, cyan wireframe hologram, 3 concentric targeting rings, and 180 optical sensor particles.
+- Holographic status HUD: `[SYSTEM ONLINE • WEST BENGAL & PAN-INDIA]` and `Welcome to Dream Solutions`.
+- Smooth progress indicator (0% -> 100% in 2.4s) with interactive `Enter Website →` and `Skip Intro [Esc]` buttons.
+- Session-persistent (`sessionStorage.getItem("ds_welcome_seen")`) so the intro displays once upon initial site opening and preserves user navigation flow.
+
+### 3.6 Diagnostic & Compiler Modernization
+- Updated `jsconfig.json` with modern Next.js compiler settings (`moduleResolution: "bundler"`, `isolatedModules: true`, `moduleDetection: "force"`, `ignoreDeprecations: "5.0"`).
+- Resolved TS2451 variable collision by isolating UID generation in `lib/server.js`.
+- Verified `npm run typecheck` (`tsc --noEmit`) passes with 0 errors.
 
 ---
 
