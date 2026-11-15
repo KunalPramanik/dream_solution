@@ -13,11 +13,9 @@ import { SERVICES, STATS, BRANDS, CO } from "../lib/data";
 export default function Home() {
   return (
     <>
-      {/* 3D WebGL Background: Lazy loaded only on Home route after first paint */}
       <SceneLoader />
-
       {/* Hero Section */}
-      <section className="hero">
+      <section className="hero" data-scene="showcase">
         <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
           <span className="tag">WEST BENGAL &amp; PAN-INDIA SURVEILLANCE</span>
           <span
@@ -113,12 +111,12 @@ export default function Home() {
       </div>
 
       {/* Glassdoor-Style Service & Package Search Filter */}
-      <section style={{ minHeight: "auto", paddingTop: 32, paddingBottom: 16 }}>
+      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 32, paddingBottom: 16 }}>
         <HomeServiceSearchFilter />
       </section>
 
       {/* Live Surveillance Operations */}
-      <section style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
+      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
         <h2>Live Surveillance Operations &amp; Feeds</h2>
         <p className="l">
           Simulated real-time CCTV operations across polling booths, highway nakas, university exam centers, and industrial yards.
@@ -127,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* Compare Core Packages Cards */}
-      <section style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
+      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
         <h2>Compare Popular Surveillance Solutions</h2>
         <p className="l">
           Transparent, pre-configured packages tailored for high-stakes government operations, heavy industry, and small businesses.
@@ -136,10 +134,9 @@ export default function Home() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
           {/* Card 1: Election & Exam */}
           <div
+            className="glass--strong"
+            data-scene-avoid
             style={{
-              background: "var(--surface)",
-              border: "2px solid var(--primary)",
-              borderRadius: 12,
               padding: 24,
               display: "flex",
               flexDirection: "column",
@@ -152,20 +149,20 @@ export default function Home() {
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 4,
-                background: "rgba(0, 229, 255, 0.15)",
-                color: "var(--primary)",
+                background: "rgba(11, 95, 209, 0.15)",
+                color: "var(--color-primary)",
                 marginBottom: 12,
               }}
             >
               GOVT &amp; INSTITUTIONAL SLA
             </span>
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--text)" }}>
+            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)", fontWeight: 600 }}>
               Election &amp; Board Exam Webcasting
             </h3>
-            <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 16px", lineHeight: 1.6 }}>
               High-throughput 4G dual-carrier streaming with dual-disk NVR local redundancy and battery backup for continuous auditing.
             </p>
-            <ul style={{ fontSize: 13, color: "var(--text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
+            <ul style={{ fontSize: 14, color: "var(--color-text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
               <li>16 to 64 IP cameras (4MP / 5MP)</li>
               <li>Multi-SIM 4G carrier failover router</li>
               <li>Official QR verified on-site operator</li>
@@ -184,10 +181,9 @@ export default function Home() {
 
           {/* Card 2: Factory & Industrial */}
           <div
+            className="glass--strong"
+            data-scene-avoid
             style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              borderRadius: 12,
               padding: 24,
               display: "flex",
               flexDirection: "column",
@@ -200,20 +196,20 @@ export default function Home() {
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 4,
-                background: "var(--surface-raised)",
-                color: "var(--text-muted)",
+                background: "rgba(10, 124, 116, 0.15)",
+                color: "var(--color-accent)",
                 marginBottom: 12,
               }}
             >
               INDUSTRIAL GRADE
             </span>
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--text)" }}>
+            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)", fontWeight: 600 }}>
               Heavy Factory &amp; Warehouse Security
             </h3>
-            <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 16px", lineHeight: 1.6 }}>
               Weatherproof IP67 bullet cameras with night-vision infrared, automated thermal tripwire, and multi-channel central monitoring.
             </p>
-            <ul style={{ fontSize: 13, color: "var(--text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
+            <ul style={{ fontSize: 14, color: "var(--color-text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
               <li>8 to 32 IP67 weatherproof cameras</li>
               <li>Surveillance-grade 2TB/4TB WD Purple HDD</li>
               <li>Heavy-duty junction boxes &amp; conduits</li>
@@ -232,10 +228,9 @@ export default function Home() {
 
           {/* Card 3: Residential & Commercial */}
           <div
+            className="glass--strong"
+            data-scene-avoid
             style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              borderRadius: 12,
               padding: 24,
               display: "flex",
               flexDirection: "column",
@@ -248,20 +243,20 @@ export default function Home() {
                 fontWeight: 700,
                 padding: "3px 8px",
                 borderRadius: 4,
-                background: "var(--surface-raised)",
-                color: "var(--text-muted)",
+                background: "rgba(138, 83, 0, 0.15)",
+                color: "var(--color-warning)",
                 marginBottom: 12,
               }}
             >
               RESIDENTIAL &amp; RETAIL
             </span>
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--text)" }}>
+            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)", fontWeight: 600 }}>
               Smart Home &amp; Shop Package
             </h3>
-            <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "0 0 16px" }}>
+            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 16px", lineHeight: 1.6 }}>
               Compact dome and bullet surveillance with instant mobile smartphone live alerts, two-way audio, and clean concealed wiring.
             </p>
-            <ul style={{ fontSize: 13, color: "var(--text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
+            <ul style={{ fontSize: 14, color: "var(--color-text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
               <li>2 to 4 Ultra HD cameras (CP Plus / TrueView)</li>
               <li>Direct mobile app streaming (Android / iOS)</li>
               <li>Motion detection push notifications</li>
@@ -280,8 +275,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How It Works 4-Step Pipeline */}
-      <section style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
+      {/* How It Works 4-Step Pipeline per 06 §3.3-C */}
+      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
         <h2>How It Works: Seamless 4-Step Deployment</h2>
         <p className="l">
           From first estimate to active surveillance feeds and 24/7 operational support.
@@ -312,37 +307,36 @@ export default function Home() {
           ].map((item) => (
             <div
               key={item.step}
+              className="glass--strong"
+              data-scene-avoid
               style={{
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                borderRadius: 12,
-                padding: 20,
+                padding: 24,
               }}
             >
               <div
                 style={{
                   fontSize: 28,
                   fontWeight: 800,
-                  color: "var(--primary)",
+                  color: "var(--color-primary)",
                   fontFamily: "var(--font-mono)",
                   marginBottom: 8,
                 }}
               >
                 {item.step}
               </div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>
+              <h3 className="step-title" style={{ fontSize: 18, fontWeight: 600, color: "var(--color-text)", marginBottom: 8 }}>
                 {item.title}
-              </div>
-              <div style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5 }}>
+              </h3>
+              <p style={{ fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.6, margin: 0 }}>
                 {item.desc}
-              </div>
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Services Grid */}
-      <section>
+      <section data-scene="ambient">
         <h2>What we do</h2>
         <div className="grid">
           {SERVICES.slice(0, 6).map((s, i) => (
@@ -351,7 +345,7 @@ export default function Home() {
               <div style={{ marginTop: "auto", paddingTop: 16 }}>
                 <Link
                   href={`/packages?service=${s.id}&mode=${s.defaultMode}&scale=${s.defaultScale}&rec=${encodeURIComponent(s.defaultSys)}&mp=${s.defaultMp}`}
-                  style={{ fontSize: 13, fontWeight: 600, color: "var(--a)", textDecoration: "none" }}
+                  style={{ fontSize: 14, fontWeight: 600, color: "var(--color-primary)", textDecoration: "none" }}
                 >
                   Configure {s.t.split(" ")[0]} Package →
                 </Link>
@@ -367,7 +361,7 @@ export default function Home() {
       </section>
 
       {/* Verified Numbers & Brands */}
-      <section>
+      <section data-scene="ambient">
         <h2>Surveillance in numbers</h2>
         <div className="stats">
           {STATS.map(([n, s, l]) => (
@@ -378,7 +372,7 @@ export default function Home() {
           ))}
         </div>
         <div style={{ marginTop: 28 }}>
-          <h3 style={{ fontSize: 16, marginBottom: 10, color: "var(--mut)" }}>Authorized Hardware Brands</h3>
+          <h3 style={{ fontSize: 16, marginBottom: 10, color: "var(--color-text-muted)" }}>Authorized Hardware Brands</h3>
           <div className="chips">
             {BRANDS.map((b) => (
               <span key={b}>{b}</span>
@@ -388,7 +382,7 @@ export default function Home() {
       </section>
 
       {/* Frequently Asked Questions */}
-      <section style={{ paddingTop: 20, paddingBottom: 60 }}>
+      <section data-scene="quiet" style={{ paddingTop: 20, paddingBottom: 60 }}>
         <h2 style={{ textAlign: "center" }}>Frequently Asked Questions</h2>
         <p className="l" style={{ textAlign: "center", marginBottom: 32 }}>
           Clear answers about rental periods, deposits, election webcasting, and technician verification.

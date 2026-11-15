@@ -41,6 +41,7 @@ import {
   appendAuditLog,
   verifyAuditChain,
   getAuditLogs,
+  _resetAuditChain,
 } from "../lib/audit/hash-chain.js";
 import {
   createAlert,
@@ -204,6 +205,7 @@ describe("Sprint 7: Portal Business Modules & Authority Governance", () => {
   });
 
   it("7.5 Cryptographic Audit Chain & Tamper Verification", () => {
+    _resetAuditChain();
     // Append audit log
     const entry = appendAuditLog({
       actorId: "DS-OWNER-01",

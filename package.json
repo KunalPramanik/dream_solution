@@ -12,6 +12,12 @@
     "check:public-clean": "node scripts/check-public-clean.mjs",
     "test:contrast": "node scripts/test-contrast.mjs",
     "verify:ledger": "node scripts/verify-ledger.mjs",
+    "test:visual": "node tests/test-visual.mjs",
+    "test:forms": "node tests/test-forms.mjs",
+    "test:intro": "node tests/test-intro.mjs",
+    "test:auth": "node tests/test-auth-v2.mjs",
+    "test:routes": "node tests/test-routes.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
     "bootstrap:owner": "node scripts/bootstrap-owner.js",
     "migrate:legacy": "node scripts/migrate-legacy-db.js",
     "prisma:generate": "prisma generate"

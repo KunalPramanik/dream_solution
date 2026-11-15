@@ -79,6 +79,12 @@ const suites = [
   "./penetration-test-suite.test.js",
   "./load-test-500-users.test.js",
   "./master-checklist-full-audit.test.js",
+  // Production Master Prompt (06) Quality Gates
+  "./test-visual.mjs",
+  "./test-forms.mjs",
+  "./test-intro.mjs",
+  "./test-auth-v2.mjs",
+  "./test-routes.mjs",
 ];
 
 for (const suite of suites) {

@@ -1,4 +1,5 @@
 import "./globals.css";
+import BackgroundMount from "../components/background/BackgroundMount";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import WelcomeIntro3D from "../components/WelcomeIntro3D";
@@ -96,11 +97,14 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <BackgroundMount />
         <WelcomeIntro3D />
-        <SiteHeader />
-        <main id="main-content">{children}</main>
-        <SiteFooter />
-        <FloatingCallbackButton />
+        <div className="site-shell">
+          <SiteHeader />
+          <main id="main-content">{children}</main>
+          <SiteFooter />
+          <FloatingCallbackButton />
+        </div>
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { findUserByIdentifier, findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
 import { verifyPinHash } from "../../../../../lib/auth/pin-policy.js";
+import { verifyPassword } from "../../../../../lib/auth/password-policy.js";
 import { verifyOtp, createOtp } from "../../../../../lib/auth/otp-service.js";
 import { createSession, signToken, verifyToken } from "../../../../../lib/auth/jwt-session.js";
 import { appendAuditLog } from "../../../../../lib/audit/hash-chain.js";
@@ -11,17 +12,25 @@ const json = (data, init) => Response.json(data, init);
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { identifier, pin, otp, mode = "pin", deviceId = "default_device", tempToken } = body;
+    const {
+      identifier,
+      password,
+      pin,
+      otp,
+      mode = password ? "password" : pin ? "pin" : "password",
+      deviceId = "default_device",
+      tempToken,
+    } = body;
 
-    // Handle 2-Step OTP completion with tempToken (SPEC-05)
+    // Handle 2-Step OTP completion with tempToken (06 §5.5)
     if (tempToken) {
       const decodedTemp = verifyToken(tempToken);
       if (!decodedTemp || decodedTemp.step !== "OWNER_2STEP_OTP") {
-        return json({ error: "Invalid or expired 2-step verification token." }, { status: 401 });
+        return json({ error: "Invalid or expired 2-step verification challenge." }, { status: 401 });
       }
       const ownerUser = findUserById(decodedTemp.sub);
       if (!ownerUser) {
-        return json({ error: "User not found." }, { status: 404 });
+        return json({ error: "Invalid credentials." }, { status: 401 });
       }
       if (!otp) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
@@ -29,10 +38,20 @@ export async function POST(req) {
 
       const otpRes = verifyOtp(ownerUser.email, otp);
       if (!otpRes.success) {
-        return json({ error: otpRes.error || "Invalid or expired OTP." }, { status: 401 });
+        return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
       }
 
-      // 2-Step OTP successful, issue full session
+      // Check if forced password change is required
+      if (ownerUser.mustChangePassword) {
+        const changeToken = signToken({ sub: ownerUser.id, scope: "password-change" }, 600);
+        return json({
+          status: "PASSWORD_CHANGE_REQUIRED",
+          changeToken,
+          message: "First-time login: Password change is required.",
+        });
+      }
+
+      // Issue full session
       const session = createSession(ownerUser, decodedTemp.deviceId || deviceId, req.headers.get("user-agent") || "");
       appendAuditLog({
         actorId: ownerUser.id,
@@ -46,6 +65,7 @@ export async function POST(req) {
 
       const isGateComplete = ownerUser.accountState === GateState.ACTIVE;
       return json({
+        status: "OK",
         success: true,
         user: {
           id: ownerUser.id,
@@ -64,15 +84,16 @@ export async function POST(req) {
     }
 
     if (!identifier) {
-      return json({ error: "Mobile number or email is required." }, { status: 400 });
+      return json({ error: "Email or mobile number is required." }, { status: 400 });
     }
 
     const user = findUserByIdentifier(identifier);
+    // Generic error to prevent user enumeration per 06 §5.3
     if (!user) {
-      return json({ error: "Invalid credentials or user not registered." }, { status: 401 });
+      return json({ error: "Email or password is incorrect." }, { status: 401 });
     }
 
-    // Check for pass expiration
+    // Check for operational duty pass expiration
     if (user.validUntil && new Date() > new Date(user.validUntil)) {
       return json(
         {
@@ -84,8 +105,19 @@ export async function POST(req) {
       );
     }
 
-    // Lockout check (5 failed attempts locks for 15 minutes)
+    // Check temporary password expiration (72h limit) per 06 §5.2
     const now = Date.now();
+    if (user.mustChangePassword && user.tempPasswordExpiresAt && now > user.tempPasswordExpiresAt) {
+      return json(
+        {
+          error: "Temporary password has expired (72h limit). Please run bootstrap or request a new code.",
+          code: "TEMP_PASSWORD_EXPIRED",
+        },
+        { status: 403 }
+      );
+    }
+
+    // Lockout check (5 failed attempts locks for 15 minutes)
     if (user.lockoutUntil && user.lockoutUntil > now) {
       const waitMinutes = Math.ceil((user.lockoutUntil - now) / 60000);
       return json(
@@ -94,33 +126,44 @@ export async function POST(req) {
       );
     }
 
+    // Verify authentication mode
     if (mode === "otp") {
       if (!otp) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
       }
       const otpRes = verifyOtp(user.mobile || user.email, otp);
       if (!otpRes.success) {
-        return json({ error: otpRes.error }, { status: 401 });
+        return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
       }
     } else {
-      // PIN mode
-      if (!pin) {
-        return json({ error: "PIN is required." }, { status: 400 });
+      // Password or PIN mode
+      const candidateSecret = password || pin;
+      if (!candidateSecret) {
+        return json({ error: "Password or PIN is required." }, { status: 400 });
       }
 
-      let isValidPin = false;
-      if (user.salt && user.pinHash) {
-        isValidPin = verifyPinHash(pin, user.salt, user.pinHash);
+      let isValid = false;
+
+      // 1. Check password hash
+      if (user.passwordSalt && user.passwordHash) {
+        isValid = verifyPassword(candidateSecret, user.passwordSalt, user.passwordHash);
       }
-      if (!isValidPin && user.accountState === GateState.TEMP_PIN && user.tempPin) {
-        const bufA = Buffer.from(String(pin));
+
+      // 2. Check PIN hash (fallback)
+      if (!isValid && user.salt && user.pinHash) {
+        isValid = verifyPinHash(candidateSecret, user.salt, user.pinHash);
+      }
+
+      // 3. Check legacy temp PIN direct constant-time
+      if (!isValid && user.tempPin) {
+        const bufA = Buffer.from(String(candidateSecret));
         const bufB = Buffer.from(String(user.tempPin));
         if (bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB)) {
-          isValidPin = true;
+          isValid = true;
         }
       }
 
-      if (!isValidPin) {
+      if (!isValid) {
         const attempts = (user.failedLoginAttempts || 0) + 1;
         if (attempts >= 5) {
           updateUser(user.id, {
@@ -133,52 +176,61 @@ export async function POST(req) {
             action: "ACCOUNT_LOCKOUT_TRIGGERED",
             entityType: "user",
             entityId: user.id,
-            payload: { reason: "5 consecutive failed PIN attempts" },
+            payload: { reason: "5 consecutive failed authentication attempts" },
           });
           return json(
-            { error: "Account locked for 15 minutes due to 5 consecutive failed attempts." },
+            { error: "Account locked for 15 minutes due to consecutive failed attempts." },
             { status: 423 }
           );
         } else {
           updateUser(user.id, { failedLoginAttempts: attempts });
           return json(
-            { error: `Invalid PIN. ${5 - attempts} attempt(s) remaining before account lockout.` },
+            { error: `Email or password is incorrect. ${5 - attempts} attempt(s) remaining.` },
             { status: 401 }
           );
         }
       }
 
-      // SPEC-05: Owner 2-Step Login enforcement (email + PIN -> email OTP)
+      // Step-up 2-Factor OTP for Owner per 06 §5.5
       if (user.role === "owner") {
         if (otp) {
-          // If OTP was provided in the initial payload, verify it immediately
           const otpRes = verifyOtp(user.email, otp);
           if (!otpRes.success) {
-            return json({ error: otpRes.error || "Invalid or expired OTP." }, { status: 401 });
+            return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
           }
         } else {
-          // Dispatch email OTP and return 2-step challenge
           await createOtp(user.email, "email");
           return json({
-            success: true,
+            status: "OTP_REQUIRED",
             requiresOtp: true,
             twoFactorRequired: true,
             email: user.email.replace(/(.{2})(.*)(@.*)/, "$1***$3"),
             message: "Two-step verification code sent to registered owner email.",
+            challengeId: signToken({ sub: user.id, step: "OWNER_2STEP_OTP", deviceId }, 300),
             tempToken: signToken({ sub: user.id, step: "OWNER_2STEP_OTP", deviceId }, 300),
           });
         }
       }
     }
 
-    // Reset failed login count upon success
+    // Reset failed login count
     updateUser(user.id, {
       failedLoginAttempts: 0,
       lockoutUntil: 0,
       lastLogin: new Date().toISOString(),
     });
 
-    // Create session token with device binding
+    // 06 §5.6: Check forced password change
+    if (user.mustChangePassword) {
+      const changeToken = signToken({ sub: user.id, scope: "password-change" }, 600);
+      return json({
+        status: "PASSWORD_CHANGE_REQUIRED",
+        changeToken,
+        message: "First login: Password change is required.",
+      });
+    }
+
+    // Issue full session
     const session = createSession(user, deviceId, req.headers.get("user-agent") || "");
 
     appendAuditLog({
@@ -194,6 +246,7 @@ export async function POST(req) {
     const isGateComplete = user.accountState === GateState.ACTIVE;
 
     return json({
+      status: "OK",
       success: true,
       user: {
         id: user.id,
