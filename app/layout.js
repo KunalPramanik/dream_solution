@@ -2,6 +2,7 @@ import "./globals.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import WelcomeIntro3D from "../components/WelcomeIntro3D";
+import FloatingCallbackButton from "../components/FloatingCallbackButton";
 import { CO } from "../lib/data";
 
 export const metadata = {
@@ -99,6 +100,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
+        <FloatingCallbackButton />
       </body>
     </html>
   );

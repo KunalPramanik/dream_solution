@@ -1,28 +1,29 @@
 import { Suspense } from "react";
 import { Head } from "../../components/UI";
-import BookingForm from "../../components/BookingForm";
+import ContactPageContent from "../../components/contact/ContactPageContent";
 
 export const metadata = {
-  title: "Book Surveillance Services & Contact – M/S Dream Solutions",
-  description: "Request a booking or direct consultation for CCTV camera installations, IT webcasting, and site security visits.",
+  title: "Contact & Technical Inquiries – M/S Dream Solutions",
+  description:
+    "Direct consultation, official tenders, and inquiry desk for CCTV camera rental, election webcasting, university examination security, and enterprise IT infrastructure across West Bengal and India.",
 };
 
-export default function ContactBookingPage() {
+export default function ContactPage() {
   return (
     <section>
       <Head
-        k="BOOK NOW"
-        t="Request a Surveillance Booking"
-        p="Fill in the 4-step wizard. Once submitted, your order is logged into the command ledger with instant reference ID and direct WhatsApp confirmation."
+        k="CONTACT &amp; INQUIRIES"
+        t="Direct Technical Consultation &amp; Head Office Desk"
+        p="Headquartered in Purbasthali, Purba Bardhaman. Serving election offices, universities, schools, industrial facilities, and puja committees across all 23 districts of West Bengal and Pan-India deployment zones."
       />
       <Suspense
         fallback={
-          <div className="hud" style={{ textAlign: "center", padding: 32 }}>
-            <p className="mono">Loading booking wizard...</p>
+          <div className="hud" style={{ textAlign: "center", padding: 40 }}>
+            <p className="mono">Loading technical inquiry desk...</p>
           </div>
         }
       >
-        <BookingForm />
+        <ContactPageContent />
       </Suspense>
     </section>
   );

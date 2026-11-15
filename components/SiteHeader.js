@@ -154,51 +154,6 @@ export default function SiteHeader() {
             );
           })}
 
-          <button
-            type="button"
-            className="btn o call-btn"
-            onClick={() => setCallbackOpen(true)}
-            style={{
-              padding: "8px 12px",
-              fontSize: 13,
-              margin: "0 0 0 6px",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              minHeight: 40,
-              borderRadius: "6px",
-              boxShadow: "0 2px 10px -2px rgba(0, 0, 0, 0.3)",
-              whiteSpace: "nowrap",
-              wordBreak: "keep-all",
-              flexShrink: 0,
-              lineHeight: 1,
-            }}
-          >
-            <Icons.Phone width={14} height={14} />
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Call Back</span>
-          </button>
-
-          <Link
-            href="/packages"
-            className="btn"
-            style={{
-              padding: "8px 16px",
-              fontSize: 13,
-              margin: "0 0 0 6px",
-              minHeight: 40,
-              display: "inline-flex",
-              alignItems: "center",
-              borderRadius: "6px",
-              boxShadow: "0 4px 18px -2px rgba(0, 229, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
-              whiteSpace: "nowrap",
-              wordBreak: "keep-all",
-              flexShrink: 0,
-              lineHeight: 1,
-            }}
-          >
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Book Now</span>
-          </Link>
-
           {/* Public Website Theme Toggle */}
           <button
             type="button"
@@ -219,7 +174,7 @@ export default function SiteHeader() {
               fontSize: 12,
               fontWeight: 700,
               minHeight: 40,
-              margin: "0 0 0 6px",
+              margin: "0 0 0 8px",
               boxShadow: "var(--shadow)",
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
@@ -251,10 +206,83 @@ export default function SiteHeader() {
               </>
             )}
           </button>
+
+          {/* Secondary CTA: Direct Call Back Modal Trigger */}
+          <button
+            type="button"
+            className="btn o call-btn"
+            onClick={() => setCallbackOpen(true)}
+            style={{
+              padding: "8px 12px",
+              fontSize: 13,
+              margin: "0 0 0 6px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              minHeight: 40,
+              borderRadius: "6px",
+              boxShadow: "0 2px 10px -2px rgba(0, 0, 0, 0.3)",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
+              lineHeight: 1,
+            }}
+          >
+            <Icons.Phone width={14} height={14} />
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Call Back</span>
+          </button>
+
+          {/* Primary CTA: Book Now / Instant Estimate */}
+          <Link
+            href="/packages"
+            className="btn"
+            style={{
+              padding: "8px 16px",
+              fontSize: 13,
+              margin: "0 0 0 6px",
+              minHeight: 40,
+              display: "inline-flex",
+              alignItems: "center",
+              borderRadius: "6px",
+              boxShadow: "0 4px 18px -2px rgba(0, 229, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
+              lineHeight: 1,
+            }}
+          >
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Book Now</span>
+          </Link>
         </div>
 
-        {/* Mobile Actions: Theme Switcher & Hamburger Button */}
+        {/* Mobile Actions: Call Back, Theme Switcher & Hamburger Button */}
         <div className="mob-actions" style={{ display: "none", alignItems: "center", gap: 8, flexShrink: 0 }}>
+          <button
+            type="button"
+            className="mob-call-btn"
+            onClick={() => setCallbackOpen(true)}
+            aria-label="Request a Call Back"
+            title="Request a Call Back"
+            style={{
+              background: "rgba(0, 229, 255, 0.08)",
+              border: "1px solid var(--a)",
+              color: "var(--a)",
+              padding: "8px 10px",
+              borderRadius: "6px",
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              fontSize: 12,
+              fontWeight: 700,
+              minHeight: 40,
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+            }}
+          >
+            <Icons.Phone width={14} height={14} />
+            <span>Call</span>
+          </button>
           <button
             type="button"
             onClick={toggleTheme}

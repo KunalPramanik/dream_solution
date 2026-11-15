@@ -1,7 +1,9 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Button } from "../ui/Button";
+import { Icons } from "../UI";
+import { CallbackModal } from "../CallbackModal";
 
 const formatRupees = (amount) => "₹" + Math.round(amount || 0).toLocaleString("en-IN");
 
@@ -13,6 +15,7 @@ export default function PackagePriceSummary({
   isProceedDisabled = false,
   proceedButtonText = "Proceed to Booking →",
 }) {
+  const [callbackOpen, setCallbackOpen] = useState(false);
   const {
     lineItems,
     hardwareSubtotal,
@@ -179,9 +182,36 @@ export default function PackagePriceSummary({
         </Link>
       )}
 
+      {/* Quick Action: Request Call Back for Custom Rates */}
+      <button
+        type="button"
+        onClick={() => setCallbackOpen(true)}
+        className="btn o"
+        style={{
+          width: "100%",
+          marginTop: 10,
+          minHeight: 40,
+          fontSize: 13,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 8,
+          cursor: "pointer",
+        }}
+      >
+        <Icons.Phone width={14} height={14} /> Request Call Back for Custom Rates
+      </button>
+
       <div style={{ marginTop: 12, fontSize: 11, color: "var(--text-muted)", textAlign: "center", lineHeight: 1.4 }}>
         ✓ Formal GST Invoice issued • Verified vendor Gopal Chakraborty • Purba Bardhaman
       </div>
+
+      {/* Call Back Modal */}
+      <CallbackModal
+        isOpen={callbackOpen}
+        onClose={() => setCallbackOpen(false)}
+        defaultNote={`Custom rate request for ${billingMode === "Rent" ? "Rental" : "Purchase"} package (${formatRupees(totalAmount)})`}
+      />
     </div>
   );
 }

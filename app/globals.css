@@ -935,9 +935,29 @@ nav a,
 nav button,
 nav span,
 .logo,
-.logo span {
+.logo span,
+.mob-call-btn,
+.mob-call-btn * {
   white-space: nowrap !important;
   word-break: keep-all !important;
   overflow-wrap: normal !important;
   hyphens: none !important;
+}
+
+.mob-call-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 480px) {
+  .mob-call-btn span {
+    display: none;
+  }
+  .mob-call-btn {
+    padding: 8px !important;
+    min-width: 40px !important;
+    justify-content: center !important;
+  }
 }

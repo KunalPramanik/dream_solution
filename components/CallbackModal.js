@@ -1,15 +1,21 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Icons } from "./UI";
 
-export function CallbackModal({ isOpen, onClose }) {
+export function CallbackModal({ isOpen, onClose, defaultNote = "" }) {
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [time, setTime] = useState("Any time");
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(defaultNote || "");
   const [hp, setHp] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
+
+  useEffect(() => {
+    if (defaultNote && isOpen) {
+      setNote(defaultNote);
+    }
+  }, [defaultNote, isOpen]);
 
   if (!isOpen) return null;
 
