@@ -11,6 +11,7 @@
     "check:hygiene": "node scripts/check-hygiene.mjs",
     "check:public-clean": "node scripts/check-public-clean.mjs",
     "test:contrast": "node scripts/test-contrast.mjs",
+    "verify:ledger": "node scripts/verify-ledger.mjs",
     "bootstrap:owner": "node scripts/bootstrap-owner.js",
     "migrate:legacy": "node scripts/migrate-legacy-db.js",
     "prisma:generate": "prisma generate"
