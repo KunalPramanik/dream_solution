@@ -24,8 +24,8 @@ export default function SiteFooter() {
         className="site-footer"
         style={{
           paddingBottom: "max(40px, env(safe-area-inset-bottom))",
-          paddingLeft: "max(5vw, env(safe-area-inset-left))",
-          paddingRight: "max(5vw, env(safe-area-inset-right))",
+          paddingLeft: "max(var(--site-pad-x), env(safe-area-inset-left))",
+          paddingRight: "max(var(--site-pad-x), env(safe-area-inset-right))",
         }}
       >
         {/* Column 1: Company Info & Registered Identity */}

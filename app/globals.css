@@ -133,6 +133,17 @@ nav {
   --site-pad-x: clamp(16px, 3.5vw, 44px);
 }
 
+/* Ensure navbar, section, hero, and footer strictly share the identical horizontal margin guideline */
+nav,
+.site-nav,
+section,
+.hero,
+footer,
+.site-footer {
+  padding-left: max(var(--site-pad-x), env(safe-area-inset-left)) !important;
+  padding-right: max(var(--site-pad-x), env(safe-area-inset-right)) !important;
+}
+
 nav a, .desk-nav a {
   color: var(--fg);
   text-decoration: none;
@@ -867,11 +878,11 @@ tr:hover td {
 }
 
 /* Responsive Navigation & Layout Rules */
-@media (min-width: 1201px) and (max-width: 1380px) {
+@media (min-width: 1281px) and (max-width: 1440px) {
   .site-nav {
-    padding-left: clamp(12px, 2.5vw, 24px) !important;
-    padding-right: clamp(12px, 2.5vw, 24px) !important;
-    gap: 6px !important;
+    padding-left: clamp(12px, 2vw, 24px) !important;
+    padding-right: clamp(12px, 2vw, 24px) !important;
+    gap: 8px !important;
   }
   .desk-nav {
     gap: 3px !important;
@@ -884,21 +895,25 @@ tr:hover td {
   .desk-nav .call-btn {
     padding: 6px 9px !important;
     font-size: 12px !important;
-    margin-left: 4px !important;
+    margin-left: 3px !important;
   }
   .desk-nav .btn {
     padding: 6px 12px !important;
     font-size: 12px !important;
-    margin-left: 4px !important;
+    margin-left: 3px !important;
   }
   .desk-nav .theme-btn {
-    padding: 6px 9px !important;
+    padding: 6px 8px !important;
     font-size: 11px !important;
-    margin-left: 4px !important;
+    margin-left: 3px !important;
+  }
+  .logo {
+    font-size: 16px !important;
+    gap: 8px !important;
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .desk-nav {
     display: none !important;
   }
@@ -915,10 +930,12 @@ tr:hover td {
 
 @media (max-width: 768px) {
   section {
-    padding: 40px var(--site-pad-x);
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
   }
   footer {
-    padding: 30px var(--site-pad-x);
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
   }
   .pt {
     grid-template-columns: 1fr 1fr;
@@ -936,6 +953,8 @@ nav button,
 nav span,
 .logo,
 .logo span,
+.mob-actions,
+.mob-actions *,
 .mob-call-btn,
 .mob-call-btn * {
   white-space: nowrap !important;
@@ -944,10 +963,14 @@ nav span,
   hyphens: none !important;
 }
 
+.desk-nav a,
+.desk-nav button,
+.desk-nav .btn,
+.desk-nav .call-btn,
+.desk-nav .theme-btn,
+.logo,
 .mob-call-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
+  min-width: max-content !important;
   flex-shrink: 0 !important;
 }
 

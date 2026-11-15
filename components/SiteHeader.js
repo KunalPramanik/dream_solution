@@ -77,9 +77,9 @@ export default function SiteHeader() {
         className="site-nav"
         style={{
           paddingTop: "max(10px, env(safe-area-inset-top))",
-          paddingLeft: "clamp(16px, 3.5vw, 40px)",
-          paddingRight: "clamp(16px, 3.5vw, 40px)",
-          gap: "clamp(12px, 2vw, 28px)",
+          paddingLeft: "max(var(--site-pad-x), env(safe-area-inset-left))",
+          paddingRight: "max(var(--site-pad-x), env(safe-area-inset-right))",
+          gap: "clamp(10px, 1.5vw, 24px)",
           alignItems: "center",
         }}
       >
@@ -93,6 +93,7 @@ export default function SiteHeader() {
             flexShrink: 0,
             whiteSpace: "nowrap",
             wordBreak: "keep-all",
+            minWidth: "max-content",
             marginRight: "auto",
             textDecoration: "none",
           }}
@@ -104,7 +105,7 @@ export default function SiteHeader() {
             height={38}
             style={{ objectFit: "contain", verticalAlign: "middle", flexShrink: 0 }}
           />
-          <span style={{ letterSpacing: "0.06em", whiteSpace: "nowrap", wordBreak: "keep-all" }}>
+          <span style={{ letterSpacing: "0.06em", whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>
             DREAM SOLUTIONS
           </span>
         </Link>
@@ -144,12 +145,13 @@ export default function SiteHeader() {
                   whiteSpace: "nowrap",
                   wordBreak: "keep-all",
                   flexShrink: 0,
+                  minWidth: "max-content",
                   display: "inline-flex",
                   alignItems: "center",
                   lineHeight: 1,
                 }}
               >
-                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0 }}>{label}</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0, minWidth: "max-content" }}>{label}</span>
               </Link>
             );
           })}
@@ -179,6 +181,7 @@ export default function SiteHeader() {
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
+              minWidth: "max-content",
               lineHeight: 1,
             }}
           >
@@ -195,14 +198,14 @@ export default function SiteHeader() {
                   <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
                   <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
                 </svg>
-                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Light</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Light</span>
               </>
             ) : (
               <>
                 <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="var(--a)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
-                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Dark</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Dark</span>
               </>
             )}
           </button>
@@ -225,11 +228,12 @@ export default function SiteHeader() {
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
+              minWidth: "max-content",
               lineHeight: 1,
             }}
           >
             <Icons.Phone width={14} height={14} />
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Call Back</span>
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Call Back</span>
           </button>
 
           {/* Primary CTA: Book Now / Instant Estimate */}
@@ -248,10 +252,11 @@ export default function SiteHeader() {
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
+              minWidth: "max-content",
               lineHeight: 1,
             }}
           >
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Book Now</span>
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Book Now</span>
           </Link>
         </div>
 
