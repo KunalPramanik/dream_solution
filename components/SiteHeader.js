@@ -132,11 +132,11 @@ export default function SiteHeader() {
                   color: isActive ? "var(--a)" : "var(--fg)",
                   background: isActive ? "rgba(0, 229, 255, 0.1)" : "transparent",
                   border: isActive ? "1px solid rgba(0, 229, 255, 0.35)" : "1px solid transparent",
-                  padding: "7px 12px",
+                  padding: "7px 11px",
                   borderRadius: "6px",
                   fontWeight: isActive ? "700" : "500",
                   fontSize: 13,
-                  letterSpacing: "0.06em",
+                  letterSpacing: "0.04em",
                   textTransform: "uppercase",
                   transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
                   boxShadow: isActive ? "0 2px 12px -2px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15)" : "none",
@@ -146,9 +146,10 @@ export default function SiteHeader() {
                   flexShrink: 0,
                   display: "inline-flex",
                   alignItems: "center",
+                  lineHeight: 1,
                 }}
               >
-                {label}
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0 }}>{label}</span>
               </Link>
             );
           })}
@@ -158,9 +159,9 @@ export default function SiteHeader() {
             className="btn o call-btn"
             onClick={() => setCallbackOpen(true)}
             style={{
-              padding: "8px 14px",
+              padding: "8px 12px",
               fontSize: 13,
-              margin: "0 0 0 8px",
+              margin: "0 0 0 6px",
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
@@ -170,16 +171,18 @@ export default function SiteHeader() {
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
+              lineHeight: 1,
             }}
           >
-            <Icons.Phone width={14} height={14} /> Call Back
+            <Icons.Phone width={14} height={14} />
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Call Back</span>
           </button>
 
           <Link
             href="/packages"
             className="btn"
             style={{
-              padding: "8px 18px",
+              padding: "8px 16px",
               fontSize: 13,
               margin: "0 0 0 6px",
               minHeight: 40,
@@ -190,14 +193,16 @@ export default function SiteHeader() {
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
+              lineHeight: 1,
             }}
           >
-            Book Now
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Book Now</span>
           </Link>
 
           {/* Public Website Theme Toggle */}
           <button
             type="button"
+            className="theme-btn"
             onClick={toggleTheme}
             title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
             aria-label={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
@@ -205,7 +210,7 @@ export default function SiteHeader() {
               background: "var(--card-solid)",
               border: "1px solid var(--line)",
               color: "var(--fg)",
-              padding: "8px 12px",
+              padding: "8px 10px",
               borderRadius: "6px",
               cursor: "pointer",
               display: "inline-flex",
@@ -214,11 +219,12 @@ export default function SiteHeader() {
               fontSize: 12,
               fontWeight: 700,
               minHeight: 40,
-              margin: "0 0 0 8px",
+              margin: "0 0 0 6px",
               boxShadow: "var(--shadow)",
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
+              lineHeight: 1,
             }}
           >
             {theme === "dark" ? (
@@ -234,14 +240,14 @@ export default function SiteHeader() {
                   <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
                   <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
                 </svg>
-                <span>Light</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Light</span>
               </>
             ) : (
               <>
                 <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="var(--a)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
-                <span>Dark</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all" }}>Dark</span>
               </>
             )}
           </button>
