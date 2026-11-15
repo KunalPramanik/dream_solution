@@ -199,7 +199,11 @@
 | `components/vault-lens/PinRuleChecklist.js` | 79 | Frontend Application Component (PinRuleChecklist) | react | Root module / External entrypoint | None | VERIFIED |
 | `components/vault-lens/ProfileRing.js` | 60 | Frontend Application Component (ProfileRing) | react | Root module / External entrypoint | None | VERIFIED |
 | `docker-compose.yml` | 75 | Source code / configuration | None | Root module / External entrypoint | None | VERIFIED |
+| `docs/00_MASTER_PROMPT.md` | 334 | Architecture & Specification Documentation (00_MASTER_PROMPT) | None | Root module / External entrypoint | None | VERIFIED |
+| `docs/01_SPRINT_PLAN.md` | 268 | Architecture & Specification Documentation (01_SPRINT_PLAN) | None | Root module / External entrypoint | None | VERIFIED |
+| `docs/02_DESIGN_SYSTEM.md` | 257 | Architecture & Specification Documentation (02_DESIGN_SYSTEM) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/03_3D_BACKGROUND.md` | 346 | Architecture & Specification Documentation (03_3D_BACKGROUND) | next/dynamic, react, ./StaticBackdrop, three | Root module / External entrypoint | None | VERIFIED |
+| `docs/04_BRAND_TYPOGRAPHY_STYLE.md` | 326 | Architecture & Specification Documentation (04_BRAND_TYPOGRAPHY_STYLE) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/05_WELCOME_INTRO.md` | 293 | Architecture & Specification Documentation (05_WELCOME_INTRO) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/06_PRODUCTION_MASTER_PROMPT.md` | 353 | Architecture & Specification Documentation (06_PRODUCTION_MASTER_PROMPT) | None | Root module / External entrypoint | None | VERIFIED |
 | `docs/API_AUTH_MATRIX.md` | 97 | Architecture & Specification Documentation (API_AUTH_MATRIX) | None | Root module / External entrypoint | None | VERIFIED |

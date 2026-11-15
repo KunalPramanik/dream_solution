@@ -16,7 +16,11 @@ const gitFiles = gitFilesRaw.split(/\r?\n/).filter(f => f.trim().length > 0);
 
 // Add extra tracked docs if present
 const extraDocs = [
+  'docs/00_MASTER_PROMPT.md',
+  'docs/01_SPRINT_PLAN.md',
+  'docs/02_DESIGN_SYSTEM.md',
   'docs/03_3D_BACKGROUND.md',
+  'docs/04_BRAND_TYPOGRAPHY_STYLE.md',
   'docs/05_WELCOME_INTRO.md',
   'docs/06_PRODUCTION_MASTER_PROMPT.md',
   'docs/analysis/FILE_LEDGER.md',
