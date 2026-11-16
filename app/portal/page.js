@@ -45,6 +45,7 @@ export default function PortalPage() {
   const [otpCode, setOtpCode] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otpCooldown, setOtpCooldown] = useState(0);
+  const [challengeId, setChallengeId] = useState("");
   const [theme, setTheme] = useState("system");
 
   // Forced Password Change State (06 §5.6)
@@ -149,6 +150,7 @@ export default function PortalPage() {
       } else {
         endpoint = "/api/v1/auth/otp/verify";
         payload.code = otpCode;
+        if (challengeId) payload.challengeId = challengeId;
       }
 
       const res = await fetch(endpoint, {
@@ -163,7 +165,11 @@ export default function PortalPage() {
       // Check if 2-Step OTP is required for Owner (06 §5.5)
       if (data.status === "OTP_REQUIRED" || data.requiresOtp) {
         setAuthMode("otp");
-        setAuthError(data.message || "Enter the 6-digit code sent to your owner email.");
+        if (data.challengeId || data.tempToken) {
+          setChallengeId(data.challengeId || data.tempToken);
+        }
+        setAuthError("");
+        setAuthSuccess(data.message || "Two-step verification code sent to owner email (check server console).");
         setLoading(false);
         return;
       }

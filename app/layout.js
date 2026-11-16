@@ -6,6 +6,7 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import WelcomeIntro3D from "../components/WelcomeIntro3D";
 import FloatingCallbackButton from "../components/FloatingCallbackButton";
+import { I18nProvider } from "../lib/i18n";
 import { CO } from "../lib/data";
 
 export const metadata = {
@@ -103,14 +104,16 @@ export default function RootLayout({ children }) {
           }}
         />
         <ThemeScriptFilter />
-        <BackgroundMount />
-        <WelcomeIntro3D />
-        <div className="site-shell">
-          <SiteHeader />
-          <main id="main-content">{children}</main>
-          <SiteFooter />
-          <FloatingCallbackButton />
-        </div>
+        <I18nProvider>
+          <BackgroundMount />
+          <WelcomeIntro3D />
+          <div className="site-shell">
+            <SiteHeader />
+            <main id="main-content">{children}</main>
+            <SiteFooter />
+            <FloatingCallbackButton />
+          </div>
+        </I18nProvider>
       </body>
     </html>
   );

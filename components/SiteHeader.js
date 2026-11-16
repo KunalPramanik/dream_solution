@@ -5,19 +5,21 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Icons } from "./UI";
 import { CallbackModal } from "./CallbackModal";
+import { useTranslation, SUPPORTED_LANGUAGES } from "../lib/i18n";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/packages", label: "Packages" },
-  { href: "/live-feeds", label: "Live Feeds" },
-  { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", key: "home", label: "Home" },
+  { href: "/services", key: "services", label: "Services" },
+  { href: "/packages", key: "packages", label: "Packages" },
+  { href: "/live-feeds", key: "liveFeeds", label: "Live Feeds" },
+  { href: "/projects", key: "projects", label: "Projects" },
+  { href: "/about", key: "about", label: "About" },
+  { href: "/contact", key: "contact", label: "Contact" },
 ];
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const { language, setLanguage, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [callbackOpen, setCallbackOpen] = useState(false);
   const [theme, setTheme] = useState("light");
@@ -122,8 +124,9 @@ export default function SiteHeader() {
             wordBreak: "keep-all",
           }}
         >
-          {NAV_LINKS.map(({ href, label }) => {
+          {NAV_LINKS.map(({ href, key, label }) => {
             const isActive = pathname === href;
+            const displayLabel = t(`nav.${key}`) || label;
             return (
               <Link
                 key={href}
@@ -151,10 +154,45 @@ export default function SiteHeader() {
                   lineHeight: 1,
                 }}
               >
-                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0, minWidth: "max-content" }}>{label}</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0, minWidth: "max-content" }}>{displayLabel}</span>
               </Link>
             );
           })}
+
+          {/* Public Website Language Switcher */}
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            aria-label="Select Language / ভাষা / भाषा"
+            title="Select Language / ভাষা নির্বাচন / भाषा चुनें"
+            style={{
+              background: "var(--card-solid)",
+              border: "1px solid var(--line)",
+              color: "var(--fg)",
+              padding: "8px 10px",
+              borderRadius: "6px",
+              cursor: "pointer",
+              display: "inline-flex",
+              alignItems: "center",
+              fontSize: 12,
+              fontWeight: 700,
+              minHeight: 40,
+              margin: "0 0 0 6px",
+              boxShadow: "var(--shadow)",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
+              minWidth: "max-content",
+              lineHeight: 1,
+              outline: "none",
+            }}
+          >
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code} style={{ background: "var(--color-surface, #1e293b)", color: "var(--color-text, #ffffff)" }}>
+                {l.nativeName}
+              </option>
+            ))}
+          </select>
 
           {/* Public Website Theme Toggle */}
           <button
@@ -233,7 +271,7 @@ export default function SiteHeader() {
             }}
           >
             <Icons.Phone width={14} height={14} />
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Call Back</span>
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>{t("common.callBack") || "Call Back"}</span>
           </button>
 
           {/* Primary CTA: Book Now / Instant Estimate */}
@@ -256,12 +294,39 @@ export default function SiteHeader() {
               lineHeight: 1,
             }}
           >
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Book Now</span>
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>{t("common.bookNow") || "Book Now"}</span>
           </Link>
         </div>
 
         {/* Mobile Actions: Call Back, Theme Switcher & Hamburger Button */}
-        <div className="mob-actions" style={{ display: "none", alignItems: "center", gap: 8, flexShrink: 0 }}>
+        <div className="mob-actions" style={{ display: "none", alignItems: "center", gap: 6, flexShrink: 0 }}>
+          {/* Mobile Language Switcher */}
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            aria-label="Select Language / ভাষা / भाषा"
+            title="Language / ভাষা / भाषा"
+            style={{
+              background: "var(--card-solid)",
+              border: "1px solid var(--line)",
+              color: "var(--fg)",
+              padding: "6px 4px",
+              borderRadius: "6px",
+              cursor: "pointer",
+              fontSize: 11,
+              fontWeight: 700,
+              minHeight: 40,
+              outline: "none",
+              flexShrink: 0,
+            }}
+          >
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code} style={{ background: "var(--color-surface, #1e293b)", color: "var(--color-text, #ffffff)" }}>
+                {l.nativeName}
+              </option>
+            ))}
+          </select>
+
           <button
             type="button"
             className="mob-call-btn"
@@ -286,7 +351,7 @@ export default function SiteHeader() {
             }}
           >
             <Icons.Phone width={14} height={14} />
-            <span>Call</span>
+            <span>{t("common.callBack") || "Call"}</span>
           </button>
           <button
             type="button"
@@ -415,8 +480,9 @@ export default function SiteHeader() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              {NAV_LINKS.map(({ href, label }) => {
+              {NAV_LINKS.map(({ href, key, label }) => {
                 const isActive = pathname === href;
+                const displayLabel = t(`nav.${key}`) || label;
                 return (
                   <Link
                     key={href}
@@ -435,7 +501,7 @@ export default function SiteHeader() {
                       alignItems: "center",
                     }}
                   >
-                    {label}
+                    {displayLabel}
                   </Link>
                 );
               })}
@@ -458,7 +524,7 @@ export default function SiteHeader() {
                   gap: 8,
                 }}
               >
-                <Icons.Phone /> Request a Call Back
+                <Icons.Phone /> {t("common.callBack") || "Request a Call Back"}
               </button>
 
               <Link
@@ -474,7 +540,7 @@ export default function SiteHeader() {
                   justifyContent: "center",
                 }}
               >
-                Book Now
+                {t("common.bookNow") || "Book Now"}
               </Link>
             </div>
           </div>

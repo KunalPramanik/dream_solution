@@ -3,6 +3,8 @@
  */
 
 import assert from "assert";
+process.env.NODE_ENV = "test";
+process.env.IS_TEST_SUITE = "true";
 import {
   validatePassword,
   hashPassword,

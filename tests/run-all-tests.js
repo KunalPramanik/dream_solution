@@ -2,6 +2,8 @@
  * Master Sequential Test Runner for Dream Solutions Portal
  * Executes each sprint suite in strict isolated sequence.
  */
+process.env.NODE_ENV = "test";
+process.env.IS_TEST_SUITE = "true";
 
 const suites = [
   // Sprint 1, 2, 3, 4, 5 Suites

@@ -263,6 +263,7 @@ export async function POST(req) {
       redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
     });
   } catch (err) {
-    return json({ error: "Internal authentication error." }, { status: 500 });
+    console.error("Login route error:", err);
+    return json({ error: "Internal authentication error.", details: err?.message }, { status: 500 });
   }
 }
