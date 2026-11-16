@@ -45,18 +45,38 @@ export default function ServicesPage() {
               ))}
             </ul>
 
-            <div style={{ marginTop: "auto", paddingTop: 16, borderTop: "1px solid var(--line)", display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <div style={{ marginTop: "auto", paddingTop: 16, borderTop: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 8 }}>
               <Link
                 className="btn"
                 href={`/packages?service=${s.id}&mode=${s.defaultMode}&scale=${s.defaultScale}&rec=${encodeURIComponent(s.defaultSys)}&mp=${s.defaultMp}`}
-                style={{ fontSize: 13, padding: "8px 14px", minHeight: 40, flex: "1 1 auto", textAlign: "center" }}
+                style={{
+                  fontSize: 13,
+                  padding: "10px 14px",
+                  minHeight: 40,
+                  width: "100%",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textAlign: "center",
+                  boxSizing: "border-box",
+                }}
               >
                 Configure {s.t.split(" ")[0]} Package →
               </Link>
               <Link
                 className="btn o"
                 href={`/contact?service=${encodeURIComponent(s.t)}`}
-                style={{ fontSize: 13, padding: "8px 14px", minHeight: 40, textAlign: "center" }}
+                style={{
+                  fontSize: 13,
+                  padding: "10px 14px",
+                  minHeight: 40,
+                  width: "100%",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textAlign: "center",
+                  boxSizing: "border-box",
+                }}
               >
                 Request Call Back
               </Link>
