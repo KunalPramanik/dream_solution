@@ -139,6 +139,7 @@
 | `components/SceneLoader.js` | 7 | Frontend Application Component (SceneLoader) | None | app/page.js | None | VERIFIED |
 | `components/SiteFooter.js` | 250 | Frontend Application Component (SiteFooter) | react, next/link, next/image, next/navigation, ../lib/data | app/layout.js | None | VERIFIED |
 | `components/SiteHeader.js` | 489 | Frontend Application Component (SiteHeader) | react, next/link, next/image, next/navigation, ./UI | app/layout.js | None | VERIFIED |
+| `components/ThemeScriptFilter.js` | 15 | Frontend Application Component (ThemeScriptFilter) | None | app/layout.js | None | VERIFIED |
 | `components/UI.js` | 269 | Frontend Application Component (UI) | react | app/about/page.js, app/booking/page.js, app/clients/page.js (+16 more) | None | VERIFIED |
 | `components/WelcomeIntro3D.js` | 617 | Frontend Application Component (WelcomeIntro3D) | next/navigation, three | app/layout.js | None | VERIFIED |
 | `components/background/BackgroundMount.js` | 69 | Frontend Application Component (BackgroundMount) | next/dynamic, next/navigation, ./StaticBackdrop | app/layout.js | None | VERIFIED |

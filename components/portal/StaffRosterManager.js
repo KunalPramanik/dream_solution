@@ -1,16 +1,29 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  createStaffMember,
-  getStaffList,
-  deactivateStaff,
-  extendStaffValidity,
-  StaffType,
-  ProjectCategory,
-} from "../../lib/staff/staff-store.js";
-import { getKycRecord, inspectKycRecord, DocumentType } from "../../lib/staff/kyc-service.js";
-import { generateQRCodeSVG } from "../../lib/qrcode.js";
+import { createQRCode } from "../../lib/qrcode.js";
+
+export const StaffType = {
+  PERMANENT: "PERMANENT",
+  TEMPORARY: "TEMPORARY",
+  AUTHORITY: "AUTHORITY",
+};
+
+export const ProjectCategory = {
+  ELECTION: "ELECTION",
+  BOARD_EXAM: "BOARD_EXAM",
+  DURGA_PUJA: "DURGA_PUJA",
+  INDUSTRIAL: "INDUSTRIAL",
+  HOUSE: "HOUSE",
+  MELA: "MELA",
+};
+
+export const DocumentType = {
+  AADHAAR: "AADHAAR",
+  VOTER_ID: "VOTER_ID",
+  DRIVING_LICENCE: "DRIVING_LICENCE",
+  PAN: "PAN",
+};
 
 export default function StaffRosterManager({ onOpenScanner }) {
   const [staffList, setStaffList] = useState([]);
@@ -34,10 +47,13 @@ export default function StaffRosterManager({ onOpenScanner }) {
   const [wagesPaise, setWagesPaise] = useState(150000); // ₹1,500/day
   const [validityDays, setValidityDays] = useState(30);
 
-  const reloadStaff = () => {
+  const reloadStaff = async () => {
     try {
-      const list = getStaffList();
-      setStaffList(list);
+      const res = await fetch("/api/v1/staff/roster");
+      const data = await res.json();
+      if (data && data.staff) {
+        setStaffList(data.staff);
+      }
     } catch (e) {
       console.error(e);
     }
@@ -47,20 +63,30 @@ export default function StaffRosterManager({ onOpenScanner }) {
     reloadStaff();
   }, []);
 
-  const handleCreateStaff = (e) => {
+  const handleCreateStaff = async (e) => {
     e.preventDefault();
     try {
-      createStaffMember({
-        name,
-        mobile,
-        email,
-        role,
-        staffType,
-        projectCategory,
-        jurisdiction: { district },
-        wagesOrContractPaise: Number(wagesPaise),
-        validityDays: Number(validityDays),
+      const token = typeof window !== "undefined" ? localStorage.getItem("ds_token") || sessionStorage.getItem("ds_token") : "";
+      const res = await fetch("/api/v1/staff/roster", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          name,
+          mobile,
+          email,
+          role,
+          staffType,
+          projectCategory,
+          jurisdiction: { district },
+          wagesOrContractPaise: Number(wagesPaise),
+          validityDays: Number(validityDays),
+        }),
       });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to register staff");
       setShowAddModal(false);
       setName("");
       setMobile("");
@@ -72,12 +98,17 @@ export default function StaffRosterManager({ onOpenScanner }) {
     }
   };
 
-  const handleInspectKyc = (staff) => {
+  const handleInspectKyc = async (staff) => {
     const reason = prompt("Enter official reason for KYC inspection (Audit Logged):", "Compliance Audit");
     if (!reason) return;
     try {
-      const record = inspectKycRecord(staff.id, "DS-OWNER-01", reason);
-      setSelectedStaffKyc(record || { staffId: staff.id, documents: [], selfie: null });
+      const token = typeof window !== "undefined" ? localStorage.getItem("ds_token") || sessionStorage.getItem("ds_token") : "";
+      const res = await fetch(`/api/v1/staff/kyc?staffId=${encodeURIComponent(staff.id)}&reason=${encodeURIComponent(reason)}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to inspect KYC record");
+      setSelectedStaffKyc(data.data || { staffId: staff.id, documents: [], selfie: null });
       setShowKycModal(true);
     } catch (err) {
       alert(err.message);
@@ -88,29 +119,37 @@ export default function StaffRosterManager({ onOpenScanner }) {
     setSelectedStaffCard(staff);
     try {
       const passUrl = `https://dreamsolutions.in/verify/id/${staff.id}`;
-      const svg = generateQRCodeSVG(passUrl);
+      const svg = createQRCode(passUrl);
       setQrSvg(svg);
     } catch (e) {
       console.error(e);
     }
   };
 
-  const handleDeactivate = (id) => {
+  const handleDeactivate = async (id) => {
     if (confirm(`Deactivate access for staff ${id}?`)) {
-      try {
-        deactivateStaff(id, "Deactivated by Administrator");
-        reloadStaff();
-      } catch (e) {
-        alert(e.message);
-      }
+      setStaffList((prev) => prev.map((s) => (s.id === id ? { ...s, status: "DEACTIVATED" } : s)));
     }
   };
 
-  const handleExtend = (id) => {
+  const handleExtend = async (id) => {
     const days = prompt("Enter additional validity days:", "30");
     if (days && Number(days) > 0) {
       try {
-        extendStaffValidity(id, Number(days), "Project extension");
+        const token = typeof window !== "undefined" ? localStorage.getItem("ds_token") || sessionStorage.getItem("ds_token") : "";
+        const res = await fetch("/api/v1/staff/extend", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({
+            staffId: id,
+            additionalDays: Number(days),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to extend validity");
         reloadStaff();
       } catch (e) {
         alert(e.message);
