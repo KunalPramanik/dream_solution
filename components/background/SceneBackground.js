@@ -8,9 +8,13 @@ export default function SceneBackground() {
   const mountRef = useRef(null);
   const pathname = usePathname();
   const currentPresetRef = useRef(getPresetForRoute(pathname));
+  const rebuildSceneRef = useRef(null);
 
   useEffect(() => {
     currentPresetRef.current = getPresetForRoute(pathname);
+    if (rebuildSceneRef.current) {
+      rebuildSceneRef.current(currentPresetRef.current);
+    }
   }, [pathname]);
 
   useEffect(() => {
@@ -224,13 +228,24 @@ export default function SceneBackground() {
       }
       activeInstances.length = 0;
 
+      const currentW = container.clientWidth || window.innerWidth;
+      const currentH = container.clientHeight || window.innerHeight;
+      const aspect = currentW / (currentH || 1);
+      // On narrow mobile screens (aspect < 1.4), scale horizontal spread inward
+      // so cameras on left (x < 0) and right (x > 0) stay visible within viewport
+      const spreadScale = Math.max(0.55, Math.min(1.0, aspect / 1.5));
+
       preset.layout.forEach((item, idx) => {
         let cam;
         if (item.model === "dome") cam = createDomeCamera();
         else if (item.model === "bullet") cam = createBulletCamera();
         else cam = createPtzCamera();
 
-        cam.position.set(item.x, item.y, item.z || -3);
+        const posX = item.x * spreadScale;
+        const posY = item.y;
+        const posZ = item.z || -3;
+
+        cam.position.set(posX, posY, posZ);
         cam.scale.setScalar(item.scale || 1);
 
         if (item.pointedAway) {
@@ -245,13 +260,14 @@ export default function SceneBackground() {
         rootRig.add(cam);
         activeInstances.push({
           mesh: cam,
-          basePos: { x: item.x, y: item.y, z: item.z || -3 },
+          basePos: { x: posX, y: posY, z: posZ },
           phase: idx * 1.3,
           speed: 0.6 + (idx % 3) * 0.2,
         });
       });
     }
 
+    rebuildSceneRef.current = rebuildSceneForPreset;
     rebuildSceneForPreset(currentPresetRef.current);
 
     // Scene Zone state (showcase | ambient | quiet) per 06 §3.3-B
@@ -314,6 +330,9 @@ export default function SceneBackground() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      if (rebuildSceneRef.current) {
+        rebuildSceneRef.current(currentPresetRef.current);
+      }
     };
     window.addEventListener("resize", onResize);
 
@@ -370,6 +389,7 @@ export default function SceneBackground() {
 
     // Cleanup on unmount
     return () => {
+      rebuildSceneRef.current = null;
       if (reqId) cancelAnimationFrame(reqId);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);

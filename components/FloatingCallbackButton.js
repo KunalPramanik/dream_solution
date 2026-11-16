@@ -16,7 +16,12 @@ export default function FloatingCallbackButton() {
   const [isHovered, setIsHovered] = useState(false);
 
   // Never render on private portal routes
-  if (pathname?.startsWith("/portal")) {
+  if (
+    pathname?.startsWith("/portal") ||
+    pathname?.startsWith("/p-") ||
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/login")
+  ) {
     return null;
   }
 

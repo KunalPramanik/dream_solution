@@ -147,7 +147,17 @@ export default function ServicesPage() {
               <div style={{ marginTop: 12 }}>
                 <Link
                   className="btn o"
-                  style={{ fontSize: 12, padding: "6px 12px", minHeight: 34, display: "inline-block" }}
+                  style={{
+                    fontSize: 12,
+                    padding: "8px 14px",
+                    minHeight: 36,
+                    width: "100%",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
+                    boxSizing: "border-box",
+                  }}
                   href={`/packages?mp=${res.mp}`}
                 >
                   Choose {res.mp} in Package Builder
