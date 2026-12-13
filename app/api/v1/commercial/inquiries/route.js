@@ -4,11 +4,18 @@ import {
   updateInquiryStatus,
   generateWhatsAppReply,
 } from "../../../../../lib/commercial/inquiry-pipeline.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status");
     const service = searchParams.get("service");
@@ -37,7 +44,7 @@ export async function POST(req) {
       address,
       budget,
       source,
-      captchaToken: captchaToken || "valid_default_token",
+      captchaToken: captchaToken || "",
       clientIp,
     });
 
@@ -58,6 +65,11 @@ export async function POST(req) {
 
 export async function PATCH(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER],
+    });
+    if (!auth.ok) return auth.response;
+
     const body = await req.json();
     const { action = "status", inquiryId, newStatus } = body;
 

@@ -1,24 +1,32 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  getBookingsList,
-  updateBookingStatus,
-  BookingStatus,
-} from "../../lib/commercial/bookings-ledger.js";
-import { createInvoiceFromBooking } from "../../lib/billing/invoice-service.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
+
+const BookingStatus = {
+  NEW: "NEW",
+  CONFIRMED: "CONFIRMED",
+  IN_PROGRESS: "IN_PROGRESS",
+  COMPLETED: "COMPLETED",
+  CANCELLED: "CANCELLED",
+};
 
 export default function CustomerBookingsManager({ onNavigateToInvoice }) {
   const [bookings, setBookings] = useState([]);
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [search, setSearch] = useState("");
+  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [bookingInvoices, setBookingInvoices] = useState([]);
+  const [loadingInvoices, setLoadingInvoices] = useState(false);
+  const [creatingInvoiceId, setCreatingInvoiceId] = useState(null);
+  const [bannerMsg, setBannerMsg] = useState("");
 
-  const reloadData = () => {
+  const reloadData = async () => {
     try {
-      const list = getBookingsList();
-      setBookings(list);
+      const res = await portalFetch("/api/v1/commercial/bookings");
+      setBookings(res.bookings || []);
     } catch (e) {
-      console.error(e);
+      if (e?.status !== 401) console.error(e);
     }
   };
 
@@ -26,23 +34,50 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
     reloadData();
   }, []);
 
-  const handleCreateInvoice = (bookingId) => {
+  const handleViewBooking = async (booking) => {
+    setSelectedBooking(booking);
+    setBookingInvoices([]);
+    setLoadingInvoices(true);
     try {
-      const inv = createInvoiceFromBooking(bookingId, "DS-OWNER-01");
-      alert(`GST Invoice created successfully: ${inv.invoiceNumber}`);
-      if (onNavigateToInvoice) {
-        onNavigateToInvoice(inv.id);
-      }
-      reloadData();
-    } catch (err) {
-      alert(`Invoice generation failed: ${err.message}`);
+      const res = await portalFetch(`/api/v1/billing/invoices?bookingId=${encodeURIComponent(booking.id)}`);
+      setBookingInvoices(res.invoices || []);
+    } catch {
+      setBookingInvoices([]);
+    } finally {
+      setLoadingInvoices(false);
     }
   };
 
-  const handleStatusChange = (bookingId, newStatus) => {
+  const handleCreateInvoice = async (bookingId) => {
     try {
-      updateBookingStatus(bookingId, newStatus, "DS-OWNER-01");
-      reloadData();
+      setCreatingInvoiceId(bookingId);
+      const res = await portalFetch("/api/v1/billing/invoices", {
+        method: "POST",
+        body: JSON.stringify({ action: "convert_booking", bookingId }),
+      });
+      const inv = res.invoice || res;
+      setBannerMsg(`GST Invoice created: ${inv.invoiceNumber || inv.id} for ${bookingId}`);
+      if (selectedBooking?.id === bookingId) {
+        setBookingInvoices((prev) => [inv, ...prev]);
+      }
+      if (onNavigateToInvoice) {
+        onNavigateToInvoice(inv.id || inv.invoiceNumber);
+      }
+      await reloadData();
+    } catch (err) {
+      alert(`Invoice generation failed: ${err.message}`);
+    } finally {
+      setCreatingInvoiceId(null);
+    }
+  };
+
+  const handleStatusChange = async (bookingId, newStatus) => {
+    try {
+      await portalFetch("/api/v1/commercial/bookings", {
+        method: "PATCH",
+        body: JSON.stringify({ action: "status", bookingId, newStatus }),
+      });
+      await reloadData();
     } catch (e) {
       alert(e.message);
     }
@@ -52,9 +87,9 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
     const matchStatus = statusFilter === "ALL" || b.status === statusFilter;
     const matchSearch =
       !search ||
-      b.id.toLowerCase().includes(search.toLowerCase()) ||
-      b.customerName.toLowerCase().includes(search.toLowerCase()) ||
-      b.customerPhone.includes(search);
+      (b.id || "").toLowerCase().includes(search.toLowerCase()) ||
+      (b.customerName || "").toLowerCase().includes(search.toLowerCase()) ||
+      (b.customerPhone || "").includes(search);
     return matchStatus && matchSearch;
   });
 
@@ -68,7 +103,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
             Customer Bookings & Event Ledger
           </h2>
           <p className="text-xs text-slate-400">
-            PRD §7: Real-time booking management, hardware allocation availability, advance payments, and one-click GST invoice conversion.
+            Real-time booking management, hardware allocation availability, advance payments, and one-click GST invoice conversion.
           </p>
         </div>
       </div>
@@ -153,17 +188,26 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
                       {b.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-1">
+                  <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
                     <button
-                      onClick={() => handleCreateInvoice(b.id)}
-                      className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-[11px] font-medium transition"
+                      type="button"
+                      onClick={() => handleViewBooking(b)}
+                      className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 rounded text-[11px] font-medium transition"
                     >
-                      Invoice
+                      View
+                    </button>
+                    <button
+                      type="button"
+                      disabled={creatingInvoiceId === b.id}
+                      onClick={() => handleCreateInvoice(b.id)}
+                      className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded text-[11px] font-medium transition"
+                    >
+                      {creatingInvoiceId === b.id ? "Creating..." : "Invoice"}
                     </button>
                     <select
                       value={b.status}
                       onChange={(e) => handleStatusChange(b.id, e.target.value)}
-                      className="bg-slate-950 border border-slate-700 text-[10px] text-slate-300 rounded px-1 py-1"
+                      className="bg-slate-950 border border-slate-700 text-[10px] text-slate-300 rounded px-1.5 py-1"
                     >
                       <option value={BookingStatus.NEW}>NEW</option>
                       <option value={BookingStatus.CONFIRMED}>CONFIRMED</option>
@@ -178,6 +222,150 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
           </tbody>
         </table>
       </div>
+
+      {bannerMsg && (
+        <div className="p-3 bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs rounded-lg flex justify-between items-center">
+          <span>✓ {bannerMsg}</span>
+          <button type="button" onClick={() => setBannerMsg("")} className="text-emerald-400 hover:text-white">✕</button>
+        </div>
+      )}
+
+      {/* Booking Details & Invoice Modal */}
+      {selectedBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+            <div className="flex justify-between items-start border-b border-slate-800 pb-4">
+              <div>
+                <div className="text-xs font-mono text-indigo-400">{selectedBooking.id}</div>
+                <h3 className="text-lg font-bold text-white mt-0.5">{selectedBooking.customerName}</h3>
+                <div className="text-xs text-slate-400 mt-0.5">
+                  {selectedBooking.customerPhone} {selectedBooking.customerEmail ? `• ${selectedBooking.customerEmail}` : ""}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedBooking(null)}
+                className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs"
+              >
+                ✕ Close
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-slate-400 mb-1">Venue / Site</div>
+                <div className="text-white font-medium">{selectedBooking.venueName || "Assigned Site"}</div>
+                {selectedBooking.venueAddress && (
+                  <div className="text-slate-400 mt-0.5">{selectedBooking.venueAddress}</div>
+                )}
+                {selectedBooking.district && (
+                  <div className="text-slate-500 mt-0.5">District: {selectedBooking.district}</div>
+                )}
+              </div>
+
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-slate-400 mb-1">Rental Schedule</div>
+                <div className="text-white font-mono">
+                  {selectedBooking.rentalStart} to {selectedBooking.rentalEnd}
+                </div>
+                <div className="text-slate-400 mt-1">
+                  Duration: <span className="text-emerald-400 font-semibold">{selectedBooking.rentalDays || 1} day(s)</span>
+                </div>
+                <div className="text-slate-400 mt-0.5">Status: {selectedBooking.status}</div>
+              </div>
+
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-slate-400 mb-1">Equipment &amp; Scope</div>
+                <div className="text-white">
+                  {selectedBooking.cameraCount ? `${selectedBooking.cameraCount} Cameras` : selectedBooking.serviceType || "CCTV Package"}
+                </div>
+                {(selectedBooking.cameraBrand || selectedBooking.cameraResolution || selectedBooking.recorderType) && (
+                  <div className="text-slate-400 mt-0.5">
+                    {[selectedBooking.cameraBrand, selectedBooking.cameraResolution, selectedBooking.recorderType].filter(Boolean).join(" • ")}
+                  </div>
+                )}
+                {Array.isArray(selectedBooking.items) && selectedBooking.items.length > 0 && (
+                  <ul className="mt-1.5 space-y-0.5 text-slate-300">
+                    {selectedBooking.items.map((it, idx) => (
+                      <li key={idx}>• {it.name || it.itemName} × {it.qty || it.quantity || 1}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono">
+                <div className="text-slate-400 font-sans mb-1">Payment Summary</div>
+                <div className="flex justify-between text-white">
+                  <span>Total:</span>
+                  <span className="font-bold">₹{((selectedBooking.totalAmountPaise || 0) / 100).toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-emerald-400 mt-0.5">
+                  <span>Advance Paid:</span>
+                  <span>₹{((selectedBooking.advancePaidPaise || 0) / 100).toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-rose-400 mt-0.5">
+                  <span>Balance Due:</span>
+                  <span>₹{((selectedBooking.balanceDuePaise || 0) / 100).toFixed(2)}</span>
+                </div>
+              </div>
+            </div>
+
+            {selectedBooking.notes && (
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs">
+                <div className="text-slate-400 mb-1">Customer / Dispatch Notes</div>
+                <div className="text-slate-200">{selectedBooking.notes}</div>
+              </div>
+            )}
+
+            <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-white">Linked GST Invoices</span>
+                <button
+                  type="button"
+                  disabled={creatingInvoiceId === selectedBooking.id}
+                  onClick={() => handleCreateInvoice(selectedBooking.id)}
+                  className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded text-xs font-semibold transition"
+                >
+                  {creatingInvoiceId === selectedBooking.id ? "Creating Invoice..." : "+ Create GST Invoice"}
+                </button>
+              </div>
+              {loadingInvoices ? (
+                <div className="text-slate-400">Checking existing invoices...</div>
+              ) : bookingInvoices.length === 0 ? (
+                <div className="text-slate-500">No invoice generated yet for this booking.</div>
+              ) : (
+                <div className="space-y-1.5">
+                  {bookingInvoices.map((inv) => (
+                    <div
+                      key={inv.invoiceNumber || inv.id}
+                      className="flex items-center justify-between p-2 rounded bg-slate-900 border border-slate-800"
+                    >
+                      <div>
+                        <span className="font-mono text-emerald-400 font-semibold">{inv.invoiceNumber}</span>
+                        <span className="text-slate-400 ml-2">
+                          ₹{((inv.grandTotalPaise || inv.totalPaise || 0) / 100).toFixed(2)} ({inv.status || "ISSUED"})
+                        </span>
+                      </div>
+                      {onNavigateToInvoice && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedBooking(null);
+                            onNavigateToInvoice(inv.id || inv.invoiceNumber);
+                          }}
+                          className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[11px]"
+                        >
+                          Open in Billing
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

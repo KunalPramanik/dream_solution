@@ -7,6 +7,7 @@ import { Select } from "../ui/Select";
 import { Badge } from "../ui/Badge";
 import { Field } from "../ui/Field";
 import { ScannerSheet } from "../scanner/ScannerSheet";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
 const CATEGORIES = ["ALL", "Camera", "Recorder", "IT_Hardware", "Fire_Safety", "Power_Infra", "Cable"];
 
@@ -37,17 +38,13 @@ export function InventoryStockManager({ user }) {
   const fetchAssets = async () => {
     setLoading(true);
     try {
-      const token = typeof window !== "undefined" ? JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken : "";
-      const res = await fetch("/api/v1/inventory/assets", {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      const data = await res.json();
+      const data = await portalFetch("/api/v1/inventory/assets");
       if (Array.isArray(data.assets)) {
         setAssets(data.assets);
         setSummary(data.summary);
       }
     } catch (e) {
-      console.error("Failed to load inventory assets:", e);
+      if (e?.status !== 401) console.error("Failed to load inventory assets:", e);
     } finally {
       setLoading(false);
     }
@@ -78,17 +75,10 @@ export function InventoryStockManager({ user }) {
   const handleRegisterAsset = async (e) => {
     e.preventDefault();
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/inventory/assets", {
+      const data = await portalFetch("/api/v1/inventory/assets", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify(newAsset),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to register asset.");
 
       setIsRegisterOpen(false);
       setNewAsset({
@@ -114,13 +104,8 @@ export function InventoryStockManager({ user }) {
     if (!staffId) return;
 
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/inventory/movement", {
+      await portalFetch("/api/v1/inventory/movement", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify({
           action,
           serialNumber: asset.serialNumber,
@@ -128,9 +113,6 @@ export function InventoryStockManager({ user }) {
           district: user?.jurisdiction?.district || "Purba Bardhaman",
         }),
       });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `Failed to ${action} asset.`);
 
       fetchAssets();
       setStatusMessage(`✓ ${data.message}`);
@@ -426,17 +408,19 @@ export function InventoryStockManager({ user }) {
               </Field>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <Field label="Category">
+                <Field label="Category" style={{ marginBottom: 0 }}>
                   <Select
                     value={newAsset.category}
-                    onChange={(e) => setNewAsset({ ...newAsset, category: e.target.value })}
-                  >
-                    <option value="Camera">Surveillance Camera</option>
-                    <option value="Recorder">Recorder (NVR/DVR)</option>
-                    <option value="IT_Hardware">Laptop / PC / Printer</option>
-                    <option value="Power_Infra">UPS / Power Backup</option>
-                    <option value="Fire_Safety">Fire Alarm / Smoke</option>
-                  </Select>
+                    onChange={(val) => setNewAsset({ ...newAsset, category: val })}
+                    placeholder=""
+                    options={[
+                      { value: "Camera", label: "Surveillance Camera" },
+                      { value: "Recorder", label: "Recorder (NVR/DVR)" },
+                      { value: "IT_Hardware", label: "Laptop / PC / Printer" },
+                      { value: "Power_Infra", label: "UPS / Power Backup" },
+                      { value: "Fire_Safety", label: "Fire Alarm / Smoke" },
+                    ]}
+                  />
                 </Field>
 
                 <Field label="Brand">

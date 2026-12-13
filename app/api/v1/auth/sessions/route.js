@@ -1,22 +1,14 @@
-import { verifyToken, listUserSessions, revokeSession, revokeDeviceSession } from "../../../../../lib/auth/jwt-session.js";
+import { listUserSessions, revokeSession, revokeDeviceSession } from "../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 
 const json = (data, init) => Response.json(data, init);
 
-function getAuthUser(req) {
-  const authHeader = req.headers.get("authorization") || "";
-  const match = authHeader.match(/^Bearer\s+(.*)$/i);
-  if (!match) return null;
-  return verifyToken(match[1]);
-}
-
 export async function GET(req) {
   try {
-    const user = getAuthUser(req);
-    if (!user || !user.sub) {
-      return json({ error: "Unauthorized." }, { status: 401 });
-    }
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
-    const sessions = listUserSessions(user.sub);
+    const sessions = listUserSessions(auth.user.id);
     return json({
       status: "OK",
       sessions,
@@ -28,19 +20,22 @@ export async function GET(req) {
 
 export async function DELETE(req) {
   try {
-    const user = getAuthUser(req);
-    if (!user || !user.sub) {
-      return json({ error: "Unauthorized." }, { status: 401 });
-    }
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
     const { searchParams } = new URL(req.url);
     const sessionId = searchParams.get("sessionId");
     const deviceId = searchParams.get("deviceId");
 
     if (sessionId) {
+      const ownSessions = listUserSessions(auth.user.id);
+      const isOwned = ownSessions.some((s) => s.sessionId === sessionId);
+      if (!isOwned) {
+        return json({ error: "Session not found or not owned by user." }, { status: 403 });
+      }
       revokeSession(sessionId);
     } else if (deviceId) {
-      revokeDeviceSession(user.sub, deviceId);
+      revokeDeviceSession(auth.user.id, deviceId);
     } else {
       return json({ error: "sessionId or deviceId required." }, { status: 400 });
     }

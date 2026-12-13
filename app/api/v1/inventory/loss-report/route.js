@@ -1,5 +1,4 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 import { AssetCondition } from "../../../../../lib/inventory/asset-schema.js";
 import {
@@ -12,6 +11,11 @@ const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.DEO, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+
     const reports = getIncidentReports();
     return json({ success: true, count: reports.length, reports });
   } catch (err) {
@@ -21,15 +25,11 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
-
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+    const caller = auth.user;
     const body = await req.json();
     const { serialNumber, conditionReported = AssetCondition.FAULTY, reason, photoUrl, gpsLocation, jobVenueId, district } = body;
 
@@ -60,18 +60,11 @@ export async function POST(req) {
 
 export async function PATCH(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
-
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
-    if (!caller || (caller.role !== Roles.OWNER && caller.role !== Roles.TECHNICAL_ADMIN)) {
-      return json({ error: "Only Owner or Technical Admin can approve loss reports." }, { status: 403 });
-    }
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+    const caller = auth.user;
 
     const body = await req.json();
     const { reportId, approvedCondition = AssetCondition.LOST, recoveryPlan } = body;

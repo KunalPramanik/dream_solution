@@ -12,9 +12,9 @@ export default function FireSafetyPolicyPage() {
   return (
     <section>
       <Head
-        k="LIFE SAFETY &amp; COMPLIANCE"
-        t="Fire Alarm &amp; Smoke Detection Policy"
-        p="Safety standards, detector calibration guidelines, pandal clearance protocols, and operational procedures for fire protection and emergency evacuation systems."
+        k="FIRE SAFETY POLICY"
+        t="Fire safety policy"
+        p="Fire-safety documentation — detector calibration guidelines, pandal clearance protocols, and emergency evacuation standards."
       />
 
       <div

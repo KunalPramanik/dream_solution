@@ -30,8 +30,8 @@ export function Checkbox({
       <input
         type="checkbox"
         id={id}
-        checked={checked}
-        onChange={(e) => onChange && onChange(e.target.checked)}
+        checked={checked !== undefined ? Boolean(checked) : undefined}
+        onChange={(e) => onChange && onChange(e.target.checked, e)}
         disabled={disabled}
         style={{
           width: 18,

@@ -81,21 +81,55 @@ export function CommandPalette({
         style={{
           width: "100%",
           maxWidth: 580,
-          background: "var(--color-surface-raised)",
-          border: "1px solid var(--color-border)",
+          background: "#0A1820",
+          border: "1px solid rgba(126, 200, 192, 0.24)",
           borderRadius: "var(--radius-xl)",
-          boxShadow: "var(--shadow-3)",
+          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)",
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
+          color: "#EEF8F9",
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            padding: "12px 16px",
-            borderBottom: "1px solid var(--color-border-subtle)",
+            justifyContent: "space-between",
+            padding: "14px 18px 8px",
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#64EAD3" }}>
+              OPERATIONS / PREVIEW
+            </div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "#EEF8F9", marginTop: 2 }}>
+              Command palette
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            style={{
+              background: "rgba(255, 255, 255, 0.06)",
+              border: "1px solid rgba(126, 200, 192, 0.2)",
+              color: "#EEF8F9",
+              borderRadius: "var(--radius-md)",
+              padding: "4px 10px",
+              fontSize: 12,
+              cursor: "pointer",
+            }}
+          >
+            Close ×
+          </button>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            padding: "10px 18px 12px",
+            borderBottom: "1px solid rgba(126, 200, 192, 0.14)",
             gap: "var(--space-3)",
           }}
         >
@@ -104,7 +138,7 @@ export function CommandPalette({
             height="18"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="var(--color-text-muted)"
+            stroke="#64EAD3"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -122,12 +156,12 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Type a command or search portal sections..."
+            placeholder="Jump to a module..."
             style={{
               flex: 1,
               background: "transparent",
               border: "none",
-              color: "var(--color-text)",
+              color: "#EEF8F9",
               fontSize: 15,
               outline: "none",
             }}
@@ -138,18 +172,18 @@ export function CommandPalette({
               fontSize: 11,
               padding: "2px 6px",
               borderRadius: "var(--radius-sm)",
-              border: "1px solid var(--color-border)",
-              color: "var(--color-text-muted)",
-              background: "var(--color-surface-2)",
+              border: "1px solid rgba(126, 200, 192, 0.2)",
+              color: "rgba(214, 240, 237, 0.7)",
+              background: "rgba(255, 255, 255, 0.05)",
             }}
           >
             ESC
           </kbd>
         </div>
 
-        <div style={{ maxHeight: 320, overflowY: "auto", padding: "6px" }}>
+        <div style={{ maxHeight: 320, overflowY: "auto", padding: "8px 10px" }}>
           {filtered.length === 0 ? (
-            <div style={{ padding: "24px", textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
+            <div style={{ padding: "24px", textAlign: "center", color: "rgba(214, 240, 237, 0.65)", fontSize: 13 }}>
               No matching commands or pages
             </div>
           ) : (
@@ -167,12 +201,15 @@ export function CommandPalette({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "10px 12px",
+                    padding: "10px 14px",
+                    marginBottom: 4,
                     borderRadius: "var(--radius-md)",
-                    background: isSelected ? "var(--color-surface-2)" : "transparent",
-                    color: isSelected ? "var(--color-primary)" : "var(--color-text)",
+                    background: isSelected ? "#64EAD3" : "rgba(255, 255, 255, 0.04)",
+                    color: isSelected ? "#060F15" : "#EEF8F9",
+                    fontWeight: isSelected ? 700 : 500,
                     cursor: "pointer",
                     fontSize: 14,
+                    transition: "background 0.12s ease, color 0.12s ease",
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
                 >
@@ -183,9 +220,9 @@ export function CommandPalette({
                           fontSize: 11,
                           padding: "2px 6px",
                           borderRadius: "var(--radius-sm)",
-                          background: "var(--color-surface)",
-                          border: "1px solid var(--color-border)",
-                          color: "var(--color-text-muted)",
+                          background: isSelected ? "rgba(6, 15, 21, 0.12)" : "rgba(255, 255, 255, 0.08)",
+                          border: isSelected ? "1px solid rgba(6, 15, 21, 0.2)" : "1px solid rgba(126, 200, 192, 0.18)",
+                          color: isSelected ? "#060F15" : "#64EAD3",
                         }}
                       >
                         {item.category}
@@ -200,9 +237,9 @@ export function CommandPalette({
                         fontSize: 11,
                         padding: "2px 6px",
                         borderRadius: "var(--radius-sm)",
-                        border: "1px solid var(--color-border)",
-                        color: "var(--color-text-muted)",
-                        background: "var(--color-surface)",
+                        border: isSelected ? "1px solid rgba(6, 15, 21, 0.25)" : "1px solid rgba(126, 200, 192, 0.2)",
+                        color: isSelected ? "#060F15" : "rgba(214, 240, 237, 0.72)",
+                        background: isSelected ? "rgba(6, 15, 21, 0.08)" : "rgba(255, 255, 255, 0.05)",
                       }}
                     >
                       {item.shortcut}

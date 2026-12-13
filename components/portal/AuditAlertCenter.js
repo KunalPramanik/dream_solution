@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  verifyAuditChain,
-  getAuditLogs,
-} from "../../lib/audit/hash-chain.js";
-import {
-  listAlerts,
-  markAlertAsSeen,
-  AlertSeverity,
-} from "../../lib/alerts/alert-center.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
 export default function AuditAlertCenter() {
   const [activeTab, setActiveTab] = useState("audit"); // "audit" | "alerts"
@@ -19,12 +11,15 @@ export default function AuditAlertCenter() {
   const [verifying, setVerifying] = useState(false);
   const [selectedSeverity, setSelectedSeverity] = useState("ALL");
 
-  const reloadData = () => {
+  const reloadData = async () => {
     try {
-      const allLogs = getAuditLogs();
-      setLogs(allLogs);
-      const allAlerts = listAlerts();
-      setAlerts(allAlerts);
+      const alertRes = await portalFetch("/api/v1/command/alerts");
+      setAlerts(alertRes.alerts || []);
+      const auditRes = await portalFetch("/api/v1/command/audit/verify", { method: "POST" }).catch(() => null);
+      if (auditRes) {
+        setLogs(auditRes.logs || []);
+        setChainAudit(auditRes);
+      }
     } catch (e) {
       console.error(e);
     }
@@ -34,24 +29,26 @@ export default function AuditAlertCenter() {
     reloadData();
   }, []);
 
-  const handleVerifyChain = () => {
+  const handleVerifyChain = async () => {
     setVerifying(true);
-    setTimeout(() => {
-      try {
-        const result = verifyAuditChain();
-        setChainAudit(result);
-        setVerifying(false);
-      } catch (err) {
-        setVerifying(false);
-        alert(`Chain Verification Failed: ${err.message}`);
-      }
-    }, 400);
+    try {
+      const result = await portalFetch("/api/v1/command/audit/verify", { method: "POST" });
+      setChainAudit(result);
+      if (result.logs) setLogs(result.logs);
+    } catch (err) {
+      alert(`Chain Verification Failed: ${err.message}`);
+    } finally {
+      setVerifying(false);
+    }
   };
 
-  const handleDismissAlert = (id) => {
+  const handleDismissAlert = async (id) => {
     try {
-      markAlertAsSeen(id, "DS-OWNER-01");
-      reloadData();
+      await portalFetch("/api/v1/command/alerts/mark-seen", {
+        method: "POST",
+        body: JSON.stringify({ alertId: id }),
+      });
+      await reloadData();
     } catch (e) {
       alert(e.message);
     }
@@ -71,7 +68,7 @@ export default function AuditAlertCenter() {
             Cryptographic Audit Chain & Central Alert Hub
           </h2>
           <p className="text-xs text-slate-400">
-            PRD §11 & §13: SHA-256 tamper-evident genesis-to-head verification and real-time operational alert dispatch.
+            SHA-256 tamper-evident genesis-to-head verification and real-time operational alert dispatch.
           </p>
         </div>
 

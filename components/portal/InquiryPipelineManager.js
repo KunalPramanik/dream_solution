@@ -1,12 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  getInquiries,
-  updateInquiryStatus,
-  generateWhatsAppReply,
-  InquiryStatus,
-} from "../../lib/commercial/inquiry-pipeline.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
+
+const InquiryStatus = {
+  NEW: "NEW",
+  REVIEWED: "REVIEWED",
+  CONTACTED: "CONTACTED",
+  QUOTED: "QUOTED",
+  APPROVED: "APPROVED",
+  CANCELLED: "CANCELLED",
+};
 
 const PIPELINE_COLUMNS = [
   { id: InquiryStatus.NEW, label: "New Leads", color: "blue" },
@@ -22,12 +26,12 @@ export default function InquiryPipelineManager({ onConvertLead }) {
   const [selectedInquiry, setSelectedInquiry] = useState(null);
   const [viewMode, setViewMode] = useState("kanban"); // "kanban" | "table"
 
-  const reloadData = () => {
+  const reloadData = async () => {
     try {
-      const list = getInquiries();
-      setInquiries(list);
+      const res = await portalFetch("/api/v1/commercial/inquiries");
+      setInquiries(res.inquiries || []);
     } catch (e) {
-      console.error(e);
+      if (e?.status !== 401) console.error(e);
     }
   };
 
@@ -35,20 +39,26 @@ export default function InquiryPipelineManager({ onConvertLead }) {
     reloadData();
   }, []);
 
-  const handleStatusChange = (inqId, newStatus) => {
+  const handleStatusChange = async (inqId, newStatus) => {
     try {
-      updateInquiryStatus(inqId, newStatus, "DS-OWNER-01");
-      reloadData();
+      await portalFetch("/api/v1/commercial/inquiries", {
+        method: "PATCH",
+        body: JSON.stringify({ action: "status", inquiryId: inqId, newStatus }),
+      });
+      await reloadData();
     } catch (e) {
       alert(e.message);
     }
   };
 
-  const handleWhatsApp = (inqId) => {
+  const handleWhatsApp = async (inqId) => {
     try {
-      const wa = generateWhatsAppReply(inqId);
-      if (wa && wa.encodedUrl) {
-        window.open(wa.encodedUrl, "_blank");
+      const res = await portalFetch("/api/v1/commercial/inquiries", {
+        method: "PATCH",
+        body: JSON.stringify({ action: "whatsapp_reply", inquiryId: inqId }),
+      });
+      if (res?.whatsapp?.encodedUrl) {
+        window.open(res.whatsapp.encodedUrl, "_blank");
       }
     } catch (e) {
       alert(e.message);
@@ -65,7 +75,7 @@ export default function InquiryPipelineManager({ onConvertLead }) {
             Inquiry Pipeline & Lead Conversion
           </h2>
           <p className="text-xs text-slate-400">
-            PRD §6: Real-time website inquiry lead tracking, 24h duplicate prevention, WhatsApp quick reply, and one-click booking conversion.
+            Real-time website inquiry lead tracking, 24h duplicate prevention, WhatsApp quick reply, and one-click booking conversion.
           </p>
         </div>
 

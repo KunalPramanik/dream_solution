@@ -1,40 +1,22 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
-import { requireActiveGate } from "../../../../../lib/auth/gate-state-machine.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
+import { readDB } from "../../../../../lib/server.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
-
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication session required." }, { status: 401 });
+    const auth = await requireAuth(req);
+    if (!auth.ok) {
+      return auth.response;
     }
 
-    const user = findUserById(decoded.sub);
-    if (!user) {
-      return json({ error: "User not found." }, { status: 404 });
-    }
+    const user = auth.user;
+    const isAdmin = user.role === Roles.OWNER || user.role === Roles.TECHNICAL_ADMIN;
+    const db = readDB();
+    const deployments = Array.isArray(db.deployments) ? db.deployments : [];
+    const items = Array.isArray(db.items) ? db.items : [];
 
-    // Server-side Gate Enforcement Guard
-    const gateCheck = requireActiveGate(user);
-    if (!gateCheck.allowed) {
-      return json(
-        {
-          error: gateCheck.message,
-          code: gateCheck.code,
-          currentState: gateCheck.currentState,
-          progress: gateCheck.progress,
-          redirect: gateCheck.redirect,
-        },
-        { status: gateCheck.status }
-      );
-    }
-
-    // Only accounts in ACTIVE state can reach this payload
     return json({
       success: true,
       data: {
@@ -45,11 +27,17 @@ export async function GET(req) {
           role: user.role,
           jurisdiction: user.jurisdiction,
         },
-        stats: {
-          activeJobs: 14,
-          cctvFeedsOnline: 48,
-          unitsDeployed: 124,
-        },
+        stats: isAdmin
+          ? {
+              activeJobs: deployments.filter((d) => d.status !== "completed").length,
+              cctvFeedsOnline: deployments.filter((d) => d.liveStreamActive).length,
+              unitsDeployed: items.reduce((sum, it) => sum + Number(it.qty || 0), 0),
+            }
+          : {
+              assignedDeployments: deployments.filter((d) =>
+                Array.isArray(d.assignedWorkerIds) && d.assignedWorkerIds.includes(user.id)
+              ).length,
+            },
       },
     });
   } catch (err) {

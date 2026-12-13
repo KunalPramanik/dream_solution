@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import GateStepper from "../../components/vault-lens/GateStepper";
 import { PortalLayout } from "../../components/portal/PortalLayout";
 import { Card } from "../../components/ui/Card";
@@ -10,22 +11,30 @@ import { Badge } from "../../components/ui/Badge";
 import { KpiCard } from "../../components/ui/AnalyticsCards";
 import { EmptyState } from "../../components/ui/FeedbackStates";
 import { useTranslation, SUPPORTED_LANGUAGES } from "../../lib/i18n";
-import { ExecutiveCommandHub } from "../../components/portal/ExecutiveCommandHub";
-import { InventoryStockManager } from "../../components/portal/InventoryStockManager";
-import { DeploymentsManager } from "../../components/portal/DeploymentsManager";
-import { LaptopConfigSheet } from "../../components/portal/LaptopConfigSheet";
-import { LossFaultDashboard } from "../../components/portal/LossFaultDashboard";
-import StaffRosterManager from "../../components/portal/StaffRosterManager";
-import AttendanceShiftTracker from "../../components/portal/AttendanceShiftTracker";
-import ExpenseManagementHub from "../../components/portal/ExpenseManagementHub";
-import FirstLoginGate from "../../components/portal/FirstLoginGate";
-import InquiryPipelineManager from "../../components/portal/InquiryPipelineManager";
-import CustomerBookingsManager from "../../components/portal/CustomerBookingsManager";
-import RateMatrixManager from "../../components/portal/RateMatrixManager";
-import BillingGstManager from "../../components/portal/BillingGstManager";
-import AuditAlertCenter from "../../components/portal/AuditAlertCenter";
-import AuthorityDashboard from "../../components/portal/AuthorityDashboard";
-import LiveStreamQuadViewer from "../../components/portal/LiveStreamQuadViewer";
+
+const DynamicModuleLoader = () => (
+  <div style={{ padding: 32, textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
+    Loading operational module...
+  </div>
+);
+
+const ExecutiveCommandHub = dynamic(() => import("../../components/portal/ExecutiveCommandHub").then((m) => m.ExecutiveCommandHub || m.default), { loading: DynamicModuleLoader });
+const InventoryStockManager = dynamic(() => import("../../components/portal/InventoryStockManager").then((m) => m.InventoryStockManager || m.default), { loading: DynamicModuleLoader });
+const DeploymentsManager = dynamic(() => import("../../components/portal/DeploymentsManager").then((m) => m.DeploymentsManager || m.default), { loading: DynamicModuleLoader });
+const LaptopConfigSheet = dynamic(() => import("../../components/portal/LaptopConfigSheet").then((m) => m.LaptopConfigSheet || m.default), { loading: DynamicModuleLoader });
+const LossFaultDashboard = dynamic(() => import("../../components/portal/LossFaultDashboard").then((m) => m.LossFaultDashboard || m.default), { loading: DynamicModuleLoader });
+const StaffRosterManager = dynamic(() => import("../../components/portal/StaffRosterManager"), { loading: DynamicModuleLoader });
+const AttendanceShiftTracker = dynamic(() => import("../../components/portal/AttendanceShiftTracker"), { loading: DynamicModuleLoader });
+const ExpenseManagementHub = dynamic(() => import("../../components/portal/ExpenseManagementHub"), { loading: DynamicModuleLoader });
+const FirstLoginGate = dynamic(() => import("../../components/portal/FirstLoginGate"), { loading: DynamicModuleLoader });
+const InquiryPipelineManager = dynamic(() => import("../../components/portal/InquiryPipelineManager"), { loading: DynamicModuleLoader });
+const CustomerBookingsManager = dynamic(() => import("../../components/portal/CustomerBookingsManager"), { loading: DynamicModuleLoader });
+const RateMatrixManager = dynamic(() => import("../../components/portal/RateMatrixManager"), { loading: DynamicModuleLoader });
+const BillingGstManager = dynamic(() => import("../../components/portal/BillingGstManager"), { loading: DynamicModuleLoader });
+const AuditAlertCenter = dynamic(() => import("../../components/portal/AuditAlertCenter"), { loading: DynamicModuleLoader });
+const AuthorityDashboard = dynamic(() => import("../../components/portal/AuthorityDashboard"), { loading: DynamicModuleLoader });
+const LiveStreamQuadViewer = dynamic(() => import("../../components/portal/LiveStreamQuadViewer"), { loading: DynamicModuleLoader });
+const ProfilePasswordView = dynamic(() => import("../../components/portal/ProfilePasswordView"), { loading: DynamicModuleLoader });
 
 export default function PortalPage() {
   const { t, language, setLanguage } = useTranslation();
@@ -61,13 +70,16 @@ export default function PortalPage() {
   const [forgotCode, setForgotCode] = useState("");
   const [forgotNewPassword, setForgotNewPassword] = useState("");
 
-  // Check existing session on load
+  // Check existing session metadata on load (JWT remains exclusively in HttpOnly ds_session cookie)
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("ds_vault_session");
+      window.localStorage.removeItem("ds_vault_session");
+      const saved = window.sessionStorage.getItem("ds_portal_user");
       if (saved) {
         const parsed = JSON.parse(saved);
-        setSession(parsed);
+        if (parsed?.user) {
+          setSession({ user: parsed.user });
+        }
       }
       const savedTheme =
         window.localStorage.getItem("theme") ||
@@ -75,6 +87,17 @@ export default function PortalPage() {
         "system";
       setTheme(savedTheme);
     } catch {}
+
+    const onSessionExpired = () => {
+      try {
+        window.sessionStorage.removeItem("ds_portal_user");
+      } catch {}
+      setSession(null);
+      setStep(1);
+      setAuthError("Your session expired. Please sign in again.");
+    };
+    window.addEventListener("ds:session-expired", onSessionExpired);
+    return () => window.removeEventListener("ds:session-expired", onSessionExpired);
   }, []);
 
   // OTP Cooldown Timer
@@ -155,6 +178,7 @@ export default function PortalPage() {
 
       const res = await fetch(endpoint, {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -189,7 +213,7 @@ export default function PortalPage() {
       };
 
       setSession(sessionData);
-      window.localStorage.setItem("ds_vault_session", JSON.stringify(sessionData));
+      window.sessionStorage.setItem("ds_portal_user", JSON.stringify({ user: data.user }));
     } catch (err) {
       setAuthError(err.message);
     } finally {
@@ -216,6 +240,7 @@ export default function PortalPage() {
     try {
       const res = await fetch("/api/v1/auth/password/change", {
         method: "POST",
+        credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           changeToken,
@@ -234,7 +259,7 @@ export default function PortalPage() {
       };
 
       setSession(sessionData);
-      window.localStorage.setItem("ds_vault_session", JSON.stringify(sessionData));
+      window.sessionStorage.setItem("ds_portal_user", JSON.stringify({ user: data.user }));
       setChangeToken(null);
     } catch (err) {
       setChangeError(err.message);
@@ -245,18 +270,17 @@ export default function PortalPage() {
 
   const handleLogout = async () => {
     try {
-      if (session?.accessToken) {
-        await fetch("/api/v1/auth/logout", {
-          method: "POST",
-          headers: { Authorization: `Bearer ${session.accessToken}` },
-        });
-      }
+      await fetch("/api/v1/auth/logout", {
+        method: "POST",
+        headers: session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {},
+      });
     } catch {}
     setSession(null);
     setStep(1);
     setPassword("");
     setOtpCode("");
     window.localStorage.removeItem("ds_vault_session");
+    window.sessionStorage.removeItem("ds_portal_user");
   };
 
   const handleGateCompleted = (activationData) => {
@@ -267,7 +291,7 @@ export default function PortalPage() {
         accessToken: activationData.accessToken || session.accessToken,
       };
       setSession(updated);
-      window.localStorage.setItem("ds_vault_session", JSON.stringify(updated));
+      window.sessionStorage.setItem("ds_portal_user", JSON.stringify({ user: updated.user }));
     }
   };
 
@@ -429,7 +453,7 @@ export default function PortalPage() {
     );
   }
 
-  // VIEW 1: NOT AUTHENTICATED -> STEP 1 & STEP 2 LOGIN (06 §5.3)
+  // VIEW 1: NOT AUTHENTICATED -> STEP 1 & STEP 2 LOGIN (06 §5.3 + Figma 02 · Operations portal)
   if (!session) {
     return (
       <div
@@ -440,90 +464,151 @@ export default function PortalPage() {
           fontFamily: "var(--font-sans)",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "20px 16px",
+          padding: "24px clamp(16px, 4vw, 64px) 48px",
         }}
       >
-        {/* Header Controls */}
-        <div
+        {/* Authentication Header */}
+        <header
           style={{
-            position: "absolute",
-            top: 16,
-            right: 20,
             display: "flex",
+            flexWrap: "wrap",
             alignItems: "center",
-            gap: 10,
+            justifyContent: "space-between",
+            gap: 16,
+            paddingBottom: 32,
           }}
         >
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            aria-label="Language"
-            style={{
-              background: "var(--color-surface)",
-              color: "var(--color-text)",
-              border: "1px solid var(--color-border)",
-              borderRadius: "var(--radius-sm)",
-              padding: "4px 8px",
-              fontSize: 12,
-              fontWeight: 600,
-            }}
-          >
-            {SUPPORTED_LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code}>
-                {l.nativeName}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            style={{
-              background: "var(--color-surface)",
-              color: "var(--color-text)",
-              border: "1px solid var(--color-border)",
-              borderRadius: "var(--radius-sm)",
-              padding: "4px 8px",
-              fontSize: 12,
-              cursor: "pointer",
-            }}
-          >
-            {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
-          </button>
-        </div>
-
-        {/* Brand Header */}
-        <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 28 }}>🛡️</span>
-            <span style={{ fontSize: 20, fontWeight: 800, letterSpacing: "0.06em", color: "var(--color-text)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+            <span style={{ fontSize: 18, color: "var(--color-primary)" }} aria-hidden="true">◉</span>
+            <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: "0.06em", color: "var(--color-text)" }}>
               DREAM SOLUTIONS
             </span>
+            <span
+              className="mono"
+              style={{
+                fontSize: 11,
+                color: "var(--color-text-muted)",
+                letterSpacing: "0.14em",
+                fontWeight: 700,
+              }}
+            >
+              PRIVATE OPERATIONS PORTAL
+            </span>
           </div>
-          <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: 4, fontWeight: 600 }}>
-            OPERATIONAL COMMAND PORTAL
-          </div>
-        </div>
 
-        {/* Login Card */}
-        <Card
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              aria-label="Language"
+              style={{
+                background: "var(--color-surface)",
+                color: "var(--color-text)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                padding: "6px 10px",
+                fontSize: 12,
+                fontWeight: 600,
+              }}
+            >
+              {SUPPORTED_LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.nativeName}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              style={{
+                background: "var(--color-surface)",
+                color: "var(--color-text)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                padding: "6px 10px",
+                fontSize: 12,
+                cursor: "pointer",
+              }}
+            >
+              {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+            </button>
+          </div>
+        </header>
+
+        {/* Secure Workspace Split Grid */}
+        <div
           style={{
-            maxWidth: 420,
+            flex: 1,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
+            gap: "clamp(24px, 5vw, 72px)",
+            alignItems: "center",
+            maxWidth: 1240,
             width: "100%",
-            boxShadow: "var(--shadow-3)",
-            padding: "28px 24px",
+            margin: "0 auto",
           }}
         >
-          {step === 1 ? (
-            /* STEP 1: IDENTIFIER */
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-                <Badge status="info" label="PORTAL ACCESS" />
-                <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 1 of 2</span>
+          {/* Left Security Context */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+            <p className="ds-eyebrow" style={{ margin: 0 }}>
+              OPERATIONS / IN FOCUS
+            </p>
+            <h1
+              style={{
+                margin: 0,
+                fontSize: "clamp(34px, 4.4vw, 56px)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.03em",
+                fontWeight: 700,
+              }}
+            >
+              One workspace.
+              <br />
+              A clearer picture.
+            </h1>
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)", maxWidth: 480 }}>
+              Deployments, people and assets. Connected by role-based operational controls.
+            </p>
+            <div className="ds-figma-card" style={{ padding: 24, maxWidth: 500 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                <span style={{ color: "var(--color-primary)" }} aria-hidden="true">◉</span>
+                <span className="ds-eyebrow" style={{ margin: 0 }}>SECURE ACCESS</span>
               </div>
+              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>
+                Identity → Verification → Workspace
+              </div>
+              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
+                Credentials, device binding, and permissions follow verified session roles.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Authentication Card */}
+          <Card
+            className="ds-figma-card"
+            style={{
+              maxWidth: 480,
+              width: "100%",
+              justifySelf: "center",
+              boxShadow: "var(--shadow-3)",
+              padding: "32px 28px",
+            }}
+          >
+            {step === 1 ? (
+              /* STEP 1: IDENTIFIER */
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                  <span className="ds-eyebrow" style={{ margin: 0 }}>SECURE SIGN IN</span>
+                  <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 1 of 2</span>
+                </div>
+                <h2 style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>
+                  Welcome back.
+                </h2>
+                <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--color-text-muted)" }}>
+                  Enter your identifier to access the operations portal.
+                </p>
 
               {authError && (
                 <div
@@ -750,6 +835,7 @@ export default function PortalPage() {
             Encrypted session custody under official administration of M/S Dream Solutions.
           </div>
         </Card>
+        </div>
       </div>
     );
   }
@@ -850,7 +936,11 @@ export default function PortalPage() {
         <LiveStreamQuadViewer user={session.user} />
       )}
 
-      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate", "inquiries", "bookings", "rates", "billing", "audit", "authority", "feeds"].includes(activeSection) && (
+      {activeSection === "profile" && (
+        <ProfilePasswordView user={session.user} />
+      )}
+
+      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate", "inquiries", "bookings", "rates", "billing", "audit", "authority", "feeds", "profile"].includes(activeSection) && (
         <Card
           title={activeSection.toUpperCase()}
           subtitle="Module ready for live operations"

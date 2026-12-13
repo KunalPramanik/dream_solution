@@ -75,12 +75,15 @@ class ApiClient {
       if (refresh == null) return false;
 
       final res = await Dio().post(
-        '$baseUrl/api/v1/auth/refresh',
+        '$baseUrl/api/v1/auth/token/refresh',
         data: {'refreshToken': refresh},
       );
 
-      if (res.statusCode == 200 && res.data['token'] != null) {
-        await secureStorage.write(key: 'jwt_token', value: res.data['token']);
+      final newToken = res.data['accessToken'] ??
+          res.data['tokens']?['accessToken'] ??
+          res.data['token'];
+      if (res.statusCode == 200 && newToken != null) {
+        await secureStorage.write(key: 'jwt_token', value: newToken.toString());
         return true;
       }
       return false;

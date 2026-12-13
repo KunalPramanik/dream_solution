@@ -9,6 +9,33 @@ import { computeGateProgress, GateState } from "../../../../../lib/auth/gate-sta
 
 const json = (data, init) => Response.json(data, init);
 
+function buildSessionHeaders(accessToken, refreshToken) {
+  const isProd = process.env.NODE_ENV === "production";
+  const headers = new Headers();
+  const sessionCookie = [
+    `ds_session=${encodeURIComponent(accessToken)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    "Max-Age=900",
+  ];
+  if (isProd) sessionCookie.push("Secure");
+  headers.append("Set-Cookie", sessionCookie.join("; "));
+
+  if (refreshToken) {
+    const refreshCookie = [
+      `ds_refresh=${encodeURIComponent(refreshToken)}`,
+      "Path=/",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age=2592000",
+    ];
+    if (isProd) refreshCookie.push("Secure");
+    headers.append("Set-Cookie", refreshCookie.join("; "));
+  }
+  return headers;
+}
+
 export async function POST(req) {
   try {
     const body = await req.json();
@@ -79,8 +106,10 @@ export async function POST(req) {
           refreshToken: session.refreshToken,
         },
         gateRequired: !isGateComplete,
-        redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
-      });
+        redirect: isGateComplete
+          ? (process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q")
+          : `${process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q"}?section=gate`,
+      }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken) });
     }
 
     if (!identifier) {
@@ -261,9 +290,9 @@ export async function POST(req) {
       },
       gateRequired: !isGateComplete,
       redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
-    });
+    }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken) });
   } catch (err) {
     console.error("Login route error:", err);
-    return json({ error: "Internal authentication error.", details: err?.message }, { status: 500 });
+    return json({ error: "Internal authentication error." }, { status: 500 });
   }
 }

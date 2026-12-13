@@ -1,20 +1,22 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getScopedCCTVStreams } from "../../lib/authority/authority-service.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
-export default function LiveStreamQuadViewer({ user = { role: "owner", jurisdiction: { district: "Hooghly" } } }) {
+export default function LiveStreamQuadViewer({ user }) {
   const [streams, setStreams] = useState([]);
   const [gridMode, setGridMode] = useState("2x2"); // "1x1" | "2x2" | "4x4"
   const [focusedStream, setFocusedStream] = useState(null);
   const [currentTime, setCurrentTime] = useState("");
+  const [error, setError] = useState("");
 
-  const reloadStreams = () => {
+  const reloadStreams = async () => {
     try {
-      const res = getScopedCCTVStreams(user);
+      setError("");
+      const res = await portalFetch("/api/v1/authority/streams");
       setStreams(res.streams || []);
     } catch (e) {
-      console.error(e);
+      setError(e.message || "Failed to load surveillance streams.");
     }
   };
 
@@ -47,7 +49,7 @@ export default function LiveStreamQuadViewer({ user = { role: "owner", jurisdict
             </span>
           </div>
           <p className="text-xs text-slate-400">
-            PRD §2 & §13: Multi-channel surveillance matrix with timecode HUD, telemetry, and strict [DEMO] labeling on simulated feeds.
+            Multi-channel surveillance matrix with timecode HUD, telemetry, and [DEMO] labeling on simulated feeds.
           </p>
         </div>
 

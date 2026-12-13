@@ -68,7 +68,7 @@ export async function POST(request) {
       return Response.json({ success: true, creditNote }, { status: 201 });
     }
 
-    if (body.action === "convert_booking") {
+    if (body.action === "convert_booking" || (body.bookingId && !body.items)) {
       const invoice = convertBookingToInvoice({
         bookingId: body.bookingId,
         actorId,
@@ -78,9 +78,14 @@ export async function POST(request) {
 
     // Default: create direct invoice
     const invoice = createInvoice({
-      client: body.client,
+      clientName: body.clientName || body.client?.name,
+      clientGstin: body.clientGstin || body.client?.gstin || null,
+      placeOfSupply: body.placeOfSupply || body.client?.placeOfSupply || "19",
+      billingAddress: body.billingAddress || body.client?.address || "",
       items: body.items,
-      actorId,
+      isGovernmentContract: Boolean(body.isGovernmentContract),
+      dueDate: body.dueDate || null,
+      issuedBy: actorId,
     });
     return Response.json({ success: true, invoice }, { status: 201 });
   } catch (err) {

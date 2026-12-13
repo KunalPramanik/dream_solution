@@ -89,6 +89,28 @@ export async function POST(req) {
       ipAddress: req.headers.get("x-forwarded-for") || "127.0.0.1",
     });
 
+    const isProd = process.env.NODE_ENV === "production";
+    const headers = new Headers();
+    const cookieParts = [
+      `ds_session=${encodeURIComponent(newSession.accessToken)}`,
+      "Path=/",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age=900",
+    ];
+    if (isProd) cookieParts.push("Secure");
+    headers.append("Set-Cookie", cookieParts.join("; "));
+
+    const refreshParts = [
+      `ds_refresh=${encodeURIComponent(newSession.refreshToken)}`,
+      "Path=/",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age=2592000",
+    ];
+    if (isProd) refreshParts.push("Secure");
+    headers.append("Set-Cookie", refreshParts.join("; "));
+
     return json({
       status: "OK",
       success: true,
@@ -103,7 +125,7 @@ export async function POST(req) {
         role: updatedUser.role,
         email: updatedUser.email,
       },
-    });
+    }, { headers });
   } catch (err) {
     return json({ error: "Internal error processing password update." }, { status: 500 });
   }

@@ -1,17 +1,20 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 import {
   getStaffBalance,
   recordLedgerEntry,
   executePayrollRecovery,
-  TransactionType,
 } from "../../../../../lib/staff/advance-ledger.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(req.url);
     const staffId = searchParams.get("staffId");
 
@@ -28,18 +31,11 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
-
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
-    if (!caller || (caller.role !== Roles.OWNER && caller.role !== Roles.TECHNICAL_ADMIN)) {
-      return json({ error: "Only Owner or Technical Admin can record financial transactions." }, { status: 403 });
-    }
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+    const caller = auth.user;
 
     const body = await req.json();
     const { action, staffId, type, amountPaise, reason, referenceId, payableWagesPaise } = body;

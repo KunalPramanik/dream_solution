@@ -1,394 +1,345 @@
 import React from "react";
 import Link from "next/link";
 import SceneLoader from "../components/SceneLoader";
-import { Card } from "../components/UI";
-import Counter from "../components/Counter";
+import HeroCameraScene from "../components/3d/HeroCameraScene";
 import LiveSurveillanceMatrix from "../components/LiveSurveillanceMatrix";
 import {
   HomeServiceSearchFilter,
   HomeFaqAccordion,
 } from "../components/home/HomeInteractiveSections";
-import { SERVICES, STATS, BRANDS, CO } from "../lib/data";
+import { CO } from "../lib/data";
+
+const DEMO_FRAMES = [
+  { name: "CAM 01 / ENTRANCE", status: "DEMO / SIMULATED", note: "Preview only · Not a customer connection" },
+  { name: "CAM 02 / CORRIDOR", status: "DEMO / SIMULATED", note: "Preview only · Not a customer connection" },
+  { name: "CAM 03 / PERIMETER", status: "DEMO / SIMULATED", note: "Preview only · Not a customer connection" },
+];
+
+const COMPARISON_CARDS = [
+  {
+    title: "Permanent systems",
+    points: ["Fixed monitoring needs", "System configuration", "Technical support"],
+    href: "/services",
+    highlighted: false,
+  },
+  {
+    title: "Venue deployment",
+    points: ["Election / exam context", "Venue coordination", "Equipment manifest"],
+    href: "/services",
+    highlighted: true,
+  },
+  {
+    title: "Rental configuration",
+    points: ["Temporary requirements", "Hardware selection", "Readiness evaluation"],
+    href: "/services",
+    highlighted: false,
+  },
+];
 
 export default function Home() {
   return (
     <>
       <SceneLoader />
-      {/* Hero Section */}
-      <section className="hero" data-scene="showcase">
-        <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 12, flexWrap: "wrap" }}>
-          <span className="tag">WEST BENGAL &amp; PAN-INDIA SURVEILLANCE</span>
-          <span
+
+      {/* Cinematic Hero (Figma Node 3:3446) */}
+      <section
+        className="hero"
+        data-scene="showcase"
+        style={{
+          minHeight: "auto",
+          paddingTop: "clamp(96px, 11vw, 132px)",
+          paddingBottom: "clamp(48px, 6vw, 80px)",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+          gap: "clamp(28px, 4vw, 48px)",
+          alignItems: "center",
+          maxWidth: 1440,
+          margin: "0 auto",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 22, alignItems: "flex-start" }}>
+          <p className="ds-kicker">SECURITY, SEEN DIFFERENTLY</p>
+
+          <h1
+            className="ds-hero-title-anim"
             style={{
-              fontSize: 11,
-              fontWeight: 700,
-              padding: "2px 8px",
-              borderRadius: 4,
-              background: "rgba(37, 211, 102, 0.15)",
-              color: "var(--success)",
-              border: "1px solid var(--success)",
+              margin: 0,
+              fontSize: "clamp(40px, 5.4vw, 76px)",
+              fontWeight: 600,
+              lineHeight: 1.12,
+              textTransform: "none",
+              color: "var(--color-text)",
+              letterSpacing: "-0.02em",
             }}
           >
-            ✓ VERIFIED PROPRIETORSHIP
-          </span>
+            Every angle.
+            <br />
+            Under control.
+          </h1>
+
+          <p
+            style={{
+              margin: 0,
+              fontSize: "clamp(15px, 1.3vw, 17px)",
+              lineHeight: 1.45,
+              color: "var(--color-text-muted)",
+              maxWidth: 560,
+            }}
+          >
+            Surveillance, deployment and technical support. One connected view from planning to operations.
+          </p>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
+            <Link href="/packages" className="ds-btn-signal">
+              Explore solutions ↗
+            </Link>
+            <Link href="/booking" className="ds-btn-glass">
+              Book a site visit
+            </Link>
+          </div>
+
+          <p style={{ margin: 0, fontSize: 12, fontWeight: 500, color: "var(--color-text-muted)", letterSpacing: "0.04em" }}>
+            West Bengal &nbsp;/&nbsp; Pan-India operations
+          </p>
         </div>
 
-        <h1>
-          We watch.
-          <br />
-          <em>You rest.</em>
-        </h1>
-        <p className="l" style={{ maxWidth: 680 }}>
-          High-definition CCTV rental and permanent security installation across West Bengal: election webcasting, university examination centers, industrial factories, and festival pandals. Operated under official administration of <b>{CO.owner}</b>.
-        </p>
-
-        {/* Dual Primary Action CTAs */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 14 }}>
-          <Link className="btn" href="/packages" style={{ minHeight: 46, padding: "0 22px" }}>
-            Get Instant Estimate →
-          </Link>
-          <Link className="btn o" href="/booking" style={{ minHeight: 46, padding: "0 22px" }}>
-            Book Site Visit
-          </Link>
-          <Link className="btn o" href="/services" style={{ minHeight: 46, padding: "0 20px" }}>
-            Explore Services
-          </Link>
-        </div>
-
-        {/* Real Trust Strip (Glassdoor-Style Verified Metrics from DB/Config) */}
-        <div
-          className="hero-trust-strip"
-          style={{
-            marginTop: 36,
-            padding: "16px 20px",
-            background: "rgba(0,0,0,0.45)",
-            backdropFilter: "blur(8px)",
-            border: "1px solid var(--border)",
-            borderRadius: 12,
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 16,
-          }}
-        >
-          <div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-              Registered Entity
-            </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>{CO.name}</div>
-            <div style={{ fontSize: 11, color: "var(--primary)" }}>{CO.owner} (Proprietor)</div>
-          </div>
-          <div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-              Operational Reach
-            </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>23 Districts of WB</div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)" }}>Pan-India Election Reserves</div>
-          </div>
-          <div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-              Hardware Fleet
-            </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>1,200+ Active Units</div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)" }}>CP Plus • TrueView • Hikvision</div>
-          </div>
-          <div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-              Compliance Standards
-            </div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>WBFS &amp; ISO 18004</div>
-            <div style={{ fontSize: 11, color: "var(--success)" }}>Field QR Duty Badges</div>
-          </div>
+        {/* 3D Camera Scene with Perspective Tilt & Floating Glass Badge */}
+        <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+          <HeroCameraScene />
         </div>
       </section>
 
-      {/* Ticker marquee */}
-      <div className="mq">
+      {/* Proprietorship Trust Strip (Figma Node 3:3513) */}
+      <section
+        className="ds-trust-band"
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "clamp(36px, 5vw, 64px) var(--site-pad-x)",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: 1280,
+            margin: "0 auto",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "clamp(16px, 3vw, 48px)",
+            alignItems: "center",
+          }}
+        >
+          <div style={{ minWidth: 240, maxWidth: 320 }}>
+            <p className="ds-kicker" style={{ lineHeight: 1.45 }}>
+              A PROPRIETORSHIP.
+              <br />
+              A PERSONAL COMMITMENT.
+            </p>
+          </div>
+          <p
+            style={{
+              margin: 0,
+              fontSize: "clamp(16px, 1.5vw, 18px)",
+              fontWeight: 500,
+              color: "var(--color-text)",
+              lineHeight: 1.45,
+              maxWidth: 720,
+            }}
+          >
+            A considered approach to security, supported by people on the ground. Administered by{" "}
+            <b>{CO.owner}</b> ({CO.name}).
+          </p>
+        </div>
+      </section>
+
+      {/* 01 / FIND YOUR SOLUTION (Figma Node 3:3516) */}
+      <section
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "clamp(48px, 6vw, 80px) var(--site-pad-x)",
+          maxWidth: 1440,
+          margin: "0 auto",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 28 }}>
+          <p className="ds-kicker">01 / FIND YOUR SOLUTION</p>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: "clamp(30px, 4vw, 52px)",
+              fontWeight: 600,
+              textTransform: "none",
+              lineHeight: 1.2,
+              color: "var(--color-text)",
+            }}
+          >
+            Built around your environment.
+          </h2>
+          <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
+            Explore the service areas in the supplied inventory.
+          </p>
+        </div>
+
+        <HomeServiceSearchFilter />
+      </section>
+
+      {/* 02 / SEE THE PICTURE (Figma Node 3:3541) */}
+      <section
+        className="ds-section-band"
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "clamp(48px, 6vw, 80px) var(--site-pad-x)",
+        }}
+      >
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 28 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <p className="ds-kicker">02 / SEE THE PICTURE</p>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: "clamp(30px, 4vw, 52px)",
+                fontWeight: 600,
+                textTransform: "none",
+                lineHeight: 1.2,
+                color: "var(--color-text)",
+              }}
+            >
+              Clarity in every frame.
+            </h2>
+            <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
+              A simulated view of the monitoring experience.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: 20,
+            }}
+          >
+            {DEMO_FRAMES.map((frame) => (
+              <div key={frame.name} className="ds-demo-feed-card">
+                <div style={{ fontSize: 11, fontWeight: 600, color: "#64ead3", display: "flex", alignItems: "center" }}>
+                  <span className="ds-rec-dot" />
+                  {frame.status}
+                </div>
+                <div style={{ fontSize: 28, color: "#315866", letterSpacing: "0.25em", userSelect: "none" }}>
+                  ╱ ╱ ╱ ╱ ╱
+                </div>
+                <div style={{ marginTop: "auto" }}>
+                  <div style={{ fontSize: 15, fontWeight: 500, color: "#eef8f9", marginBottom: 4 }}>
+                    {frame.name}
+                  </div>
+                  <div style={{ fontSize: 11, color: "#a3bac3" }}>
+                    {frame.note}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <LiveSurveillanceMatrix />
+        </div>
+      </section>
+
+      {/* 03 / COMPARE APPROACHES (Figma Node 3:3561) */}
+      <section
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "clamp(48px, 6vw, 80px) var(--site-pad-x)",
+          maxWidth: 1440,
+          margin: "0 auto",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 28 }}>
+          <p className="ds-kicker">03 / COMPARE APPROACHES</p>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: "clamp(30px, 4vw, 52px)",
+              fontWeight: 600,
+              textTransform: "none",
+              lineHeight: 1.2,
+              color: "var(--color-text)",
+            }}
+          >
+            The right fit. Not more complexity.
+          </h2>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: 20,
+          }}
+        >
+          {COMPARISON_CARDS.map((item) => (
+            <div key={item.title} className="ds-figma-card glass--strong" data-scene-avoid>
+              <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
+                {item.title}
+              </h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {item.points.map((pt) => (
+                  <p key={pt} style={{ margin: 0, fontSize: 14, color: "var(--color-text-muted)" }}>
+                    — &nbsp;{pt}
+                  </p>
+                ))}
+              </div>
+              <div style={{ marginTop: "auto", paddingTop: 6 }}>
+                <Link
+                  href={item.href}
+                  className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}
+                >
+                  Explore services ↗
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 04 / GOOD TO KNOW (Figma Node 3:3586) */}
+      <section
+        className="ds-section-band"
+        data-scene="quiet"
+        style={{
+          minHeight: "auto",
+          padding: "clamp(48px, 6vw, 80px) var(--site-pad-x)",
+        }}
+      >
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <p className="ds-kicker">04 / GOOD TO KNOW</p>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: "clamp(30px, 4vw, 52px)",
+                fontWeight: 600,
+                textTransform: "none",
+                lineHeight: 1.2,
+                color: "var(--color-text)",
+              }}
+            >
+              A clearer starting point.
+            </h2>
+          </div>
+
+          <HomeFaqAccordion />
+        </div>
+      </section>
+
+      {/* Brand Partners Ticker */}
+      <div className="mq" style={{ margin: 0 }}>
         <div>
           {Array(4)
             .fill("CP PLUS ◆ TRUEVIEW ◆ HIKVISION ◆ DAHUA ◆ ELECTION ALL INDIA ◆ EXAM WEBCASTING ◆ FACTORY NVR ◆ ")
             .join("")}
         </div>
       </div>
-
-      {/* Glassdoor-Style Service & Package Search Filter */}
-      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 32, paddingBottom: 16 }}>
-        <HomeServiceSearchFilter />
-      </section>
-
-      {/* Live Surveillance Operations */}
-      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
-        <h2>Live Surveillance Operations &amp; Feeds</h2>
-        <p className="l">
-          Simulated real-time CCTV operations across polling booths, highway nakas, university exam centers, and industrial yards.
-        </p>
-        <LiveSurveillanceMatrix />
-      </section>
-
-      {/* Compare Core Packages Cards */}
-      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
-        <h2>Compare Popular Surveillance Solutions</h2>
-        <p className="l">
-          Transparent, pre-configured packages tailored for high-stakes government operations, heavy industry, and small businesses.
-        </p>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
-          {/* Card 1: Election & Exam */}
-          <div
-            className="glass--strong"
-            data-scene-avoid
-            style={{
-              padding: 24,
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <span
-              style={{
-                alignSelf: "flex-start",
-                fontSize: 11,
-                fontWeight: 700,
-                padding: "3px 8px",
-                borderRadius: 4,
-                background: "rgba(11, 95, 209, 0.15)",
-                color: "var(--color-primary)",
-                marginBottom: 12,
-              }}
-            >
-              GOVT &amp; INSTITUTIONAL SLA
-            </span>
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)", fontWeight: 600 }}>
-              Election &amp; Board Exam Webcasting
-            </h3>
-            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 16px", lineHeight: 1.6 }}>
-              High-throughput 4G dual-carrier streaming with dual-disk NVR local redundancy and battery backup for continuous auditing.
-            </p>
-            <ul style={{ fontSize: 14, color: "var(--color-text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
-              <li>16 to 64 IP cameras (4MP / 5MP)</li>
-              <li>Multi-SIM 4G carrier failover router</li>
-              <li>Official QR verified on-site operator</li>
-              <li>24/7 strongroom custody compliance</li>
-            </ul>
-            <div style={{ marginTop: "auto" }}>
-              <Link
-                href="/packages?service=election-surveillance&mode=Rent&scale=Bulk"
-                className="btn"
-                style={{ width: "100%", justifyContent: "center" }}
-              >
-                Configure Election Setup →
-              </Link>
-            </div>
-          </div>
-
-          {/* Card 2: Factory & Industrial */}
-          <div
-            className="glass--strong"
-            data-scene-avoid
-            style={{
-              padding: 24,
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <span
-              style={{
-                alignSelf: "flex-start",
-                fontSize: 11,
-                fontWeight: 700,
-                padding: "3px 8px",
-                borderRadius: 4,
-                background: "rgba(10, 124, 116, 0.15)",
-                color: "var(--color-accent)",
-                marginBottom: 12,
-              }}
-            >
-              INDUSTRIAL GRADE
-            </span>
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)", fontWeight: 600 }}>
-              Heavy Factory &amp; Warehouse Security
-            </h3>
-            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 16px", lineHeight: 1.6 }}>
-              Weatherproof IP67 bullet cameras with night-vision infrared, automated thermal tripwire, and multi-channel central monitoring.
-            </p>
-            <ul style={{ fontSize: 14, color: "var(--color-text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
-              <li>8 to 32 IP67 weatherproof cameras</li>
-              <li>Surveillance-grade 2TB/4TB WD Purple HDD</li>
-              <li>Heavy-duty junction boxes &amp; conduits</li>
-              <li>Quarterly maintenance SLA included</li>
-            </ul>
-            <div style={{ marginTop: "auto" }}>
-              <Link
-                href="/packages?service=factory-industrial&mode=Permanent"
-                className="btn o"
-                style={{ width: "100%", justifyContent: "center" }}
-              >
-                Estimate Industrial Setup →
-              </Link>
-            </div>
-          </div>
-
-          {/* Card 3: Residential & Commercial */}
-          <div
-            className="glass--strong"
-            data-scene-avoid
-            style={{
-              padding: 24,
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <span
-              style={{
-                alignSelf: "flex-start",
-                fontSize: 11,
-                fontWeight: 700,
-                padding: "3px 8px",
-                borderRadius: 4,
-                background: "rgba(138, 83, 0, 0.15)",
-                color: "var(--color-warning)",
-                marginBottom: 12,
-              }}
-            >
-              RESIDENTIAL &amp; RETAIL
-            </span>
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)", fontWeight: 600 }}>
-              Smart Home &amp; Shop Package
-            </h3>
-            <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: "0 0 16px", lineHeight: 1.6 }}>
-              Compact dome and bullet surveillance with instant mobile smartphone live alerts, two-way audio, and clean concealed wiring.
-            </p>
-            <ul style={{ fontSize: 14, color: "var(--color-text)", paddingLeft: 18, lineHeight: 1.8, margin: "0 0 20px" }}>
-              <li>2 to 4 Ultra HD cameras (CP Plus / TrueView)</li>
-              <li>Direct mobile app streaming (Android / iOS)</li>
-              <li>Motion detection push notifications</li>
-              <li>Full warranty &amp; prompt technician support</li>
-            </ul>
-            <div style={{ marginTop: "auto" }}>
-              <Link
-                href="/packages?service=home-installation&mode=Permanent"
-                className="btn o"
-                style={{ width: "100%", justifyContent: "center" }}
-              >
-                Estimate Home Package →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works 4-Step Pipeline per 06 §3.3-C */}
-      <section data-scene="ambient" style={{ minHeight: "auto", paddingTop: 20, paddingBottom: 40 }}>
-        <h2>How It Works: Seamless 4-Step Deployment</h2>
-        <p className="l">
-          From first estimate to active surveillance feeds and 24/7 operational support.
-        </p>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-          {[
-            {
-              step: "01",
-              title: "Online Estimate",
-              desc: "Select camera megapixels, brand, and rental days with instant transparent GST pricing.",
-            },
-            {
-              step: "02",
-              title: "Site Survey & Route",
-              desc: "Our field engineers survey entry gates, blind spots, and cable routes at the venue.",
-            },
-            {
-              step: "03",
-              title: "Rapid Commissioning",
-              desc: "Camera mounting, power backup wiring, live stream aiming, and recording verification.",
-            },
-            {
-              step: "04",
-              title: "24/7 Watch & Handover",
-              desc: "Continuous monitoring, encrypted custody, and QR verified pass technicians on call.",
-            },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="glass--strong"
-              data-scene-avoid
-              style={{
-                padding: 24,
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 28,
-                  fontWeight: 800,
-                  color: "var(--color-primary)",
-                  fontFamily: "var(--font-mono)",
-                  marginBottom: 8,
-                }}
-              >
-                {item.step}
-              </div>
-              <h3 className="step-title" style={{ fontSize: 18, fontWeight: 600, color: "var(--color-text)", marginBottom: 8 }}>
-                {item.title}
-              </h3>
-              <p style={{ fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.6, margin: 0 }}>
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Services Grid */}
-      <section data-scene="ambient">
-        <h2>What we do</h2>
-        <div className="grid">
-          {SERVICES.slice(0, 6).map((s, i) => (
-            <Card key={s.t} cam={"CAM 0" + (i + 1)} t={s.t}>
-              <p>{s.d}</p>
-              <div style={{ marginTop: "auto", paddingTop: 16 }}>
-                <Link
-                  href={`/packages?service=${s.id}&mode=${s.defaultMode}&scale=${s.defaultScale}&rec=${encodeURIComponent(s.defaultSys)}&mp=${s.defaultMp}`}
-                  style={{ fontSize: 14, fontWeight: 600, color: "var(--color-primary)", textDecoration: "none" }}
-                >
-                  Configure {s.t.split(" ")[0]} Package →
-                </Link>
-              </div>
-            </Card>
-          ))}
-        </div>
-        <div style={{ marginTop: 24 }}>
-          <Link className="btn" href="/services">
-            View All Services &amp; System Recommendations →
-          </Link>
-        </div>
-      </section>
-
-      {/* Verified Numbers & Brands */}
-      <section data-scene="ambient">
-        <h2>Surveillance in numbers</h2>
-        <div className="stats">
-          {STATS.map(([n, s, l]) => (
-            <div key={l}>
-              <Counter n={n} s={s} />
-              <span>{l}</span>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 28 }}>
-          <h3 style={{ fontSize: 16, marginBottom: 10, color: "var(--color-text-muted)" }}>Authorized Hardware Brands</h3>
-          <div className="chips">
-            {BRANDS.map((b) => (
-              <span key={b}>{b}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Frequently Asked Questions */}
-      <section data-scene="quiet" style={{ paddingTop: 20, paddingBottom: 60 }}>
-        <h2 style={{ textAlign: "center" }}>Frequently Asked Questions</h2>
-        <p className="l" style={{ textAlign: "center", marginBottom: 32 }}>
-          Clear answers about rental periods, deposits, election webcasting, and technician verification.
-        </p>
-        <HomeFaqAccordion />
-      </section>
     </>
   );
 }

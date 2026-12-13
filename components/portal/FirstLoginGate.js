@@ -184,30 +184,99 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl text-slate-100">
-      {/* Header & Stepper Progress */}
-      <div className="mb-6">
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-            Mandatory First-Login Security Gate
-          </h2>
-          <span className="text-xs font-mono px-2 py-1 bg-slate-800 border border-slate-700 rounded text-slate-300">
-            {progress}% Completed
-          </span>
-        </div>
-        <p className="text-xs text-slate-400">
-          Per PRD v2 §1.2 & security protocols, new staff must complete PIN setup, biometric selfie, KYC, and disbursement details before operational access.
-        </p>
-
-        {/* Visual Progress Bar */}
-        <div className="w-full bg-slate-800 h-2 rounded-full mt-4 overflow-hidden border border-slate-700">
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "linear-gradient(145deg, #060F15 0%, #0A1D24 55%, #07131A 100%)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "32px 20px",
+        color: "#EEF8F9",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 1020,
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gap: 28,
+          alignItems: "center",
+        }}
+      >
+        {/* Left Editorial / Security Panel (PDF 02 Pages 1-20) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", color: "#64EAD3" }}>
+            OPERATIONS / IN FOCUS
+          </div>
+          <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.15, margin: 0, color: "#EEF8F9" }}>
+            One workspace.<br />A clearer picture.
+          </h1>
+          <p style={{ fontSize: 14, color: "rgba(214, 240, 237, 0.74)", lineHeight: 1.6, margin: 0 }}>
+            Complete your mandatory onboarding gate — PIN setup, biometric selfie, KYC verification, and disbursement details — before entering the live operations portal.
+          </p>
           <div
-            className="bg-emerald-500 h-full transition-all duration-300 ease-out"
-            style={{ width: `${progress}%` }}
-          ></div>
+            style={{
+              padding: "14px 16px",
+              borderRadius: 12,
+              background: "rgba(10, 24, 32, 0.78)",
+              border: "1px solid rgba(126, 200, 192, 0.2)",
+              fontSize: 12,
+              color: "rgba(214, 240, 237, 0.85)",
+            }}
+          >
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#64EAD3", marginBottom: 4 }}>
+              SECURE ACCESS
+            </div>
+            Hardware-bound session &amp; audit-logged onboarding.
+          </div>
         </div>
-      </div>
+
+        {/* Right Midnight Glass Gate Card */}
+        <div
+          className="ds-figma-card p-6 rounded-2xl text-slate-100"
+          style={{
+            background: "rgba(10, 24, 32, 0.92)",
+            border: "1px solid rgba(126, 200, 192, 0.24)",
+            boxShadow: "0 24px 60px rgba(0, 0, 0, 0.45)",
+          }}
+        >
+          {/* Header & Stepper Progress */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <div>
+                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#64EAD3", marginBottom: 2 }}>
+                  FIRST-LOGIN GATE
+                </div>
+                <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#64EAD3" }}></span>
+                  Your first secure step.
+                </h2>
+              </div>
+              <span
+                className="text-xs font-mono px-2.5 py-1 rounded"
+                style={{
+                  background: "rgba(100, 234, 211, 0.12)",
+                  border: "1px solid rgba(100, 234, 211, 0.28)",
+                  color: "#64EAD3",
+                }}
+              >
+                {progress}% Completed
+              </span>
+            </div>
+            <p className="text-xs text-slate-400">
+              Complete PIN setup, biometric selfie, KYC, and disbursement details before operational access.
+            </p>
+
+            {/* Visual Progress Bar */}
+            <div className="w-full bg-slate-900 h-2 rounded-full mt-4 overflow-hidden border border-slate-700">
+              <div
+                className="h-full transition-all duration-300 ease-out"
+                style={{ width: `${progress}%`, background: "#64EAD3" }}
+              ></div>
+            </div>
+          </div>
 
       {successMessage ? (
         <div className="p-6 bg-emerald-950/60 border border-emerald-800 rounded-lg text-center">
@@ -296,8 +365,11 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 <label className="block text-xs font-medium text-slate-300 mb-1">Mobile Number (+91)</label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
                   value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
+                  onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
                   required
                 />
@@ -440,9 +512,33 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 <label className="block text-xs font-medium text-slate-300 mb-1">Document Number</label>
                 <input
                   type="text"
+                  inputMode={docType === "AADHAAR" ? "numeric" : "text"}
+                  maxLength={docType === "AADHAAR" ? 12 : docType === "PAN" ? 10 : 20}
+                  pattern={
+                    docType === "AADHAAR"
+                      ? "[0-9]{12}"
+                      : docType === "PAN"
+                        ? "[A-Z]{5}[0-9]{4}[A-Z]"
+                        : undefined
+                  }
                   value={docNumber}
-                  onChange={(e) => setDocNumber(e.target.value)}
-                  placeholder={docType === "AADHAAR" ? "12 Digit Aadhaar Number" : "Document ID"}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    if (docType === "AADHAAR") {
+                      setDocNumber(raw.replace(/\D/g, "").slice(0, 12));
+                    } else if (docType === "PAN") {
+                      setDocNumber(raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10));
+                    } else {
+                      setDocNumber(raw.toUpperCase());
+                    }
+                  }}
+                  placeholder={
+                    docType === "AADHAAR"
+                      ? "12 Digit Numeric Aadhaar"
+                      : docType === "PAN"
+                        ? "10 Char PAN (e.g. ABCDE1234F)"
+                        : "Document ID"
+                  }
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
                   required
                 />
@@ -558,7 +654,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                   type="button"
                   disabled={!consentGiven || loading}
                   onClick={handleFinalActivation}
-                  className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-semibold rounded-lg text-sm transition shadow-lg"
+                  className="ds-btn-signal px-6 py-2.5 disabled:opacity-40 font-semibold rounded-lg text-sm transition shadow-lg"
                 >
                   {loading ? "Activating Credentials..." : "Complete & Activate Pass"}
                 </button>
@@ -567,6 +663,8 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
           )}
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 }

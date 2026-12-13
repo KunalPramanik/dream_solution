@@ -11,9 +11,9 @@ export default function BookingPage() {
   return (
     <section>
       <Head
-        k="ONLINE BOOKING WIZARD"
-        t="Confirm Your Surveillance & IT Service"
-        p="Fast 4-step booking: select your event sector, configure hardware channels, set location & schedule, and secure advance reservation."
+        k="BOOKING"
+        t="Let’s plan your next step."
+        p="Request a site visit or arrange an equipment rental with our 4-step online booking wizard across West Bengal and Pan-India."
       />
       <Suspense
         fallback={

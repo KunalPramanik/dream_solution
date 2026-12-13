@@ -1,21 +1,17 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
-import { saveKycRecord, inspectKycRecord, getKycRecord } from "../../../../../lib/staff/kyc-service.js";
+import { saveKycRecord, inspectKycRecord } from "../../../../../lib/staff/kyc-service.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
+    const caller = auth.user;
     const { searchParams } = new URL(req.url);
     const staffId = searchParams.get("staffId");
     const reason = searchParams.get("reason") || "Compliance Inspection";
@@ -25,7 +21,7 @@ export async function GET(req) {
     }
 
     // Official inspection with audit log
-    const kycData = inspectKycRecord(staffId, caller?.id || decoded.sub, reason);
+    const kycData = inspectKycRecord(staffId, caller.id, reason);
     if (!kycData) {
       return json({ error: "KYC records not found for this staff member." }, { status: 404 });
     }
@@ -38,15 +34,12 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
+    const caller = auth.user;
     const body = await req.json();
     const { staffId, documentType, documentNumber, documentFileHash, selfieData } = body;
 
@@ -59,7 +52,7 @@ export async function POST(req) {
       documentNumber,
       documentFileHash,
       selfieData,
-      verifiedBy: caller?.id || decoded.sub,
+      verifiedBy: caller.id,
     });
 
     return json({

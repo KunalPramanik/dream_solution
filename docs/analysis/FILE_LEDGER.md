@@ -448,3 +448,14 @@
 | `tests/two-message-invite.test.js` | 61 | Automated Verification Test Suite (two-message-invite.test) | assert, ../lib/auth/invite-service.js | Test Runner (npm test) | None | VERIFIED |
 | `tests/ui-api-integration.test.js` | 46 | Automated Verification Test Suite (ui-api-integration.test) | assert, ../app/api/v1/ui/tokens/route.js, ../app/api/v1/ui/i18n/route.js, ../app/api/v1/ui/perf-profile/route.js | Test Runner (npm test) | None | VERIFIED |
 | `tsconfig.json` | 28 | Project Configuration / Locale Data (tsconfig.json) | None | Root module / External entrypoint | None | VERIFIED |
+
+- `AGENTS.md`
+- `app/error.js`
+- `app/global-error.js`
+- `components/3d/HeroCameraScene.js`
+- `public/figma/camera-body.svg`
+- `public/figma/hero-frame.svg`
+- `public/figma/lower-glass-plane.svg`
+- `public/figma/mounting-bracket.svg`
+- `public/figma/radar-details.svg`
+- `public/figma/upper-glass-plane.svg`

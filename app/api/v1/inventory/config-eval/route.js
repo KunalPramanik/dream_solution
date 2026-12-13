@@ -1,9 +1,13 @@
 import { evaluateConfigTemplate, validateHandoverChecklist } from "../../../../../lib/inventory/config-templates.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
+    const auth = await requireAuth(req);
+    if (!auth.ok) return auth.response;
+
     const body = await req.json();
     const { action = "evaluate", templateKey = "WEBCASTING_LAPTOP", config, checklist } = body;
 
@@ -22,7 +26,7 @@ export async function POST(req) {
       success: true,
       evaluation,
     });
-  } catch (err) {
-    return json({ error: err.message || "Error evaluating configuration." }, { status: 500 });
+  } catch {
+    return json({ error: "Error evaluating configuration." }, { status: 500 });
   }
 }

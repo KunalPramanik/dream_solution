@@ -14,14 +14,64 @@ export const Head = ({
 
   const children = [];
   if (displayCategory) {
-    children.push(React.createElement("span", { key: "cat", className: "tag" }, displayCategory));
+    children.push(
+      React.createElement(
+        "p",
+        { key: "cat", className: "ds-kicker", style: { marginBottom: 14 } },
+        `DREAM SOLUTIONS / ${displayCategory}`
+      )
+    );
   }
-  children.push(React.createElement("h1", { key: "title" }, displayTitle));
+  children.push(
+    React.createElement(
+      "h1",
+      {
+        key: "title",
+        style: {
+          margin: "0 0 16px",
+          fontSize: "clamp(32px, 4.4vw, 56px)",
+          fontWeight: 600,
+          lineHeight: 1.15,
+          textTransform: "none",
+          color: "var(--color-text)",
+          letterSpacing: "-0.02em",
+        },
+      },
+      displayTitle
+    )
+  );
   if (displaySubtitle) {
-    children.push(React.createElement("p", { key: "sub", className: "l" }, displaySubtitle));
+    children.push(
+      React.createElement(
+        "p",
+        {
+          key: "sub",
+          className: "l",
+          style: {
+            margin: 0,
+            maxWidth: 780,
+            fontSize: "clamp(15px, 1.3vw, 18px)",
+            lineHeight: 1.5,
+            color: "var(--color-text-muted)",
+          },
+        },
+        displaySubtitle
+      )
+    );
   }
 
-  return React.createElement("header", { className: "ph" }, children);
+  return React.createElement(
+    "header",
+    {
+      className: "ph",
+      style: {
+        paddingBottom: 28,
+        marginBottom: 32,
+        borderBottom: "1px solid var(--color-border-subtle)",
+      },
+    },
+    children
+  );
 };
 
 export const Card = ({
@@ -36,14 +86,34 @@ export const Card = ({
   const displayCam = cameraLabel || cam;
   const displayTitle = title || t;
 
-  const elements = [
-    React.createElement("span", { key: "rec", className: "rec" }, "REC"),
-  ];
+  const elements = [];
   if (displayCam) {
-    elements.push(React.createElement("span", { key: "cam", className: "cam" }, displayCam));
+    elements.push(
+      React.createElement(
+        "p",
+        { key: "cam", className: "ds-kicker", style: { marginBottom: 4, display: "flex", alignItems: "center" } },
+        React.createElement("span", { key: "dot", className: "ds-rec-dot" }),
+        displayCam
+      )
+    );
   }
   if (displayTitle) {
-    elements.push(React.createElement("h3", { key: "title" }, displayTitle));
+    elements.push(
+      React.createElement(
+        "h3",
+        {
+          key: "title",
+          style: {
+            margin: "0 0 8px",
+            fontSize: 22,
+            fontWeight: 600,
+            color: "var(--color-text)",
+            lineHeight: 1.3,
+          },
+        },
+        displayTitle
+      )
+    );
   }
   elements.push(
     React.createElement(
@@ -56,7 +126,7 @@ export const Card = ({
   return React.createElement(
     "div",
     {
-      className: `hud ${className}`,
+      className: `ds-figma-card ${className}`,
       style: { display: "flex", flexDirection: "column", height: "100%", ...style },
     },
     elements

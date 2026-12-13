@@ -9,6 +9,13 @@ import { Button } from "./ui/Button";
 import { PhoneInput, DatePicker } from "./ui/SpecialInputs";
 import { getTodayIST } from "../lib/time";
 
+function addDaysToIso(isoDate, daysToAdd) {
+  const base = isoDate ? new Date(`${isoDate}T00:00:00Z`) : new Date();
+  if (Number.isNaN(base.getTime())) return isoDate;
+  base.setUTCDate(base.getUTCDate() + daysToAdd);
+  return base.toISOString().slice(0, 10);
+}
+
 const EVENT_TYPES = [
   { id: "election", label: "Election Surveillance & Webcasting (All India)", defaultCam: 16 },
   { id: "exam", label: "Board & University Exam Webcasting", defaultCam: 24 },
@@ -69,6 +76,7 @@ function BookingFormContent() {
   const [venueAddress, setVenueAddress] = useState("");
   const [startDate, setStartDate] = useState(todayIST);
   const [endDate, setEndDate] = useState(todayIST);
+  const [rentalDaysInput, setRentalDaysInput] = useState("1");
   const [electricianRequired, setElectricianRequired] = useState(true);
 
   // Client Details
@@ -78,11 +86,29 @@ function BookingFormContent() {
   const [specialNotes, setSpecialNotes] = useState("");
   const [paymentPreference, setPaymentPreference] = useState("online_advance"); // 'online_advance' | 'pay_on_site'
 
+  const [customRecorder, setCustomRecorder] = useState("");
+  const [customBrand, setCustomBrand] = useState("");
+  const [customResolution, setCustomResolution] = useState("");
+  const [customDistrict, setCustomDistrict] = useState("");
+  const [liveDailyCamRate, setLiveDailyCamRate] = useState(350);
+
   // Honeypot for bot protection
   const [botHoneypot, setBotHoneypot] = useState("");
 
   // Validation Errors
   const [errors, setErrors] = useState({});
+
+  // Fetch dynamic published rates
+  useEffect(() => {
+    fetch("/api/public/rates")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.rates?.cameraDailyPaise) {
+          setLiveDailyCamRate(Math.round(d.rates.cameraDailyPaise / 100));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Prefill from URL if present
   useEffect(() => {
@@ -99,7 +125,12 @@ function BookingFormContent() {
     if (cam) setCameraCount(Math.max(1, parseInt(cam, 10) || 4));
     if (rec) setRecorderType(rec);
     if (brand && BRANDS.includes(brand)) setCameraBrand(brand);
-    if (mp) setCameraResolution(mp);
+    if (mp) {
+      const matched = CAMERA_RESOLUTIONS.find(
+        (r) => r.mp.toLowerCase() === mp.toLowerCase() || r.label.toLowerCase() === mp.toLowerCase()
+      );
+      setCameraResolution(matched ? matched.label : mp);
+    }
     if (from) setStartDate(from);
     if (to) setEndDate(to);
   }, [searchParams]);
@@ -115,15 +146,19 @@ function BookingFormContent() {
   };
 
   const daysCount = calculateDays();
-  const baseRatePerCameraPerDay = 350;
+  useEffect(() => {
+    setRentalDaysInput(String(daysCount));
+  }, [daysCount]);
+  const safeCamCount = Math.max(1, Number(cameraCount) || 1);
+  const baseRatePerCameraPerDay = liveDailyCamRate;
   const baseRatePerCameraBuy = 2800;
 
   const estimatedHardwareCost =
     billingMode === "Rent"
-      ? cameraCount * baseRatePerCameraPerDay * daysCount
-      : cameraCount * baseRatePerCameraBuy;
+      ? safeCamCount * baseRatePerCameraPerDay * daysCount
+      : safeCamCount * baseRatePerCameraBuy;
 
-  const electricianFee = electricianRequired ? cameraCount * ELEC_PER_CAM : 0;
+  const electricianFee = electricianRequired ? safeCamCount * ELEC_PER_CAM : 0;
   const subtotalBeforeGst = estimatedHardwareCost + electricianFee;
   const gstAmount = Math.round(subtotalBeforeGst * 0.18);
   const totalAmount = subtotalBeforeGst + gstAmount;
@@ -357,13 +392,14 @@ function BookingFormContent() {
     <div
       className="booking-wizard-container"
       style={{
-        maxWidth: 720,
+        maxWidth: 760,
         margin: "0 auto",
-        background: "var(--surface)",
-        border: "1px solid var(--border)",
-        borderRadius: "var(--radius-lg, 12px)",
-        padding: "24px 32px",
-        boxShadow: "var(--shadow-md)",
+        background: "var(--color-surface)",
+        border: "1px solid var(--color-border)",
+        borderRadius: "var(--radius-lg, 14px)",
+        padding: "24px 28px",
+        boxShadow: "var(--shadow-2)",
+        color: "var(--color-text)",
       }}
     >
       {/* Bot Honeypot Input */}
@@ -383,9 +419,9 @@ function BookingFormContent() {
           display: "grid",
           gridTemplateColumns: "repeat(4, 1fr)",
           gap: 8,
-          marginBottom: 32,
-          borderBottom: "1px solid var(--border)",
-          paddingBottom: 20,
+          marginBottom: 28,
+          borderBottom: "1px solid var(--color-border-subtle)",
+          paddingBottom: 18,
         }}
       >
         {stepsList.map((step) => {
@@ -396,8 +432,8 @@ function BookingFormContent() {
               key={step.num}
               style={{
                 textAlign: "center",
-                opacity: isActive || isDone ? 1 : 0.45,
-                borderBottom: `3px solid ${isActive ? "var(--primary)" : isDone ? "var(--success)" : "transparent"}`,
+                opacity: isActive || isDone ? 1 : 0.55,
+                borderBottom: `3px solid ${isActive ? "var(--color-primary)" : isDone ? "var(--color-success)" : "transparent"}`,
                 paddingBottom: 8,
                 transition: "all 0.2s ease",
               }}
@@ -407,8 +443,8 @@ function BookingFormContent() {
                   width: 26,
                   height: 26,
                   borderRadius: "50%",
-                  background: isDone ? "var(--success)" : isActive ? "var(--primary)" : "var(--surface-raised)",
-                  color: isDone || isActive ? "var(--text-inverse, #000000)" : "var(--text-muted)",
+                  background: isDone ? "var(--color-success)" : isActive ? "var(--color-primary)" : "var(--color-surface-2)",
+                  color: isDone || isActive ? "var(--color-on-primary)" : "var(--color-text-muted)",
                   fontWeight: 700,
                   fontSize: 12,
                   display: "inline-flex",
@@ -419,8 +455,8 @@ function BookingFormContent() {
               >
                 {isDone ? "✓" : step.num}
               </div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{step.title}</div>
-              <div style={{ fontSize: 11, color: "var(--text-muted)" }}>{step.desc}</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{step.title}</div>
+              <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{step.desc}</div>
             </div>
           );
         })}
@@ -558,45 +594,87 @@ function BookingFormContent() {
             </div>
           </Field>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-            <Field label="Number of Cameras" required error={errors.cameraCount}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, alignItems: "start" }}>
+            <Field label="Number of Cameras" required error={errors.cameraCount} style={{ marginBottom: 0 }}>
               <Input
                 type="number"
                 min={1}
                 max={500}
                 value={cameraCount}
-                onChange={(e) => setCameraCount(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                onChange={(e) => {
+                  const raw = e.target.value.replace(/\D/g, "");
+                  setCameraCount(raw === "" ? "" : Math.min(500, parseInt(raw, 10)));
+                }}
+                onBlur={() => {
+                  if (!cameraCount || Number(cameraCount) < 1) setCameraCount(1);
+                }}
               />
             </Field>
 
-            <Field label="Recorder System">
-              <Select value={recorderType} onChange={(e) => setRecorderType(e.target.value)}>
-                <option value="NVR">Network Video Recorder (NVR - IP)</option>
-                <option value="DVR">Digital Video Recorder (DVR - Analog)</option>
-                <option value="WiFi cameras (no recorder)">Standalone WiFi Edge Cameras</option>
-              </Select>
+            <Field label="Recorder System" required style={{ marginBottom: 0 }}>
+              <Select
+                value={["NVR", "DVR", "WiFi cameras (no recorder)"].includes(recorderType) ? recorderType : "__custom__"}
+                onChange={(val) => {
+                  if (val === "__custom__") setRecorderType(customRecorder || "NVR");
+                  else setRecorderType(val);
+                }}
+                allowCustom
+                customValue={customRecorder}
+                onCustomChange={(v) => {
+                  setCustomRecorder(v);
+                  if (v.trim()) setRecorderType(v.trim());
+                }}
+                customOptionLabel="+ Custom System (Add Manual)"
+                customPlaceholder="Enter custom recorder system"
+                placeholder=""
+                options={[
+                  { value: "NVR", label: "Network Video Recorder (NVR - IP)" },
+                  { value: "DVR", label: "Digital Video Recorder (DVR - Analog)" },
+                  { value: "WiFi cameras (no recorder)", label: "Standalone WiFi Edge Cameras" },
+                ]}
+              />
             </Field>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-            <Field label="Hardware Brand">
-              <Select value={cameraBrand} onChange={(e) => setCameraBrand(e.target.value)}>
-                {BRANDS.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </Select>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, alignItems: "start", marginTop: 14 }}>
+            <Field label="Hardware Brand" required style={{ marginBottom: 0 }}>
+              <Select
+                value={BRANDS.includes(cameraBrand) ? cameraBrand : "__custom__"}
+                onChange={(val) => {
+                  if (val === "__custom__") setCameraBrand(customBrand || BRANDS[0]);
+                  else setCameraBrand(val);
+                }}
+                allowCustom
+                customValue={customBrand}
+                onCustomChange={(v) => {
+                  setCustomBrand(v);
+                  if (v.trim()) setCameraBrand(v.trim());
+                }}
+                customOptionLabel="+ Custom Brand (Add Manual)"
+                customPlaceholder="Enter custom brand"
+                placeholder=""
+                options={BRANDS.map((b) => ({ value: b, label: b }))}
+              />
             </Field>
 
-            <Field label="Optical Resolution">
-              <Select value={cameraResolution} onChange={(e) => setCameraResolution(e.target.value)}>
-                {CAMERA_RESOLUTIONS.map((r) => (
-                  <option key={r.mp} value={r.label}>
-                    {r.label}
-                  </option>
-                ))}
-              </Select>
+            <Field label="Optical Resolution" required style={{ marginBottom: 0 }}>
+              <Select
+                value={CAMERA_RESOLUTIONS.some((r) => r.label === cameraResolution) ? cameraResolution : "__custom__"}
+                onChange={(val) => {
+                  if (val === "__custom__") setCameraResolution(customResolution || CAMERA_RESOLUTIONS[0].label);
+                  else setCameraResolution(val);
+                }}
+                allowCustom
+                customValue={customResolution}
+                onCustomChange={(v) => {
+                  setCustomResolution(v);
+                  if (v.trim()) setCameraResolution(v.trim());
+                }}
+                customOptionLabel="+ Custom Resolution (Add Manual)"
+                customPlaceholder="Enter custom resolution"
+                placeholder=""
+                options={CAMERA_RESOLUTIONS.map((r) => ({ value: r.label, label: r.label }))}
+              />
             </Field>
           </div>
         </div>
@@ -605,21 +683,28 @@ function BookingFormContent() {
       {/* Step 3: Location & Dates */}
       {currentStep === 3 && (
         <div>
-          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--text)" }}>
+          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--color-text)" }}>
             Step 3: Location &amp; Schedule
           </h3>
 
           <Field label="District / Jurisdiction" required error={errors.installationDistrict}>
             <Select
-              value={installationDistrict}
-              onChange={(e) => setInstallationDistrict(e.target.value)}
-            >
-              {WB_DISTRICTS.map((dist) => (
-                <option key={dist} value={dist}>
-                  {dist}
-                </option>
-              ))}
-            </Select>
+              value={WB_DISTRICTS.includes(installationDistrict) ? installationDistrict : "__custom__"}
+              onChange={(val) => {
+                if (val === "__custom__") setInstallationDistrict(customDistrict || WB_DISTRICTS[0]);
+                else setInstallationDistrict(val);
+              }}
+              allowCustom
+              customValue={customDistrict}
+              onCustomChange={(v) => {
+                setCustomDistrict(v);
+                if (v.trim()) setInstallationDistrict(v.trim());
+              }}
+              customOptionLabel="+ Custom District / State (Add Manual)"
+              customPlaceholder="Enter custom district or state"
+              placeholder=""
+              options={WB_DISTRICTS.map((dist) => ({ value: dist, label: dist }))}
+            />
           </Field>
 
           <Field label="Site Address / Venue Name" required error={errors.venueAddress}>
@@ -631,20 +716,45 @@ function BookingFormContent() {
           </Field>
 
           {billingMode === "Rent" && (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-              <Field label="Deployment Start Date" required error={errors.startDate}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 16, alignItems: "start" }}>
+              <Field label="Deployment Start Date" required error={errors.startDate} style={{ marginBottom: 0 }}>
                 <DatePicker
                   value={startDate}
                   min={todayIST}
-                  onChange={(val) => setStartDate(val)}
+                  onChange={(val) => {
+                    setStartDate(val);
+                    if (val && endDate && val > endDate) setEndDate(val);
+                  }}
                 />
               </Field>
 
-              <Field label="End Date" required error={errors.endDate}>
+              <Field label="End Date" required error={errors.endDate} style={{ marginBottom: 0 }}>
                 <DatePicker
                   value={endDate}
                   min={startDate || todayIST}
                   onChange={(val) => setEndDate(val)}
+                />
+              </Field>
+
+              <Field label="Rental Days" required style={{ marginBottom: 0 }}>
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  value={rentalDaysInput}
+                  placeholder="e.g. 3"
+                  aria-label="Number of rental days"
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(/\D/g, "");
+                    setRentalDaysInput(raw);
+                    if (!raw) return;
+                    const days = Math.max(1, Math.min(365, parseInt(raw, 10) || 1));
+                    const baseStart = startDate || todayIST;
+                    if (!startDate) setStartDate(baseStart);
+                    setEndDate(addDaysToIso(baseStart, days - 1));
+                  }}
+                  onBlur={() => {
+                    if (!rentalDaysInput) setRentalDaysInput(String(daysCount));
+                  }}
                 />
               </Field>
             </div>
@@ -682,7 +792,7 @@ function BookingFormContent() {
             <Field label="Mobile Number" required error={errors.mobileNumber}>
               <PhoneInput
                 value={mobileNumber}
-                onChange={(val) => setMobileNumber(val)}
+                onChange={(val) => setMobileNumber(String(val).replace(/\D/g, "").slice(0, 10))}
               />
             </Field>
           </div>
@@ -707,26 +817,26 @@ function BookingFormContent() {
           {/* Pricing Summary Card */}
           <div
             style={{
-              background: "var(--surface-raised)",
-              border: "1px solid var(--border)",
-              borderRadius: 8,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border)",
+              borderRadius: 10,
               padding: 16,
               marginBottom: 20,
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
-              <span style={{ color: "var(--text-muted)" }}>Hardware &amp; Equipment Subtotal</span>
-              <span style={{ fontWeight: 600 }}>{formatInr(estimatedHardwareCost)}</span>
+              <span style={{ color: "var(--color-text-muted)" }}>Hardware &amp; Equipment Subtotal</span>
+              <span style={{ fontWeight: 600, color: "var(--color-text)" }}>{formatInr(estimatedHardwareCost)}</span>
             </div>
             {electricianFee > 0 && (
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
-                <span style={{ color: "var(--text-muted)" }}>Technician &amp; Cabling Fee</span>
-                <span style={{ fontWeight: 600 }}>{formatInr(electricianFee)}</span>
+                <span style={{ color: "var(--color-text-muted)" }}>Technician &amp; Cabling Fee</span>
+                <span style={{ fontWeight: 600, color: "var(--color-text)" }}>{formatInr(electricianFee)}</span>
               </div>
             )}
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
-              <span style={{ color: "var(--text-muted)" }}>GST (18% Standard)</span>
-              <span style={{ fontWeight: 600 }}>{formatInr(gstAmount)}</span>
+              <span style={{ color: "var(--color-text-muted)" }}>GST (18% Standard)</span>
+              <span style={{ fontWeight: 600, color: "var(--color-text)" }}>{formatInr(gstAmount)}</span>
             </div>
             <div
               style={{
@@ -734,13 +844,14 @@ function BookingFormContent() {
                 justifyContent: "space-between",
                 fontSize: 16,
                 fontWeight: 700,
-                borderTop: "1px solid var(--border-subtle)",
+                borderTop: "1px solid var(--color-border-subtle)",
                 paddingTop: 8,
                 marginTop: 6,
+                color: "var(--color-text)",
               }}
             >
               <span>Total Estimated Amount</span>
-              <span style={{ color: "var(--primary)" }}>{formatInr(totalAmount)}</span>
+              <span style={{ color: "var(--color-primary)" }}>{formatInr(totalAmount)}</span>
             </div>
             <div
               style={{
@@ -748,7 +859,7 @@ function BookingFormContent() {
                 justifyContent: "space-between",
                 fontSize: 13,
                 marginTop: 6,
-                color: "var(--primary)",
+                color: "var(--color-primary)",
                 fontWeight: 600,
               }}
             >
@@ -757,8 +868,8 @@ function BookingFormContent() {
             </div>
           </div>
 
-          <Field label="Payment Preference">
-            <div style={{ display: "flex", gap: 12 }}>
+          <Field label="Payment Preference" required>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               {[
                 { id: "online_advance", label: `Pay ${formatInr(advancePayable)} Advance Online (UPI / Card via Razorpay)` },
                 { id: "pay_on_site", label: "Pay Advance on Site Visit / NEFT Transfer" },
@@ -770,12 +881,12 @@ function BookingFormContent() {
                     type="button"
                     onClick={() => setPaymentPreference(opt.id)}
                     style={{
-                      flex: 1,
+                      minHeight: 44,
                       padding: "10px 12px",
-                      borderRadius: 6,
-                      border: `1.5px solid ${isSelected ? "var(--primary)" : "var(--border)"}`,
-                      background: isSelected ? "rgba(0, 229, 255, 0.08)" : "var(--surface)",
-                      color: isSelected ? "var(--primary)" : "var(--text)",
+                      borderRadius: 8,
+                      border: `1.5px solid ${isSelected ? "var(--color-primary)" : "var(--color-border)"}`,
+                      background: isSelected ? "var(--color-primary)" : "var(--color-surface-2)",
+                      color: isSelected ? "var(--color-on-primary)" : "var(--color-text)",
                       fontWeight: 600,
                       fontSize: 12,
                       cursor: "pointer",
@@ -798,7 +909,7 @@ function BookingFormContent() {
           justifyContent: "space-between",
           alignItems: "center",
           marginTop: 28,
-          borderTop: "1px solid var(--border)",
+          borderTop: "1px solid var(--color-border-subtle)",
           paddingTop: 18,
         }}
       >

@@ -3,9 +3,13 @@ import {
   markAllAlertsSeen,
   getUnseenAlertCount,
 } from "../../../../../../lib/alerts/alert-center.js";
+import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
 
 export async function POST(request) {
   try {
+    const auth = await requireAuth(request);
+    if (!auth.ok) return auth.response;
+
     const body = await request.json().catch(() => ({}));
     const { alertId, all = false } = body;
 
@@ -29,7 +33,7 @@ export async function POST(request) {
       alertId,
       remainingUnseen: getUnseenAlertCount(),
     });
-  } catch (err) {
-    return Response.json({ error: err.message, code: "MARK_SEEN_ERROR" }, { status: 500 });
+  } catch {
+    return Response.json({ error: "Failed to mark alerts seen.", code: "MARK_SEEN_ERROR" }, { status: 500 });
   }
 }

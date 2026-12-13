@@ -6,7 +6,10 @@ import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
 import { Badge } from "../ui/Badge";
 import { Field } from "../ui/Field";
+import { Modal } from "../ui/Modal";
+import CascadingGeoDropdown from "../vault-lens/CascadingGeoDropdown";
 import { ScannerSheet } from "../scanner/ScannerSheet";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
 export function DeploymentsManager({ user }) {
   const [venues, setVenues] = useState([]);
@@ -22,19 +25,17 @@ export function DeploymentsManager({ user }) {
     venueName: "",
     district: "Purba Bardhaman",
     scenario: "ELECTION",
+    customScenario: "",
     latitude: 23.4542,
     longitude: 88.3378,
     radiusMeters: 250,
   });
+  const [geoJurisdiction, setGeoJurisdiction] = useState({ stateName: "West Bengal", districtName: "Purba Bardhaman" });
 
   const fetchVenues = async () => {
     setLoading(true);
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/deployments/venues", {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      const data = await res.json();
+      const data = await portalFetch("/api/v1/deployments/venues");
       if (Array.isArray(data.venues)) {
         setVenues(data.venues);
         if (data.venues.length > 0 && !selectedVenueId) {
@@ -42,7 +43,7 @@ export function DeploymentsManager({ user }) {
         }
       }
     } catch (e) {
-      console.error("Failed to load venues:", e);
+      if (e?.status !== 401) console.error("Failed to load venues:", e);
     } finally {
       setLoading(false);
     }
@@ -51,16 +52,12 @@ export function DeploymentsManager({ user }) {
   const fetchManifest = async (venueId) => {
     if (!venueId) return;
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch(`/api/v1/deployments/manifest?venueId=${encodeURIComponent(venueId)}`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      const data = await res.json();
+      const data = await portalFetch(`/api/v1/deployments/manifest?venueId=${encodeURIComponent(venueId)}`);
       if (Array.isArray(data.manifest)) {
         setManifestItems(data.manifest);
       }
     } catch (e) {
-      console.error("Failed to load manifest:", e);
+      if (e?.status !== 401) console.error("Failed to load manifest:", e);
     }
   };
 
@@ -81,13 +78,8 @@ export function DeploymentsManager({ user }) {
     }
 
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/deployments/manifest", {
+      await portalFetch("/api/v1/deployments/manifest", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify({
           action: "verify_install",
           manifestId: activeManifestItem.manifestId,
@@ -95,9 +87,6 @@ export function DeploymentsManager({ user }) {
           technicianNotes: "Verified via continuous camera scanner in field",
         }),
       });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Installation verification failed.");
 
       setStatusMessage(`✓ Installed item ${activeManifestItem.itemType} verified with tag ${scannedCode}.`);
       setActiveManifestItem(null);
@@ -111,17 +100,26 @@ export function DeploymentsManager({ user }) {
   const handleCreateVenue = async (e) => {
     e.preventDefault();
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/deployments/venues", {
+      const resolvedScenario =
+        newVenue.scenario === "__custom__"
+          ? newVenue.customScenario.trim() || "CUSTOM"
+          : newVenue.scenario;
+
+      const data = await portalFetch("/api/v1/deployments/venues", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(newVenue),
+        body: JSON.stringify({
+          ...newVenue,
+          scenario: resolvedScenario,
+          jurisdiction: {
+            state: geoJurisdiction?.stateName || "West Bengal",
+            district: geoJurisdiction?.districtName || newVenue.district,
+            block: geoJurisdiction?.blockName || null,
+            municipality: geoJurisdiction?.municipalityName || null,
+            village: geoJurisdiction?.villageName || null,
+            pin: geoJurisdiction?.pin || null,
+          },
+        }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to create venue.");
 
       setIsVenueModalOpen(false);
       fetchVenues();
@@ -317,110 +315,98 @@ export function DeploymentsManager({ user }) {
         </Card>
       )}
 
-      {/* Register Venue Modal */}
-      {isVenueModalOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0,0,0,0.75)",
-            zIndex: 999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              background: "var(--color-surface)",
-              border: "1px solid var(--color-border)",
-              borderRadius: 12,
-              padding: 24,
-              maxWidth: 480,
-              width: "100%",
-            }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 18 }}>Register New Venue &amp; Geofence</h3>
-              <button
-                type="button"
-                onClick={() => setIsVenueModalOpen(false)}
-                style={{ background: "transparent", border: "none", color: "var(--text-muted, #8A98AD)", cursor: "pointer", fontSize: 18 }}
-              >
-                ✕
-              </button>
-            </div>
+      {/* Register Venue Modal (Unified Spatial Modal matching Staff Registration) */}
+      <Modal
+        isOpen={isVenueModalOpen}
+        onClose={() => setIsVenueModalOpen(false)}
+        title="Register New Venue & Geofence"
+        maxWidth={680}
+      >
+        <form onSubmit={handleCreateVenue} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, alignItems: "start" }}>
+            <Field label="Venue Name" required style={{ marginBottom: 0 }}>
+              <Input
+                required
+                placeholder="e.g. Purbasthali High School Polling Center"
+                value={newVenue.venueName}
+                onChange={(e) => setNewVenue({ ...newVenue, venueName: e.target.value })}
+              />
+            </Field>
 
-            <form onSubmit={handleCreateVenue} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <Field label="Venue Name *" required>
-                <Input
-                  required
-                  placeholder="e.g. Purbasthali High School Polling Center"
-                  value={newVenue.venueName}
-                  onChange={(e) => setNewVenue({ ...newVenue, venueName: e.target.value })}
-                />
-              </Field>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <Field label="District">
-                  <Input
-                    value={newVenue.district}
-                    onChange={(e) => setNewVenue({ ...newVenue, district: e.target.value })}
-                  />
-                </Field>
-                <Field label="Scenario">
-                  <Select
-                    value={newVenue.scenario}
-                    onChange={(e) => setNewVenue({ ...newVenue, scenario: e.target.value })}
-                  >
-                    <option value="ELECTION">Election Webcasting</option>
-                    <option value="EXAM">University / Board Exam</option>
-                    <option value="FACTORY">Industrial Factory</option>
-                    <option value="PUJA">Puja Pandal Event</option>
-                  </Select>
-                </Field>
-              </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <Field label="Latitude">
-                  <Input
-                    type="number"
-                    step="0.0001"
-                    value={newVenue.latitude}
-                    onChange={(e) => setNewVenue({ ...newVenue, latitude: parseFloat(e.target.value) || 0 })}
-                  />
-                </Field>
-                <Field label="Longitude">
-                  <Input
-                    type="number"
-                    step="0.0001"
-                    value={newVenue.longitude}
-                    onChange={(e) => setNewVenue({ ...newVenue, longitude: parseFloat(e.target.value) || 0 })}
-                  />
-                </Field>
-              </div>
-
-              <Field label="Geofence Radius (Meters)">
-                <Input
-                  type="number"
-                  value={newVenue.radiusMeters}
-                  onChange={(e) => setNewVenue({ ...newVenue, radiusMeters: parseInt(e.target.value, 10) || 200 })}
-                />
-              </Field>
-
-              <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 12 }}>
-                <Button variant="outline" size="md" type="button" onClick={() => setIsVenueModalOpen(false)}>
-                  Cancel
-                </Button>
-                <Button variant="primary" size="md" type="submit">
-                  Create Venue &amp; Lock Geofence
-                </Button>
-              </div>
-            </form>
+            <Field label="Scenario" required style={{ marginBottom: 0 }}>
+              <Select
+                value={newVenue.scenario}
+                onChange={(val) => setNewVenue({ ...newVenue, scenario: val })}
+                allowCustom
+                customValue={newVenue.customScenario}
+                onCustomChange={(val) => setNewVenue({ ...newVenue, customScenario: val })}
+                customOptionLabel="+ Custom Scenario (Add Manual)"
+                customPlaceholder="Enter custom scenario (e.g. Mela Ground)"
+                placeholder=""
+                options={[
+                  { value: "ELECTION", label: "Election Webcasting" },
+                  { value: "EXAM", label: "University / Board Exam" },
+                  { value: "FACTORY", label: "Industrial Factory" },
+                  { value: "PUJA", label: "Puja Pandal Event" },
+                ]}
+              />
+            </Field>
           </div>
-        </div>
-      )}
+
+          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)" }}>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", color: "var(--color-primary)", marginBottom: 8 }}>
+              JURISDICTION (ALL STATES, DISTRICTS, BLOCKS, MUNICIPALITIES, VILLAGES &amp; PIN)
+            </div>
+            <CascadingGeoDropdown
+              value={geoJurisdiction}
+              onChange={(val) => {
+                setGeoJurisdiction(val);
+                if (val?.districtName) {
+                  setNewVenue((prev) => ({ ...prev, district: val.districtName }));
+                }
+              }}
+            />
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, alignItems: "start" }}>
+            <Field label="Latitude" required style={{ marginBottom: 0 }}>
+              <Input
+                type="number"
+                step="0.0001"
+                required
+                value={newVenue.latitude}
+                onChange={(e) => setNewVenue({ ...newVenue, latitude: parseFloat(e.target.value) || 0 })}
+              />
+            </Field>
+            <Field label="Longitude" required style={{ marginBottom: 0 }}>
+              <Input
+                type="number"
+                step="0.0001"
+                required
+                value={newVenue.longitude}
+                onChange={(e) => setNewVenue({ ...newVenue, longitude: parseFloat(e.target.value) || 0 })}
+              />
+            </Field>
+            <Field label="Geofence Radius (Meters)" required style={{ marginBottom: 0 }}>
+              <Input
+                type="number"
+                required
+                value={newVenue.radiusMeters}
+                onChange={(e) => setNewVenue({ ...newVenue, radiusMeters: parseInt(e.target.value, 10) || 200 })}
+              />
+            </Field>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, paddingTop: 6 }}>
+            <Button variant="outline" size="md" type="button" onClick={() => setIsVenueModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" size="md" type="submit">
+              Create Venue &amp; Lock Geofence
+            </Button>
+          </div>
+        </form>
+      </Modal>
 
       {/* Barcode Scanner */}
       <ScannerSheet

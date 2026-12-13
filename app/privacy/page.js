@@ -23,9 +23,9 @@ export default function PrivacyPage() {
       </div>
 
       <Head
-        k="LEGAL &amp; PRIVACY"
-        t="Privacy Policy"
-        p="How M/S Dream Solutions collects, uses, and safeguards personal data of customers, site visitors, and staff."
+        k="PRIVACY"
+        t="Privacy"
+        p="Privacy and data handling for customers, site visitors, and field staff of M/S Dream Solutions."
       />
 
       <div className="hud" style={{ lineHeight: 1.7, fontSize: 15 }}>

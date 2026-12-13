@@ -6,15 +6,27 @@ export async function POST(req) {
   try {
     const authHeader = req.headers.get("authorization") || "";
     const match = authHeader.match(/^Bearer\s+(.*)$/i);
-    if (match) {
-      const decoded = verifyToken(match[1]);
-      if (decoded && decoded.sid) {
-        revokeSession(decoded.sid);
+    let token = match ? match[1] : "";
+    if (!token) {
+      const cookieHeader = req.headers.get("cookie") || "";
+      const cMatch = cookieHeader.match(/(?:^|;\s*)(?:ds_session|session)=([^;]+)/);
+      if (cMatch) token = decodeURIComponent(cMatch[1]);
+    }
+    if (token) {
+      const decoded = verifyToken(token);
+      const sid = decoded?.sessionId || decoded?.sid;
+      if (sid) {
+        revokeSession(sid);
       }
     }
 
-    return new Response(null, { status: 204 });
-  } catch (err) {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Set-Cookie": "ds_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0",
+      },
+    });
+  } catch {
     return json({ error: "Internal error during logout." }, { status: 500 });
   }
 }

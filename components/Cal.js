@@ -79,13 +79,13 @@ export default function Cal({ from, to, onPick, booked = {}, total = 16 }) {
           const isPast = dateStr < todayStr;
           const isSelected = from && dateStr >= from && dateStr <= (to || from);
 
-          const ariaDesc = `${dayNum} ${monthLabel}: ${isPast ? "Past date" : isFull ? "Fully booked" : `${freeCount} cameras available`}`;
+          const ariaDesc = `${dayNum} ${monthLabel}: ${isPast ? "Past date" : isFull ? "High demand — multi-booking open" : `${freeCount} cameras available`}`;
 
           return (
             <button
               type="button"
               key={dateStr}
-              disabled={isFull || isPast}
+              disabled={isPast}
               className={`${isSelected ? "on " : ""}${isFull ? "full" : ""}`}
               aria-label={ariaDesc}
               title={ariaDesc}

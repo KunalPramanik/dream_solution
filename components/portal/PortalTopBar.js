@@ -7,16 +7,36 @@ import { Avatar } from "../ui/NavigationControls";
 export function PortalTopBar({
   user,
   onOpenCommandPalette,
+  onOpenProfile,
   onLogout,
   unreadAlertCount = 0,
 }) {
   const { language, setLanguage } = useTranslation();
   const [theme, setTheme] = useState("system");
 
+  const applyTheme = (nextTheme) => {
+    try {
+      const isDark =
+        nextTheme === "dark" ||
+        (nextTheme === "system" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+    } catch {}
+  };
+
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "system";
       setTheme(saved);
+      applyTheme(saved);
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onChange = () => {
+        const cur = window.localStorage.getItem("theme") || "system";
+        if (cur === "system") applyTheme("system");
+      };
+      mq.addEventListener?.("change", onChange);
+      return () => mq.removeEventListener?.("change", onChange);
     } catch {}
   }, []);
 
@@ -25,12 +45,7 @@ export function PortalTopBar({
     try {
       window.localStorage.setItem("theme", nextTheme);
       window.localStorage.setItem("ds_theme", nextTheme);
-      const isDark =
-        nextTheme === "dark" ||
-        (nextTheme === "system" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.dataset.theme = isDark ? "dark" : "light";
-      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+      applyTheme(nextTheme);
     } catch {}
   };
 
@@ -112,15 +127,12 @@ export function PortalTopBar({
           ))}
         </select>
 
-        {/* Theme Switcher Toggle */}
-        <button
-          type="button"
-          onClick={() => {
-            const next = theme === "dark" ? "light" : "dark";
-            handleThemeChange(next);
-          }}
-          title={`Current Theme: ${theme}. Click to switch.`}
-          aria-label="Toggle Light / Dark Mode"
+        {/* 3-Mode Theme Switcher: System / Light / Dark */}
+        <select
+          value={theme}
+          onChange={(e) => handleThemeChange(e.target.value)}
+          aria-label="Theme Mode"
+          title="Switch between System, Light, and Dark modes"
           style={{
             background: "var(--color-surface-2)",
             border: "1px solid var(--color-border)",
@@ -128,14 +140,14 @@ export function PortalTopBar({
             color: "var(--color-text)",
             padding: "4px 8px",
             fontSize: 12,
+            fontWeight: 600,
             cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 4,
           }}
         >
-          {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
-        </button>
+          <option value="system">◐ System</option>
+          <option value="light">☀️ Light</option>
+          <option value="dark">🌙 Dark</option>
+        </select>
 
         {/* Unread Alert Bell */}
         <div style={{ position: "relative" }}>
@@ -168,18 +180,35 @@ export function PortalTopBar({
           )}
         </div>
 
-        {/* User Identity & Logout */}
+        {/* User Identity, Profile & Logout */}
         {user && (
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Avatar name={user.name || "User"} size={32} />
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
-                {user.name}
-              </span>
-              <span style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
-                {user.role?.toUpperCase()}
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              title="Open My Profile & Change Password"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                background: "transparent",
+                border: "1px solid transparent",
+                borderRadius: "var(--radius-md)",
+                padding: "3px 6px",
+                cursor: "pointer",
+                textAlign: "left",
+              }}
+            >
+              <Avatar name={user.name || "User"} size={30} />
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
+                  {user.name}
+                </span>
+                <span style={{ fontSize: 10, color: "var(--color-primary)", fontWeight: 700 }}>
+                  {user.role?.toUpperCase()} · Profile
+                </span>
+              </div>
+            </button>
 
             <button
               type="button"

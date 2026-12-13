@@ -11,9 +11,9 @@ export default function WhyUsPage() {
   return (
     <section>
       <Head
-        k="WHY CHOOSE US"
-        t="Surveillance you can count on"
-        p="Proven election and exam experience, certified authentic hardware, transparent pricing, and fast local deployment."
+        k="WHY US"
+        t="Considered systems. Connected support."
+        p="A clear view of our proven election and exam experience, genuine hardware standards, transparent pricing, and fast local deployment."
       />
       <div className="grid">
         {WHY.map(([t, d], i) => (
@@ -23,11 +23,11 @@ export default function WhyUsPage() {
         ))}
       </div>
       <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Link className="btn" href="/packages">
-          Build Custom Package &amp; Estimate →
+        <Link className="ds-btn-signal" href="/packages">
+          Configure package ↗
         </Link>
-        <Link className="btn o" href="/contact">
-          Request Call Back / Quote
+        <Link className="ds-btn-glass" href="/contact">
+          Request call back
         </Link>
       </div>
     </section>

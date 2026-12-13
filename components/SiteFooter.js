@@ -12,8 +12,13 @@ export default function SiteFooter() {
   const [callbackOpen, setCallbackOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
-  // Portal views have their own shell and footer
-  if (pathname?.startsWith("/portal")) {
+  // Portal views have their own shell and never render public footer
+  if (
+    pathname?.startsWith("/portal") ||
+    pathname?.startsWith("/p-") ||
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/login")
+  ) {
     return null;
   }
 
@@ -23,11 +28,58 @@ export default function SiteFooter() {
         role="contentinfo"
         className="site-footer"
         style={{
-          paddingBottom: "max(40px, env(safe-area-inset-bottom))",
+          background: "var(--color-bg)",
+          borderTop: "1px solid var(--color-border-subtle)",
+          paddingTop: "clamp(48px, 6vw, 80px)",
+          paddingBottom: "max(48px, env(safe-area-inset-bottom))",
           paddingLeft: "max(var(--site-pad-x), env(safe-area-inset-left))",
           paddingRight: "max(var(--site-pad-x), env(safe-area-inset-right))",
+          display: "block",
         }}
       >
+        {/* Figma Public Footer CTA Banner (Node 3:3598) */}
+        <div
+          style={{
+            maxWidth: 1280,
+            margin: "0 auto 40px",
+            paddingBottom: 36,
+            borderBottom: "1px solid var(--color-border-subtle)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 20,
+            alignItems: "flex-start",
+          }}
+        >
+          <h2
+            style={{
+              margin: 0,
+              fontSize: "clamp(28px, 3.6vw, 44px)",
+              fontWeight: 600,
+              textTransform: "none",
+              color: "var(--color-text)",
+              lineHeight: 1.2,
+            }}
+          >
+            Let’s bring your next project into focus.
+          </h2>
+          <button
+            type="button"
+            className="ds-btn-signal"
+            onClick={() => setCallbackOpen(true)}
+          >
+            Request call back ↗
+          </button>
+        </div>
+
+        <div
+          style={{
+            maxWidth: 1280,
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: 28,
+          }}
+        >
         {/* Column 1: Company Info & Registered Identity */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <h4 style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, fontSize: 16 }}>
@@ -239,6 +291,7 @@ export default function SiteFooter() {
             <span>•</span>
             <span>Surveillance, Fire Safety &amp; IT Systems</span>
           </span>
+        </div>
         </div>
       </footer>
 

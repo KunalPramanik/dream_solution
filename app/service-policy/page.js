@@ -12,9 +12,9 @@ export default function ServicePolicyPage() {
   return (
     <section>
       <Head
-        k="SERVICE POLICY & SLA"
-        t="CCTV, IT & Safety Service Standards"
-        p="Clear service commitments, response times, warranty terms, and workmanship standards provided by M/S Dream Solutions across West Bengal and nationwide."
+        k="SERVICE POLICY"
+        t="Service policy"
+        p="Service policy and SLA documentation — response times, warranty coverage, and workmanship standards."
       />
 
       <div

@@ -1,8 +1,9 @@
 "use client";
 import React, { useEffect } from "react";
-import { PORTAL_NAV_ITEMS } from "./PortalSidebar";
+import { getVisibleNavItems } from "./PortalSidebar";
 
-export function PortalNavRibbon({ activeSection, onSelectSection }) {
+export function PortalNavRibbon({ activeSection, onSelectSection, userRole, customPermissions = null }) {
+  const visibleItems = getVisibleNavItems(userRole, customPermissions);
   // Global F2-F12 keyboard listener
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -35,12 +36,12 @@ export function PortalNavRibbon({ activeSection, onSelectSection }) {
       className="ds-portal-ribbon"
       style={{
         background: "var(--color-surface-2)",
-        borderBottom: "1px solid var(--color-border)",
+        borderBottom: "1px solid var(--color-border-subtle)",
         padding: "6px 20px",
         display: "flex",
         alignItems: "center",
-        gap: 8,
-        overflowX: "auto",
+        flexWrap: "wrap",
+        gap: 6,
         userSelect: "none",
       }}
     >
@@ -48,15 +49,16 @@ export function PortalNavRibbon({ activeSection, onSelectSection }) {
         style={{
           fontSize: 11,
           fontWeight: 700,
-          color: "var(--color-text-muted)",
-          letterSpacing: "0.06em",
+          color: "var(--color-primary)",
+          letterSpacing: "0.08em",
           marginRight: 6,
+          whiteSpace: "nowrap",
         }}
       >
-        HOTKEYS:
+        QUICK JUMP
       </span>
 
-      {PORTAL_NAV_ITEMS.map((item) => {
+      {visibleItems.map((item) => {
         const isActive = activeSection === item.id;
         return (
           <button

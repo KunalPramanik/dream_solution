@@ -1,5 +1,4 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 import { getLossAndFaultDashboard } from "../../../../../lib/inventory/loss-fault-service.js";
 
@@ -7,14 +6,12 @@ const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.DEO, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
 
-    const caller = decoded?.sub ? findUserById(decoded.sub) : null;
-    const role = caller?.role || Roles.TECHNICIAN;
-
-    const dashboard = getLossAndFaultDashboard(role);
+    const dashboard = getLossAndFaultDashboard(auth.user.role);
 
     return json({
       success: true,

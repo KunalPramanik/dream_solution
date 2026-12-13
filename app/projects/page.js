@@ -12,8 +12,8 @@ export default function ProjectsPage() {
     <section>
       <Head
         k="PROJECTS"
-        t="Surveillance Deployments"
-        p="Proven security, live webcasting, and infrastructure deployments across all districts of West Bengal and pan-India locations."
+        t="Security in the field."
+        p="A showcase of surveillance and election / exam deployments across all districts of West Bengal and pan-India locations."
       />
       <div className="grid">
         {PROJECTS.map((p) => (
@@ -26,11 +26,11 @@ export default function ProjectsPage() {
         ))}
       </div>
       <div style={{ marginTop: 30, display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Link className="btn" href="/packages">
-          Configure Your Project Package →
+        <Link className="ds-btn-signal" href="/packages">
+          Configure package ↗
         </Link>
-        <Link className="btn o" href="/contact">
-          Request Project Inspection &amp; Estimate
+        <Link className="ds-btn-glass" href="/contact">
+          Request call back
         </Link>
       </div>
     </section>

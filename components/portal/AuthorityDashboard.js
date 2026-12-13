@@ -1,26 +1,25 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getAuthorityDashboard } from "../../lib/authority/authority-service.js";
-import { generateComplianceCertificate } from "../../lib/authority/compliance-certificate.js";
-import { getCompanyProfile } from "../../lib/config/company-profile.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
-export default function AuthorityDashboard({ user = { role: "authority", jurisdiction: { district: "Hooghly" } } }) {
+export default function AuthorityDashboard({ user }) {
   const [dashboard, setDashboard] = useState(null);
   const [company, setCompany] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
   const [showCertModal, setShowCertModal] = useState(false);
   const [authorityName, setAuthorityName] = useState("District Election Officer");
   const [authRef, setAuthRef] = useState("ECI/WB/GEN-ELEC/2026/04");
+  const [loadError, setLoadError] = useState("");
 
-  const reloadData = () => {
+  const reloadData = async () => {
     try {
-      const data = getAuthorityDashboard(user);
-      setDashboard(data);
-      const prof = getCompanyProfile();
-      setCompany(prof);
+      setLoadError("");
+      const data = await portalFetch("/api/v1/authority/dashboard");
+      setDashboard(data.dashboard || data);
+      setCompany(data.company || null);
     } catch (e) {
-      console.error(e);
+      setLoadError(e.message || "Failed to load Authority Dashboard.");
     }
   };
 
@@ -28,7 +27,7 @@ export default function AuthorityDashboard({ user = { role: "authority", jurisdi
     reloadData();
   }, [user]);
 
-  const handleGenerateCertificate = (e) => {
+  const handleGenerateCertificate = async (e) => {
     e.preventDefault();
     if (!dashboard || !dashboard.venues || dashboard.venues.length === 0) {
       alert("No active venues in jurisdiction to certify.");
@@ -36,22 +35,27 @@ export default function AuthorityDashboard({ user = { role: "authority", jurisdi
     }
 
     try {
-      const cert = generateComplianceCertificate({
-        authorityName,
-        authorityRole: "District Election Officer",
-        department: `Office of the District Magistrate & DEO, ${user.jurisdiction?.district || "Hooghly"}`,
-        scenario: "ELECTIONS",
-        venueIds: dashboard.venues.map((v) => v.id || v.venueId),
-        officialAuthRef: authRef,
-        issuedBy: "DS-OWNER-01",
+      const res = await portalFetch("/api/v1/authority/certificate", {
+        method: "POST",
+        body: JSON.stringify({
+          authorityName,
+          authorityRole: "District Election Officer",
+          department: `Office of the District Magistrate & DEO, ${user?.jurisdiction?.district || "Assigned District"}`,
+          scenario: "ELECTIONS",
+          venueIds: dashboard.venues.map((v) => v.id || v.venueId),
+          officialAuthRef: authRef,
+        }),
       });
-      setSelectedCert(cert);
+      setSelectedCert(res.certificate || res);
       setShowCertModal(true);
     } catch (err) {
       alert(err.message);
     }
   };
 
+  if (loadError) {
+    return <div className="p-6 text-rose-400 text-xs">{loadError}</div>;
+  }
   if (!dashboard) {
     return <div className="p-6 text-slate-400 text-xs">Loading Authority Dashboard...</div>;
   }
@@ -69,7 +73,7 @@ export default function AuthorityDashboard({ user = { role: "authority", jurisdi
             </span>
           </div>
           <p className="text-xs text-slate-400">
-            PRD §13: Read-only live operational surveillance metrics, technician duty status, and official compliance certification.
+            Read-only live operational surveillance metrics, technician duty status, and official compliance certification.
           </p>
         </div>
 

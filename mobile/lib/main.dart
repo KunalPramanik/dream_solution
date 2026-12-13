@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/tokens.dart';
+import 'features/auth/pin_auth_screen.dart';
 
 enum AppFlavor { dev, prod }
 
@@ -16,17 +17,31 @@ void main() {
   );
 }
 
-class DreamSolutionsMobileApp extends StatelessWidget {
+class DreamSolutionsMobileApp extends StatefulWidget {
   final AppFlavor flavor;
 
   const DreamSolutionsMobileApp({super.key, required this.flavor});
 
   @override
+  State<DreamSolutionsMobileApp> createState() => _DreamSolutionsMobileAppState();
+}
+
+class _DreamSolutionsMobileAppState extends State<DreamSolutionsMobileApp> {
+  ThemeMode _themeMode = ThemeMode.dark;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode =
+          _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Dream Solutions Field Hub',
-      debugShowCheckedModeBanner: flavor == AppFlavor.dev,
-      themeMode: ThemeMode.system,
+      debugShowCheckedModeBanner: widget.flavor == AppFlavor.dev,
+      themeMode: _themeMode,
       theme: ThemeData(
         brightness: Brightness.light,
         scaffoldBackgroundColor: AppTokens.bgLight,
@@ -34,6 +49,7 @@ class DreamSolutionsMobileApp extends StatelessWidget {
         cardColor: AppTokens.surfaceCardLight,
         colorScheme: const ColorScheme.light(
           primary: AppTokens.primaryLight,
+          onPrimary: AppTokens.onPrimaryLight,
           secondary: AppTokens.secondaryLight,
           surface: AppTokens.surfaceLight,
         ),
@@ -45,22 +61,12 @@ class DreamSolutionsMobileApp extends StatelessWidget {
         cardColor: AppTokens.surfaceCardDark,
         colorScheme: const ColorScheme.dark(
           primary: AppTokens.primaryDark,
+          onPrimary: AppTokens.onPrimaryDark,
           secondary: AppTokens.secondaryDark,
           surface: AppTokens.surfaceDark,
         ),
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            'Dream Solutions Mobile Field Hub',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: AppTokens.textPrimaryLight,
-            ),
-          ),
-        ),
-      ),
+      home: PinAuthScreen(onToggleTheme: _toggleTheme),
     );
   }
 }

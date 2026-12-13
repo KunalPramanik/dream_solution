@@ -94,4 +94,32 @@ class OfflineOutboxManager {
       event.lastError = errorMessage;
     }
   }
+
+  /// Serializes outbox events to JSON for persistent SQLite/file storage across restarts
+  String exportJson() {
+    return jsonEncode(_queue.map((e) => e.toMap()).toList());
+  }
+
+  /// Restores persisted outbox events on app startup
+  void restoreFromJson(String rawJson) {
+    if (rawJson.trim().isEmpty) return;
+    final decoded = jsonDecode(rawJson);
+    if (decoded is! List) return;
+    _queue.clear();
+    for (final item in decoded) {
+      if (item is Map<String, dynamic>) {
+        _queue.add(OutboxEvent(
+          id: item['id']?.toString() ?? const Uuid().v4(),
+          eventType: item['eventType']?.toString() ?? 'UNKNOWN',
+          payloadJson: jsonEncode(item['payload'] ?? {}),
+          createdAt: DateTime.tryParse(item['createdAt']?.toString() ?? '') ?? DateTime.now().toUtc(),
+          status: OutboxStatus.values.firstWhere(
+            (s) => s.name == item['status'],
+            orElse: () => OutboxStatus.pending,
+          ),
+          retryCount: (item['retryCount'] as num?)?.toInt() ?? 0,
+        ));
+      }
+    }
+  }
 }

@@ -1,23 +1,35 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  recordEmployeeExpense,
-  listExpenses,
-  approveExpense,
-  rejectExpense,
-  markExpensePaid,
-  issueStaffAdvance,
-  getStaffAdvanceBalance,
-  getExpenseDashboardSummary,
-  exportExpensesCSV,
-} from "../../lib/expenses/expense-service.js";
-import {
-  ExpenseCategory,
-  ExpenseStatus,
-  PaymentMode,
-  DEFAULT_EXPENSE_POLICIES,
-} from "../../lib/expenses/expense-policy.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
+
+const ExpenseCategory = {
+  PETROL_FUEL: "PETROL_FUEL",
+  FOOD_ALLOWANCE: "FOOD_ALLOWANCE",
+  TRAVEL_TICKET: "TRAVEL_TICKET",
+  HOTEL_LODGING: "HOTEL_LODGING",
+  SITE_HARDWARE: "SITE_HARDWARE",
+  OTHER: "OTHER",
+};
+
+const ExpenseStatus = {
+  SUBMITTED: "SUBMITTED",
+  SUPERVISOR_APPROVED: "SUPERVISOR_APPROVED",
+  APPROVED: "APPROVED",
+  REJECTED: "REJECTED",
+  PAID: "PAID",
+};
+
+const PaymentMode = {
+  CASH: "CASH",
+  UPI: "UPI",
+  COMPANY_CARD: "COMPANY_CARD",
+};
+
+const DEFAULT_EXPENSE_POLICIES = {
+  [ExpenseCategory.PETROL_FUEL]: { maxPerClaimPaise: 250000 },
+  [ExpenseCategory.FOOD_ALLOWANCE]: { maxPerClaimPaise: 50000 },
+};
 
 export default function ExpenseManagementHub({ activeRole = "owner", currentEmployeeId = "EMP-2611-001" }) {
   const [tab, setTab] = useState("my_expenses"); // "my_expenses" | "approvals" | "analytics"
@@ -49,14 +61,16 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
   const [advanceEmpId, setAdvanceEmpId] = useState(currentEmployeeId);
   const [advanceRupees, setAdvanceRupees] = useState("5000");
 
-  const reloadData = () => {
+  const reloadData = async () => {
     try {
-      const all = listExpenses();
-      setExpenses(all);
-      const summ = getExpenseDashboardSummary();
-      setSummary(summ);
-      const adv = getStaffAdvanceBalance(currentEmployeeId);
-      setAdvanceBalance(adv);
+      const [listRes, summRes, advRes] = await Promise.all([
+        portalFetch("/api/v1/expenses"),
+        portalFetch("/api/v1/expenses?summary=true").catch(() => ({ summary: null })),
+        portalFetch(`/api/v1/expenses?advanceBalance=${encodeURIComponent(currentEmployeeId)}`).catch(() => ({ balance: { outstandingPaise: 0 } })),
+      ]);
+      setExpenses(listRes.expenses || []);
+      setSummary(summRes.summary || null);
+      setAdvanceBalance(advRes.balance || { outstandingPaise: 0 });
     } catch (e) {
       console.error(e);
     }
@@ -66,7 +80,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
     reloadData();
   }, [currentEmployeeId]);
 
-  const handleSubmitExpense = (e) => {
+  const handleSubmitExpense = async (e) => {
     e.preventDefault();
     const paise = Math.round(Number(amountRupees) * 100);
     if (!paise || paise <= 0) {
@@ -96,20 +110,23 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
     }
 
     try {
-      recordEmployeeExpense({
-        employeeId: currentEmployeeId,
-        employeeName: "Field Staff",
-        jobId: jobId ? String(jobId).trim() : null,
-        venueId: venueId ? String(venueId).trim() : null,
-        category,
-        amountPaise: paise,
-        vendorName,
-        billNumber,
-        billDate,
-        paymentMode,
-        receiptFiles,
-        notes,
-        petrolData,
+      await portalFetch("/api/v1/expenses", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "submit",
+          employeeId: currentEmployeeId,
+          jobId: jobId ? String(jobId).trim() : null,
+          venueId: venueId ? String(venueId).trim() : null,
+          category,
+          amountPaise: paise,
+          vendorName,
+          billNumber,
+          billDate,
+          paymentMode,
+          receiptFiles,
+          notes,
+          petrolData,
+        }),
       });
 
       // Reset form
@@ -121,68 +138,68 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
       setOdometerEnd("");
       setLitres("");
       setReceiptFiles([]);
-      reloadData();
+      await reloadData();
       alert("Expense claim submitted successfully for verification.");
     } catch (err) {
       alert(`Submission Rejected: ${err.message}`);
     }
   };
 
-  const handleApprove = (expId) => {
+  const handleApprove = async (expId) => {
     try {
-      approveExpense({
-        expenseId: expId,
-        approverId: "DS-OWNER-01",
-        approverRole: activeRole,
+      await portalFetch("/api/v1/expenses", {
+        method: "POST",
+        body: JSON.stringify({ action: "approve", expenseId: expId }),
       });
-      reloadData();
+      await reloadData();
     } catch (e) {
       alert(e.message);
     }
   };
 
-  const handleReject = (expId) => {
+  const handleReject = async (expId) => {
     const reason = prompt("Enter mandatory rejection reason:", "Receipt unclear or exceeds policy limit");
     if (!reason) return;
     try {
-      rejectExpense({
-        expenseId: expId,
-        approverId: "DS-OWNER-01",
-        approverRole: activeRole,
-        reason,
+      await portalFetch("/api/v1/expenses", {
+        method: "POST",
+        body: JSON.stringify({ action: "reject", expenseId: expId, reason }),
       });
-      reloadData();
+      await reloadData();
     } catch (e) {
       alert(e.message);
     }
   };
 
-  const handlePay = (expId) => {
+  const handlePay = async (expId) => {
     const ref = prompt("Enter bank/payment reference ID:", "NEFT-IMPS-0021");
     if (!ref) return;
     try {
-      markExpensePaid({
-        expenseId: expId,
-        paidBy: "DS-OWNER-01",
-        paymentReference: ref,
+      await portalFetch("/api/v1/expenses", {
+        method: "POST",
+        body: JSON.stringify({ action: "pay", expenseId: expId, paymentReference: ref }),
       });
-      reloadData();
+      await reloadData();
     } catch (e) {
       alert(e.message);
     }
   };
 
-  const handleIssueAdvance = (e) => {
+  const handleIssueAdvance = async (e) => {
     e.preventDefault();
     const paise = Math.round(Number(advanceRupees) * 100);
     try {
-      issueStaffAdvance({
-        employeeId: advanceEmpId,
-        amountPaise: paise,
-        notes: "Operational travel advance",
+      await portalFetch("/api/v1/expenses", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "advance",
+          employeeId: advanceEmpId,
+          amountPaise: paise,
+          notes: "Operational travel advance",
+        }),
       });
       setShowAdvanceModal(false);
-      reloadData();
+      await reloadData();
       alert(`Issued advance of ₹${advanceRupees} to ${advanceEmpId}`);
     } catch (err) {
       alert(err.message);
@@ -190,18 +207,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
   };
 
   const handleExportCSV = () => {
-    try {
-      const csv = exportExpensesCSV();
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `expenses-export-${Date.now()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      alert(e.message);
-    }
+    window.open("/api/v1/expenses?export=csv", "_blank");
   };
 
   const pendingApprovals = expenses.filter(

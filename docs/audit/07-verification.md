@@ -1,0 +1,21 @@
+# 07 — Audit Verification Report (Code Re-Verification)
+
+Per **Master Prompt Rule 0.1**, every finding from `docs/audit/00..06` was re-verified against the actual source code before any Sprint 1+ fixes begin.
+
+| # | Audit Finding | Verdict | Code Evidence & Details |
+|---|---|---|---|
+| 1 | Unauthenticated `GET` endpoints on `/api/v1/staff/roster`, `/api/v1/commercial/bookings`, `/api/v1/inventory/movement`, etc. | **CONFIRMED** | `app/api/v1/staff/roster/route.js:9-40`, `app/api/v1/commercial/bookings/route.js:15-53`, `app/api/v1/inventory/movement/route.js:13-27` have zero auth checks on `GET`. |
+| 2 | Manual `verifyToken()` bypassing revocation, Gate & RBAC on 14+ `/api/v1/*` routes | **CONFIRMED** | `app/api/v1/inventory/movement/route.js:31-40` and `app/api/v1/commercial/bookings/route.js:57-66` parse Bearer manually, skip `isSessionRevokedAsync()`, skip `GateState.ACTIVE`, and omit role checks. |
+| 3 | 9 `"use client"` portal modules import `lib/*` directly without `fetch()` | **CONFIRMED** | Verified in `AuthorityDashboard.js:4-6`, `BillingGstManager.js:4-10`, `CustomerBookingsManager.js:4-9`, `InquiryPipelineManager.js:4-9`, `ExpenseManagementHub.js:4-20`, `AttendanceShiftTracker.js:4-11`, `LiveStreamQuadViewer.js:4`, `AuditAlertCenter.js`, `RateMatrixManager.js`. |
+| 4 | Triple disconnected persistence (`prisma` unused, `data/*-store.json`, `data/db.json`, in-memory `venue.repository.js`) | **CONFIRMED** | `lib/db/repositories/user.repository.js` & `invoice.repository.js` use JSON files; `venue.repository.js:9-10` is pure in-memory `Map`/`Array`; `lib/server.js` uses `data/db.json`; zero repos call `getPrisma()`. |
+| 5 | Public contact form (`ContactPageContent.js` -> `POST /api/v1/commercial/inquiries`) fails with 401 | **WRONG** | Re-checking `app/api/v1/commercial/inquiries/route.js:30-64` shows `POST` is intentionally public (only `GET` at line 14 and `PATCH` at line 68 call `requireAuth`). No 401 occurs on `POST`, though `POST` lacks Zod validation. |
+| 6 | `generateSignedDocUrl` returns non-existent `/api/docs/view?token=...` | **CONFIRMED** | `lib/storage.js:137` returns `/api/docs/view?token=${token}`, while the actual serving route is `app/api/v1/storage/file/[fileId]/route.js`. |
+| 7 | React Rules of Hooks violation in `SiteHeader.js` | **CONFIRMED** | `components/SiteHeader.js:39-43` returns `null` on `/portal` before three `useEffect` calls (`lines 43, 62, 73`). |
+| 8 | Next.js 16 synchronous `params` in `app/verify/id/[empId]/page.js:16` | **CONFIRMED** | Line 16 reads `const { empId } = params;` without `await params`. |
+| 9 | Client-supplied payment amount in `POST /api/pay/verify` | **CONFIRMED** | `app/api/pay/verify/route.js:48` uses `amountPaise` / `amount` from `req.json()` after signature check instead of fetching authoritative order/payment amount from Razorpay API. |
+| 10 | Flutter refresh URL mismatch (`/api/v1/auth/refresh` vs `/api/v1/auth/token/refresh`) & volatile outbox | **CONFIRMED** | `mobile/lib/core/api_client.dart:78` posts to `/api/v1/auth/refresh`; `mobile/lib/core/offline_outbox.dart:40` uses an in-memory `List<OutboxEvent>`. |
+| 11 | Legacy `session()` used in `/api/upload`, `/api/cron` POST, `/api/geocode`, `/api/v1/auth/password/reset` | **CONFIRMED** | Verified via route scan (`app/api/upload/route.js:9`, `app/api/cron/route.js:88`). |
+| 12 | Non-existent login redirect targets (`/portal/dashboard`, `/portal/gate`) | **CONFIRMED** | `app/api/v1/auth/login/route.js:95`, `lib/auth/require-auth.js:112`, `lib/auth/gate-state-machine.js:92` reference `/portal/dashboard` and `/portal/gate`; only `app/portal/page.js` exists. |
+| 13 | Hardcoded `District Deployment Fleet` & `actorId: "DS-OWNER-01"` | **CONFIRMED** | `ExecutiveCommandHub.js:272-275`, `BillingGstManager.js:48`, `InquiryPipelineManager.js:40`, `CustomerBookingsManager.js:31,44`. |
+| 14 | Role enum casing mismatch (`prisma/schema.prisma` vs `lib/auth/rbac-rls.js`) | **CONFIRMED** | Prisma uses UPPERCASE (`OWNER`, `DEO`) and omits `AUTHORITY`; `rbac-rls.js` uses lowercase (`"owner"`, `"authority"`). |
+| 15 | `README.md` version/endpoint/env drift | **CONFIRMED** | `README.md` states Next.js 14 / React 18, `/api/auth/otp/send`, `WHATSAPP_API_KEY`, whereas code uses Next.js 16, React 19, `/api/v1/auth/otp/request`, `WA_TOKEN`. |

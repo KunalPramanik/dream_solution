@@ -9,11 +9,23 @@ import { SERVICES, CAMERA_RESOLUTIONS, BRANDS } from "../../lib/data";
 import { Icons } from "../UI";
 import { CallbackModal } from "../CallbackModal";
 import Cal from "../Cal";
+import { Input } from "../ui/Input";
+import { getTodayIST } from "../../lib/time";
+
+function addDaysToIso(isoDate, daysToAdd) {
+  const base = isoDate ? new Date(`${isoDate}T00:00:00Z`) : new Date();
+  if (Number.isNaN(base.getTime())) return isoDate;
+  base.setUTCDate(base.getUTCDate() + daysToAdd);
+  return base.toISOString().slice(0, 10);
+}
 
 export default function PackageEstimatorSplitView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [tenderCallbackOpen, setTenderCallbackOpen] = useState(false);
+  const [liveBooked, setLiveBooked] = useState({});
+  const [liveTotalCameras, setLiveTotalCameras] = useState(16);
+  const [liveBrands, setLiveBrands] = useState(null);
 
   const {
     billingMode,
@@ -41,8 +53,41 @@ export default function PackageEstimatorSplitView() {
     setStartDate,
     endDate,
     setEndDate,
+    setCustomRates,
     estimate,
   } = usePackageEstimate();
+
+  const [rentalDaysInput, setRentalDaysInput] = useState(String(estimate.rentalDays || 1));
+  useEffect(() => {
+    setRentalDaysInput(String(estimate.rentalDays || 1));
+  }, [estimate.rentalDays]);
+
+  // Fetch live inventory availability and published rates dynamically
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch("/api/public").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("/api/public/rates").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([pubData, ratesData]) => {
+      if (!active) return;
+      if (pubData) {
+        if (pubData.booked) setLiveBooked(pubData.booked);
+        if (typeof pubData.total === "number" && pubData.total > 0) setLiveTotalCameras(pubData.total);
+        if (Array.isArray(pubData.activeBrands) && pubData.activeBrands.length > 0) setLiveBrands(pubData.activeBrands);
+      }
+      const nextCustom = { ...(pubData?.customRates || {}) };
+      if (ratesData?.rates?.cameraDailyPaise) {
+        nextCustom.cam = {
+          ...(nextCustom.cam || {}),
+          rent: Math.round(ratesData.rates.cameraDailyPaise / 100),
+        };
+      }
+      if (Object.keys(nextCustom).length > 0) {
+        setCustomRates(nextCustom);
+      }
+    });
+    return () => { active = false; };
+  }, [setCustomRates]);
 
   // Read URL params on mount to prefill state
   useEffect(() => {
@@ -179,27 +224,59 @@ export default function PackageEstimatorSplitView() {
             {billingMode === "Rent" && (
               <div
                 style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-border)",
                   borderRadius: "var(--radius-lg, 12px)",
                   padding: 20,
                   marginBottom: 24,
                 }}
               >
-                <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "var(--text)" }}>Select Rental Schedule</h3>
-                <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--text-muted)" }}>
-                  Pick start and end dates. Rental rates are calculated per calendar day across selected dates.
+                <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "var(--color-text)" }}>
+                  Select Rental Schedule <span style={{ color: "var(--color-danger)" }}>*</span>
+                </h3>
+                <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--color-text-muted)" }}>
+                  Pick start and end dates or enter the number of rental days. Rental rates and live stock availability update automatically.
                 </p>
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                    <label
+                      htmlFor="packages-rental-days"
+                      style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}
+                    >
+                      Rental Duration (Days)
+                    </label>
+                    <span style={{ color: "var(--color-danger)", fontSize: 13, fontWeight: 700 }}>*</span>
+                  </div>
+                  <Input
+                    id="packages-rental-days"
+                    type="text"
+                    inputMode="numeric"
+                    value={rentalDaysInput}
+                    placeholder="Enter number of days (e.g. 3)"
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/\D/g, "");
+                      setRentalDaysInput(raw);
+                      if (!raw) return;
+                      const days = Math.max(1, Math.min(365, parseInt(raw, 10) || 1));
+                      const baseStart = startDate || getTodayIST();
+                      if (!startDate) setStartDate(baseStart);
+                      setEndDate(addDaysToIso(baseStart, days - 1));
+                    }}
+                    onBlur={() => {
+                      if (!rentalDaysInput) setRentalDaysInput(String(estimate.rentalDays || 1));
+                    }}
+                  />
+                </div>
                 <Cal
                   from={startDate}
                   to={endDate}
                   setFrom={setStartDate}
                   setTo={setEndDate}
-                  booked={{}}
-                  total={16}
+                  booked={liveBooked}
+                  total={liveTotalCameras}
                 />
                 {startDate && (
-                  <div style={{ marginTop: 12, fontSize: 13, color: "var(--primary)", fontWeight: 600 }}>
+                  <div style={{ marginTop: 12, fontSize: 13, color: "var(--color-primary)", fontWeight: 600 }}>
                     Selected: {startDate} {endDate ? `to ${endDate}` : "(1 day)"} — {estimate.rentalDays} day{estimate.rentalDays > 1 ? "s" : ""}
                   </div>
                 )}
@@ -225,6 +302,7 @@ export default function PackageEstimatorSplitView() {
               setFireBrand={setFireBrand}
               quantities={quantities}
               updateQuantity={updateQuantity}
+              activeBrands={liveBrands}
             />
           </div>
 

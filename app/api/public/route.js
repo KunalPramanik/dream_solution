@@ -1,6 +1,7 @@
 import { readDB, writeDB, notify, uid } from "../../../lib/server";
 import { logger } from "../../../lib/logging/logger.js";
 import { createBooking } from "../../../lib/db/repositories/booking.repository.js";
+import { recordWebsiteBooking } from "../../../lib/commercial/bookings-ledger.js";
 import { createInquiry } from "../../../lib/db/repositories/inquiry.repository.js";
 import { dispatchAlert } from "../../../lib/db/repositories/alert.repository.js";
 
@@ -8,8 +9,32 @@ export const dynamic = "force-dynamic";
 
 const publicRateLimits = {};
 
-export async function GET() {
+export async function GET(req) {
   const db = readDB();
+  const url = req ? new URL(req.url) : null;
+  const ref = url?.searchParams.get("ref")?.trim();
+
+  if (ref) {
+    const found = (db.book || []).find((b) => String(b.id).toUpperCase() === ref.toUpperCase());
+    if (!found) {
+      return Response.json({ found: false, error: "Booking reference not found." }, { status: 404 });
+    }
+    // Masked status response: zero PII (no phone, email, or full street address)
+    return Response.json({
+      found: true,
+      booking: {
+        id: found.id,
+        status: found.status || "NEW",
+        mode: found.mode || "Rent",
+        eventType: found.eventType || "CCTV Surveillance",
+        from: found.from || "",
+        to: found.to || "",
+        district: found.district || "",
+        updatedAt: found.t || "",
+      },
+    });
+  }
+
   const total = db.items
     .filter((i) => i.cat === "Camera")
     .reduce((s, i) => s + +i.qty, 0);
@@ -128,9 +153,10 @@ export async function POST(req) {
 
   writeDB(db);
 
-  // Synchronize with database repositories (BE-01)
+  // Synchronize with database repositories (BE-01) and Owner Portal ledger
   try {
     if (kind === "book") {
+      recordWebsiteBooking(sanitizedData);
       createBooking({
         clientName: cleanName,
         mobile: cleanMobile,

@@ -11,24 +11,29 @@ const NAV_LINKS = [
   { href: "/", key: "home", label: "Home" },
   { href: "/services", key: "services", label: "Services" },
   { href: "/packages", key: "packages", label: "Packages" },
-  { href: "/live-feeds", key: "liveFeeds", label: "Live Feeds" },
   { href: "/projects", key: "projects", label: "Projects" },
   { href: "/about", key: "about", label: "About" },
   { href: "/contact", key: "contact", label: "Contact" },
+];
+
+const MORE_LINKS = [
+  { href: "/live-feeds", label: "Live Feeds Demo" },
+  { href: "/booking", label: "Book Site Visit" },
+  { href: "/requests", label: "Requests & Repairs" },
+  { href: "/clients", label: "Clients" },
+  { href: "/why-us", label: "Why Us" },
+  { href: "/overview", label: "Overview" },
+  { href: "/verify/id", label: "Verify Staff ID" },
 ];
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const { language, setLanguage, t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [callbackOpen, setCallbackOpen] = useState(false);
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
   const menuRef = useRef(null);
-
-  // Portal views have their own dedicated topbar and shell
-  if (pathname?.startsWith("/portal")) {
-    return null;
-  }
 
   useEffect(() => {
     try {
@@ -70,6 +75,16 @@ export default function SiteHeader() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  // Portal views have their own dedicated topbar and shell (placed after all hooks)
+  if (
+    pathname?.startsWith("/portal") ||
+    pathname?.startsWith("/p-") ||
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/login")
+  ) {
+    return null;
+  }
 
   return (
     <>
@@ -133,31 +148,88 @@ export default function SiteHeader() {
                 href={href}
                 className={isActive ? "active-nav" : ""}
                 style={{
-                  color: isActive ? "var(--a)" : "var(--fg)",
-                  background: isActive ? "rgba(0, 229, 255, 0.1)" : "transparent",
-                  border: isActive ? "1px solid rgba(0, 229, 255, 0.35)" : "1px solid transparent",
-                  padding: "7px 11px",
-                  borderRadius: "6px",
-                  fontWeight: isActive ? "700" : "500",
+                  color: isActive ? "var(--color-primary)" : "var(--color-text-muted)",
+                  background: "transparent",
+                  border: "1px solid transparent",
+                  padding: "8px 10px",
+                  borderRadius: "8px",
+                  fontWeight: isActive ? "600" : "500",
                   fontSize: 13,
-                  letterSpacing: "0.04em",
-                  textTransform: "uppercase",
-                  transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                  boxShadow: isActive ? "0 2px 12px -2px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15)" : "none",
-                  transform: isActive ? "translateY(-1px)" : "none",
+                  transition: "color 0.2s ease",
                   whiteSpace: "nowrap",
                   wordBreak: "keep-all",
                   flexShrink: 0,
                   minWidth: "max-content",
                   display: "inline-flex",
                   alignItems: "center",
-                  lineHeight: 1,
+                  lineHeight: 1.2,
                 }}
               >
                 <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0, minWidth: "max-content" }}>{displayLabel}</span>
               </Link>
             );
           })}
+
+          {/* More Dropdown (Figma Node 3:3442) */}
+          <div style={{ position: "relative", display: "inline-flex" }}>
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              style={{
+                background: "transparent",
+                border: "none",
+                color: moreOpen ? "var(--color-primary)" : "var(--color-text-muted)",
+                padding: "8px 10px",
+                fontSize: 13,
+                fontWeight: 500,
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                minHeight: 40,
+              }}
+            >
+              <span>More ▾</span>
+            </button>
+            {moreOpen && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "calc(100% + 8px)",
+                  left: 0,
+                  minWidth: 200,
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-border-subtle)",
+                  borderRadius: 14,
+                  padding: 8,
+                  boxShadow: "var(--shadow-3)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 2,
+                  zIndex: 120,
+                }}
+              >
+                {MORE_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMoreOpen(false)}
+                    style={{
+                      padding: "10px 12px",
+                      borderRadius: 8,
+                      fontSize: 13,
+                      fontWeight: pathname === item.href ? 600 : 500,
+                      color: pathname === item.href ? "var(--color-primary)" : "var(--color-text)",
+                      textDecoration: "none",
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Public Website Language Switcher */}
           <select

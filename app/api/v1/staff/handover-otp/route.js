@@ -1,21 +1,16 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 import { dispatchHandoverOtp, verifyAndCompleteHandover } from "../../../../../lib/staff/handover-otp.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
-
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
-    const callerId = caller ? caller.id : decoded.sub;
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+    const callerId = auth.user.id;
 
     const body = await req.json();
     const { action, staffId, mobile, code, items, jobVenue, notes } = body;

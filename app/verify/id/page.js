@@ -17,8 +17,8 @@ export default function VerifyIdLookupPage() {
   };
 
   return (
-    <div style={{ maxWidth: 460, margin: "60px auto", padding: 24 }} className="hud">
-      <div style={{ textAlign: "center", borderBottom: "1px solid var(--line)", paddingBottom: 16, marginBottom: 20 }}>
+    <div style={{ maxWidth: 520, margin: "60px auto", padding: 28 }} className="ds-figma-card">
+      <div style={{ textAlign: "center", borderBottom: "1px solid var(--color-border-subtle)", paddingBottom: 16, marginBottom: 20 }}>
         <Image
           src="/logo.png"
           alt="Dream Solutions Logo"
@@ -26,14 +26,12 @@ export default function VerifyIdLookupPage() {
           height={66}
           style={{ width: 48, height: "auto", display: "inline-block", marginBottom: 8 }}
         />
-        <h3 style={{ margin: 0, fontSize: 18, color: "var(--fg)" }}>M/S DREAM SOLUTIONS</h3>
-        <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--mut)" }}>
-          Official Staff Credential Verification
-        </p>
+        <p className="ds-eyebrow" style={{ margin: "4px 0 6px" }}>DREAM SOLUTIONS / VERIFY STAFF ID</p>
+        <h1 style={{ margin: 0, fontSize: 28, color: "var(--fg)" }}>Know who’s at your door.</h1>
       </div>
 
       <p style={{ fontSize: 14, color: "var(--mut)", lineHeight: 1.5, marginBottom: 20 }}>
-        For election officers, law enforcement, venue administrators, and clients: Enter the technician or supervisor Employee ID printed on their physical or digital badge to verify active employment and work validity dates.
+        Verify a field technician using their employee ID printed on their physical or digital badge to confirm active employment and duty validity dates.
       </p>
 
       <form onSubmit={handleLookup} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -50,14 +48,14 @@ export default function VerifyIdLookupPage() {
           />
         </label>
 
-        <button type="submit" className="btn" style={{ minHeight: 44, width: "100%" }}>
-          Verify Credentials →
+        <button type="submit" className="ds-btn-signal" style={{ minHeight: 46, width: "100%" }}>
+          Verify credentials ↗
         </button>
       </form>
 
-      <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--line)", textAlign: "center" }}>
-        <Link href="/" className="btn o" style={{ fontSize: 13, minHeight: 38 }}>
-          Back to Main Site
+      <div style={{ marginTop: 24, paddingTop: 16, borderTop: "1px solid var(--color-border-subtle)", textAlign: "center" }}>
+        <Link href="/" className="ds-btn-glass" style={{ fontSize: 13, minHeight: 38 }}>
+          Back to home
         </Link>
       </div>
     </div>

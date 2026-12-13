@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 export default async function VerifyIDPage({ params }) {
-  const { empId } = params;
+  const { empId } = await params;
   const db = readDB();
   const employee = (db.emp || []).find(
     (e) => String(e.id).toUpperCase() === String(empId).toUpperCase()
@@ -39,21 +39,23 @@ export default async function VerifyIDPage({ params }) {
           boxShadow: "var(--shadow-md)",
         }}
       >
-        <div
-          style={{
-            display: "inline-block",
-            padding: "4px 12px",
-            borderRadius: 6,
-            background: "rgba(255, 59, 78, 0.12)",
-            border: "1px solid var(--danger)",
-            color: "var(--danger)",
-            fontSize: 12,
-            fontWeight: 700,
-            marginBottom: 16,
-          }}
-        >
-          RECORD NOT RECOGNIZED
-        </div>
+          <div style={{ margin: "0 auto 12px" }}>
+            <p className="ds-eyebrow" style={{ margin: "0 0 8px" }}>DREAM SOLUTIONS / STAFF VERIFICATION RESULT</p>
+            <div
+              style={{
+                display: "inline-block",
+                padding: "4px 12px",
+                borderRadius: 6,
+                background: "rgba(255, 59, 78, 0.12)",
+                border: "1px solid var(--danger)",
+                color: "var(--danger)",
+                fontSize: 12,
+                fontWeight: 700,
+              }}
+            >
+              RECORD NOT RECOGNIZED
+            </div>
+          </div>
         <h2 style={{ margin: "0 0 12px", fontSize: 22, color: "var(--text)" }}>Invalid Duty Pass</h2>
         <p style={{ margin: "0 0 24px", color: "var(--text-muted)", fontSize: 14, lineHeight: 1.6 }}>
           No official field staff record was found for ID reference <b>{empId}</b>. If you suspect an unauthorized person presenting this badge, please notify Dream Solutions management immediately.

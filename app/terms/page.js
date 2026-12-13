@@ -23,9 +23,9 @@ export default function TermsPage() {
       </div>
 
       <Head
-        k="LEGAL &amp; AGREEMENTS"
-        t="Terms of Service"
-        p="Standard commercial terms governing camera rental, permanent security setups, and equipment handling."
+        k="TERMS"
+        t="Terms &amp; conditions"
+        p="Terms governing the service experience, equipment rentals, and permanent security installations."
       />
 
       <div className="hud" style={{ lineHeight: 1.7, fontSize: 15 }}>

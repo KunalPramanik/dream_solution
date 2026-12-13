@@ -69,6 +69,28 @@ export async function POST(req) {
 
     const isGateComplete = targetUser.accountState === GateState.ACTIVE;
 
+    const isProd = process.env.NODE_ENV === "production";
+    const headers = new Headers();
+    const sessionCookie = [
+      `ds_session=${encodeURIComponent(session.accessToken)}`,
+      "Path=/",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age=900",
+    ];
+    if (isProd) sessionCookie.push("Secure");
+    headers.append("Set-Cookie", sessionCookie.join("; "));
+
+    const refreshCookie = [
+      `ds_refresh=${encodeURIComponent(session.refreshToken)}`,
+      "Path=/",
+      "HttpOnly",
+      "SameSite=Lax",
+      "Max-Age=2592000",
+    ];
+    if (isProd) refreshCookie.push("Secure");
+    headers.append("Set-Cookie", refreshCookie.join("; "));
+
     return json({
       status: "OK",
       success: true,
@@ -84,8 +106,8 @@ export async function POST(req) {
         refreshToken: session.refreshToken,
       },
       gateRequired: !isGateComplete,
-      redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
-    });
+      redirect: isGateComplete ? "/p-8f3k2x9q" : "/p-8f3k2x9q?section=gate",
+    }, { headers });
   } catch (err) {
     return json({ error: "Internal error during code verification." }, { status: 500 });
   }

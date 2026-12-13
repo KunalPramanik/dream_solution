@@ -25,13 +25,13 @@ export default function ServicesPage() {
     <section>
       <Head
         k="SERVICES"
-        t="Surveillance, Election & Exam Webcasting, IT Infrastructure"
-        p="Serving all districts of West Bengal and election/exam locations across India."
+        t="Security starts with the right system."
+        p="Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations."
       />
 
       <div className="grid" style={{ marginBottom: 40 }}>
         {SERVICES.map((s, i) => (
-          <Card key={s.id || s.t} cam={"CAM 0" + (i + 1)} t={s.t}>
+          <Card key={s.id || s.t} cam={`0${i + 1} / SERVICE`} t={s.t}>
             {s.tagline && (
               <span className="tag" style={{ marginBottom: 8, display: "inline-block" }}>
                 {s.tagline}

@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Card } from "../ui/Card";
 import { Button } from "../ui/Button";
 import { Badge } from "../ui/Badge";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
 export function LossFaultDashboard({ user }) {
   const [incidents, setIncidents] = useState([]);
@@ -12,11 +13,7 @@ export function LossFaultDashboard({ user }) {
   const fetchIncidents = async () => {
     setLoading(true);
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/inventory/loss-report", {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      const data = await res.json();
+      const data = await portalFetch("/api/v1/inventory/loss-report");
       if (Array.isArray(data.reports)) {
         setIncidents(data.reports);
       }
@@ -33,22 +30,14 @@ export function LossFaultDashboard({ user }) {
 
   const handleApprove = async (reportId, condition) => {
     try {
-      const token = JSON.parse(window.localStorage.getItem("ds_vault_session") || "{}").accessToken;
-      const res = await fetch("/api/v1/inventory/loss-report", {
+      const data = await portalFetch("/api/v1/inventory/loss-report", {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify({
           reportId,
           approvedCondition: condition,
           recoveryPlan: condition === "REPAIR" ? "Send to authorized CP Plus service center" : "Deduct from security deposit / vendor PO",
         }),
       });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Approval failed.");
 
       setStatusMessage(`✓ ${data.message}`);
       fetchIncidents();
@@ -64,7 +53,7 @@ export function LossFaultDashboard({ user }) {
 
   return (
     <Card
-      title="Hardware Loss &amp; Fault Dashboard (PRD §4.6)"
+      title="Hardware Loss &amp; Fault Dashboard"
       subtitle="Owner control center tracking damaged, inoperable, or lost field cameras and power adapters"
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

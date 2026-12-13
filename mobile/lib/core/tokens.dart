@@ -1,31 +1,37 @@
 import 'package:flutter/material.dart';
 
 /// Semantic Design System Tokens for Dream Solutions Mobile
-/// Mirrors 02_DESIGN_SYSTEM.md and styles/tokens.css
+/// Mirrors Figma `Visual foundation` (Midnight Glass / Cyan Signal / Pearl Workspace)
+/// and `styles/tokens.css`.
 class AppTokens {
   // Brand Primary & Accents
-  static const Color primaryLight = Color(0xFF0B5FD1);
-  static const Color primaryDark = Color(0xFF5B9DFF);
-  
-  static const Color secondaryLight = Color(0xFFD97706);
-  static const Color secondaryDark = Color(0xFFFBBF24);
+  static const Color primaryLight = Color(0xFF137B70); // Operational Teal
+  static const Color primaryDark = Color(0xFF64EAD3);  // Cyan Signal
+  static const Color onPrimaryLight = Color(0xFFFFFFFF);
+  static const Color onPrimaryDark = Color(0xFF06211F);
+
+  static const Color secondaryLight = Color(0xFF0E6E64);
+  static const Color secondaryDark = Color(0xFF8CF2DF);
 
   // Backgrounds & Surfaces
-  static const Color bgLight = Color(0xFFF7F8FA);
-  static const Color bgDark = Color(0xFF0B0F17);
+  static const Color bgLight = Color(0xFFEDF2F1); // Pearl Workspace
+  static const Color bgDark = Color(0xFF060F15);  // Midnight Canvas
 
   static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceDark = Color(0xFF121826);
+  static const Color surfaceDark = Color(0xFF10242E); // Midnight Glass
+
+  static const Color surface2Light = Color(0xFFE2EAE8);
+  static const Color surface2Dark = Color(0xFF162D32);
 
   static const Color surfaceCardLight = Color(0xFFFFFFFF);
-  static const Color surfaceCardDark = Color(0xFF1A2233);
+  static const Color surfaceCardDark = Color(0xFF16323F);
 
   // Text & Typography
-  static const Color textPrimaryLight = Color(0xFF0F172A);
-  static const Color textPrimaryDark = Color(0xFFE8EDF5);
+  static const Color textPrimaryLight = Color(0xFF162D32); // Ink
+  static const Color textPrimaryDark = Color(0xFFEEF8F9);
 
-  static const Color textSecondaryLight = Color(0xFF475569);
-  static const Color textSecondaryDark = Color(0xFFA3AEC2);
+  static const Color textSecondaryLight = Color(0xFF41595E);
+  static const Color textSecondaryDark = Color(0xFFA3BAC3);
 
   // Semantic Status Badges
   static const Color successTextLight = Color(0xFF0F7B3F);
@@ -44,11 +50,14 @@ class AppTokens {
   static const Color dangerBgDark = Color(0xFF3A1517);
 
   // Borders & Dividers
-  static const Color borderLight = Color(0xFF838E9F);
-  static const Color borderDark = Color(0xFF566782);
+  static const Color borderLight = Color(0xFF6D8286);
+  static const Color borderDark = Color(0xFF598190);
 
-  static const Color borderActiveLight = Color(0xFF5A687D);
-  static const Color borderActiveDark = Color(0xFF6C7A97);
+  static const Color borderSubtleLight = Color(0xFFC5D3D1);
+  static const Color borderSubtleDark = Color(0xFF26434E);
+
+  static const Color borderActiveLight = Color(0xFF137B70);
+  static const Color borderActiveDark = Color(0xFF64EAD3);
 
   // Spacing Scale (4px base)
   static const double spaceXs = 4.0;
@@ -57,8 +66,9 @@ class AppTokens {
   static const double spaceLg = 24.0;
   static const double spaceXl = 32.0;
 
-  // Radii
-  static const double radiusSm = 6.0;
-  static const double radiusMd = 10.0;
-  static const double radiusLg = 16.0;
+  // Radii (Figma Card 18px, Button 14px, Field 12px)
+  static const double radiusSm = 8.0;
+  static const double radiusMd = 12.0;
+  static const double radiusBtn = 14.0;
+  static const double radiusLg = 18.0;
 }

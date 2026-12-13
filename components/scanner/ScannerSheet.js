@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useCamera } from "./useCamera";
 import { useBarcodeDetector } from "./useBarcodeDetector";
 import { Button } from "../ui/Button";
@@ -88,9 +89,9 @@ export function ScannerSheet({
     e.target.value = "";
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -98,7 +99,7 @@ export function ScannerSheet({
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: "var(--z-modal, 999)",
+        zIndex: 9999,
         background: "rgba(0, 0, 0, 0.8)",
         backdropFilter: "blur(6px)",
         display: "flex",
@@ -317,6 +318,7 @@ export function ScannerSheet({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

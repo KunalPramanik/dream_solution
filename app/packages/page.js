@@ -12,9 +12,9 @@ export default function PackagesPage() {
   return (
     <section>
       <Head
-        k="SURVEILLANCE &amp; IT PACKAGES"
-        t="Pre-Engineered Kits &amp; Custom Cost Estimator"
-        p="Select a verified turn-key package below or configure custom channels, brands, hard drives, laptops, and electrical support. Real-time GST calculation and instant availability checks across all 23 districts of West Bengal and Pan-India deployment zones."
+        k="PACKAGES &amp; ESTIMATOR"
+        t="A clearer configuration."
+        p="Explore packages and assemble the equipment your project requires. Select a verified turn-key package below or configure custom channels, brands, hard drives, laptops, and electrical support with real-time GST calculation."
       />
       <Suspense
         fallback={

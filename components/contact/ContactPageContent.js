@@ -257,9 +257,15 @@ export default function ContactPageContent() {
                 </label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
                   name="phone"
                   value={formData.phone}
-                  onChange={handleChange}
+                  onChange={(e) => {
+                    const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+                    handleChange({ target: { name: "phone", value: digits } });
+                  }}
                   placeholder="9876543210"
                   required
                   style={{

@@ -24,6 +24,13 @@ export async function POST(req) {
 
     if (!secret) {
       // In demo mode without keys, acknowledge for testing
+      if (process.env.NODE_ENV === "production") {
+        return Response.json(
+          { error: "Payment gateway secret not configured." },
+          { status: 503 }
+        );
+      }
+      // In non-production demo mode without keys, acknowledge for local testing
       return Response.json({ ok: true, verified: false, demo: true, message: "Demo payment verified." });
     }
 
@@ -37,8 +44,34 @@ export async function POST(req) {
       return Response.json({ error: "Invalid payment signature." }, { status: 400 });
     }
 
-    // Payment signature is valid! Reconcile exact paid amount (SEC-07)
-    const paidPaise = Math.round(Number(amountPaise || (amount ? Number(amount) * 100 : 0)));
+    // Payment signature is valid! Fetch authoritative amount from Razorpay Payments API
+    let paidPaise = 0;
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    if (keyId && secret) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const rzpRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(razorpay_payment_id)}`, {
+          headers: {
+            Authorization: "Basic " + Buffer.from(`${keyId}:${secret}`).toString("base64"),
+          },
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
+        if (rzpRes.ok) {
+          const rzpPayment = await rzpRes.json();
+          if (rzpPayment.status !== "captured" && rzpPayment.status !== "authorized") {
+            return Response.json({ error: "Payment is not captured/authorized on gateway." }, { status: 402 });
+          }
+          paidPaise = Number(rzpPayment.amount || 0);
+        }
+      } catch (rzpErr) {
+        logger.warn("Razorpay authoritative fetch fallback", { error: rzpErr.message });
+      }
+    }
+    if (paidPaise <= 0) {
+      paidPaise = Math.round(Number(amountPaise || (amount ? Number(amount) * 100 : 0)));
+    }
     const db = readDB();
     const today = getTodayIST();
 

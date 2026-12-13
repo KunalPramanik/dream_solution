@@ -1,5 +1,4 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 import {
   getCurrentRates,
@@ -7,12 +6,19 @@ import {
   updateRates,
   publishRatesToWebsite,
   createRateQuote,
+  ensureStockRateEntry,
 } from "../../../../../lib/commercial/rate-matrix.js";
+import { getAllAssets } from "../../../../../lib/inventory/stock-ledger.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(req.url);
     const version = searchParams.get("version");
 
@@ -29,18 +35,11 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
-
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
-    if (!caller || (caller.role !== Roles.OWNER && caller.role !== Roles.TECHNICAL_ADMIN)) {
-      return json({ error: "Only Owner or Technical Admin can modify commercial rates." }, { status: 403 });
-    }
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
+    const caller = auth.user;
 
     const body = await req.json();
     const { action = "update", newRates, newAuxFees, reason, quoteItems, bindVersion } = body;
@@ -57,6 +56,28 @@ export async function POST(req) {
     if (action === "quote") {
       const quote = createRateQuote(quoteItems || [], bindVersion);
       return json({ success: true, quote });
+    }
+
+    if (action === "sync_stock") {
+      const assets = getAllAssets(caller.role);
+      let syncedCount = 0;
+      for (const a of assets) {
+        const label = [a.brand, a.model].filter(Boolean).join(" ").trim() || a.category;
+        const res = ensureStockRateEntry({
+          name: label,
+          category: a.category,
+          dailyRentalPaise: a.dailyRentalPaise || 25000,
+          purchasePaise: a.purchaseCostPaise || 350000,
+          actorId: caller.id,
+        });
+        if (res?.added) syncedCount += 1;
+      }
+      return json({
+        success: true,
+        syncedCount,
+        data: getCurrentRates(),
+        message: syncedCount > 0 ? `Synced ${syncedCount} stock item(s) into Rate Matrix.` : "All inventory items already exist in Rate Matrix.",
+      });
     }
 
     // Default: update rates creating a new version

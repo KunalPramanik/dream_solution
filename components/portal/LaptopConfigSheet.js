@@ -51,20 +51,22 @@ export function LaptopConfigSheet() {
 
   return (
     <Card
-      title="IT Workstation Configuration Evaluator (PRD §4.3)"
+      title="IT Workstation Configuration Evaluator"
       subtitle="Automated diagnostic test verifying laptop & PC hardware meets election webcasting and exam proctoring thresholds"
     >
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(300px, 1fr)", gap: 24 }}>
         <form onSubmit={handleEvaluate} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <Field label="Workstation Purpose">
+          <Field label="Workstation Purpose" style={{ marginBottom: 0 }}>
             <Select
               value={config.purpose}
-              onChange={(e) => setConfig({ ...config, purpose: e.target.value })}
-            >
-              <option value="WEBCASTING_CONTROL_ROOM">16-Channel Webcasting Control Room</option>
-              <option value="EXAM_PROCTORING_PC">Exam Proctoring &amp; Live Monitoring Station</option>
-              <option value="DATA_ENTRY_DESK">High-Volume Registration Desk</option>
-            </Select>
+              onChange={(val) => setConfig({ ...config, purpose: val })}
+              placeholder=""
+              options={[
+                { value: "WEBCASTING_CONTROL_ROOM", label: "16-Channel Webcasting Control Room" },
+                { value: "EXAM_PROCTORING_PC", label: "Exam Proctoring & Live Monitoring Station" },
+                { value: "DATA_ENTRY_DESK", label: "High-Volume Registration Desk" },
+              ]}
+            />
           </Field>
 
           <Field label="Processor (CPU)">
@@ -98,15 +100,17 @@ export function LaptopConfigSheet() {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <Field label="Storage Technology">
+            <Field label="Storage Technology" style={{ marginBottom: 0 }}>
               <Select
                 value={config.storageType}
-                onChange={(e) => setConfig({ ...config, storageType: e.target.value })}
-              >
-                <option value="NVMe SSD">High-Speed NVMe M.2 SSD</option>
-                <option value="SATA SSD">SATA Solid-State Drive</option>
-                <option value="HDD">Mechanical Hard Disk Drive (5400/7200 RPM)</option>
-              </Select>
+                onChange={(val) => setConfig({ ...config, storageType: val })}
+                placeholder=""
+                options={[
+                  { value: "NVMe SSD", label: "High-Speed NVMe M.2 SSD" },
+                  { value: "SATA SSD", label: "SATA Solid-State Drive" },
+                  { value: "HDD", label: "Mechanical Hard Disk Drive (5400/7200 RPM)" },
+                ]}
+              />
             </Field>
 
             <Field label="Operating System">
@@ -175,7 +179,7 @@ export function LaptopConfigSheet() {
                   color: "var(--color-text-muted)",
                 }}
               >
-                Evaluation Timestamp: {new Date().toLocaleTimeString()} IST • Verified against PRD §4.3 Template Matrix
+                Evaluation Timestamp: {new Date().toLocaleTimeString()} IST • Verified against Template Matrix
               </div>
             </div>
           ) : (

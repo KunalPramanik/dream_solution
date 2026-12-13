@@ -1,4 +1,6 @@
-import { session, uid, logAudit, readDB, writeDB } from "../../../lib/server";
+import { uid, logAudit, readDB, writeDB } from "../../../lib/server";
+import { requireAuth } from "../../../lib/auth/require-auth.js";
+import { Roles } from "../../../lib/auth/rbac-rls.js";
 import { validateFileContent, stripExif, savePrivateFile, generateSignedDocUrl } from "../../../lib/storage";
 import { scanBufferSafety } from "../../../lib/security/file-validator.js";
 
@@ -6,18 +8,17 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req) {
   try {
-    const s = session(req);
-    if (!s) {
-      return Response.json({ error: "Authentication required" }, { status: 401 });
-    }
+    const auth = await requireAuth(req);
+    if (!auth.ok) return auth.response;
+    const s = auth.user;
 
     const formData = await req.formData();
     const file = formData.get("file");
     const targetUserId = formData.get("userId") || s.id;
     const category = formData.get("category") || "doc"; // "profile_photo" | "doc_proof"
 
-    // Only owner can upload for other users
-    if (s.role !== "owner" && targetUserId !== s.id) {
+    // Only owner or technical_admin can upload for other users
+    if (s.role !== Roles.OWNER && s.role !== Roles.TECHNICAL_ADMIN && targetUserId !== s.id) {
       return Response.json({ error: "Access denied" }, { status: 403 });
     }
 

@@ -18,8 +18,8 @@ export function Card({
       onClick={onClick}
       style={{
         background: "var(--color-surface)",
-        border: "1px solid var(--color-border)",
-        borderRadius: "var(--radius-lg)",
+        border: "1px solid var(--color-border-subtle)",
+        borderRadius: 18,
         padding: "var(--space-6)",
         boxShadow: "var(--shadow-1)",
         display: "flex",

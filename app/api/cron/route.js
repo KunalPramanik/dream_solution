@@ -59,16 +59,18 @@ async function run(db, only) {
   return out;
 }
 
-// Scheduled invocation: GET /api/cron?key=CRON_SECRET or Vercel Cron header
+// Scheduled invocation: GET /api/cron (Authorization: Bearer CRON_SECRET, or ?key= in non-production)
 export async function GET(req) {
   const url = new URL(req.url);
   const k = url.searchParams.get("key");
   const authHeader = req.headers.get("authorization") || "";
   const cronSecret = process.env.CRON_SECRET;
+  const allowQueryKey =
+    process.env.NODE_ENV !== "production" || process.env.ALLOW_CRON_QUERY_KEY === "true";
 
   const isAuthorized =
-    (cronSecret && k === cronSecret) ||
     (cronSecret && authHeader === `Bearer ${cronSecret}`) ||
+    (allowQueryKey && cronSecret && k === cronSecret) ||
     req.headers.get("x-vercel-cron") === "1";
 
   if (!isAuthorized) {

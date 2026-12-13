@@ -36,7 +36,7 @@ export default function SceneBackground() {
         antialias: window.devicePixelRatio <= 1.5,
         powerPreference: "low-power",
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(width, height);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.85; // Capped exposure per 06 §3.3-D

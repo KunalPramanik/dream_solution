@@ -70,11 +70,12 @@ export function CallbackModal({ isOpen, onClose, defaultNote = "" }) {
       onClick={onClose}
     >
       <div
-        className="hud"
+        className="ds-figma-card"
         style={{
           width: "100%",
-          maxWidth: 460,
-          background: "var(--card)",
+          maxWidth: 480,
+          background: "var(--color-surface)",
+          padding: "28px 24px",
           position: "relative",
         }}
         onClick={(e) => e.stopPropagation()}
@@ -141,9 +142,12 @@ export function CallbackModal({ isOpen, onClose, defaultNote = "" }) {
             Mobile Number *
             <input
               type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              pattern="[0-9]{10}"
               required
               value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
+              onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
               placeholder="10-digit mobile"
             />
           </label>

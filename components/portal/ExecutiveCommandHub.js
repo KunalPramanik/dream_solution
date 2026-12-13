@@ -10,6 +10,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
   const [kpiData, setKpiData] = useState(null);
   const [telemetry, setTelemetry] = useState(null);
   const [alerts, setAlerts] = useState([]);
+  const [aiAnalysis, setAiAnalysis] = useState(null);
   const [scannerOpen, setScannerOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [scannedFeedback, setScannedFeedback] = useState(null);
@@ -17,15 +18,17 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
   const fetchHubData = async () => {
     setLoading(true);
     try {
-      const [kpiRes, telRes, alertRes] = await Promise.all([
-        fetch("/api/v1/command/kpis").then((r) => r.json()).catch(() => ({})),
-        fetch("/api/v1/command/telemetry").then((r) => r.json()).catch(() => ({})),
-        fetch("/api/v1/command/alerts").then((r) => r.json()).catch(() => ({ alerts: [] })),
+      const [kpiRes, telRes, alertRes, aiRes] = await Promise.all([
+        fetch("/api/v1/command/kpis", { credentials: "include" }).then((r) => r.json()).catch(() => ({})),
+        fetch("/api/v1/command/telemetry", { credentials: "include" }).then((r) => r.json()).catch(() => ({})),
+        fetch("/api/v1/command/alerts", { credentials: "include" }).then((r) => r.json()).catch(() => ({ alerts: [] })),
+        fetch("/api/v1/command/ai-analysis", { credentials: "include" }).then((r) => r.json()).catch(() => null),
       ]);
 
       if (kpiRes?.kpis) setKpiData(kpiRes);
       if (telRes?.hourly) setTelemetry(telRes);
       if (Array.isArray(alertRes?.alerts)) setAlerts(alertRes.alerts);
+      if (aiRes?.success) setAiAnalysis(aiRes);
     } catch (e) {
       console.error("Error fetching command hub data:", e);
     } finally {
@@ -69,6 +72,58 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+      {/* AI Operational Analysis Card */}
+      {aiAnalysis && (
+        <Card
+          title="✨ AI Operational Analysis"
+          subtitle={`Live diagnostics computed at ${new Date(aiAnalysis.generatedAt).toLocaleTimeString("en-IN")} • Health Score: ${aiAnalysis.healthScore}/100`}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 12, color: "var(--color-text-muted)" }}>
+                <span>Utilization: <strong style={{ color: "var(--color-text)" }}>{aiAnalysis.metrics?.utilizationPct ?? 0}%</strong></span>
+                <span>Receivables: <strong style={{ color: "var(--color-text)" }}>₹{aiAnalysis.metrics?.totalReceivablesRupees ?? "0.00"}</strong></span>
+                <span>Unseen Alerts: <strong style={{ color: "var(--color-text)" }}>{aiAnalysis.metrics?.unseenAlerts ?? 0}</strong></span>
+              </div>
+              <Button type="button" size="sm" variant="outline" onClick={fetchHubData}>
+                ↻ Refresh AI Analysis
+              </Button>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
+              {(aiAnalysis.insights || []).map((ins, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: 12,
+                    borderRadius: 10,
+                    background: "var(--color-surface-2)",
+                    border: "1px solid var(--color-border-subtle)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 6,
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text)" }}>{ins.title}</span>
+                    <Badge status={ins.severity === "danger" ? "danger" : ins.severity === "warning" ? "warning" : ins.severity === "success" ? "success" : "info"} label={ins.severity.toUpperCase()} />
+                  </div>
+                  <p style={{ margin: 0, fontSize: 12, color: "var(--color-text-muted)", lineHeight: 1.45 }}>
+                    {ins.detail}
+                  </p>
+                  {onNavigate && ins.targetSection && (
+                    <div style={{ marginTop: "auto", paddingTop: 4 }}>
+                      <Button type="button" size="sm" variant="ghost" onClick={() => onNavigate(ins.targetSection)}>
+                        Open Module →
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Card>
+      )}
+
       {/* Quick Action Ribbon */}
       <div
         style={{
@@ -83,6 +138,18 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
           borderRadius: "var(--radius-lg, 12px)",
         }}
       >
+        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
+            OPERATIONS / HUB
+          </div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, color: "var(--color-text)", margin: 0, letterSpacing: "-0.02em" }}>
+            Executive command hub
+          </h1>
+          <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: 0 }}>
+            Real-time field surveillance telemetry, fleet deployments, and module directory across all West Bengal &amp; pan-India operations.
+          </p>
+        </div>
+
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span style={{ fontSize: 18 }}>🛡️</span>
           <div>
@@ -262,43 +329,47 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
           )}
         </Card>
 
-        {/* District Distribution List */}
+        {/* District Distribution List (live from telemetry/command API, zero hardcoded arrays) */}
         <Card
           title="District Deployment Fleet"
           subtitle="West Bengal jurisdiction distribution"
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {[
-              { district: "Purba Bardhaman (HQ)", count: 45, pct: 36 },
-              { district: "Kolkata Metropolitan", count: 38, pct: 30 },
-              { district: "Nadia & Murshidabad", count: 24, pct: 19 },
-              { district: "Hooghly & Howrah", count: 18, pct: 15 },
-            ].map((d) => (
-              <div key={d.district}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
-                  <span style={{ fontWeight: 600, color: "var(--color-text)" }}>{d.district}</span>
-                  <span style={{ color: "var(--color-primary)", fontWeight: 700 }}>{d.count} units</span>
-                </div>
-                <div
-                  style={{
-                    width: "100%",
-                    height: 6,
-                    background: "var(--color-surface-2)",
-                    borderRadius: 999,
-                    overflow: "hidden",
-                  }}
-                >
+            {(telemetry?.districtDistribution && telemetry.districtDistribution.length > 0
+              ? telemetry.districtDistribution
+              : []
+            ).length === 0 ? (
+              <div style={{ padding: "18px 0", textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
+                No active district fleet telemetry reported yet. Register venues in Deployments to populate live counts.
+              </div>
+            ) : (
+              telemetry.districtDistribution.map((d) => (
+                <div key={d.district}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
+                    <span style={{ fontWeight: 600, color: "var(--color-text)" }}>{d.district}</span>
+                    <span style={{ color: "var(--color-primary)", fontWeight: 700 }}>{d.count} units</span>
+                  </div>
                   <div
                     style={{
-                      width: `${d.pct}%`,
-                      height: "100%",
-                      background: "var(--color-primary)",
+                      width: "100%",
+                      height: 6,
+                      background: "var(--color-surface-2)",
                       borderRadius: 999,
+                      overflow: "hidden",
                     }}
-                  />
+                  >
+                    <div
+                      style={{
+                        width: `${d.pct || 0}%`,
+                        height: "100%",
+                        background: "var(--color-primary)",
+                        borderRadius: 999,
+                      }}
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </Card>
       </div>
@@ -354,6 +425,63 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
             ))}
           </div>
         )}
+      </Card>
+
+      {/* 4x4 Module Directory (PDF 02 Operations Portal) */}
+      <Card
+        title="Module directory"
+        subtitle="Jump directly to any operational workspace"
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(165px, 1fr))",
+            gap: 10,
+          }}
+        >
+          {[
+            { id: "deployments", label: "Deployments" },
+            { id: "manifest", label: "Manifest" },
+            { id: "stock", label: "Stock" },
+            { id: "roster", label: "Roster" },
+            { id: "inquiries", label: "Inquiries" },
+            { id: "bookings", label: "Bookings" },
+            { id: "rates", label: "Rates" },
+            { id: "billing", label: "Billing" },
+            { id: "attendance", label: "Attendance" },
+            { id: "expenses", label: "Expenses" },
+            { id: "audit", label: "Audit" },
+            { id: "authority", label: "Authority" },
+            { id: "feeds", label: "Feeds" },
+            { id: "config", label: "Config" },
+            { id: "loss", label: "Loss & faults" },
+            { id: "gate", label: "Gate view" },
+          ].map((mod) => (
+            <button
+              key={mod.id}
+              type="button"
+              onClick={() => onNavigate && onNavigate(mod.id)}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "11px 14px",
+                borderRadius: "var(--radius-md, 10px)",
+                background: "rgba(19, 123, 112, 0.08)",
+                border: "1px solid rgba(19, 123, 112, 0.2)",
+                color: "var(--color-primary)",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: "pointer",
+                textAlign: "left",
+                transition: "background 0.15s ease, transform 0.15s ease",
+              }}
+            >
+              <span>{mod.label}</span>
+              <span aria-hidden="true" style={{ fontSize: 12, opacity: 0.75 }}>→</span>
+            </button>
+          ))}
+        </div>
       </Card>
 
       {/* Embedded Barcode / QR Scanner Sheet */}

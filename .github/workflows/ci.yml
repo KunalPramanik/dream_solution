@@ -36,6 +36,12 @@ jobs:
       - name: Codebase Hygiene Check
         run: npm run check:hygiene
 
+      - name: Secrets Scan
+        run: npm run scan:secrets
+
+      - name: WCAG 2.1 AA Contrast Audit
+        run: npm run test:contrast
+
       - name: Typecheck
         run: npm run typecheck
 

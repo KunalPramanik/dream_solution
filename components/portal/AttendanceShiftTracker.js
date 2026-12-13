@@ -1,39 +1,42 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  recordShiftEvent,
-  processBatchOfflineEvents,
-  listShiftEvents,
-  exportShiftEventsCSV,
-  ShiftEventType,
-} from "../../lib/deployments/shift-tracker.js";
-import { getVenuesList, GeofenceStatus } from "../../lib/deployments/venue-registry.js";
+import { portalFetch } from "../../lib/api/portal-client.js";
+
+const ShiftEventType = {
+  START: "SHIFT_START",
+  BREAK: "SHIFT_BREAK",
+  RESUME: "SHIFT_RESUME",
+  END: "SHIFT_END",
+};
 
 export default function AttendanceShiftTracker() {
   const [events, setEvents] = useState([]);
   const [venues, setVenues] = useState([]);
   const [selectedVenue, setSelectedVenue] = useState("");
-  const [staffId, setStaffId] = useState("EMP-2611-001");
+  const [staffId, setStaffId] = useState("");
   const [staffName, setStaffName] = useState("Field Technician");
   const [eventType, setEventType] = useState(ShiftEventType.START);
   const [notes, setNotes] = useState("");
 
-  // Simulated GPS
+  // GPS state
   const [gpsAccuracy, setGpsAccuracy] = useState(8);
   const [isOfflineMode, setIsOfflineMode] = useState(false);
   const [offlineQueue, setOfflineQueue] = useState([]);
   const [syncStatus, setSyncStatus] = useState("");
 
-  const refreshData = () => {
+  const refreshData = async () => {
     try {
-      const vList = getVenuesList();
+      const [vRes, sRes] = await Promise.all([
+        portalFetch("/api/v1/deployments/venues"),
+        portalFetch("/api/v1/deployments/shifts"),
+      ]);
+      const vList = vRes.venues || vRes.items || [];
       setVenues(vList);
       if (vList.length > 0 && !selectedVenue) {
-        setSelectedVenue(vList[0].id);
+        setSelectedVenue(vList[0].id || vList[0].venueId);
       }
-      const evList = listShiftEvents();
-      setEvents(evList);
+      setEvents(sRes.events || []);
     } catch (e) {
       console.error(e);
     }
@@ -43,20 +46,18 @@ export default function AttendanceShiftTracker() {
     refreshData();
   }, []);
 
-  const handleRecordEvent = (e) => {
+  const handleRecordEvent = async (e) => {
     e.preventDefault();
     if (!selectedVenue) {
       alert("Please select a deployment venue.");
       return;
     }
 
-    const currentVenue = venues.find((v) => v.id === selectedVenue);
-    // Use venue coordinates for INSIDE test, or offset for OUTSIDE
+    const currentVenue = venues.find((v) => (v.id || v.venueId) === selectedVenue);
     const lat = currentVenue ? currentVenue.latitude : 23.2324;
     const lng = currentVenue ? currentVenue.longitude : 87.8615;
 
     if (isOfflineMode) {
-      // Queue offline
       const clientEventId = `OFFLINE-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
       const offlineEvent = {
         clientEventId,
@@ -77,53 +78,46 @@ export default function AttendanceShiftTracker() {
     }
 
     try {
-      recordShiftEvent({
-        staffId,
-        staffName,
-        venueId: selectedVenue,
-        eventType,
-        latitude: lat,
-        longitude: lng,
-        gpsAccuracyMeters: Number(gpsAccuracy),
-        notes,
+      await portalFetch("/api/v1/deployments/shifts", {
+        method: "POST",
+        body: JSON.stringify({
+          venueId: selectedVenue,
+          eventType,
+          latitude: lat,
+          longitude: lng,
+          gpsAccuracyMeters: Number(gpsAccuracy),
+          notes,
+        }),
       });
       setNotes("");
-      refreshData();
+      await refreshData();
       alert(`Shift event [${eventType}] recorded with live GPS geofence verification.`);
     } catch (err) {
       alert(err.message);
     }
   };
 
-  const handleSyncOfflineEvents = () => {
+  const handleSyncOfflineEvents = async () => {
     if (offlineQueue.length === 0) {
       alert("No events in offline queue to sync.");
       return;
     }
 
     try {
-      const syncResult = processBatchOfflineEvents(offlineQueue);
-      setSyncStatus(`Sync Complete: ${syncResult.processedCount} processed, ${syncResult.duplicatesCount} duplicates.`);
+      const syncResult = await portalFetch("/api/v1/deployments/sync", {
+        method: "POST",
+        body: JSON.stringify({ events: offlineQueue }),
+      });
+      setSyncStatus(`Sync Complete: ${syncResult.processedCount || offlineQueue.length} processed, ${syncResult.duplicatesCount || 0} duplicates.`);
       setOfflineQueue([]);
-      refreshData();
+      await refreshData();
     } catch (err) {
       alert(`Sync failed: ${err.message}`);
     }
   };
 
   const handleDownloadCsv = () => {
-    try {
-      const csv = exportShiftEventsCSV();
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `attendance-shifts-${Date.now()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      alert(e.message);
-    }
+    window.open("/api/v1/deployments/shifts?format=csv", "_blank");
   };
 
   return (
@@ -136,7 +130,7 @@ export default function AttendanceShiftTracker() {
             Attendance, Geofenced Shifts & Offline Outbox
           </h2>
           <p className="text-xs text-slate-400">
-            PRD v2 §3 & §10: GPS geofence evaluation, tamper/spoof detection, IST timestamps, and outbox batch sync.
+            GPS geofence evaluation, tamper/spoof detection, IST timestamps, and outbox batch sync.
           </p>
         </div>
 

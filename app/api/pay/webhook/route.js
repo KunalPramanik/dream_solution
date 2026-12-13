@@ -77,13 +77,22 @@ export async function POST(req) {
           }
         }
 
-        // Also update invoice repository if available
+        // Also update invoice repository if available (with idempotency guard)
         const repoInv = getInvoiceByNumber(receipt);
         if (repoInv) {
-          repoInv.paidAmountPaise = (repoInv.paidAmountPaise || 0) + amountPaise;
-          repoInv.balanceAmountPaise = Math.max(0, (repoInv.totalAmountPaise || 0) - repoInv.paidAmountPaise);
-          repoInv.status = repoInv.balanceAmountPaise === 0 ? "PAID" : "PARTIALLY_PAID";
-          saveInvoice(repoInv);
+          const processedIds = Array.isArray(repoInv.processedPaymentIds)
+            ? repoInv.processedPaymentIds
+            : [];
+          const paymentId = payment?.id;
+          if (!paymentId || !processedIds.includes(paymentId)) {
+            repoInv.paidAmountPaise = (repoInv.paidAmountPaise || 0) + amountPaise;
+            repoInv.balanceAmountPaise = Math.max(0, (repoInv.totalAmountPaise || 0) - repoInv.paidAmountPaise);
+            repoInv.status = repoInv.balanceAmountPaise === 0 ? "PAID" : "PARTIALLY_PAID";
+            if (paymentId) {
+              repoInv.processedPaymentIds = [...processedIds, paymentId];
+            }
+            saveInvoice(repoInv);
+          }
         }
       }
 

@@ -27,7 +27,11 @@ const guardTemp = requireActiveGate(tempUser);
 assert.strictEqual(guardTemp.allowed, false, "Incomplete gate must not be allowed access");
 assert.strictEqual(guardTemp.status, 403, "Incomplete gate must return 403 HTTP status");
 assert.strictEqual(guardTemp.code, "GATE_INCOMPLETE", "Incomplete gate code must be GATE_INCOMPLETE");
-assert.strictEqual(guardTemp.redirect, "/portal/gate", "Incomplete gate must redirect to /portal/gate");
+assert.strictEqual(
+  guardTemp.redirect,
+  `${process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q"}?section=gate`,
+  "Incomplete gate must redirect to portal gate section"
+);
 
 const activeUser = { id: "U-2", role: "staff", accountState: GateState.ACTIVE };
 const guardActive = requireActiveGate(activeUser);

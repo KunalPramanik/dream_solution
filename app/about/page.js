@@ -11,9 +11,9 @@ export default function AboutPage() {
   return (
     <section>
       <Head
-        k="ABOUT US"
-        t="Local Expertise, Pan-India Delivery"
-        p={`${CO.name} is founded and directed by ${CO.owner} (${CO.title}), based in Purbasthali, Purba Bardhaman. We provide turnkey security cameras, live election/exam webcasting, and IT equipment rental across West Bengal and other states in India.`}
+        k="ABOUT"
+        t="People behind the picture."
+        p={`${CO.name} — a proprietorship directed by ${CO.owner} (${CO.title}), based in Purbasthali, Purba Bardhaman, delivering surveillance, live election/exam webcasting, and IT equipment rental across West Bengal and Pan-India.`}
       />
       <div className="grid">
         <Card t="Founding & Leadership" cam="INFO 01">

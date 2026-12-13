@@ -35,8 +35,8 @@ assert.strictEqual(isStaffExpired(expiredPass), true, "Pass must be detected as 
 // 2. Attempt login with expired pass
 const loginReq1 = createMockReq("http://localhost/api/v1/auth/login", {
   identifier: expiredPass.mobile,
-  pin: "849201",
-  mode: "pin",
+  password: expiredPass.generatedTempPassword,
+  mode: "password",
 });
 const loginRes1 = await loginHandler(loginReq1);
 const loginData1 = await loginRes1.json();
@@ -54,14 +54,15 @@ console.log(`✓ Gate Item Passed: One-click extension successfully restored pas
 // 4. Attempt login again after extension
 const loginReq2 = createMockReq("http://localhost/api/v1/auth/login", {
   identifier: expiredPass.mobile,
-  pin: "849201",
-  mode: "pin",
+  password: expiredPass.generatedTempPassword,
+  mode: "password",
 });
 const loginRes2 = await loginHandler(loginReq2);
 const loginData2 = await loginRes2.json();
 
-assert.strictEqual(loginRes2.status, 200, "Extended pass must now successfully authenticate into the gate");
-assert.strictEqual(loginData2.success, true);
+assert.strictEqual(loginRes2.status, 200, "Extended pass must now successfully authenticate into first-login password change");
+assert.strictEqual(loginData2.status, "PASSWORD_CHANGE_REQUIRED");
+assert.ok(loginData2.changeToken, "Must issue changeToken for forced first-login password change");
 console.log("✓ Gate Item Passed: Extended pass immediately unblocked and granted login access.");
 
 // 5. Signed QR Token Verification

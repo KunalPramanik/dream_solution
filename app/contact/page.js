@@ -12,9 +12,9 @@ export default function ContactPage() {
   return (
     <section>
       <Head
-        k="CONTACT &amp; INQUIRIES"
-        t="Direct Technical Consultation &amp; Head Office Desk"
-        p="Headquartered in Purbasthali, Purba Bardhaman. Serving election offices, universities, schools, industrial facilities, and puja committees across all 23 districts of West Bengal and Pan-India deployment zones."
+        k="CONTACT"
+        t="Start a conversation."
+        p="Tell us what you need. We’ll help you find the right surveillance, election webcasting, or IT infrastructure setup across West Bengal and Pan-India."
       />
       <Suspense
         fallback={

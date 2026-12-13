@@ -52,13 +52,16 @@ export const Input = React.forwardRef(function Input(
       className={`ds-input ${className}`}
       style={{
         width: "100%",
+        height: 40,
         minHeight: 40,
+        boxSizing: "border-box",
         padding: "8px 12px",
         borderRadius: "var(--radius-md)",
         background: "var(--color-surface)",
         color: "var(--color-text)",
         border: "1px solid var(--color-border)",
         fontSize: 14,
+        lineHeight: "20px",
         fontFamily: "inherit",
         outline: "none",
         transition: "border-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",

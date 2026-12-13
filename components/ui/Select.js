@@ -7,48 +7,89 @@ export function Select({
   onChange,
   placeholder = "Select an option...",
   disabled = false,
+  allowCustom = false,
+  customValue = "",
+  onCustomChange,
+  customOptionLabel = "+ Custom (Add Manual)",
+  customPlaceholder = "Enter custom value...",
+  children,
   className = "",
   style = {},
   ...rest
 }) {
+  const isCustomSelected = allowCustom && value === "__custom__";
+  const hasOptionsProp = Array.isArray(options) && options.length > 0;
+
   return (
-    <select
-      value={value}
-      onChange={(e) => onChange && onChange(e.target.value)}
-      disabled={disabled}
-      className={`ds-select ${className}`}
-      style={{
-        width: "100%",
-        minHeight: 40,
-        padding: "8px 12px",
-        borderRadius: "var(--radius-md)",
-        background: "var(--color-surface)",
-        color: "var(--color-text)",
-        border: "1px solid var(--color-border)",
-        fontSize: 14,
-        fontFamily: "inherit",
-        outline: "none",
-        cursor: disabled ? "not-allowed" : "pointer",
-        ...style,
-      }}
-      {...rest}
-    >
-      {placeholder && (
-        <option value="" disabled>
-          {placeholder}
-        </option>
-      )}
-      {options.map((opt) => {
-        const val = typeof opt === "object" ? opt.value : opt;
-        const lbl = typeof opt === "object" ? opt.label : opt;
-        const dis = typeof opt === "object" ? opt.disabled : false;
-        return (
-          <option key={val} value={val} disabled={dis}>
-            {lbl}
+    <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
+      <select
+        value={value}
+        onChange={(e) => onChange && onChange(e.target.value)}
+        disabled={disabled}
+        className={`ds-select ${className}`}
+        style={{
+          width: "100%",
+          height: 40,
+          minHeight: 40,
+          boxSizing: "border-box",
+          padding: "8px 12px",
+          borderRadius: "var(--radius-md)",
+          background: "var(--color-surface)",
+          color: "var(--color-text)",
+          border: "1px solid var(--color-border)",
+          fontSize: 14,
+          lineHeight: "20px",
+          fontFamily: "inherit",
+          outline: "none",
+          cursor: disabled ? "not-allowed" : "pointer",
+          ...style,
+        }}
+        {...rest}
+      >
+        {placeholder && hasOptionsProp && (
+          <option value="" disabled>
+            {placeholder}
           </option>
-        );
-      })}
-    </select>
+        )}
+        {hasOptionsProp
+          ? options.map((opt) => {
+              const val = typeof opt === "object" ? opt.value : opt;
+              const lbl = typeof opt === "object" ? opt.label : opt;
+              const dis = typeof opt === "object" ? opt.disabled : false;
+              return (
+                <option key={val} value={val} disabled={dis}>
+                  {lbl}
+                </option>
+              );
+            })
+          : children}
+        {allowCustom && (
+          <option value="__custom__">{customOptionLabel}</option>
+        )}
+      </select>
+      {isCustomSelected && (
+        <input
+          type="text"
+          value={customValue}
+          onChange={(e) => onCustomChange && onCustomChange(e.target.value)}
+          placeholder={customPlaceholder}
+          required
+          className="ds-input"
+          style={{
+            width: "100%",
+            minHeight: 40,
+            padding: "8px 12px",
+            borderRadius: "var(--radius-md)",
+            background: "var(--color-surface)",
+            color: "var(--color-text)",
+            border: "1px solid var(--color-border)",
+            fontSize: 14,
+            fontFamily: "inherit",
+            outline: "none",
+          }}
+        />
+      )}
+    </div>
   );
 }
 

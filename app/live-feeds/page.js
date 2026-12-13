@@ -12,22 +12,22 @@ export default function LiveFeedsPage() {
   return (
     <section>
       <Head
-        k="LIVE OPERATIONS"
-        t="Field Surveillance & Webcasting Feeds"
-        p="Real-time multi-channel surveillance simulations across election booths, highway police nakas, university exam halls, festival pandals, and industrial complexes."
+        k="LIVE FEEDS DEMO"
+        t="One view. Every angle."
+        p="Explore a simulated multi-camera monitoring experience across election booths, highway police nakas, university exam halls, festival pandals, and industrial complexes."
       />
 
       <LiveSurveillanceMatrix />
 
       <div style={{ marginTop: 36, display: "flex", flexWrap: "wrap", gap: 14 }}>
-        <Link className="btn" href="/packages">
-          Configure Custom Surveillance Package →
+        <Link className="ds-btn-signal" href="/packages">
+          Configure package ↗
         </Link>
-        <Link className="btn o" href="/services">
-          Explore All 12 Service Lines
+        <Link className="ds-btn-glass" href="/services">
+          Explore all services
         </Link>
-        <Link className="btn o" href="/contact">
-          Request Field Technician Call Back
+        <Link className="ds-btn-glass" href="/contact">
+          Request call back
         </Link>
       </div>
     </section>

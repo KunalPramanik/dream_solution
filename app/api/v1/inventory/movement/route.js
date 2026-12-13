@@ -1,5 +1,4 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 import {
   issueAssetToStaff,
@@ -12,6 +11,11 @@ const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.TECHNICIAN],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(req.url);
     const staffId = searchParams.get("staffId");
 
@@ -28,15 +32,12 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER],
+    });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
+    const caller = auth.user;
     const body = await req.json();
     const { action, serialNumber, staffId, venueId, district, returnCondition = AssetCondition.WORKING, notes } = body;
 
@@ -48,7 +49,7 @@ export async function POST(req) {
       if (!staffId) {
         return json({ error: "staffId is required to issue asset." }, { status: 400 });
       }
-      const issued = issueAssetToStaff(serialNumber, staffId, venueId, district, caller?.id || decoded.sub);
+      const issued = issueAssetToStaff(serialNumber, staffId, venueId, district, caller.id);
       return json({
         success: true,
         message: `Asset ${serialNumber} issued to staff ${staffId}.`,
@@ -57,7 +58,7 @@ export async function POST(req) {
     }
 
     if (action === "return") {
-      const returned = returnAssetToDepot(serialNumber, returnCondition, caller?.id || decoded.sub, notes);
+      const returned = returnAssetToDepot(serialNumber, returnCondition, caller.id, notes);
       return json({
         success: true,
         message: `Asset ${serialNumber} returned to depot in condition: ${returnCondition}.`,

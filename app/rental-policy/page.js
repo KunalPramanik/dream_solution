@@ -23,9 +23,9 @@ export default function RentalPolicyPage() {
       </div>
 
       <Head
-        k="RENTAL TERMS"
-        t="Rental, Deposit &amp; Refund Policy"
-        p="How equipment booking advances, security deposits, and return inspections operate at M/S Dream Solutions."
+        k="RENTAL POLICY"
+        t="Rental policy"
+        p="Rental rules and obligations — booking advances, refundable security deposits, and return inspections."
       />
 
       <div className="hud" style={{ lineHeight: 1.7, fontSize: 15 }}>

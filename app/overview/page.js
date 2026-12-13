@@ -13,8 +13,8 @@ export default function OverviewPage() {
     <section>
       <Head
         k="OVERVIEW"
-        t="Company at a glance"
-        p="Full-service surveillance contractor and IT equipment provider delivering mission-critical security and live webcasting."
+        t="The whole picture."
+        p="From planning a system to coordinating field operations — full-service surveillance contracting and IT infrastructure across West Bengal and Pan-India."
       />
 
       <div className="stats">

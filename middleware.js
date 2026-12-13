@@ -14,15 +14,14 @@ export function middleware(request) {
   const { pathname } = request.nextUrl;
   const portalBasePath = process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q";
 
-  // 1. Block guessable portal and administrative paths with strict 404
+  // 1. Block guessable portal and administrative paths with strict 404.
+  // Never trust client-supplied x-ds-portal-internal headers on external requests;
+  // Next.js internal rewrite from step 2 sets this header on the rewritten request.
   for (const guessable of GUESSABLE_PORTAL_PATHS) {
     if (pathname === guessable || pathname.startsWith(guessable + "/")) {
-      // Direct access to /portal without secret rewrite returns 404
-      if (request.headers.get("x-ds-portal-internal") !== "1") {
-        return NextResponse.rewrite(new URL("/_not-found", request.url), {
-          status: 404,
-        });
-      }
+      return NextResponse.rewrite(new URL("/_not-found", request.url), {
+        status: 404,
+      });
     }
   }
 

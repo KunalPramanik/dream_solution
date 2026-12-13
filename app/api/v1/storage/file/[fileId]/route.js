@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req, { params }) {
   try {
-    const { fileId } = params;
+    const resolvedParams = await params;
+    const { fileId } = resolvedParams || {};
     if (!fileId) {
       return Response.json({ error: "File ID is required." }, { status: 400 });
     }
@@ -22,7 +23,7 @@ export async function GET(req, { params }) {
     }
 
     if (!isAuthorized) {
-      const auth = requireAuth(req, {
+      const auth = await requireAuth(req, {
         roles: [
           Roles.OWNER,
           Roles.TECHNICAL_ADMIN,
@@ -32,7 +33,7 @@ export async function GET(req, { params }) {
           Roles.TECHNICIAN,
         ],
       });
-      if (!auth.authorized) {
+      if (!auth.ok) {
         return auth.response;
       }
     }

@@ -35,6 +35,8 @@ export function Field({
           style={{
             fontSize: 13,
             fontWeight: 600,
+            lineHeight: "20px",
+            minHeight: 20,
             color: "var(--color-text)",
             display: "inline-flex",
             alignItems: "center",
