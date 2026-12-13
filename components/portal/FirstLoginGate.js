@@ -187,12 +187,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
     <div
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(145deg, #060F15 0%, #0A1D24 55%, #07131A 100%)",
+        background: "linear-gradient(145deg, #101C2C 0%, #0A1D24 55%, #07131A 100%)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         padding: "32px 20px",
-        color: "#EEF8F9",
+        color: "#EEF2F5",
       }}
     >
       <div
@@ -207,10 +207,10 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
       >
         {/* Left Editorial / Security Panel (PDF 02 Pages 1-20) */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", color: "#64EAD3" }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", color: "#7DA2FF" }}>
             OPERATIONS / IN FOCUS
           </div>
-          <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.15, margin: 0, color: "#EEF8F9" }}>
+          <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.15, margin: 0, color: "#EEF2F5" }}>
             One workspace.<br />A clearer picture.
           </h1>
           <p style={{ fontSize: 14, color: "rgba(214, 240, 237, 0.74)", lineHeight: 1.6, margin: 0 }}>
@@ -226,7 +226,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
               color: "rgba(214, 240, 237, 0.85)",
             }}
           >
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#64EAD3", marginBottom: 4 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#7DA2FF", marginBottom: 4 }}>
               SECURE ACCESS
             </div>
             Hardware-bound session &amp; audit-logged onboarding.
@@ -246,11 +246,11 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <div>
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#64EAD3", marginBottom: 2 }}>
+                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#7DA2FF", marginBottom: 2 }}>
                   FIRST-LOGIN GATE
                 </div>
                 <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#64EAD3" }}></span>
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#7DA2FF" }}></span>
                   Your first secure step.
                 </h2>
               </div>
@@ -259,7 +259,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 style={{
                   background: "rgba(100, 234, 211, 0.12)",
                   border: "1px solid rgba(100, 234, 211, 0.28)",
-                  color: "#64EAD3",
+                  color: "#7DA2FF",
                 }}
               >
                 {progress}% Completed
@@ -273,7 +273,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
             <div className="w-full bg-slate-900 h-2 rounded-full mt-4 overflow-hidden border border-slate-700">
               <div
                 className="h-full transition-all duration-300 ease-out"
-                style={{ width: `${progress}%`, background: "#64EAD3" }}
+                style={{ width: `${progress}%`, background: "#7DA2FF" }}
               ></div>
             </div>
           </div>

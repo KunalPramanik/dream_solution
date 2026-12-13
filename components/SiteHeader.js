@@ -10,15 +10,15 @@ import { useTranslation, SUPPORTED_LANGUAGES } from "../lib/i18n";
 const NAV_LINKS = [
   { href: "/", key: "home", label: "Home" },
   { href: "/services", key: "services", label: "Services" },
-  { href: "/packages", key: "packages", label: "Packages" },
-  { href: "/projects", key: "projects", label: "Projects" },
-  { href: "/about", key: "about", label: "About" },
+  { href: "/packages", key: "packages", label: "Plan my cameras" },
+  { href: "/booking", key: "booking", label: "Book a visit" },
   { href: "/contact", key: "contact", label: "Contact" },
 ];
 
 const MORE_LINKS = [
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
   { href: "/live-feeds", label: "Live Feeds Demo" },
-  { href: "/booking", label: "Book Site Visit" },
   { href: "/requests", label: "Requests & Repairs" },
   { href: "/clients", label: "Clients" },
   { href: "/why-us", label: "Why Us" },

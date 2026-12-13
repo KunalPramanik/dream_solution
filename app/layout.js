@@ -1,5 +1,20 @@
 import "./globals.css";
 import Script from "next/script";
+import { Archivo, Source_Sans_3 } from "next/font/google";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const sourceSans3 = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-source-sans-3",
+  display: "swap",
+});
 import ThemeScriptFilter from "../components/ThemeScriptFilter";
 import BackgroundMount from "../components/background/BackgroundMount";
 import SiteHeader from "../components/SiteHeader";
@@ -80,7 +95,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#04080c",
+  themeColor: "#101C2C",
 };
 
 export default function RootLayout({ children }) {
@@ -166,7 +181,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${sourceSans3.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"

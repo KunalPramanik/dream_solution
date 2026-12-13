@@ -88,7 +88,7 @@ export function CommandPalette({
           overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          color: "#EEF8F9",
+          color: "#EEF2F5",
         }}
       >
         <div
@@ -100,10 +100,10 @@ export function CommandPalette({
           }}
         >
           <div>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#64EAD3" }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#7DA2FF" }}>
               OPERATIONS / PREVIEW
             </div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#EEF8F9", marginTop: 2 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "#EEF2F5", marginTop: 2 }}>
               Command palette
             </div>
           </div>
@@ -113,7 +113,7 @@ export function CommandPalette({
             style={{
               background: "rgba(255, 255, 255, 0.06)",
               border: "1px solid rgba(126, 200, 192, 0.2)",
-              color: "#EEF8F9",
+              color: "#EEF2F5",
               borderRadius: "var(--radius-md)",
               padding: "4px 10px",
               fontSize: 12,
@@ -138,7 +138,7 @@ export function CommandPalette({
             height="18"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#64EAD3"
+            stroke="#7DA2FF"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -161,7 +161,7 @@ export function CommandPalette({
               flex: 1,
               background: "transparent",
               border: "none",
-              color: "#EEF8F9",
+              color: "#EEF2F5",
               fontSize: 15,
               outline: "none",
             }}
@@ -204,8 +204,8 @@ export function CommandPalette({
                     padding: "10px 14px",
                     marginBottom: 4,
                     borderRadius: "var(--radius-md)",
-                    background: isSelected ? "#64EAD3" : "rgba(255, 255, 255, 0.04)",
-                    color: isSelected ? "#060F15" : "#EEF8F9",
+                    background: isSelected ? "#7DA2FF" : "rgba(255, 255, 255, 0.04)",
+                    color: isSelected ? "#101C2C" : "#EEF2F5",
                     fontWeight: isSelected ? 700 : 500,
                     cursor: "pointer",
                     fontSize: 14,
@@ -222,7 +222,7 @@ export function CommandPalette({
                           borderRadius: "var(--radius-sm)",
                           background: isSelected ? "rgba(6, 15, 21, 0.12)" : "rgba(255, 255, 255, 0.08)",
                           border: isSelected ? "1px solid rgba(6, 15, 21, 0.2)" : "1px solid rgba(126, 200, 192, 0.18)",
-                          color: isSelected ? "#060F15" : "#64EAD3",
+                          color: isSelected ? "#101C2C" : "#7DA2FF",
                         }}
                       >
                         {item.category}
@@ -238,7 +238,7 @@ export function CommandPalette({
                         padding: "2px 6px",
                         borderRadius: "var(--radius-sm)",
                         border: isSelected ? "1px solid rgba(6, 15, 21, 0.25)" : "1px solid rgba(126, 200, 192, 0.2)",
-                        color: isSelected ? "#060F15" : "rgba(214, 240, 237, 0.72)",
+                        color: isSelected ? "#101C2C" : "rgba(214, 240, 237, 0.72)",
                         background: isSelected ? "rgba(6, 15, 21, 0.08)" : "rgba(255, 255, 255, 0.05)",
                       }}
                     >

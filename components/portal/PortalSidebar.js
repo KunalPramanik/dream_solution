@@ -49,8 +49,8 @@ export function PortalSidebar({
         width: collapsed ? 64 : 248,
         minWidth: collapsed ? 64 : 248,
         height: "100vh",
-        background: "#060F15",
-        borderRight: "1px solid rgba(126, 200, 192, 0.14)",
+        background: "#101C2C",
+        borderRight: "1px solid rgba(125, 162, 255, 0.16)",
         display: "flex",
         flexDirection: "column",
         transition: "width var(--duration-menu) var(--ease-standard)",
@@ -71,12 +71,12 @@ export function PortalSidebar({
       >
         {!collapsed && (
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 18, color: "#64EAD3" }} aria-hidden="true">◉</span>
+            <span style={{ fontSize: 18, color: "#7DA2FF" }} aria-hidden="true">◉</span>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 800, color: "#EEF8F9", letterSpacing: "0.04em" }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "#EEF2F5", letterSpacing: "0.04em" }}>
                 DREAM SOLUTIONS
               </div>
-              <div style={{ fontSize: 10, color: "#64EAD3", fontWeight: 700, letterSpacing: "0.06em" }}>
+              <div style={{ fontSize: 10, color: "#7DA2FF", fontWeight: 700, letterSpacing: "0.06em" }}>
                 OPERATIONS PORTAL
               </div>
             </div>
@@ -132,10 +132,10 @@ export function PortalSidebar({
                 padding: collapsed ? "10px 0" : "8px 12px",
                 borderRadius: "var(--radius-md)",
                 background: isActive
-                  ? "linear-gradient(90deg, rgba(19, 123, 112, 0.38), rgba(19, 123, 112, 0.18))"
+                  ? "linear-gradient(90deg, rgba(31, 94, 255, 0.34), rgba(31, 94, 255, 0.14))"
                   : "transparent",
-                color: isActive ? "#64EAD3" : "rgba(238, 248, 249, 0.84)",
-                border: isActive ? "1px solid rgba(100, 234, 211, 0.28)" : "1px solid transparent",
+                color: isActive ? "#7DA2FF" : "rgba(238, 242, 245, 0.86)",
+                border: isActive ? "1px solid rgba(125, 162, 255, 0.32)" : "1px solid transparent",
                 fontWeight: isActive ? 600 : 500,
                 fontSize: 13,
                 cursor: "pointer",
@@ -161,8 +161,8 @@ export function PortalSidebar({
                     padding: "2px 6px",
                     borderRadius: "var(--radius-sm)",
                     background: "rgba(255, 255, 255, 0.06)",
-                    border: "1px solid rgba(126, 200, 192, 0.18)",
-                    color: isActive ? "#64EAD3" : "rgba(214, 240, 237, 0.65)",
+                    border: "1px solid rgba(125, 162, 255, 0.2)",
+                    color: isActive ? "#7DA2FF" : "rgba(238, 242, 245, 0.65)",
                     flexShrink: 0,
                     whiteSpace: "nowrap",
                   }}

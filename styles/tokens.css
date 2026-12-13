@@ -1,108 +1,110 @@
-/* M/S Dream Solutions Design Tokens (02_DESIGN_SYSTEM.md) */
+/* M/S Dream Solutions — "Viewfinder" Design System Tokens (INSTRUCTIONS.md §4 & §11) */
 
 :root,
 :root[data-theme="light"] {
-  /* Surface & Background (Pearl Workspace) */
-  --color-bg: #EDF2F1;
+  /* Surface & Background */
+  --color-bg: #EEF2F5;
   --color-surface: #FFFFFF;
-  --color-surface-2: #E2EAE8;
+  --color-surface-2: #E2E8EE;
   --color-surface-raised: #FFFFFF;
 
-  /* Borders (>=3:1 vs background) */
-  --color-border: #6D8286;
-  --color-border-strong: #475D62;
-  --color-border-subtle: #C5D3D1;
+  /* Borders (>=3:1 vs background & surface) */
+  --color-border: #6D7F92;
+  --color-border-strong: #435568;
+  --color-border-subtle: #CFD8E2;
 
-  /* Text & Typography (>=4.5:1 vs background) */
-  --color-text: #162D32;
-  --color-text-muted: #41595E;
-  --color-text-disabled: #5E7479;
+  /* Text & Typography (>=4.5:1 vs background & surface) */
+  --color-text: #101C2C;
+  --color-text-muted: #51657A;
+  --color-text-disabled: #65788C;
 
-  /* Primary Brand Action (Operational Teal) */
-  --color-primary: #137B70;
-  --color-primary-hover: #0F655C;
+  /* Primary Brand Action & Signal */
+  --color-primary: #1F5EFF;
+  --color-primary-hover: #1749CC;
   --color-on-primary: #FFFFFF;
+  --color-signal: #FFB020;
 
   /* Accent Highlight */
-  --color-accent: #0E6E64;
+  --color-accent: #1F5EFF;
 
   /* Semantic Feedback Statuses */
   --color-success: #0F7B3F;
   --color-success-bg: #E3F5EA;
   --color-warning: #8A5300;
   --color-warning-bg: #FFF1D6;
-  --color-danger: #C0262D;
+  --color-danger: #C62F35;
   --color-danger-bg: #FDE8E9;
-  --color-info: #137B70;
+  --color-info: #1F5EFF;
 
   /* Focus Indicator (2px ring + 2px offset) */
-  --color-focus-ring: #137B70;
+  --color-focus-ring: #1F5EFF;
 
   /* Chart Series (Color-Blind Safe) */
-  --color-chart-1: #137B70;
+  --color-chart-1: #1F5EFF;
   --color-chart-2: #C2570C;
-  --color-chart-3: #0B5FD1;
+  --color-chart-3: #0F7B3F;
   --color-chart-4: #7A3EC2;
-  --color-chart-5: #B3261E;
-  --color-chart-6: #5B6472;
+  --color-chart-5: #C62F35;
+  --color-chart-6: #51657A;
 
-  /* Elevation Shadows */
-  --shadow-1: 0 1px 3px rgba(22, 45, 50, 0.08), 0 1px 2px rgba(22, 45, 50, 0.04);
-  --shadow-2: 0 4px 12px -2px rgba(22, 45, 50, 0.10), 0 2px 4px -2px rgba(22, 45, 50, 0.06);
-  --shadow-3: 0 12px 24px -4px rgba(22, 45, 50, 0.14), 0 4px 6px -4px rgba(22, 45, 50, 0.08);
+  /* Elevation Shadows (Two levels only per §11) */
+  --shadow-1: 0 1px 3px rgba(16, 28, 44, 0.08), 0 1px 2px rgba(16, 28, 44, 0.04);
+  --shadow-2: 0 8px 24px -4px rgba(16, 28, 44, 0.12), 0 2px 6px -2px rgba(16, 28, 44, 0.06);
+  --shadow-3: var(--shadow-2);
 
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  /* Surface & Background (Midnight Glass) */
-  --color-bg: #060F15;
-  --color-surface: #10242E;
-  --color-surface-2: #162D32;
-  --color-surface-raised: #16323F;
+  /* Surface & Background */
+  --color-bg: #101C2C;
+  --color-surface: #18283D;
+  --color-surface-2: #20334D;
+  --color-surface-raised: #20334D;
 
   /* Borders (>=3:1 vs background & surface) */
-  --color-border: #598190;
-  --color-border-strong: #739DAD;
-  --color-border-subtle: #26434E;
+  --color-border: #5E758E;
+  --color-border-strong: #7B93AC;
+  --color-border-subtle: #2B405A;
 
-  /* Text & Typography */
-  --color-text: #EEF8F9;
-  --color-text-muted: #A3BAC3;
-  --color-text-disabled: #7B96A1;
+  /* Text & Typography (>=4.5:1 vs background & surface) */
+  --color-text: #EEF2F5;
+  --color-text-muted: #A9B8C8;
+  --color-text-disabled: #8395A8;
 
-  /* Primary Brand Action (Cyan Signal) */
-  --color-primary: #64EAD3;
-  --color-primary-hover: #8CF2DF;
-  --color-on-primary: #06211F;
+  /* Primary Brand Action & Signal */
+  --color-primary: #7DA2FF;
+  --color-primary-hover: #9BB8FF;
+  --color-on-primary: #101C2C;
+  --color-signal: #FFB020;
 
   /* Accent Highlight */
-  --color-accent: #64EAD3;
+  --color-accent: #7DA2FF;
 
   /* Semantic Feedback Statuses */
   --color-success: #4ADE80;
   --color-success-bg: #0F2A1B;
-  --color-warning: #FBBF24;
+  --color-warning: #FFB020;
   --color-warning-bg: #33270A;
-  --color-danger: #FF7B7B;
+  --color-danger: #FF8A8E;
   --color-danger-bg: #3A1517;
-  --color-info: #64EAD3;
+  --color-info: #7DA2FF;
 
   /* Focus Indicator */
-  --color-focus-ring: #64EAD3;
+  --color-focus-ring: #7DA2FF;
 
   /* Chart Series */
-  --color-chart-1: #64EAD3;
-  --color-chart-2: #FF9F4A;
-  --color-chart-3: #5B9DFF;
+  --color-chart-1: #7DA2FF;
+  --color-chart-2: #FFB020;
+  --color-chart-3: #4ADE80;
   --color-chart-4: #B794F6;
-  --color-chart-5: #FF7B7B;
-  --color-chart-6: #A3BAC3;
+  --color-chart-5: #FF8A8E;
+  --color-chart-6: #A9B8C8;
 
-  /* Elevation Shadows */
-  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.45);
-  --shadow-3: 0 16px 36px rgba(0, 0, 0, 0.65);
+  /* Elevation Shadows (Two levels only per §11) */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-3: var(--shadow-2);
 
   color-scheme: dark;
 }
@@ -137,15 +139,16 @@
   --z-toast: 10000;
   --z-tooltip: 10001;
 
-  /* Animation & Motion */
-  --duration-hover: 120ms;
-  --duration-menu: 200ms;
-  --duration-modal: 300ms;
+  /* Animation & Motion (200-400ms per §11) */
+  --duration-hover: 200ms;
+  --duration-menu: 240ms;
+  --duration-modal: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Typography Stack */
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Typography Stack (Self-hosted Archivo + Source Sans 3) */
+  --font-heading: var(--font-archivo), "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-source-sans-3), "Source Sans 3", system-ui, -apple-system, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Reduced Motion Override */

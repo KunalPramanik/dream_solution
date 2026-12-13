@@ -15,8 +15,8 @@ export function Button({
   ...rest
 }) {
   const sizeStyles = {
-    sm: { minHeight: 32, padding: "0 12px", fontSize: 13 },
-    md: { minHeight: 40, padding: "0 16px", fontSize: 14 },
+    sm: { minHeight: 36, padding: "0 12px", fontSize: 13 },
+    md: { minHeight: 44, padding: "0 16px", fontSize: 15 },
     lg: { minHeight: 48, padding: "0 22px", fontSize: 16 },
   };
 

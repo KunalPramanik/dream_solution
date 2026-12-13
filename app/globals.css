@@ -11,7 +11,7 @@
   --line: var(--color-border);
   --line-strong: var(--color-border-strong);
   --a: var(--color-primary);
-  --a-glow: rgba(19, 123, 112, 0.14);
+  --a-glow: rgba(31, 94, 255, 0.14);
   --b: var(--color-warning);
   --r: var(--color-danger);
   --g: var(--color-success);
@@ -30,12 +30,12 @@
   --line: var(--color-border);
   --line-strong: var(--color-border-strong);
   --a: var(--color-primary);
-  --a-glow: rgba(100, 234, 211, 0.22);
+  --a-glow: rgba(125, 162, 255, 0.22);
   --b: var(--color-warning);
   --r: var(--color-danger);
   --g: var(--color-success);
   --shadow: var(--shadow-2);
-  --header-bg: rgba(19, 48, 60, 0.72);
+  --header-bg: rgba(24, 40, 61, 0.88);
   --radius: 10px;
 }
 
@@ -56,14 +56,43 @@ body {
   min-height: 100dvh;
   background-color: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-display: swap;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overflow-wrap: break-word;
   word-break: normal;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Signature Viewfinder Focus Effect (four corner marks closing in) */
+.vf-focus {
+  position: relative;
+}
+.vf-focus::before,
+.vf-focus::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  border: 2px solid var(--color-signal);
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 240ms var(--ease-standard), transform 240ms var(--ease-standard);
+  border-radius: inherit;
+  mask: conic-gradient(#000 0 0) exclude;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+}
+.vf-focus[data-selected="true"]::before,
+.vf-focus:focus-within::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Typography Helpers */
