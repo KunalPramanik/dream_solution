@@ -12,7 +12,7 @@ const tokensData = await tokensRes.json();
 assert.strictEqual(tokensData.success, true);
 assert.strictEqual(tokensData.accessibility.contrastAuditPassed, true);
 assert.strictEqual(tokensData.accessibility.wcagComplianceLevel, "WCAG 2.1 AA");
-assert.ok(tokensData.tokens.colors.dark.accent.lens === "#2EE6D6");
+assert.ok(tokensData.tokens.colors.dark.accent.lens === "#7DA2FF");
 console.log("✓ API Test 1: GET /api/v1/ui/tokens returned tokens with passed WCAG AA contrast audit.");
 
 // 2. GET /api/v1/ui/i18n
