@@ -90,7 +90,9 @@ function BookingFormContent() {
   const [customBrand, setCustomBrand] = useState("");
   const [customResolution, setCustomResolution] = useState("");
   const [customDistrict, setCustomDistrict] = useState("");
-  const [liveDailyCamRate, setLiveDailyCamRate] = useState(350);
+  const [liveDailyCamRate, setLiveDailyCamRate] = useState(250);
+  const [liveBuyCamRate, setLiveBuyCamRate] = useState(3800);
+  const [liveElecPerCam, setLiveElecPerCam] = useState(ELEC_PER_CAM);
 
   // Honeypot for bot protection
   const [botHoneypot, setBotHoneypot] = useState("");
@@ -98,13 +100,25 @@ function BookingFormContent() {
   // Validation Errors
   const [errors, setErrors] = useState({});
 
-  // Fetch dynamic published rates
+  // Fetch dynamic published rates from Rate Matrix
   useEffect(() => {
     fetch("/api/public/rates")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d?.rates?.cameraDailyPaise) {
-          setLiveDailyCamRate(Math.round(d.rates.cameraDailyPaise / 100));
+        if (d?.rates) {
+          if (d.rates.cameraDailyPaise) {
+            setLiveDailyCamRate(Math.round(d.rates.cameraDailyPaise / 100));
+          } else {
+            const camRates = Object.values(d.rates).filter((r) => r?.category === "CCTV_CAMERA");
+            if (camRates.length > 0) {
+              const baseCam = camRates[0];
+              if (baseCam.dailyRentalPaise) setLiveDailyCamRate(Math.round(baseCam.dailyRentalPaise / 100));
+              if (baseCam.purchasePaise) setLiveBuyCamRate(Math.round(baseCam.purchasePaise / 100));
+            }
+          }
+        }
+        if (d?.auxFees?.electricianLabourPerPointPaise) {
+          setLiveElecPerCam(Math.round(d.auxFees.electricianLabourPerPointPaise / 100));
         }
       })
       .catch(() => {});
@@ -151,14 +165,14 @@ function BookingFormContent() {
   }, [daysCount]);
   const safeCamCount = Math.max(1, Number(cameraCount) || 1);
   const baseRatePerCameraPerDay = liveDailyCamRate;
-  const baseRatePerCameraBuy = 2800;
+  const baseRatePerCameraBuy = liveBuyCamRate;
 
   const estimatedHardwareCost =
     billingMode === "Rent"
       ? safeCamCount * baseRatePerCameraPerDay * daysCount
       : safeCamCount * baseRatePerCameraBuy;
 
-  const electricianFee = electricianRequired ? safeCamCount * ELEC_PER_CAM : 0;
+  const electricianFee = electricianRequired ? safeCamCount * liveElecPerCam : 0;
   const subtotalBeforeGst = estimatedHardwareCost + electricianFee;
   const gstAmount = Math.round(subtotalBeforeGst * 0.18);
   const totalAmount = subtotalBeforeGst + gstAmount;
@@ -767,7 +781,7 @@ function BookingFormContent() {
                 checked={electricianRequired}
                 onChange={(e) => setElectricianRequired(e.target.checked)}
               />
-              <span>Include certified technician for on-site cable laying and live camera aiming (+₹{ELEC_PER_CAM}/camera)</span>
+              <span>Include certified technician for on-site cable laying and live camera aiming (+₹{liveElecPerCam}/camera)</span>
             </label>
           </div>
         </div>
