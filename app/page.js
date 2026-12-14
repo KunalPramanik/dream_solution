@@ -94,11 +94,11 @@ export default function Home() {
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
-            <Link href="/packages" className="ds-btn-signal">
-              Explore solutions ↗
-            </Link>
-            <Link href="/booking" className="ds-btn-glass">
+            <Link href="/booking" className="ds-btn-signal">
               Book a site visit
+            </Link>
+            <Link href="/packages" className="ds-btn-glass">
+              Plan my cameras
             </Link>
           </div>
 
@@ -185,6 +185,79 @@ export default function Home() {
         </div>
 
         <HomeServiceSearchFilter />
+      </section>
+
+      {/* 01B / HOW BOOKING WORKS (3-Step Sequence per INSTRUCTIONS.md §6) */}
+      <section
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "0 var(--site-pad-x) clamp(48px, 6vw, 80px)",
+          maxWidth: 1440,
+          margin: "0 auto",
+        }}
+      >
+        <div
+          className="glass--strong"
+          style={{
+            padding: "clamp(24px, 3vw, 36px)",
+            borderRadius: 16,
+            border: "1px solid var(--color-border-subtle)",
+            background: "var(--color-surface)",
+          }}
+        >
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 24 }}>
+            <div>
+              <p className="ds-kicker" style={{ marginBottom: 6 }}>HOW BOOKING WORKS</p>
+              <h2 style={{ margin: 0, fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 600, color: "var(--color-text)" }}>
+                Book a site visit in three simple steps.
+              </h2>
+            </div>
+            <Link href="/booking" className="ds-btn-signal">
+              Book a site visit
+            </Link>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
+            {[
+              {
+                step: "01",
+                title: "Choose place & cameras",
+                desc: "Select rental or permanent setup, camera count (or \"Not sure\"), and optional 3D camera placement.",
+              },
+              {
+                step: "02",
+                title: "Share address & date",
+                desc: "Enter your site location, preferred visit date, and contact number.",
+              },
+              {
+                step: "03",
+                title: "Get booking reference",
+                desc: "Receive an instant BK- reference number while our team confirms your on-site visit.",
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                style={{
+                  padding: 18,
+                  borderRadius: 12,
+                  background: "var(--color-bg)",
+                  border: "1px solid var(--color-border-subtle)",
+                }}
+              >
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)", marginBottom: 6 }}>
+                  STEP {item.step}
+                </div>
+                <div style={{ fontSize: 17, fontWeight: 700, color: "var(--color-text)", marginBottom: 6 }}>
+                  {item.title}
+                </div>
+                <p style={{ margin: 0, fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 02 / SEE THE PICTURE (Figma Node 3:3541) */}
