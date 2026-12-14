@@ -332,9 +332,9 @@ export default function SiteHeader() {
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              minHeight: 40,
+              minHeight: 44,
               borderRadius: "6px",
-              boxShadow: "0 2px 10px -2px rgba(0, 0, 0, 0.3)",
+              boxShadow: "var(--shadow-1)",
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,
@@ -345,6 +345,33 @@ export default function SiteHeader() {
             <Icons.Phone width={14} height={14} />
             <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>{t("common.callBack") || "Call Back"}</span>
           </button>
+
+          {/* WhatsApp CTA (server-side number via /go/whatsapp) */}
+          <a
+            href="/go/whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn o"
+            aria-label="Chat on WhatsApp"
+            style={{
+              padding: "8px 12px",
+              fontSize: 13,
+              margin: "0 0 0 6px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              minHeight: 44,
+              borderRadius: "6px",
+              whiteSpace: "nowrap",
+              wordBreak: "keep-all",
+              flexShrink: 0,
+              minWidth: "max-content",
+              lineHeight: 1,
+              textDecoration: "none",
+            }}
+          >
+            <span>WhatsApp</span>
+          </a>
 
           {/* Primary CTA: Book Now / Instant Estimate */}
           <Link
@@ -598,6 +625,25 @@ export default function SiteHeader() {
               >
                 <Icons.Phone /> {t("common.callBack") || "Request a Call Back"}
               </button>
+
+              <a
+                href="/go/whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn o"
+                onClick={() => setMenuOpen(false)}
+                style={{
+                  width: "100%",
+                  minHeight: 44,
+                  textAlign: "center",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  textDecoration: "none",
+                }}
+              >
+                WhatsApp
+              </a>
 
               <Link
                 href="/packages"
