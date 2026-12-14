@@ -109,6 +109,31 @@ export async function POST(req) {
   }
 
   const db = readDB();
+
+  // Duplicate booking guard (10-minute window for identical mobile + start date + address)
+  if (kind === "book" && Array.isArray(db.book)) {
+    const tenMinAgo = now - 10 * 60 * 1000;
+    const targetFrom = String(data.from || "");
+    const targetAddr = String(data.address || "").trim().toLowerCase();
+    const existing = db.book.find((b) => {
+      const bTime = b.t ? Date.parse(b.t) : 0;
+      return (
+        bTime >= tenMinAgo &&
+        String(b.mobile || "") === cleanMobile &&
+        String(b.from || "") === targetFrom &&
+        String(b.address || "").trim().toLowerCase() === targetAddr
+      );
+    });
+    if (existing) {
+      return Response.json({
+        ok: true,
+        id: existing.id,
+        duplicate: true,
+        message: "Duplicate submission prevented; returning existing booking reference.",
+      });
+    }
+  }
+
   const id = uid(kind === "book" ? "BK" : "RQ");
 
   const sanitizedData = {

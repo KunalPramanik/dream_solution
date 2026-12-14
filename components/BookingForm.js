@@ -8,6 +8,7 @@ import { Select } from "./ui/Select";
 import { Button } from "./ui/Button";
 import { PhoneInput, DatePicker } from "./ui/SpecialInputs";
 import { getTodayIST } from "../lib/time";
+import CameraFloorPlanner from "./booking/CameraFloorPlanner";
 
 function addDaysToIso(isoDate, daysToAdd) {
   const base = isoDate ? new Date(`${isoDate}T00:00:00Z`) : new Date();
@@ -72,6 +73,9 @@ function BookingFormContent() {
   const [recorderType, setRecorderType] = useState("NVR");
   const [cameraBrand, setCameraBrand] = useState("CP Plus");
   const [cameraResolution, setCameraResolution] = useState("4MP (2K Quad HD)");
+  const [cameraCountUnsure, setCameraCountUnsure] = useState(false);
+  const [showPlanner, setShowPlanner] = useState(false);
+  const [cameraPlan, setCameraPlan] = useState({ spaceType: "home", cameras: [] });
   const [installationDistrict, setInstallationDistrict] = useState("Purba Bardhaman");
   const [venueAddress, setVenueAddress] = useState("");
   const [startDate, setStartDate] = useState(todayIST);
@@ -178,21 +182,21 @@ function BookingFormContent() {
   const totalAmount = subtotalBeforeGst + gstAmount;
   const advancePayable = Math.round((totalAmount * ADVANCE_PCT) / 100);
 
-  // Step Validation
+  // Step Validation (3 Steps per INSTRUCTIONS.md §7)
   const validateStep = (step) => {
     const stepErrors = {};
     if (step === 1) {
       if (!eventType) stepErrors.eventType = "Please select an event or site type.";
+      if (!cameraCountUnsure && cameraCount < 1) {
+        stepErrors.cameraCount = "At least 1 camera is required, or select 'Not sure'.";
+      }
     } else if (step === 2) {
-      if (cameraCount < 1) stepErrors.cameraCount = "At least 1 camera is required.";
-    } else if (step === 3) {
       if (!installationDistrict) stepErrors.installationDistrict = "Please select a district.";
       if (!venueAddress.trim()) stepErrors.venueAddress = "Please enter the installation site address.";
       if (billingMode === "Rent") {
         if (!startDate) stepErrors.startDate = "Start date is required.";
         if (endDate && endDate < startDate) stepErrors.endDate = "End date cannot precede start date.";
       }
-    } else if (step === 4) {
       if (!clientName.trim() || clientName.trim().length < 2) {
         stepErrors.clientName = "Please enter your full name.";
       }
@@ -208,7 +212,7 @@ function BookingFormContent() {
   const handleNextStep = () => {
     if (validateStep(currentStep)) {
       setErrorMessage("");
-      setCurrentStep((prev) => Math.min(4, prev + 1));
+      setCurrentStep((prev) => Math.min(3, prev + 1));
     }
   };
 
@@ -219,7 +223,11 @@ function BookingFormContent() {
 
   // Submission & Razorpay Integration
   const handleSubmitBooking = async () => {
-    if (!validateStep(4)) return;
+    if (isSubmitting) return;
+    if (!validateStep(2)) {
+      setCurrentStep(2);
+      return;
+    }
     setIsSubmitting(true);
     setErrorMessage("");
 
@@ -233,7 +241,9 @@ function BookingFormContent() {
           eventType,
           scale: projectScale,
           mode: billingMode,
-          cameraCount,
+          cameraCount: cameraCountUnsure ? "Not sure" : cameraCount,
+          cameraCountUnsure,
+          cameraPlan: cameraPlan?.cameras?.length > 0 ? cameraPlan : null,
           recorderType,
           brand: cameraBrand,
           cameraResolution,
@@ -298,21 +308,21 @@ function BookingFormContent() {
   };
 
   const stepsList = [
-    { num: 1, title: "Event / Site", desc: "Purpose & Scale" },
-    { num: 2, title: "Hardware", desc: "Cameras & Brand" },
-    { num: 3, title: "Location & Dates", desc: "Schedule & District" },
-    { num: 4, title: "Confirm & Advance", desc: "Contact & Payment" },
+    { num: 1, title: "Place & Cameras", desc: "Purpose, Count & Plan" },
+    { num: 2, title: "Address & Contact", desc: "Site, Dates & Mobile" },
+    { num: 3, title: "Check & Confirm", desc: "Review & Book" },
   ];
 
   if (submissionCompleted) {
-    const summaryText = `Booking Confirmed: ${bookingReference}\nName: ${clientName}\nService: ${eventType}\nCameras: ${cameraCount} x ${cameraBrand} (${cameraResolution})\nLocation: ${venueAddress}, ${installationDistrict}\nDates: ${startDate} to ${endDate}\nAdvance: ${formatInr(advancePayable)} / Total: ${formatInr(totalAmount)}`;
+    const summaryText = `Booking Confirmed: ${bookingReference}\nName: ${clientName}\nService: ${eventType}\nCameras: ${cameraCountUnsure ? "Not sure (Technician to advise)" : `${cameraCount} x ${cameraBrand} (${cameraResolution})`}\nLocation: ${venueAddress}, ${installationDistrict}\nDates: ${startDate} to ${endDate}\nAdvance: ${formatInr(advancePayable)} / Total: ${formatInr(totalAmount)}`;
     const waUrl = `/go/whatsapp?ref=${bookingReference}&topic=booking&text=${encodeURIComponent(`Hello Dream Solutions,\n\nI have submitted booking ${bookingReference}.\n${summaryText}\n\nThank you!`)}`;
 
     return (
       <div
-        className="booking-success-card"
+        className="booking-success-card vf-focus"
+        data-selected="true"
         style={{
-          background: "var(--surface)",
+          background: "var(--color-surface)",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-lg, 12px)",
           padding: 32,
@@ -322,22 +332,40 @@ function BookingFormContent() {
           boxShadow: "var(--shadow-md)",
         }}
       >
+        {/* Booking-Done Camera Focus Animation */}
         <div
+          aria-hidden="true"
           style={{
-            width: 64,
-            height: 64,
+            width: 80,
+            height: 80,
             borderRadius: "50%",
-            background: "rgba(37, 211, 102, 0.15)",
-            border: "2px solid var(--success)",
-            color: "var(--success)",
-            fontSize: 32,
+            background: "var(--color-bg)",
+            border: "3px solid var(--color-signal)",
+            boxShadow: "0 0 0 6px rgba(255, 176, 32, 0.16)",
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
             marginBottom: 16,
+            position: "relative",
+            animation: "pulse 1.4s ease-out 1",
           }}
         >
-          ✓
+          <div
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: "50%",
+              background: "var(--color-primary)",
+              color: "var(--color-on-primary)",
+              fontSize: 20,
+              fontWeight: 700,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            ✓
+          </div>
         </div>
         <h2 style={{ margin: "0 0 8px", fontSize: 24, color: "var(--text)" }}>Booking Request Received!</h2>
         <p style={{ margin: "0 0 16px", color: "var(--text-muted)", fontSize: 15 }}>
@@ -431,7 +459,7 @@ function BookingFormContent() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(3, 1fr)",
           gap: 8,
           marginBottom: 28,
           borderBottom: "1px solid var(--color-border-subtle)",
@@ -554,11 +582,12 @@ function BookingFormContent() {
                     onClick={() => setProjectScale(scale.id)}
                     style={{
                       flex: 1,
+                      minHeight: 44,
                       padding: "10px 14px",
                       borderRadius: 6,
-                      border: `1px solid ${isSelected ? "var(--primary)" : "var(--border)"}`,
-                      background: isSelected ? "rgba(0, 229, 255, 0.08)" : "var(--surface-raised)",
-                      color: isSelected ? "var(--primary)" : "var(--text)",
+                      border: `1px solid ${isSelected ? "var(--color-primary)" : "var(--color-border)"}`,
+                      background: isSelected ? "rgba(31, 94, 255, 0.08)" : "var(--color-surface)",
+                      color: isSelected ? "var(--color-primary)" : "var(--color-text)",
                       fontWeight: 600,
                       fontSize: 13,
                       cursor: "pointer",
@@ -570,17 +599,8 @@ function BookingFormContent() {
               })}
             </div>
           </Field>
-        </div>
-      )}
 
-      {/* Step 2: System & Hardware Package */}
-      {currentStep === 2 && (
-        <div>
-          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--text)" }}>
-            Step 2: Hardware &amp; System Specifications
-          </h3>
-
-          <Field label="Billing Model" required>
+          <Field label="Billing Model" required style={{ marginTop: 16 }}>
             <div style={{ display: "flex", gap: 12 }}>
               {["Rent", "Permanent"].map((m) => {
                 const isSelected = billingMode === m;
@@ -591,11 +611,12 @@ function BookingFormContent() {
                     onClick={() => setBillingMode(m)}
                     style={{
                       flex: 1,
+                      minHeight: 44,
                       padding: "10px 14px",
                       borderRadius: 6,
-                      border: `1px solid ${isSelected ? "var(--primary)" : "var(--border)"}`,
-                      background: isSelected ? "rgba(0, 229, 255, 0.08)" : "var(--surface-raised)",
-                      color: isSelected ? "var(--primary)" : "var(--text)",
+                      border: `1px solid ${isSelected ? "var(--color-primary)" : "var(--color-border)"}`,
+                      background: isSelected ? "rgba(31, 94, 255, 0.08)" : "var(--color-surface)",
+                      color: isSelected ? "var(--color-primary)" : "var(--color-text)",
                       fontWeight: 600,
                       fontSize: 13,
                       cursor: "pointer",
@@ -608,21 +629,31 @@ function BookingFormContent() {
             </div>
           </Field>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, alignItems: "start" }}>
-            <Field label="Number of Cameras" required error={errors.cameraCount} style={{ marginBottom: 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, alignItems: "start", marginTop: 14 }}>
+            <Field label="Number of Cameras" required={!cameraCountUnsure} error={errors.cameraCount} style={{ marginBottom: 0 }}>
               <Input
                 type="number"
                 min={1}
                 max={500}
-                value={cameraCount}
+                disabled={cameraCountUnsure}
+                value={cameraCountUnsure ? "" : cameraCount}
+                placeholder={cameraCountUnsure ? "Not sure — technician will advise" : "4"}
                 onChange={(e) => {
                   const raw = e.target.value.replace(/\D/g, "");
                   setCameraCount(raw === "" ? "" : Math.min(500, parseInt(raw, 10)));
                 }}
                 onBlur={() => {
-                  if (!cameraCount || Number(cameraCount) < 1) setCameraCount(1);
+                  if (!cameraCountUnsure && (!cameraCount || Number(cameraCount) < 1)) setCameraCount(1);
                 }}
               />
+              <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, fontSize: 13, color: "var(--color-text-muted)", cursor: "pointer" }}>
+                <input
+                  type="checkbox"
+                  checked={cameraCountUnsure}
+                  onChange={(e) => setCameraCountUnsure(e.target.checked)}
+                />
+                <span>Not sure yet (technician will confirm during site visit)</span>
+              </label>
             </Field>
 
             <Field label="Recorder System" required style={{ marginBottom: 0 }}>
@@ -650,7 +681,7 @@ function BookingFormContent() {
             </Field>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, alignItems: "start", marginTop: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, alignItems: "start", marginTop: 14 }}>
             <Field label="Hardware Brand" required style={{ marginBottom: 0 }}>
               <Select
                 value={BRANDS.includes(cameraBrand) ? cameraBrand : "__custom__"}
@@ -691,14 +722,36 @@ function BookingFormContent() {
               />
             </Field>
           </div>
+
+          {/* Plan my cameras (3D / 2D) */}
+          <div style={{ marginTop: 18 }}>
+            <button
+              type="button"
+              onClick={() => setShowPlanner((v) => !v)}
+              className="btn o"
+              style={{ width: "100%", minHeight: 44, justifyContent: "space-between", display: "flex", alignItems: "center", padding: "0 16px" }}
+            >
+              <span>
+                {showPlanner ? "Hide Camera Planner" : "Plan my cameras (3D / 2D Floor Guide)"}
+              </span>
+              <span style={{ fontSize: 12, color: "var(--color-primary)", fontWeight: 700 }}>
+                {cameraPlan?.cameras?.length > 0 ? `${cameraPlan.cameras.length} placed` : "Optional"}
+              </span>
+            </button>
+            {showPlanner && (
+              <div style={{ marginTop: 12 }}>
+                <CameraFloorPlanner value={cameraPlan} onChange={setCameraPlan} />
+              </div>
+            )}
+          </div>
         </div>
       )}
 
-      {/* Step 3: Location & Dates */}
-      {currentStep === 3 && (
+      {/* Step 2: Address, Dates & Contact */}
+      {currentStep === 2 && (
         <div>
           <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--color-text)" }}>
-            Step 3: Location &amp; Schedule
+            Step 2: Address, Schedule &amp; Contact
           </h3>
 
           <Field label="District / Jurisdiction" required error={errors.installationDistrict}>
@@ -784,17 +837,7 @@ function BookingFormContent() {
               <span>Include certified technician for on-site cable laying and live camera aiming (+₹{liveElecPerCam}/camera)</span>
             </label>
           </div>
-        </div>
-      )}
-
-      {/* Step 4: Contact & Advance Payment */}
-      {currentStep === 4 && (
-        <div>
-          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--text)" }}>
-            Step 4: Contact &amp; Payment Confirmation
-          </h3>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 16 }}>
             <Field label="Full Name / Representative" required error={errors.clientName}>
               <Input
                 placeholder="e.g. Gopal Chakraborty"
@@ -827,6 +870,36 @@ function BookingFormContent() {
               onChange={(e) => setSpecialNotes(e.target.value)}
             />
           </Field>
+        </div>
+      )}
+
+      {/* Step 3: Check & Confirm */}
+      {currentStep === 3 && (
+        <div>
+          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--color-text)" }}>
+            Step 3: Review &amp; Confirm Booking
+          </h3>
+
+          <div
+            style={{
+              background: "var(--color-bg)",
+              border: "1px solid var(--color-border-subtle)",
+              borderRadius: 10,
+              padding: 14,
+              marginBottom: 16,
+              fontSize: 13,
+              lineHeight: 1.65,
+              color: "var(--color-text)",
+            }}
+          >
+            <div><b>Client:</b> {clientName} (+91 {mobileNumber})</div>
+            <div><b>Site &amp; District:</b> {venueAddress}, {installationDistrict}</div>
+            <div><b>Cameras:</b> {cameraCountUnsure ? "Not sure (technician will advise)" : `${cameraCount} × ${cameraBrand} (${cameraResolution})`} • {billingMode}</div>
+            {billingMode === "Rent" && <div><b>Schedule:</b> {startDate} to {endDate} ({daysCount} day{daysCount > 1 ? "s" : ""})</div>}
+            {cameraPlan?.cameras?.length > 0 && (
+              <div><b>Camera Floor Plan:</b> {cameraPlan.spaceType} ({cameraPlan.cameras.length} camera position{cameraPlan.cameras.length > 1 ? "s" : ""} attached)</div>
+            )}
+          </div>
 
           {/* Pricing Summary Card */}
           <div
@@ -935,7 +1008,7 @@ function BookingFormContent() {
           <div />
         )}
 
-        {currentStep < 4 ? (
+        {currentStep < 3 ? (
           <Button variant="primary" size="md" onClick={handleNextStep}>
             Next Step →
           </Button>

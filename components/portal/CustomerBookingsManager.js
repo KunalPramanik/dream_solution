@@ -317,6 +317,26 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
               </div>
             )}
 
+            {selectedBooking.cameraPlan?.cameras?.length > 0 && (
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs space-y-1.5">
+                <div className="flex justify-between items-center">
+                  <span className="font-semibold text-amber-400">
+                    Customer Camera Floor Plan ({selectedBooking.cameraPlan.spaceType || "site"})
+                  </span>
+                  <span className="text-slate-400">
+                    {selectedBooking.cameraPlan.cameras.length} camera(s) placed
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] text-slate-300">
+                  {selectedBooking.cameraPlan.cameras.map((cam, idx) => (
+                    <div key={cam.id || idx} className="px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono">
+                      {cam.label || cam.id}: ({cam.x}%, {cam.y}%) • {cam.angle}°
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-white">Linked GST Invoices</span>
