@@ -90,9 +90,10 @@ export default function SceneBackground() {
         color: 0xef4444, // Soft REC red
       }),
       beam: new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
+        color: 0xffb020, // Viewfinder amber view cone
         transparent: true,
-        opacity: 0.07,
+        opacity: isDark ? 0.08 : 0.04,
+        depthWrite: false,
         blending: THREE.AdditiveBlending,
         side: THREE.DoubleSide,
       }),
@@ -107,10 +108,10 @@ export default function SceneBackground() {
       materials.lens.color.setHex(dark ? 0x0a0f1a : 0x2a3547);
       materials.glass.color.setHex(dark ? 0x0d1522 : 0x334155);
       materials.beam.opacity = dark ? 0.08 : 0.04;
-      fog.color.setHex(dark ? 0x0b0f17 : 0xf7f8fa);
+      fog.color.setHex(dark ? 0x101c2c : 0xeef2f5);
     };
 
-    const fog = new THREE.FogExp2(isDark ? 0x0b0f17 : 0xf7f8fa, 0.035);
+    const fog = new THREE.FogExp2(isDark ? 0x101c2c : 0xeef2f5, 0.032);
     scene.fog = fog;
 
     // Lighting (Soft ambient + subtle rim, zero glare)
@@ -351,11 +352,26 @@ export default function SceneBackground() {
     }
 
     let reqId;
+    let isTabHidden = typeof document !== "undefined" && document.hidden;
+    let slowFrames = 0;
+    let qualityReduced = false;
     let clock = new THREE.Clock();
 
     const animate = () => {
+      if (isTabHidden) return;
       const dt = clock.getDelta();
       const elapsed = clock.getElapsedTime();
+
+      // Automatic quality scaling if frame time > 36ms (< 28 fps)
+      if (!qualityReduced && dt > 0.036) {
+        slowFrames += 1;
+        if (slowFrames >= 10) {
+          qualityReduced = true;
+          renderer.setPixelRatio(1);
+        }
+      } else if (slowFrames > 0) {
+        slowFrames = Math.max(0, slowFrames - 1);
+      }
 
       // Smooth pointer lerp
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
@@ -365,25 +381,36 @@ export default function SceneBackground() {
       rootRig.position.y = -scrollY * 0.0006;
       rootRig.position.z += (targetRigOffsetZ - rootRig.position.z) * 0.05;
 
-      // Camera idle animations & look-at
+      // Camera idle patrol & pointer follow
       activeInstances.forEach((inst) => {
         const { mesh, basePos, phase, speed } = inst;
-        // Float & yaw
         mesh.position.y = basePos.y + Math.sin(elapsed * speed + phase) * 0.08;
-        mesh.rotation.y = Math.sin(elapsed * 0.4 + phase) * 0.15 + mouse.x * 0.25;
+        mesh.rotation.y = Math.sin(elapsed * 0.4 + phase) * 0.18 + mouse.x * 0.25;
         mesh.rotation.x = mouse.y * 0.15;
       });
 
       renderer.render(scene, camera);
 
-      if (!prefersReducedMotion) {
+      if (!prefersReducedMotion && !isTabHidden) {
         reqId = requestAnimationFrame(animate);
       }
     };
 
+    const onVisibilityChange = () => {
+      isTabHidden = document.hidden;
+      if (isTabHidden) {
+        if (reqId) cancelAnimationFrame(reqId);
+        reqId = null;
+      } else if (!prefersReducedMotion) {
+        clock.getDelta();
+        reqId = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     if (prefersReducedMotion) {
       renderer.render(scene, camera);
-    } else {
+    } else if (!isTabHidden) {
       reqId = requestAnimationFrame(animate);
     }
 
@@ -391,6 +418,7 @@ export default function SceneBackground() {
     return () => {
       rebuildSceneRef.current = null;
       if (reqId) cancelAnimationFrame(reqId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);

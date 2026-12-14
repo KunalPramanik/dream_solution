@@ -2,6 +2,7 @@ import { Head, Card } from "../../components/UI";
 import Link from "next/link";
 import { SERVICES, CAMERA_SYSTEM_GUIDE, CAMERA_RESOLUTIONS, BRANDS } from "../../lib/data";
 import { readDB } from "../../lib/server";
+import { CameraTypeViewer } from "../../components/3d/ViewfinderShowcase";
 
 export const metadata = {
   title: "Services – CCTV, Election & Exam Webcasting, IT Rental",
@@ -166,6 +167,11 @@ export default function ServicesPage() {
             </Card>
           ))}
         </div>
+      </div>
+
+      {/* Interactive Dome / Bullet / PTZ Camera Type Viewer */}
+      <div style={{ marginBottom: 40 }}>
+        <CameraTypeViewer />
       </div>
 
       {/* Brands & Compliance */}

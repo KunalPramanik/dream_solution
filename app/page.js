@@ -7,6 +7,10 @@ import {
   HomeServiceSearchFilter,
   HomeFaqAccordion,
 } from "../components/home/HomeInteractiveSections";
+import {
+  CameraExplodedStory,
+  DayNightIllustration,
+} from "../components/3d/ViewfinderShowcase";
 import { CO } from "../lib/data";
 
 const DEMO_FRAMES = [
@@ -300,6 +304,23 @@ export default function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* 03B / CAMERA ENGINEERING & DAY/NIGHT ILLUSTRATION */}
+      <section
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "0 var(--site-pad-x) clamp(48px, 6vw, 80px)",
+          maxWidth: 1440,
+          margin: "0 auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: 28,
+        }}
+      >
+        <CameraExplodedStory />
+        <DayNightIllustration />
       </section>
 
       {/* 04 / GOOD TO KNOW (Figma Node 3:3586) */}
