@@ -195,10 +195,18 @@
 
 ## Questions for the Owner (Required Before Sprint 1)
 
-1. **Corrupted File (`app/api/v1/staff/roster/route.js`):** May I restore/repair `app/api/v1/staff/roster/route.js` and clear the corrupted `.next` cache as the first task in Sprint 1 so `npm run build` and `npm run typecheck` pass?
-2. **Database (`DATABASE_URL`):** Are we continuing with local JSON/file persistence for development, or do you have a live PostgreSQL 16 + PostGIS `DATABASE_URL` you want connected in Sprint 1/7?
-3. **Contact Form (`/contact`):** Should public `/contact` inquiries post to a public-safe endpoint (or allow unauthenticated `POST` with rate-limiting + spam protection on `/api/v1/commercial/inquiries`)?
-4. **Demo Routes (`/demo/*`):** Should `/demo/*` be removed in Sprint 1 cleanup once we confirm all needed features live on the main public routes, or kept temporarily?
-5. **Viewfinder Design System (`INSTRUCTIONS.md` §4):** Confirm you want us to replace the current teal/cyan palette (`#137B70` / `#64EAD3`) across the entire site and portal with the Viewfinder palette (`#1F5EFF` / `#7DA2FF`, `#FFB020`, `#EEF2F5` / `#101C2C`) and self-hosted `Archivo` + `Source Sans 3` fonts in Sprint 2.
-6. **Real Business Details for Public Copy (Sprint 4):** Please provide or confirm your official public phone number, WhatsApp number, GSTIN (if public), and any real installation/work photos you want displayed (otherwise we will show clean empty states / omit unverified items).
-7. **Screenshots:** Chrome DevTools MCP is currently disconnected in this environment. Would you like to attach Chrome remote debugging (`chrome://inspect/#remote-debugging`) before Sprint 3/9 visual reviews, or proceed to **Sprint 1** now?
+1. **`docs/ASSETS.md` & Real Camera Photos:** `docs/ASSETS.md` is not present in the repository yet, and `public/assets/cameras/` does not exist. Please provide `docs/ASSETS.md` (or list your real camera models + supply photos in `public/assets/cameras/`). Until real photos are supplied, should Sprint 1 remove all drawn SVG/3D camera shapes and hide camera photo blocks cleanly?
+2. **Database (`DATABASE_URL`):** Are we continuing with JSON/file persistence for local dev, or do you want a live PostgreSQL 16 + PostGIS `DATABASE_URL` connected?
+3. **Clear Glass & Motion Approval:** Confirm you approve starting **Sprint 1: Cleanup and fixes** (removing drawn/non-real camera pictures and procedural 3D camera shapes while keeping all working booking/portal features intact).
+
+---
+
+## 11. Existing Camera Pictures & 3D Models Audit (Real Product Check)
+
+| Asset / Component | Location | Type | Real Product? | Action Required (Sprint 1 / Sprint 3–5) |
+| :--- | :--- | :--- | :--- | :--- |
+| `public/figma/camera-body.svg`, `mounting-bracket.svg`, `hero-frame.svg`, `lower-glass-plane.svg`, `upper-glass-plane.svg`, `radar-details.svg` | `public/figma/` & `components/3d/HeroCameraScene.js` | Drawn SVG camera parts | **No** (drawn illustration) | Replace hero camera layers with real camera photos from `public/assets/cameras/` (hide block if missing). Remove drawn camera SVGs. |
+| `SceneBackground.js` Dome/Bullet/PTZ meshes | `components/background/SceneBackground.js` | Procedural Three.js (`CylinderGeometry`, `SphereGeometry`) | **No** (code-shaped 3D cameras) | Remove procedural camera geometry; keep abstract background (blurred colour shapes, radar/grid/view-cone graphics). |
+| `ViewfinderShowcase.js` (`CameraExplodedStory`, `CameraTypeViewer`) | `components/3d/ViewfinderShowcase.js` | CSS/HTML drawn camera shapes | **No** (drawn CSS shapes) | Replace with real camera photo callouts & optional `.glb` viewer (only when `.glb` exists). |
+| `public/feeds/feed_*.jpg` (5 files) | `public/feeds/` | Simulated feed backdrop photos | **Simulated `[DEMO]`** (not camera product photos) | Keep `[DEMO]` labeled only on `/live-feeds`; do not present as real camera product photos. |
+| `public/assets/cameras/` | **Does not exist** | Real product photos / `.glb` | **Missing** | Create directory & `Camera` DB/catalogue table in Sprint 3; owner to supply real product photos (see `docs/MISSING_ASSETS.md`). |

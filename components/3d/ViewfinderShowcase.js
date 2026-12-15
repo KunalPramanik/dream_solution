@@ -32,7 +32,12 @@ const CAMERA_PARTS = [
   },
 ];
 
-export function CameraExplodedStory() {
+export function CameraExplodedStory({ camera = null }) {
+  // Hide cleanly when no real product photo/datasheet is supplied (AGENTS.md: Real cameras only)
+  if (!camera || !Array.isArray(camera.photos) || camera.photos.length === 0) {
+    return null;
+  }
+
   const containerRef = useRef(null);
   const [separation, setSeparation] = useState(0); // 0..1
   const [activePart, setActivePart] = useState("lens");
@@ -318,8 +323,16 @@ const CAMERA_TYPES = [
   },
 ];
 
-export function CameraTypeViewer() {
-  const [selected, setSelected] = useState("dome");
+export function CameraTypeViewer({ cameras = [] }) {
+  // Hide cleanly when no real camera products with photos exist (AGENTS.md: Real cameras only)
+  const validCameras = Array.isArray(cameras)
+    ? cameras.filter((c) => Array.isArray(c.photos) && c.photos.length > 0)
+    : [];
+  if (validCameras.length === 0) {
+    return null;
+  }
+
+  const [selected, setSelected] = useState(validCameras[0].id || "dome");
   const [yaw, setYaw] = useState(-18);
   const [pitch, setPitch] = useState(8);
   const dragRef = useRef({ active: false, x: 0, y: 0 });

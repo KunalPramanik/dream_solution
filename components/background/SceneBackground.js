@@ -126,87 +126,20 @@ export default function SceneBackground() {
     rimLight.position.set(-6, 4, -4);
     scene.add(rimLight);
 
-    // Reusable Camera Builders
-    function createDomeCamera() {
+    // Abstract Viewfinder Optical Rings (no drawn/code-shaped cameras per AGENTS.md)
+    function createAbstractApertureRig(scaleVariant = 1) {
       const group = new THREE.Group();
-      // Base Flange
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.95, 0.22, 24), materials.darkAlloy);
-      group.add(base);
-      // Housing
-      const housing = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), materials.body);
-      housing.position.y = 0.1;
-      group.add(housing);
-      // Lens Collar & Cylinder
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 0.28, 20), materials.darkAlloy);
-      collar.position.set(0, 0.4, 0.45);
-      collar.rotation.x = Math.PI * 0.35;
-      group.add(collar);
-      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 20), materials.lens);
-      lens.position.set(0, 0.46, 0.54);
-      lens.rotation.x = Math.PI * 0.35;
-      group.add(lens);
-      // Dome Outer Glass Bubble
-      const bubble = new THREE.Mesh(new THREE.SphereGeometry(0.88, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), materials.glass);
-      bubble.position.y = 0.1;
-      group.add(bubble);
-      // REC LED
-      const led = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), materials.led);
-      led.position.set(0.35, 0.3, 0.65);
-      group.add(led);
-      return group;
-    }
+      const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.82 * scaleVariant, 0.04, 16, 48), materials.body);
+      group.add(outerRing);
 
-    function createBulletCamera() {
-      const group = new THREE.Group();
-      // Body Cylinder
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.4, 20), materials.body);
-      body.rotation.x = Math.PI * 0.5;
-      group.add(body);
-      // Sun Shield Visor
-      const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.9, 20, 1, false, 0, Math.PI * 1.2), materials.darkAlloy);
-      visor.rotation.x = Math.PI * 0.5;
-      visor.rotation.z = Math.PI * 0.9;
-      visor.position.set(0, 0.08, 0.3);
-      group.add(visor);
-      // Front Lens
-      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.15, 20), materials.lens);
-      lens.rotation.x = Math.PI * 0.5;
-      lens.position.set(0, 0, 0.72);
-      group.add(lens);
-      // Mount Bracket
-      const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.7, 12), materials.darkAlloy);
-      mount.position.set(0, -0.45, -0.2);
-      group.add(mount);
-      // REC LED
-      const led = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), materials.led);
-      led.position.set(0.24, -0.2, 0.72);
-      group.add(led);
-      return group;
-    }
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.52 * scaleVariant, 0.025, 14, 40), materials.darkAlloy);
+      group.add(innerRing);
 
-    function createPtzCamera() {
-      const group = new THREE.Group();
-      // Base Mount
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.75, 0.3, 24), materials.darkAlloy);
-      base.position.y = 1.0;
-      group.add(base);
-      // Neck
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.4, 16), materials.body);
-      neck.position.y = 0.75;
-      group.add(neck);
-      // Sphere Head
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.65, 24, 20), materials.body);
-      head.position.y = 0.25;
-      group.add(head);
-      // Lens Face
-      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.28, 0.2, 20), materials.lens);
-      lens.position.set(0, 0.25, 0.55);
-      lens.rotation.x = Math.PI * 0.5;
-      group.add(lens);
-      // REC LED
-      const led = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), materials.led);
-      led.position.set(0.25, 0.45, 0.5);
-      group.add(led);
+      const glassDisc = new THREE.Mesh(new THREE.CircleGeometry(0.46 * scaleVariant, 32), materials.glass);
+      group.add(glassDisc);
+
+      const core = new THREE.Mesh(new THREE.TorusGeometry(0.22 * scaleVariant, 0.02, 12, 28), materials.lens);
+      group.add(core);
       return group;
     }
 
@@ -217,7 +150,7 @@ export default function SceneBackground() {
       return cone;
     }
 
-    // Spawn camera instances
+    // Spawn abstract optical rig instances
     const activeInstances = [];
     const rootRig = new THREE.Group();
     scene.add(rootRig);
@@ -233,14 +166,11 @@ export default function SceneBackground() {
       const currentH = container.clientHeight || window.innerHeight;
       const aspect = currentW / (currentH || 1);
       // On narrow mobile screens (aspect < 1.4), scale horizontal spread inward
-      // so cameras on left (x < 0) and right (x > 0) stay visible within viewport
       const spreadScale = Math.max(0.55, Math.min(1.0, aspect / 1.5));
 
       preset.layout.forEach((item, idx) => {
-        let cam;
-        if (item.model === "dome") cam = createDomeCamera();
-        else if (item.model === "bullet") cam = createBulletCamera();
-        else cam = createPtzCamera();
+        const variant = item.model === "dome" ? 1.0 : item.model === "bullet" ? 0.85 : 1.15;
+        const cam = createAbstractApertureRig(variant);
 
         const posX = item.x * spreadScale;
         const posY = item.y;
