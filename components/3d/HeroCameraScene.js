@@ -1,108 +1,140 @@
 "use client";
 import React, { useState } from "react";
+import { DepthTilt, FocusMarks, ViewConeSweep } from "../motion/MotionKit";
 
 /**
- * Hero Optical Stage
- * Renders real camera photo layers when supplied from public/assets/cameras/,
- * or an abstract Viewfinder lens-aperture & amber radar-sweep graphic (zero drawn cameras).
+ * Hero Camera Stage (Clear Glass + Viewfinder)
+ * - Displays a real camera product photo layered in depth when supplied from the database.
+ * - Tilts smoothly toward pointer/finger via DepthTilt.
+ * - Soft amber view cone sweeps behind it, with animated FocusMarks closing in.
+ * - Never renders drawn/SVG/stock camera shapes when no real photo exists.
  */
-export default function HeroCameraScene({ heroPhoto = null, heroAlt = "" }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -ny * 8, y: nx * 10 });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
+export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) {
+  const [focused, setFocused] = useState(false);
 
   return (
-    <div
-      className="ds-hero-camera-stage"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      aria-label={heroPhoto ? heroAlt || "Featured CCTV Camera" : "Viewfinder Optical Focus Stage"}
+    <DepthTilt
+      maxTilt={8}
+      style={{
+        width: "100%",
+        maxWidth: 480,
+        margin: "0 auto",
+      }}
     >
       <div
-        className="ds-hero-camera-rig"
+        className="ds-glass-panel"
+        onMouseEnter={() => setFocused(true)}
+        onMouseLeave={() => setFocused(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        tabIndex={0}
+        aria-label={heroLabel ? `${heroLabel} — Clear Glass viewfinder stage` : "Clear Glass viewfinder stage"}
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          position: "relative",
+          minHeight: 330,
+          borderRadius: 24,
+          padding: "clamp(20px, 3vw, 28px)",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
+          overflow: "hidden",
+          outline: "none",
         }}
       >
-        {heroPhoto ? (
-          <img
-            src={heroPhoto}
-            alt={heroAlt || "CCTV Camera"}
-            style={{
-              maxWidth: "86%",
-              maxHeight: "86%",
-              objectFit: "contain",
-              filter: "drop-shadow(0 18px 32px rgba(16, 28, 44, 0.28))",
-            }}
-          />
-        ) : (
-          /* Abstract Viewfinder Aperture & Amber View-Cone Sweep (no drawn camera product) */
-          <div
-            aria-hidden="true"
-            style={{
-              position: "relative",
-              width: 260,
-              height: 260,
-              borderRadius: "50%",
-              border: "1px solid var(--color-border-subtle)",
-              background: "radial-gradient(circle, rgba(31, 94, 255, 0.14) 0%, rgba(255, 176, 32, 0.06) 58%, transparent 74%)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "var(--shadow-2)",
-            }}
-          >
+        {/* Soft amber view cone sweeping behind the camera/aperture */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            pointerEvents: "none",
+            opacity: 0.75,
+          }}
+        >
+          <ViewConeSweep angle={68} size={280} active />
+        </div>
+
+        <FocusMarks active={focused} style={{ width: "100%", padding: 14, position: "relative", zIndex: 1 }}>
+          {heroPhoto ? (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+              <img
+                src={heroPhoto}
+                alt={heroLabel || "CCTV camera hardware"}
+                loading="eager"
+                style={{
+                  width: "100%",
+                  maxWidth: 320,
+                  maxHeight: 220,
+                  objectFit: "contain",
+                  display: "block",
+                  filter: "drop-shadow(0 18px 30px rgba(16, 28, 44, 0.24))",
+                }}
+              />
+              {heroLabel && (
+                <span
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 600,
+                    color: "var(--color-text)",
+                    background: "var(--color-surface)",
+                    border: "1px solid var(--color-border-subtle)",
+                    padding: "6px 14px",
+                    borderRadius: 999,
+                  }}
+                >
+                  {heroLabel}
+                </span>
+              )}
+            </div>
+          ) : (
             <div
               style={{
-                position: "absolute",
-                inset: 14,
-                borderRadius: "50%",
-                background: "conic-gradient(from 0deg, rgba(255, 176, 32, 0.28) 0deg, transparent 68deg)",
-              }}
-            />
-            <div
-              style={{
-                width: 156,
-                height: 156,
-                borderRadius: "50%",
-                border: "2px dashed var(--color-primary)",
                 display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
+                gap: 14,
+                minHeight: 220,
+                textAlign: "center",
               }}
             >
               <div
+                aria-hidden="true"
                 style={{
-                  width: 72,
-                  height: 72,
+                  width: 112,
+                  height: 112,
                   borderRadius: "50%",
-                  border: "2.5px solid var(--color-signal)",
+                  border: "1.5px solid var(--color-primary)",
                   background: "var(--color-surface)",
-                  boxShadow: "var(--shadow-1)",
+                  boxShadow: "var(--shadow-card)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
-              />
+              >
+                <div
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: "50%",
+                    border: "2px solid var(--color-signal)",
+                  }}
+                />
+              </div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: "var(--color-text)" }}>
+                Viewfinder Survey Ready
+              </div>
+              <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-muted)", maxWidth: 280, lineHeight: 1.45 }}>
+                Book an on-site visit for camera placement, cabling, and NVR configuration.
+              </p>
             </div>
-          </div>
-        )}
+          )}
+        </FocusMarks>
       </div>
-
-      {/* Floating Optical Glass Label */}
-      <div className="ds-optics-badge">
-        <span className="ds-optics-kicker">OPTICS / IN FOCUS</span>
-        <span className="ds-optics-title">A clearer view, by design.</span>
-      </div>
-    </div>
+    </DepthTilt>
   );
 }

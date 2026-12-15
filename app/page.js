@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import SceneLoader from "../components/SceneLoader";
 import HeroCameraScene from "../components/3d/HeroCameraScene";
-import LiveSurveillanceMatrix from "../components/LiveSurveillanceMatrix";
+import HowItWorksSection from "../components/home/HowItWorksSection";
 import {
   HomeServiceSearchFilter,
   HomeFaqAccordion,
@@ -11,12 +11,30 @@ import {
   CameraExplodedStory,
   DayNightIllustration,
 } from "../components/3d/ViewfinderShowcase";
+import { Reveal } from "../components/motion/MotionKit";
+import { GlassPanel } from "../components/ui/index";
+import { listCameras } from "../lib/catalog/camera-catalog";
 import { CO } from "../lib/data";
 
-const DEMO_FRAMES = [
-  { name: "CAM 01 / ENTRANCE", status: "DEMO / SIMULATED", note: "Preview only · Not a customer connection" },
-  { name: "CAM 02 / CORRIDOR", status: "DEMO / SIMULATED", note: "Preview only · Not a customer connection" },
-  { name: "CAM 03 / PERIMETER", status: "DEMO / SIMULATED", note: "Preview only · Not a customer connection" },
+const DEPLOYMENT_COVERAGE = [
+  {
+    code: "01 / COMMERCIAL & RETAIL",
+    title: "Shops, offices & warehouses",
+    desc: "Structured indoor dome and outdoor bullet camera layouts with clean NVR cabling and local recording.",
+    href: "/services",
+  },
+  {
+    code: "02 / ELECTION & EXAM VENUES",
+    title: "Temporary high-compliance setups",
+    desc: "Rapid deployment, on-site technicians, and power-backed recording for booths, centres, and public halls.",
+    href: "/services",
+  },
+  {
+    code: "03 / HOME & EVENTS",
+    title: "Residences, Puja & festivals",
+    desc: "Weather-sealed night-vision coverage and short-term rental packages installed and removed on schedule.",
+    href: "/packages",
+  },
 ];
 
 const COMPARISON_CARDS = [
@@ -40,12 +58,25 @@ const COMPARISON_CARDS = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  let heroPhoto = null;
+  let heroLabel = null;
+  try {
+    const cameras = await listCameras();
+    const featured = cameras.find((cam) => cam.primaryPhotoUrl);
+    if (featured) {
+      heroPhoto = featured.primaryPhotoUrl;
+      heroLabel = `${featured.brand} ${featured.name}`.trim();
+    }
+  } catch {
+    // Database may be unreachable during static build; fallback to abstract Viewfinder stage
+  }
+
   return (
     <>
       <SceneLoader />
 
-      {/* Cinematic Hero (Figma Node 3:3446) */}
+      {/* Clear Glass Hero */}
       <section
         className="hero"
         data-scene="showcase"
@@ -54,7 +85,7 @@ export default function Home() {
           paddingTop: "clamp(96px, 11vw, 132px)",
           paddingBottom: "clamp(48px, 6vw, 80px)",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
           gap: "clamp(28px, 4vw, 48px)",
           alignItems: "center",
           maxWidth: 1440,
@@ -68,7 +99,7 @@ export default function Home() {
             className="ds-hero-title-anim"
             style={{
               margin: 0,
-              fontSize: "clamp(40px, 5.4vw, 76px)",
+              fontSize: "clamp(38px, 5.2vw, 72px)",
               fontWeight: 600,
               lineHeight: 1.12,
               textTransform: "none",
@@ -84,8 +115,8 @@ export default function Home() {
           <p
             style={{
               margin: 0,
-              fontSize: "clamp(15px, 1.3vw, 17px)",
-              lineHeight: 1.45,
+              fontSize: "clamp(16px, 1.3vw, 18px)",
+              lineHeight: 1.5,
               color: "var(--color-text-muted)",
               maxWidth: 560,
             }}
@@ -102,18 +133,18 @@ export default function Home() {
             </Link>
           </div>
 
-          <p style={{ margin: 0, fontSize: 12, fontWeight: 500, color: "var(--color-text-muted)", letterSpacing: "0.04em" }}>
+          <p style={{ margin: 0, fontSize: 13, fontWeight: 500, color: "var(--color-text-muted)", letterSpacing: "0.04em" }}>
             West Bengal &nbsp;/&nbsp; Pan-India operations
           </p>
         </div>
 
-        {/* 3D Camera Scene with Perspective Tilt & Floating Glass Badge */}
+        {/* Interactive Clear Glass Stage (real camera photo when supplied, abstract Viewfinder otherwise) */}
         <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
-          <HeroCameraScene />
+          <HeroCameraScene heroPhoto={heroPhoto} heroLabel={heroLabel} />
         </div>
       </section>
 
-      {/* Proprietorship Trust Strip (Figma Node 3:3513) */}
+      {/* Proprietorship Trust Strip */}
       <section
         className="ds-trust-band"
         data-scene="ambient"
@@ -122,40 +153,42 @@ export default function Home() {
           padding: "clamp(36px, 5vw, 64px) var(--site-pad-x)",
         }}
       >
-        <div
-          style={{
-            maxWidth: 1280,
-            margin: "0 auto",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "clamp(16px, 3vw, 48px)",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ minWidth: 240, maxWidth: 320 }}>
-            <p className="ds-kicker" style={{ lineHeight: 1.45 }}>
-              A PROPRIETORSHIP.
-              <br />
-              A PERSONAL COMMITMENT.
+        <Reveal>
+          <div
+            style={{
+              maxWidth: 1280,
+              margin: "0 auto",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "clamp(16px, 3vw, 48px)",
+              alignItems: "center",
+            }}
+          >
+            <div style={{ minWidth: 240, maxWidth: 320 }}>
+              <p className="ds-kicker" style={{ lineHeight: 1.45 }}>
+                A PROPRIETORSHIP.
+                <br />
+                A PERSONAL COMMITMENT.
+              </p>
+            </div>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "clamp(16px, 1.5vw, 18px)",
+                fontWeight: 500,
+                color: "var(--color-text)",
+                lineHeight: 1.5,
+                maxWidth: 720,
+              }}
+            >
+              A considered approach to security, supported by people on the ground. Administered by{" "}
+              <b>{CO.owner}</b> ({CO.name}).
             </p>
           </div>
-          <p
-            style={{
-              margin: 0,
-              fontSize: "clamp(16px, 1.5vw, 18px)",
-              fontWeight: 500,
-              color: "var(--color-text)",
-              lineHeight: 1.45,
-              maxWidth: 720,
-            }}
-          >
-            A considered approach to security, supported by people on the ground. Administered by{" "}
-            <b>{CO.owner}</b> ({CO.name}).
-          </p>
-        </div>
+        </Reveal>
       </section>
 
-      {/* 01 / FIND YOUR SOLUTION (Figma Node 3:3516) */}
+      {/* 01 / FIND YOUR SOLUTION */}
       <section
         data-scene="ambient"
         style={{
@@ -165,113 +198,9 @@ export default function Home() {
           margin: "0 auto",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 28 }}>
-          <p className="ds-kicker">01 / FIND YOUR SOLUTION</p>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: "clamp(30px, 4vw, 52px)",
-              fontWeight: 600,
-              textTransform: "none",
-              lineHeight: 1.2,
-              color: "var(--color-text)",
-            }}
-          >
-            Built around your environment.
-          </h2>
-          <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
-            Explore the service areas in the supplied inventory.
-          </p>
-        </div>
-
-        <HomeServiceSearchFilter />
-      </section>
-
-      {/* 01B / HOW BOOKING WORKS (3-Step Sequence per INSTRUCTIONS.md §6) */}
-      <section
-        data-scene="ambient"
-        style={{
-          minHeight: "auto",
-          padding: "0 var(--site-pad-x) clamp(48px, 6vw, 80px)",
-          maxWidth: 1440,
-          margin: "0 auto",
-        }}
-      >
-        <div
-          className="glass--strong"
-          style={{
-            padding: "clamp(24px, 3vw, 36px)",
-            borderRadius: 16,
-            border: "1px solid var(--color-border-subtle)",
-            background: "var(--color-surface)",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 24 }}>
-            <div>
-              <p className="ds-kicker" style={{ marginBottom: 6 }}>HOW BOOKING WORKS</p>
-              <h2 style={{ margin: 0, fontSize: "clamp(24px, 3vw, 36px)", fontWeight: 600, color: "var(--color-text)" }}>
-                Book a site visit in three simple steps.
-              </h2>
-            </div>
-            <Link href="/booking" className="ds-btn-signal">
-              Book a site visit
-            </Link>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
-            {[
-              {
-                step: "01",
-                title: "Choose place & cameras",
-                desc: "Select rental or permanent setup, camera count (or \"Not sure\"), and optional 3D camera placement.",
-              },
-              {
-                step: "02",
-                title: "Share address & date",
-                desc: "Enter your site location, preferred visit date, and contact number.",
-              },
-              {
-                step: "03",
-                title: "Get booking reference",
-                desc: "Receive an instant BK- reference number while our team confirms your on-site visit.",
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                style={{
-                  padding: 18,
-                  borderRadius: 12,
-                  background: "var(--color-bg)",
-                  border: "1px solid var(--color-border-subtle)",
-                }}
-              >
-                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)", marginBottom: 6 }}>
-                  STEP {item.step}
-                </div>
-                <div style={{ fontSize: 17, fontWeight: 700, color: "var(--color-text)", marginBottom: 6 }}>
-                  {item.title}
-                </div>
-                <p style={{ margin: 0, fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 02 / SEE THE PICTURE (Figma Node 3:3541) */}
-      <section
-        className="ds-section-band"
-        data-scene="ambient"
-        style={{
-          minHeight: "auto",
-          padding: "clamp(48px, 6vw, 80px) var(--site-pad-x)",
-        }}
-      >
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <p className="ds-kicker">02 / SEE THE PICTURE</p>
+        <Reveal>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 28 }}>
+            <p className="ds-kicker">01 / FIND YOUR SOLUTION</p>
             <h2
               style={{
                 margin: 0,
@@ -282,46 +211,83 @@ export default function Home() {
                 color: "var(--color-text)",
               }}
             >
-              Clarity in every frame.
+              Built around your environment.
             </h2>
             <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
-              A simulated view of the monitoring experience.
+              Explore the service areas in the supplied inventory.
             </p>
           </div>
+        </Reveal>
+
+        <HomeServiceSearchFilter />
+      </section>
+
+      {/* 01B / HOW IT WORKS (3-Step Scroll Line + Moving Marker) */}
+      <HowItWorksSection />
+
+      {/* 02 / DEPLOYMENT COVERAGE */}
+      <section
+        className="ds-section-band"
+        data-scene="ambient"
+        style={{
+          minHeight: "auto",
+          padding: "clamp(48px, 6vw, 80px) var(--site-pad-x)",
+        }}
+      >
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 28 }}>
+          <Reveal>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <p className="ds-kicker">02 / DEPLOYMENT COVERAGE</p>
+              <h2
+                style={{
+                  margin: 0,
+                  fontSize: "clamp(30px, 4vw, 52px)",
+                  fontWeight: 600,
+                  textTransform: "none",
+                  lineHeight: 1.2,
+                  color: "var(--color-text)",
+                }}
+              >
+                Clarity for every site type.
+              </h2>
+              <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", maxWidth: 680 }}>
+                Every deployment is surveyed on site before installation so blind spots, cable runs, and storage are planned accurately.
+              </p>
+            </div>
+          </Reveal>
 
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
               gap: 20,
             }}
           >
-            {DEMO_FRAMES.map((frame) => (
-              <div key={frame.name} className="ds-demo-feed-card">
-                <div style={{ fontSize: 11, fontWeight: 600, color: "#64ead3", display: "flex", alignItems: "center" }}>
-                  <span className="ds-rec-dot" />
-                  {frame.status}
-                </div>
-                <div style={{ fontSize: 28, color: "#315866", letterSpacing: "0.25em", userSelect: "none" }}>
-                  ╱ ╱ ╱ ╱ ╱
-                </div>
-                <div style={{ marginTop: "auto" }}>
-                  <div style={{ fontSize: 15, fontWeight: 500, color: "#eef8f9", marginBottom: 4 }}>
-                    {frame.name}
+            {DEPLOYMENT_COVERAGE.map((item, idx) => (
+              <Reveal key={item.code} delay={idx * 70}>
+                <GlassPanel className="glass--strong" data-scene-avoid style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
+                  <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
+                    {item.code}
+                  </span>
+                  <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
+                    {item.title}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
+                    {item.desc}
+                  </p>
+                  <div style={{ marginTop: "auto", paddingTop: 10 }}>
+                    <Link href={item.href} className="ds-btn-glass" style={{ minHeight: 44 }}>
+                      Explore details
+                    </Link>
                   </div>
-                  <div style={{ fontSize: 11, color: "#a3bac3" }}>
-                    {frame.note}
-                  </div>
-                </div>
-              </div>
+                </GlassPanel>
+              </Reveal>
             ))}
           </div>
-
-          <LiveSurveillanceMatrix />
         </div>
       </section>
 
-      {/* 03 / COMPARE APPROACHES (Figma Node 3:3561) */}
+      {/* 03 / COMPARE APPROACHES */}
       <section
         data-scene="ambient"
         style={{
@@ -331,55 +297,59 @@ export default function Home() {
           margin: "0 auto",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 28 }}>
-          <p className="ds-kicker">03 / COMPARE APPROACHES</p>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: "clamp(30px, 4vw, 52px)",
-              fontWeight: 600,
-              textTransform: "none",
-              lineHeight: 1.2,
-              color: "var(--color-text)",
-            }}
-          >
-            The right fit. Not more complexity.
-          </h2>
-        </div>
+        <Reveal>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 28 }}>
+            <p className="ds-kicker">03 / COMPARE APPROACHES</p>
+            <h2
+              style={{
+                margin: 0,
+                fontSize: "clamp(30px, 4vw, 52px)",
+                fontWeight: 600,
+                textTransform: "none",
+                lineHeight: 1.2,
+                color: "var(--color-text)",
+              }}
+            >
+              The right fit. Not more complexity.
+            </h2>
+          </div>
+        </Reveal>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
             gap: 20,
           }}
         >
-          {COMPARISON_CARDS.map((item) => (
-            <div key={item.title} className="ds-figma-card glass--strong" data-scene-avoid>
-              <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
-                {item.title}
-              </h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {item.points.map((pt) => (
-                  <p key={pt} style={{ margin: 0, fontSize: 14, color: "var(--color-text-muted)" }}>
-                    — &nbsp;{pt}
-                  </p>
-                ))}
-              </div>
-              <div style={{ marginTop: "auto", paddingTop: 6 }}>
-                <Link
-                  href={item.href}
-                  className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}
-                >
-                  Explore services ↗
-                </Link>
-              </div>
-            </div>
+          {COMPARISON_CARDS.map((item, idx) => (
+            <Reveal key={item.title} delay={idx * 70}>
+              <GlassPanel className="glass--strong" data-scene-avoid style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 16 }}>
+                <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
+                  {item.title}
+                </h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {item.points.map((pt) => (
+                    <p key={pt} style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
+                      — &nbsp;{pt}
+                    </p>
+                  ))}
+                </div>
+                <div style={{ marginTop: "auto", paddingTop: 6 }}>
+                  <Link
+                    href={item.href}
+                    className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}
+                  >
+                    Explore services
+                  </Link>
+                </div>
+              </GlassPanel>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* 03B / CAMERA ENGINEERING & DAY/NIGHT ILLUSTRATION */}
+      {/* 03B / CAMERA ENGINEERING & DAY/NIGHT ILLUSTRATION (auto-hidden when real photos absent) */}
       <section
         data-scene="ambient"
         style={{
@@ -396,7 +366,7 @@ export default function Home() {
         <DayNightIllustration />
       </section>
 
-      {/* 04 / GOOD TO KNOW (Figma Node 3:3586) */}
+      {/* 04 / GOOD TO KNOW */}
       <section
         className="ds-section-band"
         data-scene="quiet"
@@ -406,21 +376,23 @@ export default function Home() {
         }}
       >
         <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <p className="ds-kicker">04 / GOOD TO KNOW</p>
-            <h2
-              style={{
-                margin: 0,
-                fontSize: "clamp(30px, 4vw, 52px)",
-                fontWeight: 600,
-                textTransform: "none",
-                lineHeight: 1.2,
-                color: "var(--color-text)",
-              }}
-            >
-              A clearer starting point.
-            </h2>
-          </div>
+          <Reveal>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              <p className="ds-kicker">04 / GOOD TO KNOW</p>
+              <h2
+                style={{
+                  margin: 0,
+                  fontSize: "clamp(30px, 4vw, 52px)",
+                  fontWeight: 600,
+                  textTransform: "none",
+                  lineHeight: 1.2,
+                  color: "var(--color-text)",
+                }}
+              >
+                A clearer starting point.
+              </h2>
+            </div>
+          </Reveal>
 
           <HomeFaqAccordion />
         </div>
