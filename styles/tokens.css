@@ -7,6 +7,9 @@
   --color-surface: #FFFFFF;
   --color-surface-2: #E2E8EE;
   --color-surface-raised: #FFFFFF;
+  --color-glass: rgba(255, 255, 255, 0.55);
+  --color-glass-highlight: rgba(255, 255, 255, 0.65);
+  --glass-blur: 18px;
 
   /* Borders (>=3:1 vs background & surface) */
   --color-border: #6D7F92;
@@ -61,6 +64,9 @@
   --color-surface: #18283D;
   --color-surface-2: #20334D;
   --color-surface-raised: #20334D;
+  --color-glass: rgba(24, 40, 61, 0.55);
+  --color-glass-highlight: rgba(255, 255, 255, 0.10);
+  --glass-blur: 18px;
 
   /* Borders (>=3:1 vs background & surface) */
   --color-border: #5E758E;

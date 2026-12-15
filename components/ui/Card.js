@@ -1,6 +1,27 @@
 "use client";
 import React from "react";
 
+export function GlassPanel({
+  children,
+  className = "",
+  style = {},
+  ...rest
+}) {
+  return (
+    <div
+      className={`ds-glass-panel ${className}`}
+      style={{
+        borderRadius: 18,
+        padding: "var(--space-6)",
+        ...style,
+      }}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function Card({
   title,
   subtitle,

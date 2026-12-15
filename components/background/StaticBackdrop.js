@@ -11,8 +11,9 @@ export function StaticBackdrop() {
         zIndex: -2,
         pointerEvents: "none",
         background: `
-          radial-gradient(ellipse 70% 50% at 85% 25%, rgba(11, 95, 209, 0.07), transparent 70%),
-          radial-gradient(ellipse 50% 60% at 90% 75%, rgba(10, 124, 116, 0.05), transparent 70%),
+          radial-gradient(ellipse 65% 50% at 15% 20%, rgba(31, 94, 255, 0.10), transparent 68%),
+          radial-gradient(ellipse 55% 50% at 85% 28%, rgba(125, 162, 255, 0.10), transparent 70%),
+          radial-gradient(ellipse 50% 55% at 78% 78%, rgba(255, 176, 32, 0.08), transparent 70%),
           var(--color-bg)
         `,
       }}

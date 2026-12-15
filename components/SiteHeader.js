@@ -10,6 +10,7 @@ import { useTranslation, SUPPORTED_LANGUAGES } from "../lib/i18n";
 const NAV_LINKS = [
   { href: "/", key: "home", label: "Home" },
   { href: "/services", key: "services", label: "Services" },
+  { href: "/cameras", key: "cameras", label: "Cameras" },
   { href: "/packages", key: "packages", label: "Plan my cameras" },
   { href: "/booking", key: "booking", label: "Book a visit" },
   { href: "/contact", key: "contact", label: "Contact" },
