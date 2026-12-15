@@ -15,6 +15,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
   const [bookings, setBookings] = useState([]);
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [search, setSearch] = useState("");
+  const [viewMode, setViewMode] = useState("table"); // "table" | "calendar"
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [bookingInvoices, setBookingInvoices] = useState([]);
   const [loadingInvoices, setLoadingInvoices] = useState(false);
@@ -106,6 +107,31 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
             Real-time booking management, hardware allocation availability, advance payments, and one-click GST invoice conversion.
           </p>
         </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setViewMode("table")}
+            className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
+              viewMode === "table"
+                ? "bg-indigo-600 text-white"
+                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+            }`}
+          >
+            Table View
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("calendar")}
+            className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
+              viewMode === "calendar"
+                ? "bg-indigo-600 text-white"
+                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+            }`}
+          >
+            Calendar View
+          </button>
+        </div>
       </div>
 
       {/* Filter and Search Bar */}
@@ -132,7 +158,69 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
         </select>
       </div>
 
-      {/* Bookings Ledger Table */}
+      {/* Calendar View for Visits OR Bookings Ledger Table */}
+      {viewMode === "calendar" ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div className="text-xs font-semibold text-slate-300">
+            Scheduled Visits &amp; Rental Calendar ({filtered.length} bookings)
+          </div>
+          {filtered.length === 0 ? (
+            <div className="py-8 text-center text-xs text-slate-500">
+              No visits scheduled matching your filter.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {Object.entries(
+                filtered.reduce((acc, b) => {
+                  const key = b.rentalStart || "Unscheduled";
+                  if (!acc[key]) acc[key] = [];
+                  acc[key].push(b);
+                  return acc;
+                }, {})
+              )
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([dateKey, dayBookings]) => (
+                  <div key={dateKey} className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+                    <div className="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                      <span className="font-mono text-xs font-bold text-indigo-400">{dateKey}</span>
+                      <span className="text-[11px] text-slate-400">{dayBookings.length} visit(s)</span>
+                    </div>
+                    <div className="space-y-2">
+                      {dayBookings.map((b) => (
+                        <div key={b.id} className="p-2 rounded bg-slate-900 border border-slate-800 text-xs space-y-1">
+                          <div className="flex justify-between items-center">
+                            <span className="font-semibold text-white">{b.customerName}</span>
+                            <span className="font-mono text-[10px] text-emerald-400">{b.status}</span>
+                          </div>
+                          <div className="text-[11px] text-slate-400">
+                            {b.venueName || "Assigned Site"} • {b.id}
+                          </div>
+                          <div className="flex items-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => handleViewBooking(b)}
+                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-[11px]"
+                            >
+                              View
+                            </button>
+                            {b.customerPhone && (
+                              <a
+                                href={`tel:${b.customerPhone}`}
+                                className="px-2 py-1 bg-emerald-700 hover:bg-emerald-600 text-white rounded text-[11px] no-underline"
+                              >
+                                Call
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+            </div>
+          )}
+        </div>
+      ) : (
       <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
         <table className="w-full text-left text-xs text-slate-300">
           <thead className="bg-slate-950 text-slate-400 uppercase font-semibold border-b border-slate-800">
@@ -189,6 +277,14 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                    {b.customerPhone && (
+                      <a
+                        href={`tel:${b.customerPhone}`}
+                        className="inline-block px-2.5 py-1 bg-emerald-700 hover:bg-emerald-600 text-white rounded text-[11px] font-medium transition no-underline"
+                      >
+                        Call
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => handleViewBooking(b)}
@@ -222,6 +318,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
           </tbody>
         </table>
       </div>
+      )}
 
       {bannerMsg && (
         <div className="p-3 bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs rounded-lg flex justify-between items-center">

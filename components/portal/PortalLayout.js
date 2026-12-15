@@ -110,15 +110,17 @@ export function PortalLayout({
           fontFamily: "var(--font-sans)",
         }}
       >
-        {/* Collapsible Left Sidebar */}
-        <PortalSidebar
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
-          activeSection={activeSection}
-          onSelectSection={onSelectSection}
-          userRole={user?.role}
-          customPermissions={customPermissions}
-        />
+        {/* Collapsible Left Sidebar (Desktop) */}
+        <div className="ds-portal-sidebar-wrap">
+          <PortalSidebar
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+            activeSection={activeSection}
+            onSelectSection={onSelectSection}
+            userRole={user?.role}
+            customPermissions={customPermissions}
+          />
+        </div>
 
         {/* Main Work Area */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", minWidth: 0 }}>
@@ -152,6 +154,7 @@ export function PortalLayout({
           {/* Page Body Viewport */}
           <main
             id="portal-main-content"
+            className="ds-portal-main"
             style={{
               flex: 1,
               overflowY: "auto",
@@ -163,6 +166,39 @@ export function PortalLayout({
           >
             {children}
           </main>
+
+          {/* Phone Bottom Bar (shown < 768px per INSTRUCTIONS.md §9) */}
+          <nav className="ds-portal-bottom-bar" aria-label="Mobile portal navigation">
+            {[
+              { id: "hub", label: "Today" },
+              { id: "bookings", label: "Bookings" },
+              { id: "stock", label: "Stock" },
+              { id: "billing", label: "Billing" },
+              { id: "audit", label: "Alerts" },
+            ].map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectSection && onSelectSection(item.id)}
+                  style={{
+                    flex: 1,
+                    minHeight: 44,
+                    background: "transparent",
+                    border: "none",
+                    borderTop: isActive ? "2px solid var(--color-primary)" : "2px solid transparent",
+                    color: isActive ? "var(--color-primary)" : "var(--color-text-muted)",
+                    fontSize: 12,
+                    fontWeight: isActive ? 700 : 500,
+                    cursor: "pointer",
+                  }}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
         {/* Command Palette Modal */}

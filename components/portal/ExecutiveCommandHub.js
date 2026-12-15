@@ -60,6 +60,8 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
 
   const kpis = kpiData?.kpis || {
     newBookings: 0,
+    todaysVisits: 0,
+    pendingJobs: 0,
     unitsDeployed: 0,
     stockInWarehouse: 0,
     totalStockUnits: 0,
@@ -207,32 +209,38 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
         }}
       >
         <KpiCard
+          label="Today's Visits"
+          value={String(kpis.todaysVisits ?? 0)}
+          delta={{ percent: 0, isPositive: true, text: "Scheduled for today (IST)" }}
+        />
+        <KpiCard
           label="New / Active Bookings"
-          value={String(kpis.newBookings)}
-          delta={{ percent: 14, isPositive: true, text: "Active ledger orders" }}
-          sparklineData={[4, 6, 8, 9, 12, kpis.newBookings || 14]}
+          value={String(kpis.newBookings ?? 0)}
+          delta={{ percent: 0, isPositive: true, text: "Active ledger orders" }}
+        />
+        <KpiCard
+          label="Pending Jobs"
+          value={String(kpis.pendingJobs ?? 0)}
+          delta={{ percent: 0, isPositive: true, text: "New or in progress" }}
         />
         <KpiCard
           label="Units Deployed In Field"
-          value={String(kpis.unitsDeployed)}
-          delta={{ percent: 8, isPositive: true, text: "Active on sites" }}
-          sparklineData={[120, 140, 180, 210, kpis.unitsDeployed || 240]}
+          value={String(kpis.unitsDeployed ?? 0)}
+          delta={{ percent: 0, isPositive: true, text: "Active on sites" }}
         />
         <KpiCard
           label="Stock In Warehouse"
-          value={String(kpis.stockInWarehouse)}
-          delta={{ percent: 0, isPositive: true, text: `Of ${kpis.totalStockUnits || 1200} total units` }}
-          sparklineData={[600, 580, 540, 510, kpis.stockInWarehouse || 480]}
+          value={String(kpis.stockInWarehouse ?? 0)}
+          delta={{ percent: 0, isPositive: true, text: `Of ${kpis.totalStockUnits ?? 0} total units` }}
         />
         <KpiCard
           label="Revenue Received (YTD)"
-          value={`₹${kpis.revenueReceivedRupees}`}
-          delta={{ percent: 18, isPositive: true, text: "Verified ledger credits" }}
-          sparklineData={[120, 180, 240, 310, 420]}
+          value={`₹${kpis.revenueReceivedRupees ?? "0.00"}`}
+          delta={{ percent: 0, isPositive: true, text: "Verified ledger credits" }}
         />
         <KpiCard
           label="Outstanding Balance Due"
-          value={`₹${kpis.balanceDueRupees}`}
+          value={`₹${kpis.balanceDueRupees ?? "0.00"}`}
           delta={{ percent: 5, isPositive: false, text: "Receivables ageing" }}
           sparklineData={[50, 45, 60, 40, 35]}
         />

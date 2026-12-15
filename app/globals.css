@@ -1639,3 +1639,31 @@ nav span,
   background: var(--color-surface-2);
   transform: translateY(-2px);
 }
+
+/* Portal Responsive Sidebar & Phone Bottom Bar (Sprint 7) */
+.ds-portal-sidebar-wrap {
+  display: flex;
+  flex-shrink: 0;
+}
+.ds-portal-bottom-bar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .ds-portal-sidebar-wrap {
+    display: none;
+  }
+  .ds-portal-main {
+    padding: 16px 14px 72px !important;
+  }
+  .ds-portal-bottom-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border-subtle);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
