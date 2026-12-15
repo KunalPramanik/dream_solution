@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import GateStepper from "../../components/vault-lens/GateStepper";
 import OtpBoxes from "../../components/vault-lens/OtpBoxes";
+import ScanningRingFrame from "../../components/vault-lens/ScanningRingFrame";
 import { PortalLayout } from "../../components/portal/PortalLayout";
 import { Card } from "../../components/ui/Card";
 import { Button } from "../../components/ui/Button";
@@ -587,79 +588,75 @@ export default function PortalPage() {
             </div>
           </div>
 
-          {/* Right Authentication Card */}
-          <Card
-            className="ds-figma-card"
-            style={{
-              maxWidth: 480,
-              width: "100%",
-              justifySelf: "center",
-              boxShadow: "var(--shadow-2)",
-              padding: "28px 28px",
-            }}
-          >
-            {/* Camera-Watching Login Feedback (§8) */}
-            {(() => {
-              const turnedAway = step === 2 && authMode === "password" && loginFocus === "password" && !showPassword;
-              return (
-                <div
-                  aria-live="polite"
+          {/* Right Authentication Card with Scanning Ring */}
+          {(() => {
+            const turnedAway = step === 2 && authMode === "password" && loginFocus === "password" && !showPassword;
+            return (
+              <ScanningRingFrame active={!turnedAway} turnedAway={turnedAway} focusedField={loginFocus}>
+                <Card
+                  className="ds-glass-panel ds-figma-card"
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    padding: "10px 14px",
-                    borderRadius: 12,
-                    background: "var(--color-bg)",
-                    border: "1px solid var(--color-border-subtle)",
-                    marginBottom: 18,
+                    maxWidth: 480,
+                    width: "100%",
+                    boxShadow: "var(--shadow-2)",
+                    padding: "28px 28px",
                   }}
                 >
+                  {/* Focus State Status Banner (zero fake camera drawing) */}
                   <div
-                    aria-hidden="true"
+                    aria-live="polite"
                     style={{
-                      width: 46,
-                      height: 46,
-                      borderRadius: "50%",
-                      background: "var(--color-surface)",
-                      border: `2px solid ${turnedAway ? "var(--color-border)" : "var(--color-signal)"}`,
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                      transform: turnedAway ? "rotate(-125deg)" : step === 2 && authMode === "otp" ? "rotate(0deg)" : "rotate(12deg)",
-                      transition: "transform 280ms var(--ease-standard), border-color 240ms var(--ease-standard)",
+                      gap: 12,
+                      padding: "10px 14px",
+                      borderRadius: 12,
+                      background: "var(--color-bg)",
+                      border: "1px solid var(--color-border-subtle)",
+                      marginBottom: 18,
                     }}
                   >
                     <div
+                      aria-hidden="true"
                       style={{
-                        width: 22,
-                        height: 22,
+                        width: 40,
+                        height: 40,
                         borderRadius: "50%",
-                        background: turnedAway ? "var(--color-border-strong)" : "var(--color-primary)",
-                        border: "3px solid var(--color-text)",
-                        opacity: turnedAway ? 0.35 : 1,
-                        transition: "opacity 200ms var(--ease-standard)",
+                        background: "var(--color-surface)",
+                        border: `2px solid ${turnedAway ? "var(--color-border)" : "var(--color-signal)"}`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        transition: "border-color 240ms var(--ease-standard)",
                       }}
-                    />
-                  </div>
-                  <div style={{ fontSize: 13 }}>
-                    <div style={{ fontWeight: 700, color: "var(--color-text)" }}>
-                      {turnedAway
-                        ? "Privacy mode: camera turned away"
-                        : step === 2 && authMode === "otp"
-                        ? "Lens focus: ready for 6-digit code"
-                        : "Camera watching active input"}
+                    >
+                      <div
+                        style={{
+                          width: 14,
+                          height: 14,
+                          borderRadius: "50%",
+                          background: turnedAway ? "var(--color-border-strong)" : "var(--color-primary)",
+                          opacity: turnedAway ? 0.35 : 1,
+                          transition: "opacity 200ms var(--ease-standard)",
+                        }}
+                      />
                     </div>
-                    <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-                      {turnedAway
-                        ? "Your password is hidden from view."
-                        : "Secure portal authentication"}
+                    <div style={{ fontSize: 13 }}>
+                      <div style={{ fontWeight: 700, color: "var(--color-text)" }}>
+                        {turnedAway
+                          ? "Privacy shield active"
+                          : step === 2 && authMode === "otp"
+                          ? "Focus ring ready for 6-digit code"
+                          : "Viewfinder security active"}
+                      </div>
+                      <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
+                        {turnedAway
+                          ? "Password input is masked."
+                          : "Encrypted portal authentication"}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })()}
             {step === 1 ? (
               /* STEP 1: IDENTIFIER */
               <div>
@@ -697,7 +694,7 @@ export default function PortalPage() {
                   <Input
                     type="text"
                     required
-                    placeholder="e.g. dreamsolution97@gmail.com"
+                    placeholder="e.g. dreamsoultion97@gmail.com"
                     value={identifier}
                     onFocus={() => setLoginFocus("identifier")}
                     onChange={(e) => setIdentifier(e.target.value)}
@@ -858,21 +855,40 @@ export default function PortalPage() {
                     </Field>
 
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8 }}>
-                      <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-                        {otpCooldown > 0 ? `Resend in ${otpCooldown}s` : "Didn't receive code?"}
-                      </span>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        {otpCooldown > 0 && (
+                          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" fill="none" stroke="var(--color-border-subtle)" strokeWidth="2.5" />
+                            <circle
+                              cx="12"
+                              cy="12"
+                              r="9"
+                              fill="none"
+                              stroke="var(--color-signal)"
+                              strokeWidth="2.5"
+                              strokeDasharray="56.5"
+                              strokeDashoffset={56.5 * (1 - Math.min(1, otpCooldown / 60))}
+                              transform="rotate(-90 12 12)"
+                            />
+                          </svg>
+                        )}
+                        <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
+                          {otpCooldown > 0 ? `Resend in ${otpCooldown}s` : "Didn't receive code?"}
+                        </span>
+                      </div>
                       <button
                         type="button"
                         onClick={handleRequestOtp}
                         disabled={otpCooldown > 0 || loading}
                         style={{
+                          minHeight: 44,
                           background: "none",
                           border: "none",
                           color: otpCooldown > 0 ? "var(--color-text-disabled)" : "var(--color-primary)",
-                          fontSize: 12,
+                          fontSize: 13,
                           cursor: otpCooldown > 0 ? "not-allowed" : "pointer",
                           fontWeight: 600,
-                          padding: 0,
+                          padding: "0 6px",
                         }}
                       >
                         Resend code
@@ -891,7 +907,10 @@ export default function PortalPage() {
           <div style={{ marginTop: 18, textAlign: "center", fontSize: 12, color: "var(--color-text-muted)" }}>
             Encrypted session custody under official administration of M/S Dream Solutions.
           </div>
-        </Card>
+                </Card>
+              </ScanningRingFrame>
+            );
+          })()}
         </div>
       </div>
     );
