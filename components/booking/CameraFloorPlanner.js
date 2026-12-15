@@ -1,5 +1,14 @@
 "use client";
 import React, { useState } from "react";
+import { GlassPanel } from "../ui/index";
+import { FocusMarks, useMotionQuality } from "../motion/MotionKit";
+
+const CAMERA_TYPES = [
+  { id: "dome", label: "Dome", code: "DM" },
+  { id: "bullet", label: "Bullet", code: "BL" },
+  { id: "ptz", label: "PTZ", code: "PZ" },
+  { id: "wifi", label: "Wi-Fi", code: "WF" },
+];
 
 const SPACE_PRESETS = {
   home: {
@@ -40,7 +49,9 @@ const SPACE_PRESETS = {
 
 export default function CameraFloorPlanner({ value, onChange }) {
   const plan = value || { spaceType: "home", cameras: [] };
+  const { reduced } = useMotionQuality();
   const [viewMode, setViewMode] = useState("3d"); // "3d" | "2d"
+  const [activeType, setActiveType] = useState("dome");
   const [selectedCamId, setSelectedCamId] = useState(null);
   const [sweepingId, setSweepingId] = useState(null);
 
@@ -59,17 +70,22 @@ export default function CameraFloorPlanner({ value, onChange }) {
     const clampedY = Math.max(8, Math.min(92, y));
 
     const id = `CAM-${cameras.length + 1}`;
+    const typeCfg = CAMERA_TYPES.find((t) => t.id === activeType) || CAMERA_TYPES[0];
     const newCam = {
       id,
+      cameraType: typeCfg.label,
+      typeCode: typeCfg.code,
       x: clampedX,
       y: clampedY,
       angle: 45,
-      label: `Camera ${cameras.length + 1}`,
+      label: `${typeCfg.label} ${cameras.length + 1}`,
     };
     const nextCams = [...cameras, newCam];
     setSelectedCamId(id);
-    setSweepingId(id);
-    setTimeout(() => setSweepingId((cur) => (cur === id ? null : cur)), 700);
+    if (!reduced) {
+      setSweepingId(id);
+      setTimeout(() => setSweepingId((cur) => (cur === id ? null : cur)), 700);
+    }
     updatePlan({ cameras: nextCams });
   };
 
@@ -91,12 +107,11 @@ export default function CameraFloorPlanner({ value, onChange }) {
   };
 
   return (
-    <div
+    <GlassPanel
+      data-scene-avoid
       style={{
         padding: 16,
-        borderRadius: 12,
-        background: "var(--color-bg)",
-        border: "1px solid var(--color-border-subtle)",
+        borderRadius: 16,
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
@@ -130,7 +145,7 @@ export default function CameraFloorPlanner({ value, onChange }) {
       </div>
 
       {/* Space Type Selector */}
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
         {Object.entries(SPACE_PRESETS).map(([key, cfg]) => (
           <button
             key={key}
@@ -140,6 +155,24 @@ export default function CameraFloorPlanner({ value, onChange }) {
             style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
           >
             {cfg.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Camera Type Selector */}
+      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-text-muted)" }}>
+          Camera type:
+        </span>
+        {CAMERA_TYPES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setActiveType(t.id)}
+            className={activeType === t.id ? "ds-btn-signal" : "ds-btn-glass"}
+            style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
+          >
+            {t.label}
           </button>
         ))}
       </div>
@@ -278,6 +311,6 @@ export default function CameraFloorPlanner({ value, onChange }) {
       <p style={{ margin: "10px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
         Guide only — our technician confirms final camera positions during your site visit.
       </p>
-    </div>
+    </GlassPanel>
   );
 }

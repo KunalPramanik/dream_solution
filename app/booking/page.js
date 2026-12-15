@@ -3,8 +3,8 @@ import { Head } from "../../components/UI";
 import BookingForm from "../../components/BookingForm";
 
 export const metadata = {
-  title: "Book CCTV Rental & Installation Wizard – M/S Dream Solutions",
-  description: "4-Step online booking wizard for surveillance cameras, IT webcasting, and site security visits across West Bengal and Pan-India.",
+  title: "Book CCTV Rental & Site Visit – M/S Dream Solutions",
+  description: "3-Step online booking wizard for surveillance cameras, IT webcasting, and site security visits across West Bengal and Pan-India.",
 };
 
 export default function BookingPage() {
@@ -13,7 +13,7 @@ export default function BookingPage() {
       <Head
         k="BOOKING"
         t="Let’s plan your next step."
-        p="Request a site visit or arrange an equipment rental with our 4-step online booking wizard across West Bengal and Pan-India."
+        p="Request a site visit or arrange an equipment rental with our 3-step online booking across West Bengal and Pan-India."
       />
       <Suspense
         fallback={

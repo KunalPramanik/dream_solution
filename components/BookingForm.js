@@ -9,6 +9,8 @@ import { Button } from "./ui/Button";
 import { PhoneInput, DatePicker } from "./ui/SpecialInputs";
 import { getTodayIST } from "../lib/time";
 import CameraFloorPlanner from "./booking/CameraFloorPlanner";
+import { FocusMarks } from "./motion/MotionKit";
+import { GlassPanel } from "./ui/index";
 
 function addDaysToIso(isoDate, daysToAdd) {
   const base = isoDate ? new Date(`${isoDate}T00:00:00Z`) : new Date();
@@ -318,20 +320,17 @@ function BookingFormContent() {
     const waUrl = `/go/whatsapp?ref=${bookingReference}&topic=booking&text=${encodeURIComponent(`Hello Dream Solutions,\n\nI have submitted booking ${bookingReference}.\n${summaryText}\n\nThank you!`)}`;
 
     return (
-      <div
-        className="booking-success-card vf-focus"
-        data-selected="true"
-        style={{
-          background: "var(--color-surface)",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-lg, 12px)",
-          padding: 32,
-          textAlign: "center",
-          maxWidth: 600,
-          margin: "0 auto",
-          boxShadow: "var(--shadow-md)",
-        }}
-      >
+      <FocusMarks active style={{ maxWidth: 620, margin: "0 auto", padding: 14 }}>
+        <GlassPanel
+          className="booking-success-card vf-focus"
+          data-selected="true"
+          data-scene-avoid
+          style={{
+            padding: 32,
+            textAlign: "center",
+            width: "100%",
+          }}
+        >
         {/* Booking-Done Camera Focus Animation */}
         <div
           aria-hidden="true"
@@ -402,7 +401,10 @@ function BookingFormContent() {
           }}
         >
           <div><b>Client:</b> {clientName} (+91 {mobileNumber})</div>
-          <div><b>Deployment:</b> {cameraCount} Cameras ({cameraBrand}) • {billingMode}</div>
+          <div><b>Deployment:</b> {cameraCountUnsure ? "Not sure (Technician to advise)" : `${cameraCount} Cameras (${cameraBrand})`} • {billingMode}</div>
+          {cameraPlan?.cameras?.length > 0 && (
+            <div><b>Floor Plan Guide:</b> {cameraPlan.cameras.length} camera(s) placed ({cameraPlan.spaceType})</div>
+          )}
           <div><b>Location:</b> {installationDistrict}</div>
           <div><b>Dates:</b> {startDate} to {endDate} ({daysCount} days)</div>
           <div><b>Estimated Total:</b> {formatInr(totalAmount)} (incl. 18% GST)</div>
@@ -426,7 +428,8 @@ function BookingFormContent() {
             Create Another Booking
           </Button>
         </div>
-      </div>
+        </GlassPanel>
+      </FocusMarks>
     );
   }
 
@@ -454,6 +457,28 @@ function BookingFormContent() {
         tabIndex={-1}
         autoComplete="off"
       />
+
+      {/* Step Progress Fill Bar (33% -> 66% -> 100%) */}
+      <div
+        aria-hidden="true"
+        style={{
+          width: "100%",
+          height: 5,
+          borderRadius: 999,
+          background: "var(--color-border-subtle)",
+          overflow: "hidden",
+          marginBottom: 16,
+        }}
+      >
+        <div
+          style={{
+            width: `${Math.round((currentStep / 3) * 100)}%`,
+            height: "100%",
+            background: "var(--color-primary)",
+            transition: "width 280ms var(--ease-standard)",
+          }}
+        />
+      </div>
 
       {/* Steps Indicator Ribbon */}
       <div
