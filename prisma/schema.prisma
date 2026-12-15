@@ -691,3 +691,23 @@ model SystemSetting {
   value     Json
   updatedAt DateTime @updatedAt
 }
+
+model CameraProduct {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String
+  cameraType        String   // DOME | BULLET | PTZ | WIFI_4G | SOLAR
+  brand             String
+  resolution        String
+  photos            Json     @default("[]") // Array of /assets/cameras/<slug>/... paths
+  glbPath           String?  // Optional /assets/cameras/<slug>/model.glb
+  datasheetCallouts Json     @default("[]") // Array of { label, spec, x, y }
+  dailyRentalPaise  Int?
+  purchasePaise     Int?
+  active            Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([cameraType])
+  @@index([active])
+}
