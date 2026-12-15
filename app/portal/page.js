@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import GateStepper from "../../components/vault-lens/GateStepper";
+import OtpBoxes from "../../components/vault-lens/OtpBoxes";
 import { PortalLayout } from "../../components/portal/PortalLayout";
 import { Card } from "../../components/ui/Card";
 import { Button } from "../../components/ui/Button";
@@ -55,6 +56,7 @@ export default function PortalPage() {
   const [otpSent, setOtpSent] = useState(false);
   const [otpCooldown, setOtpCooldown] = useState(0);
   const [challengeId, setChallengeId] = useState("");
+  const [loginFocus, setLoginFocus] = useState("identifier"); // 'identifier' | 'password' | 'otp'
   const [theme, setTheme] = useState("system");
 
   // Forced Password Change State (06 §5.6)
@@ -592,10 +594,72 @@ export default function PortalPage() {
               maxWidth: 480,
               width: "100%",
               justifySelf: "center",
-              boxShadow: "var(--shadow-3)",
-              padding: "32px 28px",
+              boxShadow: "var(--shadow-2)",
+              padding: "28px 28px",
             }}
           >
+            {/* Camera-Watching Login Feedback (§8) */}
+            {(() => {
+              const turnedAway = step === 2 && authMode === "password" && loginFocus === "password" && !showPassword;
+              return (
+                <div
+                  aria-live="polite"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 12,
+                    padding: "10px 14px",
+                    borderRadius: 12,
+                    background: "var(--color-bg)",
+                    border: "1px solid var(--color-border-subtle)",
+                    marginBottom: 18,
+                  }}
+                >
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      width: 46,
+                      height: 46,
+                      borderRadius: "50%",
+                      background: "var(--color-surface)",
+                      border: `2px solid ${turnedAway ? "var(--color-border)" : "var(--color-signal)"}`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      transform: turnedAway ? "rotate(-125deg)" : step === 2 && authMode === "otp" ? "rotate(0deg)" : "rotate(12deg)",
+                      transition: "transform 280ms var(--ease-standard), border-color 240ms var(--ease-standard)",
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: "50%",
+                        background: turnedAway ? "var(--color-border-strong)" : "var(--color-primary)",
+                        border: "3px solid var(--color-text)",
+                        opacity: turnedAway ? 0.35 : 1,
+                        transition: "opacity 200ms var(--ease-standard)",
+                      }}
+                    />
+                  </div>
+                  <div style={{ fontSize: 13 }}>
+                    <div style={{ fontWeight: 700, color: "var(--color-text)" }}>
+                      {turnedAway
+                        ? "Privacy mode: camera turned away"
+                        : step === 2 && authMode === "otp"
+                        ? "Lens focus: ready for 6-digit code"
+                        : "Camera watching active input"}
+                    </div>
+                    <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
+                      {turnedAway
+                        ? "Your password is hidden from view."
+                        : "Secure portal authentication"}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
             {step === 1 ? (
               /* STEP 1: IDENTIFIER */
               <div>
@@ -635,6 +699,7 @@ export default function PortalPage() {
                     required
                     placeholder="e.g. dreamsolution97@gmail.com"
                     value={identifier}
+                    onFocus={() => setLoginFocus("identifier")}
                     onChange={(e) => setIdentifier(e.target.value)}
                     autoFocus
                   />
@@ -746,6 +811,8 @@ export default function PortalPage() {
                           type={showPassword ? "text" : "password"}
                           required
                           value={password}
+                          onFocus={() => setLoginFocus("password")}
+                          onBlur={() => setLoginFocus("idle")}
                           onChange={(e) => setPassword(e.target.value)}
                           onKeyDown={(e) => setCapsLockOn(e.getModifierState("CapsLock"))}
                           placeholder="Enter your password"
@@ -780,23 +847,13 @@ export default function PortalPage() {
                   </div>
                 ) : (
                   /* Email OTP Tab */
-                  <div>
+                  <div onFocus={() => setLoginFocus("otp")}>
                     <Field label="6-Digit Verification Code" required>
-                      <Input
-                        type="text"
-                        required
-                        maxLength={6}
-                        autoComplete="one-time-code"
-                        placeholder="000000"
+                      <OtpBoxes
+                        length={6}
                         value={otpCode}
-                        onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
-                        style={{
-                          textAlign: "center",
-                          letterSpacing: "0.3em",
-                          fontSize: 20,
-                          fontFamily: "var(--font-mono)",
-                        }}
-                        autoFocus
+                        onChange={setOtpCode}
+                        hasError={Boolean(authError)}
                       />
                     </Field>
 
