@@ -1,0 +1,43 @@
+{
+  "name": "dream-solutions",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"try{fs.rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev --webpack -p 3005",
+    "build": "next build --webpack",
+    "start": "next start -p 3005",
+    "test": "node tests/run-all-tests.js",
+    "typecheck": "tsc --noEmit",
+    "check:hygiene": "node scripts/check-hygiene.mjs",
+    "check:public-clean": "node scripts/check-public-clean.mjs",
+    "test:contrast": "node scripts/test-contrast.mjs",
+    "verify:ledger": "node scripts/verify-ledger.mjs",
+    "test:visual": "node tests/test-visual.mjs",
+    "test:forms": "node tests/test-forms.mjs",
+    "test:intro": "node tests/test-intro.mjs",
+    "test:auth": "node tests/test-auth-v2.mjs",
+    "test:routes": "node tests/test-routes.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "bootstrap:owner": "node scripts/bootstrap-owner.js",
+    "migrate:legacy": "node scripts/migrate-legacy-db.js",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.10.1",
+    "jspdf": "^4.2.1",
+    "jsqr": "^1.4.0",
+    "next": "^16.4.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "0.160.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "prisma": "^7.10.1",
+    "typescript": "^7.0.2"
+  }
+}

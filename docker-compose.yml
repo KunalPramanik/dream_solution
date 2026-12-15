@@ -1,0 +1,74 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: dream-solutions-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_secure_pass_97}
+      POSTGRES_DB: ${POSTGRES_DB:-dreamsolutions}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-dreamsolutions}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: dream-solutions-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD:-redis_secure_pass_97}"
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-redis_secure_pass_97}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dream-solutions-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "3005:3005"
+    environment:
+      - NODE_ENV=production
+      - PORT=3005
+      - AUTH_SECRET=${AUTH_SECRET}
+      - CRON_SECRET=${CRON_SECRET}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres_secure_pass_97}@db:5432/${POSTGRES_DB:-dreamsolutions}?schema=public
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis_secure_pass_97}@redis:6379
+      - OWNER_EMAIL=${OWNER_EMAIL:-owner@dreamsolutions.in}
+      - OWNER_PHONE=${OWNER_PHONE:-919832000000}
+      - DATA_DIR=/app/data
+      - STORAGE_DIR=/app/data/storage
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3005/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  postgres_data:
+  redis_data:

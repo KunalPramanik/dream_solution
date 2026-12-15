@@ -1,0 +1,35 @@
+import { Head, Card } from "../../components/UI";
+import Link from "next/link";
+import { WHY } from "../../lib/data";
+
+export const metadata = {
+  title: "Why Us – M/S Dream Solutions",
+  description: "Why choose M/S Dream Solutions for CCTV rental, election surveillance, and IT infrastructure.",
+};
+
+export default function WhyUsPage() {
+  return (
+    <section>
+      <Head
+        k="WHY US"
+        t="Considered systems. Connected support."
+        p="A clear view of our proven election and exam experience, genuine hardware standards, transparent pricing, and fast local deployment."
+      />
+      <div className="grid">
+        {WHY.map(([t, d], i) => (
+          <Card key={t} cam={"0" + (i + 1)} t={t}>
+            <p style={{ lineHeight: 1.6 }}>{d}</p>
+          </Card>
+        ))}
+      </div>
+      <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12 }}>
+        <Link className="ds-btn-signal" href="/packages">
+          Configure package ↗
+        </Link>
+        <Link className="ds-btn-glass" href="/contact">
+          Request call back
+        </Link>
+      </div>
+    </section>
+  );
+}
