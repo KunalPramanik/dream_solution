@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { Button } from "./Button";
+import { FocusMarks, Reveal } from "../motion/MotionKit";
 
 export function Skeleton({
   width = "100%",
@@ -35,18 +36,21 @@ export function EmptyState({
   style = {},
 }) {
   return (
-    <div
-      className={`ds-empty-state ${className}`}
-      style={{
-        padding: "48px 24px",
-        textAlign: "center",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        ...style,
-      }}
-    >
+    <Reveal>
+      <FocusMarks active={false}>
+        <div
+          className={`ds-empty-state ds-glass-panel ${className}`}
+          style={{
+            padding: "44px 24px",
+            borderRadius: 16,
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            ...style,
+          }}
+        >
       <div
         style={{
           width: 56,
@@ -109,7 +113,9 @@ export function EmptyState({
           {actionLabel}
         </Button>
       )}
-    </div>
+        </div>
+      </FocusMarks>
+    </Reveal>
   );
 }
 

@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { GlassPanel } from "../components/ui/index";
+import { FocusMarks } from "../components/motion/MotionKit";
 
 export default function AppErrorBoundary({ error, reset }) {
   return (
@@ -13,23 +15,35 @@ export default function AppErrorBoundary({ error, reset }) {
         padding: "48px 20px",
       }}
     >
-      <div className="ds-figma-card" style={{ maxWidth: 520, width: "100%" }}>
-        <p className="ds-kicker">SYSTEM RECOVERY</p>
-        <h2 style={{ margin: 0, fontSize: 26, fontWeight: 600, color: "var(--color-text)" }}>
-          Something went wrong.
-        </h2>
-        <p style={{ margin: 0, fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
-          An unexpected application error occurred. Your session and data remain safe.
-        </p>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
-          <button type="button" className="ds-btn-signal" onClick={() => reset?.()}>
-            Try again
-          </button>
-          <Link href="/" className="ds-btn-glass">
-            Return home
-          </Link>
-        </div>
-      </div>
+      <FocusMarks active style={{ maxWidth: 540, width: "100%", padding: 14 }}>
+        <GlassPanel
+          data-scene-avoid
+          style={{
+            padding: "clamp(24px, 4vw, 36px)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+          }}
+        >
+          <p className="ds-kicker" style={{ margin: 0, color: "var(--color-primary)" }}>
+            SYSTEM RECOVERY
+          </p>
+          <h2 style={{ margin: 0, fontSize: 26, fontWeight: 700, color: "var(--color-text)" }}>
+            Something went wrong.
+          </h2>
+          <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
+            An unexpected application error occurred. Your session and data remain safe.
+          </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
+            <button type="button" className="ds-btn-signal" style={{ minHeight: 44 }} onClick={() => reset?.()}>
+              Try again
+            </button>
+            <Link href="/" className="ds-btn-glass" style={{ minHeight: 44 }}>
+              Return home
+            </Link>
+          </div>
+        </GlassPanel>
+      </FocusMarks>
     </section>
   );
 }

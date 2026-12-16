@@ -480,25 +480,24 @@ export default function ContactPageContent() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {/* Card 1: Fast Immediate Call Back Trigger */}
           <div
-            className="hud"
+            className="ds-glass-panel"
             style={{
               padding: 24,
-              borderRadius: "var(--radius-lg, 12px)",
-              background: "linear-gradient(135deg, rgba(11, 95, 209, 0.08) 0%, rgba(0, 229, 255, 0.04) 100%)",
-              border: "1px solid var(--a)",
+              borderRadius: 16,
+              border: "1px solid var(--color-primary)",
             }}
           >
             <span className="tag" style={{ margin: 0, marginBottom: 8, display: "inline-block" }}>
               FASTEST RESPONSE
             </span>
-            <h4 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--fg)" }}>Need an Immediate Callback?</h4>
-            <p style={{ margin: "0 0 16px", fontSize: 13.5, color: "var(--mut)", lineHeight: 1.5 }}>
+            <h4 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--color-text)" }}>Need an Immediate Callback?</h4>
+            <p style={{ margin: "0 0 16px", fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
               Proprietor <b>{CO.owner}</b> or an on-duty field surveillance engineer will call you directly to discuss
               feasibility, stock availability, and same-day dispatch.
             </p>
             <button
               type="button"
-              className="btn"
+              className="ds-btn-signal"
               onClick={() => setCallbackOpen(true)}
               style={{
                 width: "100%",
@@ -507,11 +506,24 @@ export default function ContactPageContent() {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: 8,
-                fontSize: 13.5,
+                fontSize: 14,
               }}
             >
               <Icons.Phone width={16} height={16} /> Request Instant Call Back
             </button>
+            <style>{`
+              .ds-btn-signal:active, .ds-btn-glass:active {
+                transform: scale(0.98);
+              }
+              @keyframes dsPinPulse {
+                0% { transform: scale(0.95); opacity: 0.75; }
+                70% { transform: scale(1.65); opacity: 0; }
+                100% { transform: scale(1.65); opacity: 0; }
+              }
+              @media (prefers-reduced-motion: reduce) {
+                .ds-pin-pulse-ring { animation: none !important; opacity: 0.35 !important; }
+              }
+            `}</style>
           </div>
 
           {/* Card 2: Registered Headquarters & Key Contacts */}
@@ -531,10 +543,42 @@ export default function ContactPageContent() {
             </div>
 
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 11, color: "var(--mut)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-                Headquarters Address
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "relative",
+                    width: 14,
+                    height: 14,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <span
+                    className="ds-pin-pulse-ring"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      borderRadius: "50%",
+                      border: "2px solid var(--color-signal)",
+                      animation: "dsPinPulse 2.2s ease-out infinite",
+                    }}
+                  />
+                  <span
+                    style={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: "50%",
+                      background: "var(--color-signal)",
+                    }}
+                  />
+                </span>
+                <div style={{ fontSize: 11, color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  Headquarters Address
+                </div>
               </div>
-              <div style={{ fontSize: 13.5, color: "var(--fg)", lineHeight: 1.5, marginTop: 2 }}>
+              <div style={{ fontSize: 15, color: "var(--color-text)", lineHeight: 1.5, marginTop: 4 }}>
                 {CO.address}
               </div>
               <div style={{ fontSize: 12, color: "var(--mut)", marginTop: 4 }}>
