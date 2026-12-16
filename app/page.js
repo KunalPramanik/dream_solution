@@ -63,9 +63,9 @@ export default async function Home() {
   let heroLabel = null;
   try {
     const cameras = await listCameras();
-    const featured = cameras.find((cam) => cam.primaryPhotoUrl);
+    const featured = cameras.find((cam) => Array.isArray(cam.photos) && cam.photos.length > 0);
     if (featured) {
-      heroPhoto = featured.primaryPhotoUrl;
+      heroPhoto = featured.photos[0];
       heroLabel = `${featured.brand} ${featured.name}`.trim();
     }
   } catch {

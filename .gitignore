@@ -42,3 +42,5 @@ mobile/.dart_tool/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+backups/

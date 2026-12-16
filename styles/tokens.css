@@ -151,9 +151,10 @@
   --duration-modal: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Typography Stack (Self-hosted Archivo + Source Sans 3) */
-  --font-heading: var(--font-archivo), "Archivo", system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-source-sans-3), "Source Sans 3", system-ui, -apple-system, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
+  /* Typography Stack (Archivo + Source Sans 3 with system fallbacks) */
+  --font-heading: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-heading);
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
