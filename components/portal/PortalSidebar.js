@@ -12,6 +12,7 @@ export const PORTAL_NAV_ITEMS = [
   { id: "roster", labelKey: "portal.roster", fallback: "Staff Roster", href: "/portal/roster", shortcut: "F5", icon: "👥", roles: ["owner", "technical_admin"] },
   { id: "inquiries", labelKey: "portal.inquiries", fallback: "Inquiries", href: "/portal/inquiries", shortcut: "F6", icon: "💬", roles: ["owner", "technical_admin", "stock_manager"] },
   { id: "bookings", labelKey: "portal.bookings", fallback: "Bookings", href: "/portal/bookings", shortcut: "F7", icon: "📅", roles: ["owner", "technical_admin", "stock_manager"] },
+  { id: "cameras", labelKey: "portal.cameras", fallback: "Cameras", href: "/portal/cameras", shortcut: "F13", icon: "📸", roles: ["owner", "technical_admin", "stock_manager"] },
   { id: "rates", labelKey: "portal.rates", fallback: "Rates & Tariffs", href: "/portal/rates", shortcut: "F8", icon: "💰", roles: ["owner", "technical_admin"] },
   { id: "billing", labelKey: "portal.billing", fallback: "Billing & GST", href: "/portal/billing", shortcut: "F9", icon: "🧾", roles: ["owner", "technical_admin"] },
   { id: "attendance", labelKey: "portal.attendance", fallback: "Attendance", href: "/portal/attendance", shortcut: "F10", icon: "⏱️", roles: ["owner", "technical_admin", "technician"] },

@@ -31,6 +31,7 @@ const ExpenseManagementHub = dynamic(() => import("../../components/portal/Expen
 const FirstLoginGate = dynamic(() => import("../../components/portal/FirstLoginGate"), { loading: DynamicModuleLoader });
 const InquiryPipelineManager = dynamic(() => import("../../components/portal/InquiryPipelineManager"), { loading: DynamicModuleLoader });
 const CustomerBookingsManager = dynamic(() => import("../../components/portal/CustomerBookingsManager"), { loading: DynamicModuleLoader });
+const CameraCatalogManager = dynamic(() => import("../../components/portal/CameraCatalogManager"), { loading: DynamicModuleLoader });
 const RateMatrixManager = dynamic(() => import("../../components/portal/RateMatrixManager"), { loading: DynamicModuleLoader });
 const BillingGstManager = dynamic(() => import("../../components/portal/BillingGstManager"), { loading: DynamicModuleLoader });
 const AuditAlertCenter = dynamic(() => import("../../components/portal/AuditAlertCenter"), { loading: DynamicModuleLoader });
@@ -990,6 +991,10 @@ export default function PortalPage() {
 
       {activeSection === "bookings" && (
         <CustomerBookingsManager onNavigateToInvoice={() => setActiveSection("billing")} />
+      )}
+
+      {activeSection === "cameras" && (
+        <CameraCatalogManager />
       )}
 
       {activeSection === "rates" && (

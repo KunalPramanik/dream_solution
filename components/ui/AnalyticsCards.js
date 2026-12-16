@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { CountUp, LineDraw } from "../motion/MotionKit";
 
 export function Sparkline({
   data = [], // number[]
@@ -18,31 +19,18 @@ export function Sparkline({
   const max = Math.max(...data);
   const range = max - min || 1;
 
-  const points = data
+  const d = data
     .map((val, idx) => {
       const x = (idx / (data.length - 1)) * width;
       const y = height - ((val - min) / range) * (height - 4) - 2;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
+      return `${idx === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
     })
     .join(" ");
 
   return (
-    <svg
-      width={width}
-      height={height}
-      className={`ds-sparkline ${className}`}
-      style={{ overflow: "visible", display: "inline-block", ...style }}
-      aria-hidden="true"
-    >
-      <polyline
-        fill="none"
-        stroke={strokeColor}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        points={points}
-      />
-    </svg>
+    <span className={`ds-sparkline ${className}`} style={{ display: "inline-block", ...style }}>
+      <LineDraw d={d} viewBox={`0 0 ${width} ${height}`} width={width} height={height} stroke={strokeColor} />
+    </span>
   );
 }
 
@@ -104,7 +92,11 @@ export function KpiCard({
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {value}
+            {typeof value === "number" || /^\d+$/.test(String(value || "").trim()) ? (
+              <CountUp value={Number(value)} />
+            ) : (
+              value
+            )}
           </div>
 
           {delta && (

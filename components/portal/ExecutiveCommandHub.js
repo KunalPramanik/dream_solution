@@ -179,6 +179,9 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
               <Button variant="secondary" size="sm" onClick={() => onNavigate("billing")}>
                 🧾 Invoices &amp; GST
               </Button>
+              <Button variant="secondary" size="sm" onClick={() => onNavigate("cameras")}>
+                📸 Camera Catalogue
+              </Button>
             </>
           )}
         </div>
@@ -241,8 +244,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
         <KpiCard
           label="Outstanding Balance Due"
           value={`₹${kpis.balanceDueRupees ?? "0.00"}`}
-          delta={{ percent: 5, isPositive: false, text: "Receivables ageing" }}
-          sparklineData={[50, 45, 60, 40, 35]}
+          delta={{ percent: 0, isPositive: Number(kpis.balanceDueRupees || 0) === 0, text: "Receivables ageing" }}
         />
         <KpiCard
           label="Unseen Critical Alerts"
@@ -252,7 +254,6 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
             isPositive: kpis.unseenAlerts === 0,
             text: kpis.unseenAlerts === 0 ? "All clear" : "Action required",
           }}
-          sparklineData={[0, 1, 0, 0, kpis.unseenAlerts]}
         />
       </div>
 
