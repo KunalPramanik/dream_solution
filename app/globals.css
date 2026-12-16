@@ -1670,11 +1670,39 @@ nav span,
 
 /* Clear Glass Surface System & Low-Power Fallback (Sprint 2) */
 .ds-glass-panel {
+  position: relative;
+  overflow: hidden;
   background: var(--color-glass);
   backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   border: 1px solid var(--color-border-subtle);
   box-shadow: inset 0 1px 0 var(--color-glass-highlight), var(--shadow-2);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ds-glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(31, 94, 255, 0.08), transparent 72%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.ds-glass-panel:hover::before {
+  opacity: 1;
+}
+
+:root[data-low-power="true"] .ds-glass-panel::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-glass-panel,
+  .ds-glass-panel::before {
+    transition: none;
+  }
 }
 
 :root[data-low-power="true"] {

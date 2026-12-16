@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node -e \"try{fs.rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev --webpack -p 3005",
+    "postinstall": "prisma generate",
     "build": "next build --webpack",
     "start": "next start -p 3005",
     "test": "node tests/run-all-tests.js",

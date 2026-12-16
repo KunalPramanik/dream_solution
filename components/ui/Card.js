@@ -1,14 +1,28 @@
 "use client";
-import React from "react";
+import React, { useRef } from "react";
 
 export function GlassPanel({
   children,
   className = "",
   style = {},
+  onPointerMove,
   ...rest
 }) {
+  const panelRef = useRef(null);
+
+  const handlePointerMove = (e) => {
+    if (onPointerMove) onPointerMove(e);
+    const el = panelRef.current;
+    if (!el || e.pointerType === "touch") return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--spot-x", `${Math.round(e.clientX - rect.left)}px`);
+    el.style.setProperty("--spot-y", `${Math.round(e.clientY - rect.top)}px`);
+  };
+
   return (
     <div
+      ref={panelRef}
+      onPointerMove={handlePointerMove}
       className={`ds-glass-panel ${className}`}
       style={{
         borderRadius: 18,
