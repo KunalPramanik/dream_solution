@@ -1,3 +1,4 @@
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
 import { findUserById } from "../../../../../lib/auth/user-store.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
@@ -8,6 +9,11 @@ const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN, Roles.STOCK_MANAGER, Roles.DEO],
+    });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(req.url);
     const staffType = searchParams.get("staffType");
     const role = searchParams.get("role");
