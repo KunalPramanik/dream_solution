@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { findUserByIdentifier, findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
+import { initializeUserStore, findUserByIdentifier, findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
 import { verifyPinHash } from "../../../../../lib/auth/pin-policy.js";
 import { verifyPassword } from "../../../../../lib/auth/password-policy.js";
 import { verifyOtp, createOtp } from "../../../../../lib/auth/otp-service.js";
@@ -116,6 +116,7 @@ export async function POST(req) {
       return json({ error: "Email or mobile number is required." }, { status: 400 });
     }
 
+    initializeUserStore();
     const user = findUserByIdentifier(identifier);
     // Generic error to prevent user enumeration per 06 §5.3
     if (!user) {
