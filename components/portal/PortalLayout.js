@@ -9,6 +9,12 @@ import { ToastProvider } from "../ui/Toast";
 import { Modal } from "../ui/Modal";
 import { Button } from "../ui/Button";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import dynamic from "next/dynamic";
+
+const RouteSceneCanvas = dynamic(() => import("../3d/RouteSceneCanvas"), {
+  ssr: false,
+  loading: () => null,
+});
 
 export function PortalLayout({
   user,
@@ -164,7 +170,38 @@ export function PortalLayout({
               margin: "0 auto",
             }}
           >
-            {children}
+            <div key={activeSection} className="ds-route-enter">
+              {activeSection === "hub" && (
+                <div
+                  className="ds-glass-panel ds-hero-stage"
+                  style={{
+                    borderRadius: "var(--radius-card, 20px)",
+                    padding: "14px 20px",
+                    marginBottom: 20,
+                    display: "grid",
+                    gridTemplateColumns: "1fr 120px",
+                    gap: 16,
+                    alignItems: "center",
+                  }}
+                >
+                  <div>
+                    <div className="ds-kicker" style={{ margin: "0 0 4px", fontSize: 11, color: "var(--color-primary)" }}>
+                      OPERATIONS TELEMETRY
+                    </div>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
+                      {user?.name || "Authorized Operator"} · {String(user?.role || "staff").replace(/_/g, " ").toUpperCase()}
+                    </div>
+                    <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: 2 }}>
+                      Live role-scoped workspace connected to encrypted session &amp; audit trail.
+                    </div>
+                  </div>
+                  <div style={{ borderRadius: 12, background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", overflow: "hidden" }}>
+                    <RouteSceneCanvas variant="portal" height={84} />
+                  </div>
+                </div>
+              )}
+              {children}
+            </div>
           </main>
 
           {/* Phone Bottom Bar (shown < 768px per INSTRUCTIONS.md §9) */}

@@ -1,4 +1,13 @@
 import React from "react";
+import Route3DBanner from "./3d/Route3DBanner.js";
+
+function inferSceneVariant(categoryText) {
+  const s = String(categoryText || "").toUpperCase();
+  if (s.includes("PACKAGE") || s.includes("ESTIMATOR")) return { variant: "packages", caption: "3D Configuration Prisms" };
+  if (s.includes("BOOK") || s.includes("REQUEST")) return { variant: "booking", caption: "3D Viewfinder Gimbal" };
+  if (s.includes("SERVICE") || s.includes("CAMERA") || s.includes("FEED")) return { variant: "services", caption: "3D Surveillance Node" };
+  return { variant: "about", caption: "3D Architectural Optics" };
+}
 
 export const Head = ({
   category,
@@ -7,10 +16,17 @@ export const Head = ({
   k, // backward compatibility
   t,
   p,
+  sceneVariant,
 }) => {
   const displayCategory = category || k;
   const displayTitle = title || t;
   const displaySubtitle = subtitle || p;
+  const resolvedScene =
+    sceneVariant === false
+      ? null
+      : typeof sceneVariant === "string"
+      ? { variant: sceneVariant, caption: "Interactive 3D Optical Stage" }
+      : inferSceneVariant(displayCategory);
 
   const children = [];
   if (displayCategory) {
@@ -68,9 +84,24 @@ export const Head = ({
         paddingBottom: 28,
         marginBottom: 32,
         borderBottom: "1px solid var(--color-border-subtle)",
+        display: "grid",
+        gridTemplateColumns: resolvedScene ? "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" : "1fr",
+        gap: "clamp(20px, 3vw, 36px)",
+        alignItems: "center",
       },
     },
-    children
+    [
+      React.createElement("div", { key: "copy" }, children),
+      resolvedScene
+        ? React.createElement(Route3DBanner, {
+            key: "scene",
+            variant: resolvedScene.variant,
+            kicker: `OPTICAL STAGE / ${displayCategory || "SYSTEM"}`,
+            caption: resolvedScene.caption,
+            height: 170,
+          })
+        : null,
+    ]
   );
 };
 

@@ -1821,6 +1821,58 @@ html[lang="hi"] * {
   color: var(--color-on-primary) !important;
 }
 
+/* Route Entrance & Liquid-Glass Interactive Polish */
+@keyframes dsRouteEnter {
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ds-route-enter {
+  animation: dsRouteEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ds-button {
+  transition: transform 140ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.ds-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(10, 16, 20, 0.32);
+}
+
+.ds-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.ds-card {
+  box-shadow:
+    inset 0 1px 0 rgba(196, 164, 112, 0.16),
+    var(--shadow-card, 0 8px 24px rgba(10, 16, 20, 0.12));
+  transition: transform 180ms ease, box-shadow 200ms ease, border-color 180ms ease;
+}
+
+.ds-card-hoverable:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-route-enter {
+    animation: none;
+  }
+  .ds-button:hover:not(:disabled),
+  .ds-button:active:not(:disabled),
+  .ds-card-hoverable:hover {
+    transform: none;
+  }
+}
+
 :root[data-theme="light"] .ds-hero-stage {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),

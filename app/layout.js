@@ -13,6 +13,7 @@ import { headers } from "next/headers";
 import ThemeScriptFilter from "../components/ThemeScriptFilter";
 import BackgroundMount from "../components/background/BackgroundMount";
 import CinematicIntro from "../components/motion/CinematicIntro";
+import PageTransitionShell from "../components/motion/PageTransitionShell";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FloatingCallbackButton from "../components/FloatingCallbackButton";
@@ -206,7 +207,9 @@ export default async function RootLayout({ children }) {
           <CinematicIntro />
           <div className="site-shell">
             <SiteHeader />
-            <main id="main-content">{children}</main>
+            <main id="main-content">
+              <PageTransitionShell>{children}</PageTransitionShell>
+            </main>
             <SiteFooter />
             <FloatingCallbackButton />
           </div>
