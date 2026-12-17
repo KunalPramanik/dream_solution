@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { GateState, computeGateProgress } from "../../lib/auth/gate-state-machine.js";
 import { validatePin } from "../../lib/auth/pin-policy.js";
+import { portalFetch, setPortalTokens } from "../../lib/api/portal-client.js";
 
 export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }) {
   const [currentUser, setCurrentUser] = useState(initialUser || { id: "EMP-2611-001", name: "Field Technician" });
@@ -37,6 +38,8 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
 
   // Consent
   const [consentGiven, setConsentGiven] = useState(false);
+  const [profileError, setProfileError] = useState("");
+  const [consentError, setConsentError] = useState("");
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
 
@@ -99,7 +102,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
     }
   };
 
-  const handlePinSubmit = (e) => {
+  const handlePinSubmit = async (e) => {
     e.preventDefault();
     setPinError("");
     const check = validatePin(pin, { phone: mobile });
@@ -111,21 +114,37 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
       setPinError("PIN confirmation does not match.");
       return;
     }
-    setStep(GateState.PIN_CHANGED);
+    setLoading(true);
+    try {
+      const res = await portalFetch("/api/v1/auth/gate/pin", {
+        method: "POST",
+        body: JSON.stringify({ newPin: pin, confirmPin }),
+      });
+      if (res?.accessToken) {
+        setPortalTokens({ accessToken: res.accessToken });
+      }
+      setStep(GateState.PIN_CHANGED);
+    } catch (err) {
+      setPinError(err.message || "Failed to save PIN. Please retry.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleProfileSubmit = (e) => {
     e.preventDefault();
+    setProfileError("");
     if (!fullName.trim() || !mobile.trim()) {
-      alert("Name and mobile are required.");
+      setProfileError("Name and mobile are required.");
       return;
     }
     setStep(GateState.PROFILE_DRAFT);
   };
 
   const handleSelfieConfirm = () => {
+    setCameraError("");
     if (!selfieSnapshot) {
-      alert("Please capture or upload a live selfie photograph.");
+      setCameraError("Please capture or upload a live selfie photograph.");
       return;
     }
     setStep(GateState.EMAIL_VERIFIED);
@@ -171,8 +190,9 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
   };
 
   const handleFinalActivation = async () => {
+    setConsentError("");
     if (!consentGiven) {
-      alert("You must acknowledge the operational and security consent.");
+      setConsentError("You must acknowledge the operational and security consent.");
       return;
     }
     setLoading(true);
@@ -369,12 +389,19 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 />
               </div>
 
+              {consentError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {consentError}
+                </div>
+              )}
+
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg text-sm transition"
+                  disabled={loading}
+                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-medium rounded-lg text-sm transition"
                 >
-                  Save PIN & Continue
+                  {loading ? "Saving PIN..." : "Save PIN & Continue"}
                 </button>
               </div>
             </form>
@@ -387,6 +414,11 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 <h3 className="text-sm font-semibold text-slate-200 mb-1">Step 2: Verify Personal Profile</h3>
                 <p className="text-xs text-slate-400">Ensure your contact particulars match your official government identity documents.</p>
               </div>
+              {profileError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {profileError}
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">Full Legal Name</label>
@@ -423,6 +455,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                   className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
                 />
               </div>
+
+              {consentError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {consentError}
+                </div>
+              )}
 
               <div className="pt-2 flex justify-end">
                 <button
@@ -502,6 +540,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                       Capture Photo
                     </button>
                   )}
+                </div>
+              )}
+
+              {consentError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {consentError}
                 </div>
               )}
 
@@ -591,6 +635,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 />
               </div>
 
+              {consentError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {consentError}
+                </div>
+              )}
+
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
@@ -649,6 +699,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 />
               </div>
 
+              {consentError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {consentError}
+                </div>
+              )}
+
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"
@@ -686,6 +742,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                   I accept the operational protocols and authorize Dream Solutions to activate my account pass.
                 </span>
               </label>
+
+              {consentError && (
+                <div className="p-3 bg-rose-950/60 border border-rose-800 text-rose-300 text-xs rounded-lg">
+                  {consentError}
+                </div>
+              )}
 
               <div className="pt-2 flex justify-end">
                 <button

@@ -7,8 +7,12 @@ const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
+    let token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
+    if (!token) {
+      const cookieHeader = req.headers.get("cookie") || "";
+      const m = cookieHeader.match(/(?:^|;\s*)(?:__Host-)?ds_session=([^;]+)/);
+      if (m) token = decodeURIComponent(m[1]);
+    }
     const decoded = verifyToken(token);
 
     if (!decoded || !decoded.sub) {
