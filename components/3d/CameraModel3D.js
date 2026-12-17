@@ -117,21 +117,37 @@ export default function CameraModel3D({
       side: THREE.DoubleSide,
     });
 
-    // Studio Lighting
-    const ambient = new THREE.AmbientLight(0xf0eee7, getIsDark() ? 0.85 : 1.35);
+    // Studio Lighting (Dual-Tone Warm Amber Rim + Cool Cyan/Slate Fill per reference imagery)
+    const ambient = new THREE.AmbientLight(0xf0eee7, getIsDark() ? 0.78 : 1.25);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfff8eb, 2.0);
-    keyLight.position.set(4, 5, 5);
+    const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.2);
+    keyLight.position.set(4.5, 5, 4.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x657b79, 1.5);
-    rimLight.position.set(-5, 2, -4);
-    scene.add(rimLight);
+    const coolRimLight = new THREE.DirectionalLight(0x38bdf8, getIsDark() ? 1.65 : 0.85);
+    coolRimLight.position.set(-5, 2.2, -3.5);
+    scene.add(coolRimLight);
 
-    const brassRim = new THREE.PointLight(0xc4a470, 1.2, 12);
-    brassRim.position.set(2.5, -2, 3);
-    scene.add(brassRim);
+    const amberRim = new THREE.PointLight(0xf59e0b, 1.8, 12);
+    amberRim.position.set(3.0, -1.2, 2.8);
+    scene.add(amberRim);
+
+    const matOpticalGlow = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.72,
+    });
+
+    const matPedestalGlass = new THREE.MeshPhysicalMaterial({
+      color: getIsDark() ? 0x16323d : 0xcbd5e1,
+      roughness: 0.08,
+      metalness: 0.1,
+      transparent: true,
+      opacity: getIsDark() ? 0.42 : 0.34,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+    });
 
     const root = new THREE.Group();
     scene.add(root);
@@ -276,6 +292,20 @@ export default function CameraModel3D({
         glassFront.position.set(0, 0.12, 0.77);
         layers.glass.add(glassFront);
 
+        // Glowing optical halo ring (Image 2 reference)
+        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.016, 12, 40), matOpticalGlow);
+        haloRing.position.set(0, 0.12, 0.78);
+        layers.optics.add(haloRing);
+
+        // Beveled glass studio pedestal (Image 2 reference)
+        const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.12, 0.09, 48), matPedestalGlass);
+        plinth.position.set(0, -0.78, -0.15);
+        layers.mount.add(plinth);
+        const plinthRing = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.014, 10, 48), matOpticalGlow);
+        plinthRing.rotation.x = Math.PI / 2;
+        plinthRing.position.set(0, -0.74, -0.15);
+        layers.mount.add(plinthRing);
+
         const cone = new THREE.Mesh(new THREE.ConeGeometry(1.1, 3.2, 32, 1, true), matCone);
         cone.rotation.x = -Math.PI / 2;
         cone.position.set(0, 0.12, 2.4);
@@ -375,7 +405,10 @@ export default function CameraModel3D({
     const themeObs = new MutationObserver(() => {
       const dark = getIsDark();
       matShell.color.setHex(dark ? 0x1e292e : 0xe6e3da);
-      ambient.intensity = dark ? 0.85 : 1.35;
+      ambient.intensity = dark ? 0.78 : 1.25;
+      coolRimLight.intensity = dark ? 1.65 : 0.85;
+      matPedestalGlass.color.setHex(dark ? 0x16323d : 0xcbd5e1);
+      matPedestalGlass.opacity = dark ? 0.42 : 0.34;
     });
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -427,9 +460,10 @@ export default function CameraModel3D({
 
       // Night IR illumination
       matIrLed.color.setHex(night ? 0xff2e43 : 0x5c1922);
+      matOpticalGlow.color.setHex(night ? 0xef4444 : 0x38bdf8);
       matCone.opacity = !coneVisible ? 0 : night ? 0.14 : 0.035;
       matCone.color.setHex(night ? 0xef4444 : 0xc4a470);
-      brassRim.intensity = night ? 1.8 : 1.1;
+      amberRim.intensity = night ? 2.2 : 1.6;
 
       renderer.render(scene, camera);
     };

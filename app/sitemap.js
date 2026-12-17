@@ -6,9 +6,18 @@ export default function sitemap() {
   const currentDate = new Date().toISOString();
 
   const staticRoutes = [...ALL_PAGES, ...POLICY_LINKS];
-  const hasCamerasRoute = staticRoutes.some(([route]) => route === "/cameras");
-  if (!hasCamerasRoute) {
-    staticRoutes.push(["/cameras", "Cameras"]);
+  for (const extra of [
+    ["/cameras", "Cameras"],
+    ["/faq", "FAQ"],
+    ["/service-areas", "Service Areas"],
+    ["/home-security", "Home Security"],
+    ["/business-security", "Business Security"],
+    ["/election-cctv", "Election & Event CCTV"],
+    ["/it-rental", "IT Equipment Rental"],
+  ]) {
+    if (!staticRoutes.some(([route]) => route === extra[0])) {
+      staticRoutes.push(extra);
+    }
   }
 
   const publicRoutes = staticRoutes.map(([route]) => ({

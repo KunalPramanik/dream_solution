@@ -26,6 +26,26 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
       <div
+        aria-hidden="true"
+        style={{
+          width: 44,
+          height: 44,
+          borderRadius: 12,
+          background: "var(--color-bg)",
+          border: "1px solid var(--color-border-subtle)",
+          boxShadow: "inset 0 1px 0 rgba(196, 164, 112, 0.28)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: isComplete ? "var(--color-success)" : "var(--color-primary)",
+        }}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      </div>
+      <div
         onClick={() => inputRef.current?.focus()}
         style={{
           position: "relative",
@@ -73,8 +93,8 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
               aria-hidden="true"
               style={{
                 width: 46,
-                height: 46,
-                borderRadius: "50%",
+                height: 52,
+                borderRadius: 12,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -88,17 +108,15 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
                   : isComplete
                   ? "2px solid var(--color-success)"
                   : isCurrent
-                  ? "2.5px solid var(--color-signal)"
-                  : isFilled
                   ? "2px solid var(--color-primary)"
-                  : "1.5px solid var(--color-border)",
+                  : isFilled
+                  ? "1.5px solid var(--color-border-strong)"
+                  : "1.5px solid var(--color-border-subtle)",
                 boxShadow: isCurrent
-                  ? "0 0 0 3px rgba(255, 176, 32, 0.22)"
+                  ? "0 0 0 3px rgba(196, 164, 112, 0.24), inset 0 1px 0 rgba(255,255,255,0.22)"
                   : isComplete
                   ? "0 0 0 3px rgba(15, 123, 63, 0.16)"
-                  : isFilled
-                  ? "var(--shadow-1)"
-                  : "none",
+                  : "inset 0 1px 0 rgba(255,255,255,0.12)",
                 transform: isCurrent ? "scale(1.08)" : "scale(1)",
                 transition:
                   "transform 200ms var(--ease-standard), border-color 200ms var(--ease-standard), box-shadow 200ms var(--ease-standard)",
