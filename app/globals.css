@@ -405,7 +405,7 @@ p.l {
   text-transform: uppercase;
   cursor: pointer;
   text-decoration: none;
-  color: #001018;
+  color: var(--color-on-primary);
   background-color: var(--a);
   margin: 0;
   font-size: 13px;
@@ -732,8 +732,8 @@ input[type="radio"] {
 }
 
 .ds-portal-sidebar {
-  background: #060F15 !important;
-  color: #EEF8F9 !important;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .ds-portal-root button {
@@ -1074,7 +1074,7 @@ footer a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
 
 .tabs button.on {
   background-color: var(--a);
-  color: #001018;
+  color: var(--color-on-primary);
   border-color: var(--a);
 }
 
@@ -1138,7 +1138,7 @@ footer a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
 
 .calg button.on {
   background-color: var(--a);
-  color: #001018;
+  color: var(--color-on-primary);
   border-color: var(--a);
 }
 
@@ -1597,12 +1597,12 @@ nav span,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 12px 20px;
-  border-radius: 10px;
+  min-height: var(--control-default, 48px);
+  padding: 12px 22px;
+  border-radius: var(--radius-md, 8px);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
@@ -1613,7 +1613,7 @@ nav span,
 .ds-btn-signal:hover {
   background: var(--color-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px -4px var(--a-glow);
+  box-shadow: var(--shadow-2);
 }
 
 .ds-btn-glass {
@@ -1621,12 +1621,12 @@ nav span,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 12px 20px;
-  border-radius: 10px;
+  min-height: var(--control-default, 48px);
+  padding: 12px 22px;
+  border-radius: var(--radius-md, 8px);
   background: var(--color-surface);
   color: var(--color-text);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid var(--color-border-subtle);
@@ -1684,7 +1684,7 @@ nav span,
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle 280px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(31, 94, 255, 0.08), transparent 72%);
+  background: radial-gradient(circle 280px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(163, 138, 98, 0.12), transparent 72%);
   opacity: 0;
   transition: opacity 260ms ease;
   pointer-events: none;

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import SceneLoader from "../components/SceneLoader";
 import HeroCameraScene from "../components/3d/HeroCameraScene";
+import HomeHeroCopy from "../components/home/HomeHeroCopy";
 import HowItWorksSection from "../components/home/HowItWorksSection";
 import {
   HomeServiceSearchFilter,
@@ -91,51 +92,7 @@ export default async function Home() {
           margin: "0 auto",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, alignItems: "flex-start" }}>
-          <p className="ds-kicker">SECURITY, SEEN DIFFERENTLY</p>
-
-          <h1
-            className="ds-hero-title-anim"
-            style={{
-              margin: 0,
-              fontSize: "clamp(38px, 5.2vw, 72px)",
-              fontWeight: 600,
-              lineHeight: 1.12,
-              textTransform: "none",
-              color: "var(--color-text)",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Every angle.
-            <br />
-            Under control.
-          </h1>
-
-          <p
-            style={{
-              margin: 0,
-              fontSize: "clamp(16px, 1.3vw, 18px)",
-              lineHeight: 1.5,
-              color: "var(--color-text-muted)",
-              maxWidth: 560,
-            }}
-          >
-            Surveillance, deployment and technical support. One connected view from planning to operations.
-          </p>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 4 }}>
-            <Link href="/booking" className="ds-btn-signal">
-              Book a site visit
-            </Link>
-            <Link href="/packages" className="ds-btn-glass">
-              Plan my cameras
-            </Link>
-          </div>
-
-          <p style={{ margin: 0, fontSize: 13, fontWeight: 500, color: "var(--color-text-muted)", letterSpacing: "0.04em" }}>
-            West Bengal &nbsp;/&nbsp; Pan-India operations
-          </p>
-        </div>
+        <HomeHeroCopy />
 
         {/* Interactive Clear Glass Stage (real camera photo when supplied, abstract Viewfinder otherwise) */}
         <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>

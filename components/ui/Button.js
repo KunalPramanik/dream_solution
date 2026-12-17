@@ -15,9 +15,12 @@ export function Button({
   ...rest
 }) {
   const sizeStyles = {
-    sm: { minHeight: 44, padding: "0 14px", fontSize: 13 },
-    md: { minHeight: "var(--btn-height, 46px)", padding: "0 18px", fontSize: 15 },
-    lg: { minHeight: 48, padding: "0 22px", fontSize: 16 },
+    compact: { minHeight: "var(--control-compact, 40px)", padding: "0 12px", fontSize: 13 },
+    sm: { minHeight: "var(--control-compact, 40px)", padding: "0 12px", fontSize: 13 },
+    default: { minHeight: "var(--control-default, 48px)", padding: "0 18px", fontSize: 15 },
+    md: { minHeight: "var(--control-default, 48px)", padding: "0 18px", fontSize: 15 },
+    large: { minHeight: "var(--control-large, 56px)", padding: "0 24px", fontSize: 16 },
+    lg: { minHeight: "var(--control-large, 56px)", padding: "0 24px", fontSize: 16 },
   };
 
   const variantStyles = {

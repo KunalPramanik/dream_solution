@@ -32,7 +32,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
         style={{
           position: "relative",
           minHeight: 330,
-          borderRadius: 24,
+          borderRadius: "var(--radius-card, 20px)",
           padding: "clamp(20px, 3vw, 28px)",
           display: "flex",
           flexDirection: "column",

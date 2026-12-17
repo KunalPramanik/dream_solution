@@ -9,19 +9,6 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <section>
-      <div
-        style={{
-          background: "rgba(255, 159, 28, 0.12)",
-          border: "1px solid var(--b)",
-          padding: "12px 16px",
-          marginBottom: 24,
-          fontSize: 13,
-          color: "var(--b)",
-        }}
-      >
-        <b>Notice for business owner:</b> These terms are drafted in plain terms based on your rental and installation operations. You should have them reviewed by an advocate prior to formal execution on commercial contracts.
-      </div>
-
       <Head
         k="TERMS"
         t="Terms &amp; conditions"

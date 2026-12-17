@@ -6,9 +6,11 @@ import { usePathname } from "next/navigation";
 import { CO, ALL_PAGES, POLICY_LINKS, SERVICES } from "../lib/data";
 import { Icons } from "./UI";
 import { CallbackModal } from "./CallbackModal";
+import { useTranslation } from "../lib/i18n";
 
 export default function SiteFooter() {
   const pathname = usePathname();
+  const { t } = useTranslation();
   const [callbackOpen, setCallbackOpen] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -60,14 +62,14 @@ export default function SiteFooter() {
               lineHeight: 1.2,
             }}
           >
-            Let’s bring your next project into focus.
+            {t("footer.ctaHeading")}
           </h2>
           <button
             type="button"
             className="ds-btn-signal"
             onClick={() => setCallbackOpen(true)}
           >
-            Request call back ↗
+            {t("footer.ctaButton")} ↗
           </button>
         </div>
 

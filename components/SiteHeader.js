@@ -442,11 +442,11 @@ export default function SiteHeader() {
             aria-label="Request a Call Back"
             title="Request a Call Back"
             style={{
-              background: "rgba(0, 229, 255, 0.08)",
-              border: "1px solid var(--a)",
-              color: "var(--a)",
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-primary)",
+              color: "var(--color-primary)",
               padding: "8px 10px",
-              borderRadius: "6px",
+              borderRadius: "var(--radius-md, 8px)",
               cursor: "pointer",
               display: "inline-flex",
               alignItems: "center",

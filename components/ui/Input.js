@@ -11,6 +11,7 @@ export const Input = React.forwardRef(function Input(
     placeholder,
     disabled = false,
     readOnly = false,
+    size = "default",
     className = "",
     style = {},
     validate,
@@ -52,8 +53,8 @@ export const Input = React.forwardRef(function Input(
       className={`ds-input ${className}`}
       style={{
         width: "100%",
-        height: "var(--field-height, 48px)",
-        minHeight: "var(--field-height, 48px)",
+        height: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
+        minHeight: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
         boxSizing: "border-box",
         padding: "8px 12px",
         borderRadius: "var(--radius-md)",
@@ -82,6 +83,7 @@ export const Textarea = React.forwardRef(function Textarea(
     rows = 3,
     disabled = false,
     readOnly = false,
+    size = "default",
     className = "",
     style = {},
     validate,

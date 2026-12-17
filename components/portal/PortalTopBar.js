@@ -11,7 +11,7 @@ export function PortalTopBar({
   onLogout,
   unreadAlertCount = 0,
 }) {
-  const { language, setLanguage } = useTranslation();
+  const { language, setLanguage, t } = useTranslation();
   const [theme, setTheme] = useState("system");
 
   const applyTheme = (nextTheme) => {
@@ -144,9 +144,9 @@ export function PortalTopBar({
             cursor: "pointer",
           }}
         >
-          <option value="system">◐ System</option>
-          <option value="light">☀️ Light</option>
-          <option value="dark">🌙 Dark</option>
+          <option value="system">{t("theme.system") || "System"}</option>
+          <option value="light">{t("theme.light") || "Light"}</option>
+          <option value="dark">{t("theme.dark") || "Dark"}</option>
         </select>
 
         {/* Unread Alert Bell */}
@@ -158,12 +158,17 @@ export function PortalTopBar({
               background: "transparent",
               border: "none",
               color: "var(--color-text)",
-              fontSize: 16,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
               cursor: "pointer",
               padding: 4,
             }}
           >
-            🔔
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
           </button>
           {unreadAlertCount > 0 && (
             <span

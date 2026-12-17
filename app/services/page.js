@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Head } from "../../components/UI";
+import LocalizedText from "../../components/ui/LocalizedText";
 import { GlassPanel } from "../../components/ui/index";
 import { Reveal } from "../../components/motion/MotionKit";
 import { ServiceCardShell } from "../../components/services/ServiceMotionGraphic";
@@ -46,8 +47,8 @@ export default function ServicesPage() {
     <section>
       <Head
         k="SERVICES"
-        t="Security starts with the right system."
-        p="Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations."
+        t={<LocalizedText k="pages.servicesTitle" fallback="Security starts with the right system." />}
+        p={<LocalizedText k="pages.servicesSubtitle" fallback="Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations." />}
       />
 
       <div className="grid ds-equal-grid" style={{ marginBottom: 40 }}>

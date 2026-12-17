@@ -9,19 +9,6 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <section>
-      <div
-        style={{
-          background: "rgba(255, 159, 28, 0.12)",
-          border: "1px solid var(--b)",
-          padding: "12px 16px",
-          marginBottom: 24,
-          fontSize: 13,
-          color: "var(--b)",
-        }}
-      >
-        <b>Notice for business owner:</b> This privacy policy is written in plain language to describe our actual data practices. You should have it reviewed by a qualified Indian legal counsel to confirm compliance with the Digital Personal Data Protection Act (DPDP).
-      </div>
-
       <Head
         k="PRIVACY"
         t="Privacy"

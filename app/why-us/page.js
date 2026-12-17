@@ -1,4 +1,5 @@
 import { Head, Card } from "../../components/UI";
+import LocalizedText from "../../components/ui/LocalizedText";
 import Link from "next/link";
 import { WHY } from "../../lib/data";
 
@@ -12,8 +13,8 @@ export default function WhyUsPage() {
     <section>
       <Head
         k="WHY US"
-        t="Considered systems. Connected support."
-        p="A clear view of our proven election and exam experience, genuine hardware standards, transparent pricing, and fast local deployment."
+        t={<LocalizedText k="pages.whyUsTitle" fallback="Considered systems. Connected support." />}
+        p={<LocalizedText k="pages.whyUsSubtitle" fallback="A clear view of our field experience, hardware standards, transparent pricing, and fast local deployment." />}
       />
       <div className="grid">
         {WHY.map(([t, d], i) => (

@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { GateState, computeGateProgress } from "../../lib/auth/gate-state-machine.js";
+import { validatePin } from "../../lib/auth/pin-policy.js";
 
 export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }) {
   const [currentUser, setCurrentUser] = useState(initialUser || { id: "EMP-2611-001", name: "Field Technician" });
@@ -85,12 +86,9 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
   const handlePinSubmit = (e) => {
     e.preventDefault();
     setPinError("");
-    if (!/^\d{6}$/.test(pin)) {
-      setPinError("PIN must be exactly 6 numeric digits.");
-      return;
-    }
-    if (pin === "123456" || pin === "000000" || pin === "111111" || pin === "987654") {
-      setPinError("Easily guessable sequence. Please choose a strong PIN.");
+    const check = validatePin(pin, { phone: mobile });
+    if (!check.valid) {
+      setPinError(check.errors[0] || "Please choose a stronger numeric PIN.");
       return;
     }
     if (pin !== confirmPin) {

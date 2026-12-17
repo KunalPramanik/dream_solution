@@ -216,7 +216,7 @@ export function ViewConeSweep({ angle = 35, size = 140, active = true }) {
         width: size,
         height: size,
         borderRadius: "50%",
-        background: "conic-gradient(from 0deg, rgba(255, 176, 32, 0.32) 0deg, rgba(255, 176, 32, 0.04) 68deg, transparent 72deg)",
+        background: "conic-gradient(from 0deg, rgba(163, 138, 98, 0.34) 0deg, rgba(163, 138, 98, 0.05) 68deg, transparent 72deg)",
         transform: `rotate(${angle}deg)`,
         transition: reduced ? "none" : "transform 650ms var(--ease-standard)",
         opacity: active ? 1 : 0.4,
@@ -272,8 +272,8 @@ export function BentoGlassCard({ children, delay = 0, maxTilt = 5, style = {}, c
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             style={{
-              borderRadius: 18,
-              padding: 24,
+              borderRadius: "var(--radius-card, 20px)",
+              padding: "var(--card-padding, 24px)",
               height: "100%",
               display: "flex",
               flexDirection: "column",

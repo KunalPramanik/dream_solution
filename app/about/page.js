@@ -1,4 +1,5 @@
 import { Head, Card } from "../../components/UI";
+import LocalizedText from "../../components/ui/LocalizedText";
 import Link from "next/link";
 import { CO } from "../../lib/data";
 
@@ -12,7 +13,7 @@ export default function AboutPage() {
     <section>
       <Head
         k="ABOUT"
-        t="People behind the picture."
+        t={<LocalizedText k="pages.aboutTitle" fallback="People behind the picture." />}
         p={`${CO.name} — a proprietorship directed by ${CO.owner} (${CO.title}), based in Purbasthali, Purba Bardhaman, delivering surveillance, live election/exam webcasting, and IT equipment rental across West Bengal and Pan-India.`}
       />
       <div className="grid">

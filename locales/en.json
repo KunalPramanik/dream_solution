@@ -21,7 +21,9 @@
   "nav": {
     "home": "Home",
     "services": "Services",
-    "packages": "Packages",
+    "cameras": "Cameras",
+    "packages": "Plan my cameras",
+    "booking": "Book a visit",
     "liveFeeds": "Live Feeds",
     "projects": "Projects",
     "about": "About",
@@ -35,10 +37,16 @@
     "roster": "Staff Roster",
     "inquiries": "Inquiries",
     "bookings": "Bookings",
+    "cameras": "Cameras",
     "rates": "Rates & Tariffs",
     "billing": "Invoices & GST",
     "attendance": "Attendance",
+    "expenses": "Expenses & Bills",
     "audit": "Audit Chain",
+    "tenants": "Tenants & Plans",
+    "delegates": "Delegates",
+    "authority": "Authority Observability",
+    "feeds": "Live CCTV Feeds",
     "settings": "Settings",
     "terminalActive": "Operational Console Active"
   },
@@ -56,5 +64,44 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "auth": {
+    "loginTitle": "Sign in to Portal",
+    "userIdLabel": "User ID (Phone or Email)",
+    "pinLabel": "Security PIN",
+    "otpTitle": "Verify One-Time Code",
+    "otpResend": "Resend Code",
+    "forgotPin": "Forgot PIN / Recovery"
+  },
+  "booking": {
+    "title": "Book a Site Visit or Rental",
+    "step1": "Place & Cameras",
+    "step2": "Address & Dates",
+    "step3": "Confirm Booking",
+    "requestQuote": "Request a quote"
+  },
+  "errors": {
+    "notFound": "We could not find that page.",
+    "generic": "Something went wrong. Your session and data remain safe."
+  },
+  "home": {
+    "heroKicker": "PRECISION · PERSPECTIVE · PROTECTION",
+    "heroTitle1": "Every angle.",
+    "heroTitle2": "Under control.",
+    "heroSubtitle": "Surveillance, deployment and technical support. One connected view from planning to operations.",
+    "heroCtaPrimary": "Book a site visit",
+    "heroCtaSecondary": "Plan my cameras",
+    "heroCoverage": "West Bengal / Pan-India operations"
+  },
+  "footer": {
+    "ctaHeading": "Let’s bring your next project into focus.",
+    "ctaButton": "Request call back"
+  },
+  "pages": {
+    "servicesTitle": "Security starts with the right system.",
+    "servicesSubtitle": "Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations.",
+    "aboutTitle": "People behind the picture.",
+    "whyUsTitle": "Considered systems. Connected support.",
+    "whyUsSubtitle": "A clear view of our field experience, hardware standards, transparent quoting, and local deployment."
   }
 }

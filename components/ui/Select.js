@@ -12,6 +12,7 @@ export function Select({
   onCustomChange,
   customOptionLabel = "+ Custom (Add Manual)",
   customPlaceholder = "Enter custom value...",
+  size = "default",
   children,
   className = "",
   style = {},
@@ -29,8 +30,8 @@ export function Select({
         className={`ds-select ${className}`}
         style={{
           width: "100%",
-          height: "var(--field-height, 48px)",
-          minHeight: "var(--field-height, 48px)",
+          height: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
+          minHeight: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
           boxSizing: "border-box",
           padding: "8px 12px",
           borderRadius: "var(--radius-md)",

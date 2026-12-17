@@ -5,23 +5,23 @@ import { usePathname } from "next/navigation";
 import { useTranslation } from "../../lib/i18n";
 
 export const PORTAL_NAV_ITEMS = [
-  { id: "hub", labelKey: "portal.commandHub", fallback: "Command Hub", href: "/portal", shortcut: "Alt+1", icon: "📊", roles: ["owner", "technical_admin", "stock_manager", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer", "technician"] },
-  { id: "deployments", labelKey: "portal.deployments", fallback: "Deployments", href: "/portal/deployments", shortcut: "F2", icon: "📍", roles: ["owner", "technical_admin", "deo", "block_officer", "technician"] },
-  { id: "manifest", labelKey: "portal.manifest", fallback: "Manifest & Scans", href: "/portal/manifest", shortcut: "F3", icon: "📦", roles: ["owner", "technical_admin", "stock_manager", "technician"] },
-  { id: "stock", labelKey: "portal.stock", fallback: "Stock & Assets", href: "/portal/stock", shortcut: "F4", icon: "🏷️", roles: ["owner", "technical_admin", "stock_manager"] },
-  { id: "roster", labelKey: "portal.roster", fallback: "Staff Roster", href: "/portal/roster", shortcut: "F5", icon: "👥", roles: ["owner", "technical_admin"] },
-  { id: "inquiries", labelKey: "portal.inquiries", fallback: "Inquiries", href: "/portal/inquiries", shortcut: "F6", icon: "💬", roles: ["owner", "technical_admin", "stock_manager"] },
-  { id: "bookings", labelKey: "portal.bookings", fallback: "Bookings", href: "/portal/bookings", shortcut: "F7", icon: "📅", roles: ["owner", "technical_admin", "stock_manager"] },
-  { id: "cameras", labelKey: "portal.cameras", fallback: "Cameras", href: "/portal/cameras", shortcut: "F13", icon: "📸", roles: ["owner", "technical_admin", "stock_manager"] },
-  { id: "rates", labelKey: "portal.rates", fallback: "Rates & Tariffs", href: "/portal/rates", shortcut: "F8", icon: "💰", roles: ["owner", "technical_admin"] },
-  { id: "billing", labelKey: "portal.billing", fallback: "Billing & GST", href: "/portal/billing", shortcut: "F9", icon: "🧾", roles: ["owner", "technical_admin"] },
-  { id: "attendance", labelKey: "portal.attendance", fallback: "Attendance", href: "/portal/attendance", shortcut: "F10", icon: "⏱️", roles: ["owner", "technical_admin", "technician"] },
-  { id: "expenses", labelKey: "portal.expenses", fallback: "Expenses & Bills", href: "/portal/expenses", shortcut: "F12", icon: "💳", roles: ["owner", "technical_admin", "technician"] },
-  { id: "audit", labelKey: "portal.audit", fallback: "Audit Chain", href: "/portal/audit", shortcut: "F11", icon: "🔒", roles: ["owner", "technical_admin"] },
-  { id: "tenants", labelKey: "portal.tenants", fallback: "Tenants & Plans", href: "/portal/tenants", shortcut: "Alt+6", icon: "🏢", roles: ["owner"] },
-  { id: "delegates", labelKey: "portal.delegates", fallback: "Delegates", href: "/portal/delegates", shortcut: "Alt+7", icon: "🔑", roles: ["owner"] },
-  { id: "authority", labelKey: "portal.authority", fallback: "Authority Observability", href: "/portal/authority", shortcut: "Alt+8", icon: "🏛️", roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"] },
-  { id: "feeds", labelKey: "portal.feeds", fallback: "Live CCTV Feeds", href: "/portal/feeds", shortcut: "Alt+9", icon: "📹", roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"] },
+  { id: "hub", labelKey: "portal.commandHub", fallback: "Command Hub", href: "/portal", shortcut: "Alt+1", icon: "01", roles: ["owner", "technical_admin", "stock_manager", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer", "technician"] },
+  { id: "deployments", labelKey: "portal.deployments", fallback: "Deployments", href: "/portal/deployments", shortcut: "F2", icon: "02", roles: ["owner", "technical_admin", "deo", "block_officer", "technician"] },
+  { id: "manifest", labelKey: "portal.manifest", fallback: "Manifest & Scans", href: "/portal/manifest", shortcut: "F3", icon: "03", roles: ["owner", "technical_admin", "stock_manager", "technician"] },
+  { id: "stock", labelKey: "portal.stock", fallback: "Stock & Assets", href: "/portal/stock", shortcut: "F4", icon: "04", roles: ["owner", "technical_admin", "stock_manager"] },
+  { id: "roster", labelKey: "portal.roster", fallback: "Staff Roster", href: "/portal/roster", shortcut: "F5", icon: "05", roles: ["owner", "technical_admin"] },
+  { id: "inquiries", labelKey: "portal.inquiries", fallback: "Inquiries", href: "/portal/inquiries", shortcut: "F6", icon: "06", roles: ["owner", "technical_admin", "stock_manager"] },
+  { id: "bookings", labelKey: "portal.bookings", fallback: "Bookings", href: "/portal/bookings", shortcut: "F7", icon: "07", roles: ["owner", "technical_admin", "stock_manager"] },
+  { id: "cameras", labelKey: "portal.cameras", fallback: "Cameras", href: "/portal/cameras", shortcut: "F13", icon: "08", roles: ["owner", "technical_admin", "stock_manager"] },
+  { id: "rates", labelKey: "portal.rates", fallback: "Rates & Tariffs", href: "/portal/rates", shortcut: "F8", icon: "09", roles: ["owner", "technical_admin"] },
+  { id: "billing", labelKey: "portal.billing", fallback: "Billing & GST", href: "/portal/billing", shortcut: "F9", icon: "10", roles: ["owner", "technical_admin"] },
+  { id: "attendance", labelKey: "portal.attendance", fallback: "Attendance", href: "/portal/attendance", shortcut: "F10", icon: "11", roles: ["owner", "technical_admin", "technician"] },
+  { id: "expenses", labelKey: "portal.expenses", fallback: "Expenses & Bills", href: "/portal/expenses", shortcut: "F12", icon: "12", roles: ["owner", "technical_admin", "technician"] },
+  { id: "audit", labelKey: "portal.audit", fallback: "Audit Chain", href: "/portal/audit", shortcut: "F11", icon: "13", roles: ["owner", "technical_admin"] },
+  { id: "tenants", labelKey: "portal.tenants", fallback: "Tenants & Plans", href: "/portal/tenants", shortcut: "Alt+6", icon: "14", roles: ["owner"] },
+  { id: "delegates", labelKey: "portal.delegates", fallback: "Delegates", href: "/portal/delegates", shortcut: "Alt+7", icon: "15", roles: ["owner"] },
+  { id: "authority", labelKey: "portal.authority", fallback: "Authority Observability", href: "/portal/authority", shortcut: "Alt+8", icon: "16", roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"] },
+  { id: "feeds", labelKey: "portal.feeds", fallback: "Live CCTV Feeds", href: "/portal/feeds", shortcut: "Alt+9", icon: "17", roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"] },
 ];
 
 export function getVisibleNavItems(role, customPermissions = null) {
@@ -51,9 +51,9 @@ export function PortalSidebar({
       style={{
         width: collapsed ? 64 : 248,
         minWidth: collapsed ? 64 : 248,
-        height: "100vh",
-        background: "#101C2C",
-        borderRight: "1px solid rgba(125, 162, 255, 0.16)",
+        height: "100dvh",
+        background: "var(--color-surface)",
+        borderRight: "1px solid var(--color-border-subtle)",
         display: "flex",
         flexDirection: "column",
         transition: "width var(--duration-menu) var(--ease-standard)",
@@ -69,17 +69,17 @@ export function PortalSidebar({
           alignItems: "center",
           justifyContent: collapsed ? "center" : "space-between",
           padding: collapsed ? "0" : "0 16px",
-          borderBottom: "1px solid rgba(126, 200, 192, 0.12)",
+          borderBottom: "1px solid var(--color-border-subtle)",
         }}
       >
         {!collapsed && (
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 18, color: "#7DA2FF" }} aria-hidden="true">◉</span>
+            <span style={{ fontSize: 16, color: "var(--color-primary)" }} aria-hidden="true">◉</span>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 800, color: "#EEF2F5", letterSpacing: "0.04em" }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "var(--color-text)", letterSpacing: "0.04em" }}>
                 DREAM SOLUTIONS
               </div>
-              <div style={{ fontSize: 10, color: "#7DA2FF", fontWeight: 700, letterSpacing: "0.06em" }}>
+              <div style={{ fontSize: 10, color: "var(--color-primary)", fontWeight: 700, letterSpacing: "0.06em" }}>
                 OPERATIONS PORTAL
               </div>
             </div>
@@ -94,7 +94,7 @@ export function PortalSidebar({
           style={{
             background: "transparent",
             border: "none",
-            color: "rgba(214, 240, 237, 0.65)",
+            color: "var(--color-text-muted)",
             cursor: "pointer",
             padding: 6,
             borderRadius: "var(--radius-sm)",
@@ -118,7 +118,8 @@ export function PortalSidebar({
       >
         {visibleItems.map((item) => {
           const isActive = activeSection === item.id;
-          const label = t(item.labelKey, item.fallback) || item.fallback;
+          const translated = t(item.labelKey);
+          const label = translated === item.labelKey ? item.fallback : translated;
 
           return (
             <button
@@ -134,11 +135,9 @@ export function PortalSidebar({
                 gap: 8,
                 padding: collapsed ? "10px 0" : "8px 12px",
                 borderRadius: "var(--radius-md)",
-                background: isActive
-                  ? "linear-gradient(90deg, rgba(31, 94, 255, 0.34), rgba(31, 94, 255, 0.14))"
-                  : "transparent",
-                color: isActive ? "#7DA2FF" : "rgba(238, 242, 245, 0.86)",
-                border: isActive ? "1px solid rgba(125, 162, 255, 0.32)" : "1px solid transparent",
+                background: isActive ? "var(--color-surface-2)" : "transparent",
+                color: isActive ? "var(--color-primary)" : "var(--color-text)",
+                border: isActive ? "1px solid var(--color-primary)" : "1px solid transparent",
                 fontWeight: isActive ? 600 : 500,
                 fontSize: 13,
                 cursor: "pointer",
@@ -149,7 +148,9 @@ export function PortalSidebar({
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
-                <span style={{ fontSize: 16, flexShrink: 0 }}>{item.icon}</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700, color: isActive ? "var(--color-primary)" : "var(--color-text-muted)", flexShrink: 0 }}>
+                  {item.icon}
+                </span>
                 {!collapsed && (
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {label}
@@ -163,9 +164,9 @@ export function PortalSidebar({
                     fontSize: 10,
                     padding: "2px 6px",
                     borderRadius: "var(--radius-sm)",
-                    background: "rgba(255, 255, 255, 0.06)",
-                    border: "1px solid rgba(125, 162, 255, 0.2)",
-                    color: isActive ? "#7DA2FF" : "rgba(238, 242, 245, 0.65)",
+                    background: "var(--color-bg)",
+                    border: "1px solid var(--color-border-subtle)",
+                    color: isActive ? "var(--color-primary)" : "var(--color-text-muted)",
                     flexShrink: 0,
                     whiteSpace: "nowrap",
                   }}

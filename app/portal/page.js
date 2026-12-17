@@ -150,6 +150,7 @@ export default function PortalPage() {
         body: JSON.stringify({ identifier }),
       });
       const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to request code.");
       setOtpSent(true);
       setOtpCooldown(data.cooldownSeconds || 60);
       setAuthSuccess("One-time security code dispatched to your registered address.");
@@ -180,10 +181,14 @@ export default function PortalPage() {
       } else if (authMode === "pin") {
         payload.pin = pinCode;
         payload.mode = "pin";
+      } else if (challengeId) {
+        // Owner 2-Step OTP challenge completes via /api/v1/auth/login with tempToken + otp
+        endpoint = "/api/v1/auth/login";
+        payload.tempToken = challengeId;
+        payload.otp = otpCode;
       } else {
         endpoint = "/api/v1/auth/otp/verify";
         payload.code = otpCode;
-        if (challengeId) payload.challengeId = challengeId;
       }
 
       const res = await fetch(endpoint, {
@@ -203,7 +208,7 @@ export default function PortalPage() {
           setChallengeId(data.challengeId || data.tempToken);
         }
         setAuthError("");
-        setAuthSuccess(data.message || "Two-step verification code sent to owner email (check server console).");
+        setAuthSuccess(data.message || "Two-step verification code sent to owner email.");
         setLoading(false);
         return;
       }
@@ -672,7 +677,7 @@ export default function PortalPage() {
                   <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 1 of 2</span>
                 </div>
                 <h2 style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>
-                  Welcome back.
+                  {t("auth.loginTitle") || "Welcome back."}
                 </h2>
                 <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--color-text-muted)" }}>
                   Enter your identifier to access the operations portal.
@@ -697,11 +702,11 @@ export default function PortalPage() {
               )}
 
               <form onSubmit={handleContinueIdentifier} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <Field label="Email Address or Mobile Number" required>
+                <Field label={t("auth.userIdLabel") || "Email Address or Mobile Number"} required>
                   <Input
                     type="text"
                     required
-                    placeholder="e.g. dreamsoultion97@gmail.com"
+                    placeholder="e.g. dreamsolution97@gmail.com"
                     value={identifier}
                     onFocus={() => setLoginFocus("identifier")}
                     onChange={(e) => setIdentifier(e.target.value)}
@@ -709,7 +714,7 @@ export default function PortalPage() {
                   />
                 </Field>
 
-                <Button type="submit" variant="primary" size="lg" fullWidth style={{ marginTop: 8 }}>
+                <Button type="submit" variant="primary" size="default" fullWidth style={{ marginTop: 8 }}>
                   Continue →
                 </Button>
               </form>
@@ -852,19 +857,20 @@ export default function PortalPage() {
                     </Field>
 
                     {capsLockOn && (
-                      <div style={{ fontSize: 11, color: "var(--color-warning)", marginTop: 4 }}>
-                        ⚠️ Caps Lock is active
+                      <div role="status" style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warning)", marginTop: 6 }}>
+                        Caps Lock is active
                       </div>
                     )}
                   </div>
                 ) : authMode === "pin" ? (
                   /* PIN Tab (Owner, Admin, Staff) */
                   <div>
-                    <Field label="Security PIN (4-8 digits)" required>
+                    <Field label={t("auth.pinLabel") || "Security PIN (4-8 digits)"} required>
                       <div style={{ position: "relative" }}>
                         <Input
                           type={showPassword ? "text" : "password"}
                           inputMode="numeric"
+                          autoComplete="off"
                           pattern="[0-9]{4,8}"
                           maxLength={8}
                           required
@@ -899,7 +905,7 @@ export default function PortalPage() {
                 ) : (
                   /* Email OTP Tab */
                   <div onFocus={() => setLoginFocus("otp")}>
-                    <Field label="6-Digit Verification Code" required>
+                    <Field label={t("auth.otpTitle") || "6-Digit Verification Code"} required>
                       <OtpBoxes
                         length={6}
                         value={otpCode}
@@ -945,15 +951,25 @@ export default function PortalPage() {
                           padding: "0 6px",
                         }}
                       >
-                        Resend code
+                        {t("auth.otpResend") || "Resend code"}
                       </button>
                     </div>
                   </div>
                 )}
 
-                <Button type="submit" variant="primary" size="lg" loading={loading} fullWidth style={{ marginTop: 8 }}>
+                <Button type="submit" variant="primary" size="default" loading={loading} fullWidth style={{ marginTop: 8 }}>
                   Sign In →
                 </Button>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "var(--color-text-muted)" }}>
+                  <button
+                    type="button"
+                    onClick={() => setAuthMode("otp")}
+                    style={{ background: "none", border: "none", color: "var(--color-primary)", cursor: "pointer", padding: 0, fontSize: 12, fontWeight: 600 }}
+                  >
+                    {t("auth.forgotPin") || "Forgot PIN / Recovery"}
+                  </button>
+                  <span>15m lockout &amp; 24h recovery enforced</span>
+                </div>
               </form>
             </div>
           )}
@@ -1082,7 +1098,7 @@ export default function PortalPage() {
         <ProfilePasswordView user={session.user} />
       )}
 
-      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate", "inquiries", "bookings", "rates", "billing", "audit", "authority", "feeds", "profile"].includes(activeSection) && (
+      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate", "inquiries", "bookings", "cameras", "rates", "billing", "audit", "tenants", "delegates", "authority", "feeds", "profile"].includes(activeSection) && (
         <Card
           title={activeSection.toUpperCase()}
           subtitle="Module ready for live operations"
