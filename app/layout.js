@@ -12,9 +12,9 @@ import Script from "next/script";
 import { headers } from "next/headers";
 import ThemeScriptFilter from "../components/ThemeScriptFilter";
 import BackgroundMount from "../components/background/BackgroundMount";
+import CinematicIntro from "../components/motion/CinematicIntro";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
-import WelcomeIntro3D from "../components/WelcomeIntro3D";
 import FloatingCallbackButton from "../components/FloatingCallbackButton";
 import { I18nProvider } from "../lib/i18n";
 import { CO } from "../lib/data";
@@ -203,7 +203,7 @@ export default async function RootLayout({ children }) {
         <ThemeScriptFilter />
         <I18nProvider>
           <BackgroundMount />
-          <WelcomeIntro3D />
+          <CinematicIntro />
           <div className="site-shell">
             <SiteHeader />
             <main id="main-content">{children}</main>

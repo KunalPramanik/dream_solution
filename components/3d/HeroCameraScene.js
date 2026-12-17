@@ -1,140 +1,249 @@
 "use client";
 import React, { useState } from "react";
-import { DepthTilt, FocusMarks, ViewConeSweep } from "../motion/MotionKit";
+import { FocusMarks, ViewConeSweep } from "../motion/MotionKit";
+import CameraModel3D from "./CameraModel3D";
+
+const MODELS = [
+  { id: "ptz", label: "PTZ Dome", spec: "360° Pan-Tilt · Smoked Optical Dome" },
+  { id: "bullet", label: "Bullet", spec: "IP67 Weather-Sealed · Dual-Light IR" },
+  { id: "turret", label: "Turret", spec: "Low-Profile Collar · Wide Dynamic Lens" },
+];
 
 /**
- * Hero Camera Stage (Clear Glass + Viewfinder)
- * - Displays a real camera product photo layered in depth when supplied from the database.
- * - Tilts smoothly toward pointer/finger via DepthTilt.
- * - Soft amber view cone sweeps behind it, with animated FocusMarks closing in.
- * - Never renders drawn/SVG/stock camera shapes when no real photo exists.
+ * Hero Camera Studio (Cinematic Futurism + Optical Atelier Glass)
+ * - Renders interactive Three.js PBR 3D CCTV hardware (PTZ, Bullet, Turret) by default.
+ * - Supports pointer drag orbit, Night IR mode, and 3D Exploded Optical Layer view.
+ * - When a real DB camera photo is supplied, offers a seamless Photo / 3D Studio toggle.
  */
 export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) {
   const [focused, setFocused] = useState(false);
+  const [selectedModel, setSelectedModel] = useState("ptz");
+  const [nightMode, setNightMode] = useState(false);
+  const [exploded, setExploded] = useState(false);
+  const [viewPhoto, setViewPhoto] = useState(false);
+
+  const activeMeta = MODELS.find((m) => m.id === selectedModel) || MODELS[0];
 
   return (
-    <DepthTilt
-      maxTilt={8}
-      style={{
-        width: "100%",
-        maxWidth: 480,
-        margin: "0 auto",
-      }}
-    >
+    <div style={{ width: "100%", maxWidth: 540, margin: "0 auto" }}>
       <div
-        className="ds-glass-panel"
+        className="ds-glass-panel ds-hero-stage"
         onMouseEnter={() => setFocused(true)}
         onMouseLeave={() => setFocused(false)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        tabIndex={0}
-        aria-label={heroLabel ? `${heroLabel} — Clear Glass viewfinder stage` : "Clear Glass viewfinder stage"}
         style={{
           position: "relative",
-          minHeight: 330,
           borderRadius: "var(--radius-card, 20px)",
-          padding: "clamp(20px, 3vw, 28px)",
+          padding: "clamp(16px, 2.5vw, 24px)",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
+          gap: 12,
           overflow: "hidden",
-          outline: "none",
         }}
       >
-        {/* Soft amber view cone sweeping behind the camera/aperture */}
+        {/* Top Optical Studio Header */}
         <div
-          aria-hidden="true"
           style={{
-            position: "absolute",
-            inset: 0,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 8,
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span
+              aria-hidden="true"
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                background: nightMode ? "var(--color-danger)" : "var(--color-success)",
+                display: "inline-block",
+              }}
+            />
+            <span
+              className="ds-kicker"
+              style={{ margin: 0, fontSize: 11, letterSpacing: "0.1em", color: "var(--color-text-muted)" }}
+            >
+              {nightMode ? "OPTICAL IR · NIGHT MODE" : "3D HARDWARE STUDIO · DRAG TO ORBIT"}
+            </span>
+          </div>
+
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={() => setNightMode((v) => !v)}
+              aria-pressed={nightMode}
+              style={{
+                minHeight: 34,
+                padding: "0 11px",
+                borderRadius: 8,
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: "pointer",
+                border: "1px solid var(--color-border-strong)",
+                background: nightMode ? "var(--color-primary)" : "var(--color-surface)",
+                color: nightMode ? "var(--color-on-primary)" : "var(--color-text)",
+              }}
+            >
+              {nightMode ? "Daylight" : "Night IR"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setViewPhoto(false);
+                setExploded((v) => !v);
+              }}
+              aria-pressed={exploded && !viewPhoto}
+              style={{
+                minHeight: 34,
+                padding: "0 11px",
+                borderRadius: 8,
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: "pointer",
+                border: "1px solid var(--color-border-strong)",
+                background: exploded && !viewPhoto ? "var(--color-primary)" : "var(--color-surface)",
+                color: exploded && !viewPhoto ? "var(--color-on-primary)" : "var(--color-text)",
+              }}
+            >
+              {exploded && !viewPhoto ? "Assemble" : "Explode 3D"}
+            </button>
+            {heroPhoto && (
+              <button
+                type="button"
+                onClick={() => setViewPhoto((v) => !v)}
+                aria-pressed={viewPhoto}
+                style={{
+                  minHeight: 34,
+                  padding: "0 11px",
+                  borderRadius: 8,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  border: "1px solid var(--color-border-strong)",
+                  background: viewPhoto ? "var(--color-primary)" : "var(--color-surface)",
+                  color: viewPhoto ? "var(--color-on-primary)" : "var(--color-text)",
+                }}
+              >
+                {viewPhoto ? "3D View" : "Photo"}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* 3D Viewport / Photo Stage */}
+        <div
+          style={{
+            position: "relative",
+            borderRadius: 14,
+            background: "var(--color-bg)",
+            border: "1px solid var(--color-border-subtle)",
+            minHeight: 310,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            pointerEvents: "none",
-            opacity: 0.75,
+            overflow: "hidden",
           }}
         >
-          <ViewConeSweep angle={68} size={280} active />
-        </div>
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              pointerEvents: "none",
+              opacity: nightMode ? 0.85 : 0.45,
+            }}
+          >
+            <ViewConeSweep angle={64} size={280} active />
+          </div>
 
-        <FocusMarks active={focused} style={{ width: "100%", padding: 14, position: "relative", zIndex: 1 }}>
-          {heroPhoto ? (
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-              <img
-                src={heroPhoto}
-                alt={heroLabel || "CCTV camera hardware"}
-                loading="eager"
-                style={{
-                  width: "100%",
-                  maxWidth: 320,
-                  maxHeight: 220,
-                  objectFit: "contain",
-                  display: "block",
-                  filter: "drop-shadow(0 18px 30px rgba(16, 28, 44, 0.24))",
-                }}
-              />
-              {heroLabel && (
-                <span
+          <FocusMarks active={focused} style={{ width: "100%", padding: 8, position: "relative", zIndex: 1 }}>
+            {viewPhoto && heroPhoto ? (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: 16 }}>
+                <img
+                  src={heroPhoto}
+                  alt={heroLabel || "CCTV camera hardware"}
+                  loading="eager"
                   style={{
-                    fontSize: 13,
-                    fontWeight: 600,
-                    color: "var(--color-text)",
-                    background: "var(--color-surface)",
-                    border: "1px solid var(--color-border-subtle)",
-                    padding: "6px 14px",
-                    borderRadius: 999,
-                  }}
-                >
-                  {heroLabel}
-                </span>
-              )}
-            </div>
-          ) : (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 14,
-                minHeight: 220,
-                textAlign: "center",
-              }}
-            >
-              <div
-                aria-hidden="true"
-                style={{
-                  width: 112,
-                  height: 112,
-                  borderRadius: "50%",
-                  border: "1.5px solid var(--color-primary)",
-                  background: "var(--color-surface)",
-                  boxShadow: "var(--shadow-card)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <div
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: "50%",
-                    border: "2px solid var(--color-signal)",
+                    width: "100%",
+                    maxWidth: 320,
+                    maxHeight: 230,
+                    objectFit: "contain",
+                    display: "block",
                   }}
                 />
+                {heroLabel && (
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{heroLabel}</span>
+                )}
               </div>
-              <div style={{ fontSize: 14, fontWeight: 600, color: "var(--color-text)" }}>
-                Viewfinder Survey Ready
-              </div>
-              <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-muted)", maxWidth: 280, lineHeight: 1.45 }}>
-                Book an on-site visit for camera placement, cabling, and NVR configuration.
-              </p>
-            </div>
-          )}
-        </FocusMarks>
+            ) : (
+              <CameraModel3D
+                model={selectedModel}
+                nightMode={nightMode}
+                exploded={exploded}
+                interactive
+                height={300}
+              />
+            )}
+          </FocusMarks>
+        </div>
+
+        {/* Bottom Hardware Selector & Spec Bar */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 10,
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="tablist" aria-label="3D CCTV Camera Models">
+            {MODELS.map((m) => {
+              const active = selectedModel === m.id && !viewPhoto;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setViewPhoto(false);
+                    setSelectedModel(m.id);
+                  }}
+                  style={{
+                    minHeight: 36,
+                    padding: "0 14px",
+                    borderRadius: 8,
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    border: active ? "1px solid var(--color-primary)" : "1px solid var(--color-border-subtle)",
+                    background: active ? "var(--color-primary)" : "var(--color-surface)",
+                    color: active ? "var(--color-on-primary)" : "var(--color-text)",
+                    transition: "all 180ms ease",
+                  }}
+                >
+                  {m.label}
+                </button>
+              );
+            })}
+          </div>
+          <span style={{ fontSize: 12, color: "var(--color-text-muted)", fontWeight: 500 }}>
+            {activeMeta.spec}
+          </span>
+        </div>
       </div>
-    </DepthTilt>
+    </div>
   );
 }

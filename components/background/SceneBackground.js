@@ -126,20 +126,52 @@ export default function SceneBackground() {
     rimLight.position.set(-6, 4, -4);
     scene.add(rimLight);
 
-    // Abstract Viewfinder Optical Rings (no drawn/code-shaped cameras per AGENTS.md)
+    // 3D Architectural Optical & Gimbal Assemblies
+    const matBrass = new THREE.MeshStandardMaterial({
+      color: 0xc4a470,
+      roughness: 0.3,
+      metalness: 0.82,
+    });
+
     function createAbstractApertureRig(scaleVariant = 1) {
       const group = new THREE.Group();
-      const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.82 * scaleVariant, 0.04, 16, 48), materials.body);
+      const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.86 * scaleVariant, 0.045, 18, 56), materials.body);
       group.add(outerRing);
 
-      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.52 * scaleVariant, 0.025, 14, 40), materials.darkAlloy);
+      const brassArc = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95 * scaleVariant, 0.022, 12, 48, Math.PI * 1.25),
+        matBrass
+      );
+      brassArc.rotation.z = Math.PI * 0.35;
+      brassArc.rotation.x = 0.25;
+      group.add(brassArc);
+
+      const barrel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.56 * scaleVariant, 0.62 * scaleVariant, 0.36 * scaleVariant, 36, 1, true),
+        materials.darkAlloy
+      );
+      barrel.rotation.x = Math.PI / 2;
+      group.add(barrel);
+
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.52 * scaleVariant, 0.03, 14, 40), materials.darkAlloy);
+      innerRing.position.z = 0.14 * scaleVariant;
       group.add(innerRing);
 
-      const glassDisc = new THREE.Mesh(new THREE.CircleGeometry(0.46 * scaleVariant, 32), materials.glass);
+      const glassDisc = new THREE.Mesh(
+        new THREE.SphereGeometry(0.46 * scaleVariant, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.35),
+        materials.glass
+      );
+      glassDisc.rotation.x = Math.PI / 2;
+      glassDisc.position.z = 0.08 * scaleVariant;
       group.add(glassDisc);
 
-      const core = new THREE.Mesh(new THREE.TorusGeometry(0.22 * scaleVariant, 0.02, 12, 28), materials.lens);
+      const core = new THREE.Mesh(new THREE.TorusGeometry(0.22 * scaleVariant, 0.022, 12, 28), materials.lens);
+      core.position.z = 0.2 * scaleVariant;
       group.add(core);
+
+      const recDot = new THREE.Mesh(new THREE.SphereGeometry(0.032 * scaleVariant, 10, 10), materials.led);
+      recDot.position.set(0.68 * scaleVariant, 0.44 * scaleVariant, 0.08 * scaleVariant);
+      group.add(recDot);
       return group;
     }
 
@@ -209,14 +241,14 @@ export default function SceneBackground() {
     const applyZone = (zone) => {
       currentZone = zone;
       if (zone === "showcase") {
-        targetRigOpacity = 1.0;
-        targetRigOffsetZ = 0;
+        targetRigOpacity = isDark ? 0.45 : 0.25;
+        targetRigOffsetZ = -1.2;
       } else if (zone === "ambient") {
-        targetRigOpacity = 0.35;
-        targetRigOffsetZ = -2.5; // push to far layer
+        targetRigOpacity = isDark ? 0.25 : 0.14;
+        targetRigOffsetZ = -3.0; // push to far layer
       } else {
         // quiet
-        targetRigOpacity = 0.15;
+        targetRigOpacity = 0.1;
         targetRigOffsetZ = -4.5;
       }
     };

@@ -33,11 +33,6 @@ const CAMERA_PARTS = [
 ];
 
 export function CameraExplodedStory({ camera = null }) {
-  // Hide cleanly when no real product photo/datasheet is supplied (AGENTS.md: Real cameras only)
-  if (!camera || !Array.isArray(camera.photos) || camera.photos.length === 0) {
-    return null;
-  }
-
   const containerRef = useRef(null);
   const [separation, setSeparation] = useState(0); // 0..1
   const [activePart, setActivePart] = useState("lens");

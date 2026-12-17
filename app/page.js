@@ -301,7 +301,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 03B / CAMERA ENGINEERING & DAY/NIGHT ILLUSTRATION (auto-hidden when real photos absent) */}
+      {/* 03B / CAMERA ENGINEERING & DAY/NIGHT ILLUSTRATION */}
       <section
         data-scene="ambient"
         style={{

@@ -288,10 +288,31 @@ export default function SiteFooter() {
           <span>
             &copy; {currentYear} {CO.name}. All rights reserved. Registered Enterprise, Purba Bardhaman, West Bengal.
           </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 16 }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <span>Proprietor: <b>{CO.owner}</b></span>
             <span>•</span>
             <span>Surveillance, Fire Safety &amp; IT Systems</span>
+            {pathname === "/" && (
+              <>
+                <span>•</span>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event("ds:replay-intro"))}
+                  style={{
+                    background: "transparent",
+                    border: "1px solid var(--color-border-subtle)",
+                    borderRadius: 6,
+                    color: "var(--color-text)",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    padding: "4px 10px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Replay 3D Intro
+                </button>
+              </>
+            )}
           </span>
         </div>
         </div>

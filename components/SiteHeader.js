@@ -384,7 +384,7 @@ export default function SiteHeader() {
           {/* Primary CTA: Book Now / Instant Estimate */}
           <Link
             href="/packages"
-            className="btn"
+            className="ds-btn-signal"
             style={{
               padding: "8px 16px",
               fontSize: 13,
@@ -392,8 +392,7 @@ export default function SiteHeader() {
               minHeight: 40,
               display: "inline-flex",
               alignItems: "center",
-              borderRadius: "6px",
-              boxShadow: "0 4px 18px -2px rgba(0, 229, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+              borderRadius: "8px",
               whiteSpace: "nowrap",
               wordBreak: "keep-all",
               flexShrink: 0,

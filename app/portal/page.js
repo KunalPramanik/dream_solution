@@ -29,6 +29,7 @@ const StaffRosterManager = dynamic(() => import("../../components/portal/StaffRo
 const AttendanceShiftTracker = dynamic(() => import("../../components/portal/AttendanceShiftTracker"), { loading: DynamicModuleLoader });
 const ExpenseManagementHub = dynamic(() => import("../../components/portal/ExpenseManagementHub"), { loading: DynamicModuleLoader });
 const FirstLoginGate = dynamic(() => import("../../components/portal/FirstLoginGate"), { loading: DynamicModuleLoader });
+const CameraModel3D = dynamic(() => import("../../components/3d/CameraModel3D"), { ssr: false, loading: () => null });
 const InquiryPipelineManager = dynamic(() => import("../../components/portal/InquiryPipelineManager"), { loading: DynamicModuleLoader });
 const CustomerBookingsManager = dynamic(() => import("../../components/portal/CustomerBookingsManager"), { loading: DynamicModuleLoader });
 const CameraCatalogManager = dynamic(() => import("../../components/portal/CameraCatalogManager"), { loading: DynamicModuleLoader });
@@ -590,6 +591,17 @@ export default function PortalPage() {
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                 <span style={{ color: "var(--color-primary)" }} aria-hidden="true">◉</span>
                 <span className="ds-eyebrow" style={{ margin: 0 }}>SECURE ACCESS</span>
+              </div>
+              <div
+                style={{
+                  borderRadius: 12,
+                  background: "var(--color-bg)",
+                  border: "1px solid var(--color-border-subtle)",
+                  marginBottom: 14,
+                  overflow: "hidden",
+                }}
+              >
+                <CameraModel3D model="turret" nightMode={step === 2 && authMode === "otp"} interactive={false} height={180} />
               </div>
               <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>
                 Identity → Verification → Workspace
