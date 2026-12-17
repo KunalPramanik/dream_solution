@@ -67,10 +67,10 @@ export function Reveal({ children, delay = 0, style = {}, className = "" }) {
       className={className}
       style={{
         opacity: visible || reduced ? 1 : 0,
-        transform: visible || reduced ? "translateY(0)" : "translateY(14px)",
+        transform: visible || reduced ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 16px, 0) scale(0.985)",
         transition: reduced
           ? "none"
-          : `opacity 340ms var(--ease-standard) ${delay}ms, transform 340ms var(--ease-standard) ${delay}ms`,
+          : `opacity 420ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 460ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
         ...style,
       }}
     >
@@ -223,5 +223,68 @@ export function ViewConeSweep({ angle = 35, size = 140, active = true }) {
         pointerEvents: "none",
       }}
     />
+  );
+}
+
+/**
+ * KineticText: Staggered word/phrase entrance for Clear Glass headlines.
+ */
+export function KineticText({ text, delay = 0, style = {}, className = "" }) {
+  const { reduced } = useMotionQuality();
+  const words = String(text || "").split(" ");
+  return (
+    <span className={className} style={{ display: "inline", ...style }}>
+      {words.map((word, idx) => (
+        <span
+          key={`${word}-${idx}`}
+          style={{
+            display: "inline-block",
+            marginRight: idx < words.length - 1 ? "0.28em" : 0,
+            opacity: 1,
+            transform: reduced ? "none" : "translate3d(0, 0, 0)",
+            transition: reduced
+              ? "none"
+              : `transform 480ms cubic-bezier(0.16, 1, 0.3, 1) ${delay + idx * 36}ms, opacity 360ms ease ${delay + idx * 36}ms`,
+          }}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * BentoGlassCard: Responsive 3D tilt + Viewfinder focus marks for both phone and desktop.
+ */
+export function BentoGlassCard({ children, delay = 0, maxTilt = 5, style = {}, className = "" }) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <Reveal delay={delay} style={{ height: "100%" }}>
+      <DepthTilt maxTilt={maxTilt} style={{ height: "100%" }}>
+        <FocusMarks active={focused} style={{ height: "100%" }}>
+          <div
+            className={`ds-glass-panel glass--strong ${className}`}
+            data-scene-avoid
+            onMouseEnter={() => setFocused(true)}
+            onMouseLeave={() => setFocused(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            style={{
+              borderRadius: 18,
+              padding: 24,
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              boxSizing: "border-box",
+              ...style,
+            }}
+          >
+            {children}
+          </div>
+        </FocusMarks>
+      </DepthTilt>
+    </Reveal>
   );
 }

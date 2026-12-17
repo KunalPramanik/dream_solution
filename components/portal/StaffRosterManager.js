@@ -171,10 +171,11 @@ export default function StaffRosterManager({ onOpenScanner }) {
       setShowAddModal(false);
       if (data.initialCredentials?.tempPassword) {
         alert(
-          `Staff Registered (${data.initialCredentials.id})!\n\n` +
+          `Profile Created (${data.initialCredentials.id})!\n\n` +
           `Email: ${data.initialCredentials.email || data.initialCredentials.mobile}\n` +
+          `Auto-Generated PIN: ${data.initialCredentials.pin || "Generated"}\n` +
           `Auto-Generated Temp Password: ${data.initialCredentials.tempPassword}\n\n` +
-          `They will be forced to change this password on 1st login.`
+          `They can sign in with PIN or Password and update credentials on 1st login.`
         );
       }
       setName("");

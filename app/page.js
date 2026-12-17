@@ -11,8 +11,7 @@ import {
   CameraExplodedStory,
   DayNightIllustration,
 } from "../components/3d/ViewfinderShowcase";
-import { Reveal } from "../components/motion/MotionKit";
-import { GlassPanel } from "../components/ui/index";
+import { Reveal, BentoGlassCard } from "../components/motion/MotionKit";
 import { listCameras } from "../lib/catalog/camera-catalog";
 import { CO } from "../lib/data";
 
@@ -264,24 +263,22 @@ export default async function Home() {
             }}
           >
             {DEPLOYMENT_COVERAGE.map((item, idx) => (
-              <Reveal key={item.code} delay={idx * 70}>
-                <GlassPanel className="glass--strong" data-scene-avoid style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
-                  <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
-                    {item.code}
-                  </span>
-                  <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
-                    {item.title}
-                  </h3>
-                  <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
-                    {item.desc}
-                  </p>
-                  <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                    <Link href={item.href} className="ds-btn-glass" style={{ minHeight: 44 }}>
-                      Explore details
-                    </Link>
-                  </div>
-                </GlassPanel>
-              </Reveal>
+              <BentoGlassCard key={item.code} delay={idx * 70}>
+                <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
+                  {item.code}
+                </span>
+                <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
+                  {item.title}
+                </h3>
+                <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
+                  {item.desc}
+                </p>
+                <div style={{ marginTop: "auto", paddingTop: 10 }}>
+                  <Link href={item.href} className="ds-btn-glass" style={{ minHeight: 44 }}>
+                    Explore details
+                  </Link>
+                </div>
+              </BentoGlassCard>
             ))}
           </div>
         </div>
@@ -323,28 +320,26 @@ export default async function Home() {
           }}
         >
           {COMPARISON_CARDS.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 70}>
-              <GlassPanel className="glass--strong" data-scene-avoid style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 16 }}>
-                <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
-                  {item.title}
-                </h3>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  {item.points.map((pt) => (
-                    <p key={pt} style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
-                      — &nbsp;{pt}
-                    </p>
-                  ))}
-                </div>
-                <div style={{ marginTop: "auto", paddingTop: 6 }}>
-                  <Link
-                    href={item.href}
-                    className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}
-                  >
-                    Explore services
-                  </Link>
-                </div>
-              </GlassPanel>
-            </Reveal>
+            <BentoGlassCard key={item.title} delay={idx * 70}>
+              <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
+                {item.title}
+              </h3>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {item.points.map((pt) => (
+                  <p key={pt} style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
+                    — &nbsp;{pt}
+                  </p>
+                ))}
+              </div>
+              <div style={{ marginTop: "auto", paddingTop: 6 }}>
+                <Link
+                  href={item.href}
+                  className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}
+                >
+                  Explore services
+                </Link>
+              </div>
+            </BentoGlassCard>
           ))}
         </div>
       </section>

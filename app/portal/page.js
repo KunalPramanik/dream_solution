@@ -50,8 +50,9 @@ export default function PortalPage() {
   // Multi-step Login State (06 §5.3)
   const [step, setStep] = useState(1); // 1: Identifier, 2: Secret
   const [identifier, setIdentifier] = useState("");
-  const [authMode, setAuthMode] = useState("password"); // 'password' | 'otp'
+  const [authMode, setAuthMode] = useState("password"); // 'password' | 'pin' | 'otp'
   const [password, setPassword] = useState("");
+  const [pinCode, setPinCode] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [capsLockOn, setCapsLockOn] = useState(false);
   const [otpCode, setOtpCode] = useState("");
@@ -174,6 +175,9 @@ export default function PortalPage() {
       if (authMode === "password") {
         payload.password = password;
         payload.mode = "password";
+      } else if (authMode === "pin") {
+        payload.pin = pinCode;
+        payload.mode = "pin";
       } else {
         endpoint = "/api/v1/auth/otp/verify";
         payload.code = otpCode;
@@ -741,8 +745,8 @@ export default function PortalPage() {
                 {identifier}
               </div>
 
-              {/* Sign-in Tabs: Password vs Email code */}
-              <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
+              {/* Sign-in Tabs: Password vs PIN vs Email code */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, marginBottom: 16 }}>
                 <Button
                   variant={authMode === "password" ? "primary" : "secondary"}
                   size="sm"
@@ -750,6 +754,14 @@ export default function PortalPage() {
                   onClick={() => setAuthMode("password")}
                 >
                   Password
+                </Button>
+                <Button
+                  variant={authMode === "pin" ? "primary" : "secondary"}
+                  size="sm"
+                  fullWidth
+                  onClick={() => setAuthMode("pin")}
+                >
+                  PIN
                 </Button>
                 <Button
                   variant={authMode === "otp" ? "primary" : "secondary"}
@@ -760,7 +772,7 @@ export default function PortalPage() {
                     if (!otpSent) handleRequestOtp();
                   }}
                 >
-                  Email code (OTP)
+                  Email OTP
                 </Button>
               </div>
 
@@ -842,6 +854,45 @@ export default function PortalPage() {
                         ⚠️ Caps Lock is active
                       </div>
                     )}
+                  </div>
+                ) : authMode === "pin" ? (
+                  /* PIN Tab (Owner, Admin, Staff) */
+                  <div>
+                    <Field label="Security PIN (4-8 digits)" required>
+                      <div style={{ position: "relative" }}>
+                        <Input
+                          type={showPassword ? "text" : "password"}
+                          inputMode="numeric"
+                          pattern="[0-9]{4,8}"
+                          maxLength={8}
+                          required
+                          value={pinCode}
+                          onFocus={() => setLoginFocus("password")}
+                          onBlur={() => setLoginFocus("idle")}
+                          onChange={(e) => setPinCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
+                          placeholder="Enter your PIN"
+                          autoFocus
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          aria-label={showPassword ? "Hide PIN" : "Show PIN"}
+                          style={{
+                            position: "absolute",
+                            right: 12,
+                            top: "50%",
+                            transform: "translateY(-50%)",
+                            background: "none",
+                            border: "none",
+                            color: "var(--color-text-muted)",
+                            cursor: "pointer",
+                            fontSize: 13,
+                          }}
+                        >
+                          {showPassword ? "Hide" : "Show"}
+                        </button>
+                      </div>
+                    </Field>
                   </div>
                 ) : (
                   /* Email OTP Tab */

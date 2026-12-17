@@ -88,10 +88,19 @@ export async function POST(req) {
       createdBy: caller.id,
     });
 
+    const { generatedTempPassword, generatedPin, ...publicStaffRecord } = newStaff;
+
     return json({
       success: true,
       message: `Staff member registered with Auto-ID: ${newStaff.id}`,
-      staff: newStaff,
+      staff: publicStaffRecord,
+      initialCredentials: {
+        id: newStaff.id,
+        email: newStaff.email,
+        mobile: newStaff.mobile,
+        tempPassword: generatedTempPassword,
+        pin: generatedPin,
+      },
     });
   } catch (err) {
     return json({ error: err.message || "Error creating staff record." }, { status: 500 });
