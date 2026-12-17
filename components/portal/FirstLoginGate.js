@@ -9,6 +9,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
   const [step, setStep] = useState(GateState.TEMP_PIN);
   const [pin, setPin] = useState("");
   const [confirmPin, setConfirmPin] = useState("");
+  const [showPin, setShowPin] = useState(false);
   const [pinError, setPinError] = useState("");
 
   // Profile Form
@@ -79,6 +80,21 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
       setStreaming(false);
       if (videoRef.current.srcObject) {
         videoRef.current.srcObject.getTracks().forEach((t) => t.stop());
+      }
+    }
+  };
+
+  const handleGeneratePin = () => {
+    setPinError("");
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      const candidate = String(100000 + (buf[0] % 900000));
+      if (validatePin(candidate, { phone: mobile }).valid) {
+        setPin(candidate);
+        setConfirmPin(candidate);
+        setShowPin(true);
+        return;
       }
     }
   };
@@ -303,23 +319,47 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
                 </div>
               )}
 
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs text-slate-400">6 digits · avoid repeated/sequential digits</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowPin((v) => !v)}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 rounded-lg text-xs font-medium transition"
+                  >
+                    {showPin ? "Hide PIN" : "Show PIN"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleGeneratePin}
+                    className="px-3 py-1.5 bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/50 text-amber-200 rounded-lg text-xs font-medium transition"
+                  >
+                    Generate PIN
+                  </button>
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">New 6-Digit PIN</label>
-                <input
-                  type="password"
-                  maxLength={6}
-                  value={pin}
-                  onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-                  placeholder="••••••"
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white font-mono text-center tracking-widest text-lg focus:outline-none focus:border-emerald-500"
-                  required
-                />
+                <div className="relative">
+                  <input
+                    type={showPin ? "text" : "password"}
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={pin}
+                    onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
+                    placeholder="••••••"
+                    className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-white font-mono text-center tracking-widest text-lg focus:outline-none focus:border-emerald-500"
+                    required
+                  />
+                </div>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">Confirm New PIN</label>
                 <input
-                  type="password"
+                  type={showPin ? "text" : "password"}
+                  inputMode="numeric"
                   maxLength={6}
                   value={confirmPin}
                   onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, ""))}

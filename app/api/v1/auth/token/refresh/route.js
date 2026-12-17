@@ -2,11 +2,20 @@ import { rotateRefreshToken } from "../../../../../../lib/auth/jwt-session.js";
 
 const json = (data, init) => Response.json(data, init);
 
+function isHttpsRequest(req) {
+  const proto = req?.headers?.get("x-forwarded-proto") || "";
+  return proto.split(",")[0].trim().toLowerCase() === "https" || String(req?.url || "").startsWith("https://");
+}
+
 export async function POST(req) {
   try {
+    const isHttps = isHttpsRequest(req);
+    const prefix = isHttps ? "__Host-" : "";
     const body = await req.json().catch(() => ({}));
     const cookieHeader = req.headers.get("cookie") || "";
-    const refreshMatch = cookieHeader.match(/(?:^|;\s*)ds_refresh=([^;]+)/);
+    const refreshMatch =
+      cookieHeader.match(/(?:^|;\s*)__Host-ds_refresh=([^;]+)/) ||
+      cookieHeader.match(/(?:^|;\s*)ds_refresh=([^;]+)/);
     const cookieRefresh = refreshMatch ? decodeURIComponent(refreshMatch[1]) : "";
     const refreshToken = body.refreshToken || cookieRefresh;
     const deviceId = body.deviceId || "default_device";
@@ -20,32 +29,35 @@ export async function POST(req) {
       const clearHeaders = new Headers();
       clearHeaders.append("Set-Cookie", "ds_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
       clearHeaders.append("Set-Cookie", "ds_refresh=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
+      if (isHttps) {
+        clearHeaders.append("Set-Cookie", "__Host-ds_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+        clearHeaders.append("Set-Cookie", "__Host-ds_refresh=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+      }
       return json(
         { error: rotated?.error || "Invalid, expired, or reused refresh token.", code: "REFRESH_FAILED" },
         { status: 401, headers: clearHeaders }
       );
     }
 
-    const isProd = process.env.NODE_ENV === "production";
     const headers = new Headers();
     const sessionCookie = [
-      `ds_session=${encodeURIComponent(rotated.accessToken)}`,
+      `${prefix}ds_session=${encodeURIComponent(rotated.accessToken)}`,
       "Path=/",
       "HttpOnly",
       "SameSite=Lax",
       "Max-Age=900",
     ];
-    if (isProd) sessionCookie.push("Secure");
+    if (isHttps) sessionCookie.push("Secure");
     headers.append("Set-Cookie", sessionCookie.join("; "));
 
     const refreshCookie = [
-      `ds_refresh=${encodeURIComponent(rotated.refreshToken)}`,
+      `${prefix}ds_refresh=${encodeURIComponent(rotated.refreshToken)}`,
       "Path=/",
       "HttpOnly",
       "SameSite=Lax",
       "Max-Age=2592000",
     ];
-    if (isProd) refreshCookie.push("Secure");
+    if (isHttps) refreshCookie.push("Secure");
     headers.append("Set-Cookie", refreshCookie.join("; "));
 
     return json({

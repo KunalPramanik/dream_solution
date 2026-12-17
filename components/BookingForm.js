@@ -215,6 +215,8 @@ function BookingFormContent() {
     if (validateStep(currentStep)) {
       setErrorMessage("");
       setCurrentStep((prev) => Math.min(3, prev + 1));
+    } else {
+      setErrorMessage("Please complete the highlighted required fields above before continuing.");
     }
   };
 
@@ -1011,6 +1013,25 @@ function BookingFormContent() {
               })}
             </div>
           </Field>
+        </div>
+      )}
+
+      {/* Inline Step Error Summary near Next Step */}
+      {errorMessage && (
+        <div
+          role="alert"
+          style={{
+            marginTop: 18,
+            padding: "10px 14px",
+            borderRadius: 8,
+            background: "var(--color-danger-bg, rgba(184, 11, 39, 0.12))",
+            border: "1px solid var(--color-danger)",
+            color: "var(--color-danger)",
+            fontSize: 13,
+            fontWeight: 600,
+          }}
+        >
+          {errorMessage}
         </div>
       )}
 

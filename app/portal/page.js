@@ -13,6 +13,7 @@ import { Badge } from "../../components/ui/Badge";
 import { KpiCard } from "../../components/ui/AnalyticsCards";
 import { EmptyState } from "../../components/ui/FeedbackStates";
 import { useTranslation, SUPPORTED_LANGUAGES } from "../../lib/i18n";
+import { setPortalTokens, clearPortalTokens } from "../../lib/api/portal-client.js";
 
 const DynamicModuleLoader = () => (
   <div style={{ padding: 32, textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
@@ -229,6 +230,7 @@ export default function PortalPage() {
       };
 
       setSession(sessionData);
+      setPortalTokens(data.tokens);
       window.sessionStorage.setItem("ds_portal_user", JSON.stringify({ user: data.user }));
     } catch (err) {
       setAuthError(err.message);
@@ -275,6 +277,7 @@ export default function PortalPage() {
       };
 
       setSession(sessionData);
+      setPortalTokens(data.tokens);
       window.sessionStorage.setItem("ds_portal_user", JSON.stringify({ user: data.user }));
       setChangeToken(null);
     } catch (err) {
@@ -291,6 +294,7 @@ export default function PortalPage() {
         headers: session?.accessToken ? { Authorization: `Bearer ${session.accessToken}` } : {},
       });
     } catch {}
+    clearPortalTokens();
     setSession(null);
     setStep(1);
     setPassword("");

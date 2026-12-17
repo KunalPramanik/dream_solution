@@ -9,9 +9,13 @@ import { computeGateProgress, GateState } from "../../../../../lib/auth/gate-sta
 
 const json = (data, init) => Response.json(data, init);
 
-function buildSessionHeaders(accessToken, refreshToken) {
-  const isProd = process.env.NODE_ENV === "production";
-  const prefix = isProd ? "__Host-" : "";
+function isHttpsRequest(req) {
+  const proto = req?.headers?.get("x-forwarded-proto") || "";
+  return proto.split(",")[0].trim().toLowerCase() === "https" || String(req?.url || "").startsWith("https://");
+}
+
+function buildSessionHeaders(accessToken, refreshToken, isHttps = false) {
+  const prefix = isHttps ? "__Host-" : "";
   const headers = new Headers();
   const sessionCookie = [
     `${prefix}ds_session=${encodeURIComponent(accessToken)}`,
@@ -20,7 +24,7 @@ function buildSessionHeaders(accessToken, refreshToken) {
     "SameSite=Lax",
     "Max-Age=900",
   ];
-  if (isProd) sessionCookie.push("Secure");
+  if (isHttps) sessionCookie.push("Secure");
   headers.append("Set-Cookie", sessionCookie.join("; "));
 
   const csrfToken = crypto.randomBytes(24).toString("hex");
@@ -30,7 +34,7 @@ function buildSessionHeaders(accessToken, refreshToken) {
     "SameSite=Lax",
     "Max-Age=43200",
   ];
-  if (isProd) csrfCookie.push("Secure");
+  if (isHttps) csrfCookie.push("Secure");
   headers.append("Set-Cookie", csrfCookie.join("; "));
 
   if (refreshToken) {
@@ -41,7 +45,7 @@ function buildSessionHeaders(accessToken, refreshToken) {
       "SameSite=Lax",
       "Max-Age=43200",
     ];
-    if (isProd) refreshCookie.push("Secure");
+    if (isHttps) refreshCookie.push("Secure");
     headers.append("Set-Cookie", refreshCookie.join("; "));
   }
   return headers;
@@ -120,7 +124,7 @@ export async function POST(req) {
         redirect: isGateComplete
           ? (process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q")
           : `${process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q"}?section=gate`,
-      }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken) });
+      }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken, isHttpsRequest(req)) });
     }
 
     if (!identifier) {
@@ -308,7 +312,7 @@ export async function POST(req) {
       },
       gateRequired: !isGateComplete,
       redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
-    }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken) });
+    }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken, isHttpsRequest(req)) });
   } catch (err) {
     console.error("Login route error:", err);
     return json({ error: "Internal authentication error." }, { status: 500 });
