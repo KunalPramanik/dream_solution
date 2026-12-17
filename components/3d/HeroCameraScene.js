@@ -141,7 +141,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
           style={{
             position: "relative",
             borderRadius: 14,
-            background: "var(--color-bg)",
+            background: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.12) 0%, rgba(196, 164, 112, 0.08) 38%, var(--color-bg) 78%)",
             border: "1px solid var(--color-border-subtle)",
             minHeight: 310,
             display: "flex",
@@ -150,6 +150,25 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
             overflow: "hidden",
           }}
         >
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: 10,
+              left: 12,
+              zIndex: 2,
+              padding: "4px 9px",
+              borderRadius: 6,
+              fontSize: 10,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              color: "var(--color-text-muted)",
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border-subtle)",
+            }}
+          >
+            4K UHD · IP67 · DUAL-LIGHT IR
+          </div>
           <div
             aria-hidden="true"
             style={{

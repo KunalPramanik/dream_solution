@@ -197,23 +197,46 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
     }
     setLoading(true);
     try {
-      // Simulate/trigger API state persistence
-      setTimeout(() => {
-        setLoading(false);
-        setSuccessMessage("First-Login Gate successfully completed! Account is now ACTIVE.");
-        if (onGateComplete) {
-          onGateComplete({
-            ...currentUser,
-            accountState: GateState.ACTIVE,
-            name: fullName,
-            mobile,
-            email,
-          });
-        }
-      }, 800);
+      const profRes = await portalFetch("/api/v1/auth/gate/profile", {
+        method: "POST",
+        body: JSON.stringify({
+          name: fullName.trim() || currentUser.name || "Authorized Operator",
+          guardianName: currentUser.guardianName || "On File",
+          dob: currentUser.dob || "1995-01-01",
+          email: email.trim() || currentUser.email || "operator@dreamsolutions.in",
+          declarationAccepted: true,
+          photoUrl: selfieSnapshot || null,
+        }),
+      });
+      if (profRes?.accessToken) {
+        setPortalTokens({ accessToken: profRes.accessToken });
+      }
+      const bindRes = await portalFetch("/api/v1/auth/gate/device-bind", {
+        method: "POST",
+        body: JSON.stringify({
+          deviceId: "portal_web_client",
+          deviceModel: typeof navigator !== "undefined" ? navigator.platform || "Web Browser" : "Web Browser",
+          biometricsEnabled: Boolean(selfieSnapshot),
+        }),
+      }).catch(() => null);
+      if (bindRes?.accessToken) {
+        setPortalTokens({ accessToken: bindRes.accessToken });
+      }
+      setSuccessMessage("First-Login Gate successfully completed! Account is now ACTIVE.");
+      if (onGateComplete) {
+        onGateComplete({
+          ...currentUser,
+          accountState: GateState.ACTIVE,
+          name: fullName,
+          mobile,
+          email,
+          accessToken: bindRes?.accessToken || profRes?.accessToken,
+        });
+      }
     } catch (err) {
+      setConsentError(err.message || "Activation failed. Please retry.");
+    } finally {
       setLoading(false);
-      alert(err.message);
     }
   };
 
