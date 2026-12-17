@@ -1,5 +1,6 @@
 import "./globals.css";
 import Script from "next/script";
+import { headers } from "next/headers";
 import ThemeScriptFilter from "../components/ThemeScriptFilter";
 import BackgroundMount from "../components/background/BackgroundMount";
 import SiteHeader from "../components/SiteHeader";
@@ -35,6 +36,11 @@ export const metadata = {
   publisher: "M/S Dream Solutions",
   alternates: {
     canonical: "./",
+    languages: {
+      "en-IN": "/",
+      "bn-IN": "/bn",
+      "hi-IN": "/hi",
+    },
   },
   robots: {
     index: true,
@@ -83,7 +89,9 @@ export const viewport = {
   themeColor: "#101C2C",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const reqHeaders = await headers();
+  const nonce = reqHeaders.get("x-nonce") || undefined;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -177,6 +185,7 @@ export default function RootLayout({ children }) {
       <body>
         <Script
           id="theme-initializer"
+          nonce={nonce}
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem('theme')||localStorage.getItem('ds_theme')||'system';var d=s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`,

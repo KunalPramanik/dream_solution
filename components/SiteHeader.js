@@ -107,11 +107,10 @@ export default function SiteHeader() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 10,
-            flexShrink: 0,
-            whiteSpace: "nowrap",
-            wordBreak: "keep-all",
-            minWidth: "max-content",
+            gap: 8,
+            flexShrink: 1,
+            minWidth: 0,
+            overflow: "hidden",
             marginRight: "auto",
             textDecoration: "none",
           }}
@@ -119,11 +118,19 @@ export default function SiteHeader() {
           <Image
             src="/logo.png"
             alt="Dream Solutions Logo"
-            width={28}
-            height={38}
+            width={24}
+            height={32}
             style={{ objectFit: "contain", verticalAlign: "middle", flexShrink: 0 }}
           />
-          <span style={{ letterSpacing: "0.06em", whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>
+          <span
+            style={{
+              letterSpacing: "0.04em",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              fontSize: "clamp(12px, 3.6vw, 15px)",
+            }}
+          >
             DREAM SOLUTIONS
           </span>
         </Link>
@@ -402,6 +409,7 @@ export default function SiteHeader() {
         <div className="mob-actions" style={{ display: "none", alignItems: "center", gap: 6, flexShrink: 0 }}>
           {/* Mobile Language Switcher */}
           <select
+            className="mob-lang-select"
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             aria-label="Select Language / ভাষা / भाषा"
@@ -451,7 +459,7 @@ export default function SiteHeader() {
             }}
           >
             <Icons.Phone width={14} height={14} />
-            <span>{t("common.callBack") || "Call"}</span>
+            <span className="mob-call-label">{t("common.callBack") || "Call"}</span>
           </button>
           <button
             type="button"

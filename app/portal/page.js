@@ -35,6 +35,8 @@ const CameraCatalogManager = dynamic(() => import("../../components/portal/Camer
 const RateMatrixManager = dynamic(() => import("../../components/portal/RateMatrixManager"), { loading: DynamicModuleLoader });
 const BillingGstManager = dynamic(() => import("../../components/portal/BillingGstManager"), { loading: DynamicModuleLoader });
 const AuditAlertCenter = dynamic(() => import("../../components/portal/AuditAlertCenter"), { loading: DynamicModuleLoader });
+const TenantsManager = dynamic(() => import("../../components/portal/TenantsManager"), { loading: DynamicModuleLoader });
+const DelegatesManager = dynamic(() => import("../../components/portal/DelegatesManager"), { loading: DynamicModuleLoader });
 const AuthorityDashboard = dynamic(() => import("../../components/portal/AuthorityDashboard"), { loading: DynamicModuleLoader });
 const LiveStreamQuadViewer = dynamic(() => import("../../components/portal/LiveStreamQuadViewer"), { loading: DynamicModuleLoader });
 const ProfilePasswordView = dynamic(() => import("../../components/portal/ProfilePasswordView"), { loading: DynamicModuleLoader });
@@ -1058,6 +1060,14 @@ export default function PortalPage() {
 
       {activeSection === "audit" && (
         <AuditAlertCenter />
+      )}
+
+      {activeSection === "tenants" && (
+        <TenantsManager />
+      )}
+
+      {activeSection === "delegates" && (
+        <DelegatesManager />
       )}
 
       {activeSection === "authority" && (

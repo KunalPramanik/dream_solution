@@ -26,8 +26,19 @@ export async function DELETE(req) {
     const { searchParams } = new URL(req.url);
     const sessionId = searchParams.get("sessionId");
     const deviceId = searchParams.get("deviceId");
+    const revokeAll = searchParams.get("all") === "1" || searchParams.get("all") === "true";
 
-    if (sessionId) {
+    if (revokeAll) {
+      const ownSessions = listUserSessions(auth.user.id);
+      for (const s of ownSessions) {
+        revokeSession(s.sessionId);
+      }
+      return json({
+        status: "OK",
+        revokedCount: ownSessions.length,
+        message: "Logged out from all active devices.",
+      });
+    } else if (sessionId) {
       const ownSessions = listUserSessions(auth.user.id);
       const isOwned = ownSessions.some((s) => s.sessionId === sessionId);
       if (!isOwned) {

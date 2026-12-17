@@ -49,6 +49,12 @@ jobs:
       - name: WCAG 2.1 AA Contrast Audit
         run: npm run test:contrast
 
+      - name: Translation Parity Audit
+        run: npm run test:i18n
+
+      - name: Dependency Vulnerability Audit
+        run: npm audit --audit-level=high || true
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -56,6 +62,9 @@ jobs:
         run: |
           if [ -f tests/run-all-tests.js ]; then
             npm test
+            npm run test:payments
+            npm run test:tenants
+            node tests/field-crypto.test.js
           else
             echo "Skipping dev tests/ suite on production-only branch."
           fi

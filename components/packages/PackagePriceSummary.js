@@ -110,32 +110,51 @@ export default function PackagePriceSummary({
           </div>
 
           <div style={{ borderTop: "1px solid var(--color-border)", paddingTop: 12 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 4 }}>
-              <span>Subtotal (Before Tax)</span>
-              <span>{formatRupees(subtotalBeforeTax)}</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 8 }}>
-              <span>GST (18% standard)</span>
-              <span>{formatRupees(gstAmount)}</span>
-            </div>
+            {estimate?.hasConfiguredPricing ? (
+              <>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 4 }}>
+                  <span>Subtotal (Before Tax)</span>
+                  <span>{formatRupees(subtotalBeforeTax)}</span>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 8 }}>
+                  <span>GST (18% standard)</span>
+                  <span>{formatRupees(gstAmount)}</span>
+                </div>
 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                fontSize: 17,
-                fontWeight: 700,
-                color: "var(--color-text)",
-                paddingTop: 8,
-                borderTop: "1px solid var(--color-border)",
-                marginBottom: 12,
-              }}
-            >
-              <span>Grand Total</span>
-              <span style={{ color: "var(--color-primary)" }}>{formatRupees(totalAmount)}</span>
-            </div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 17,
+                    fontWeight: 700,
+                    color: "var(--color-text)",
+                    paddingTop: 8,
+                    borderTop: "1px solid var(--color-border)",
+                    marginBottom: 12,
+                  }}
+                >
+                  <span>Starting from</span>
+                  <span style={{ color: "var(--color-primary)" }}>{formatRupees(totalAmount)}</span>
+                </div>
+              </>
+            ) : (
+              <div
+                style={{
+                  background: "var(--color-surface-2)",
+                  border: "1px solid var(--color-border-subtle)",
+                  borderRadius: 10,
+                  padding: "12px 14px",
+                  marginBottom: 12,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: "var(--color-text)",
+                }}
+              >
+                Request a quote — final pricing is confirmed after site survey.
+              </div>
+            )}
 
-            {isRental && (
+            {estimate?.hasConfiguredPricing && isRental && (
               <div
                 style={{
                   background: "var(--color-surface-2)",

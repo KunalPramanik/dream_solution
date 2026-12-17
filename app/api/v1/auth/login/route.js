@@ -11,9 +11,10 @@ const json = (data, init) => Response.json(data, init);
 
 function buildSessionHeaders(accessToken, refreshToken) {
   const isProd = process.env.NODE_ENV === "production";
+  const prefix = isProd ? "__Host-" : "";
   const headers = new Headers();
   const sessionCookie = [
-    `ds_session=${encodeURIComponent(accessToken)}`,
+    `${prefix}ds_session=${encodeURIComponent(accessToken)}`,
     "Path=/",
     "HttpOnly",
     "SameSite=Lax",
@@ -22,13 +23,23 @@ function buildSessionHeaders(accessToken, refreshToken) {
   if (isProd) sessionCookie.push("Secure");
   headers.append("Set-Cookie", sessionCookie.join("; "));
 
+  const csrfToken = crypto.randomBytes(24).toString("hex");
+  const csrfCookie = [
+    `ds_csrf=${csrfToken}`,
+    "Path=/",
+    "SameSite=Lax",
+    "Max-Age=43200",
+  ];
+  if (isProd) csrfCookie.push("Secure");
+  headers.append("Set-Cookie", csrfCookie.join("; "));
+
   if (refreshToken) {
     const refreshCookie = [
-      `ds_refresh=${encodeURIComponent(refreshToken)}`,
+      `${prefix}ds_refresh=${encodeURIComponent(refreshToken)}`,
       "Path=/",
       "HttpOnly",
       "SameSite=Lax",
-      "Max-Age=2592000",
+      "Max-Age=43200",
     ];
     if (isProd) refreshCookie.push("Secure");
     headers.append("Set-Cookie", refreshCookie.join("; "));

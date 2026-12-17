@@ -94,6 +94,7 @@ export default function ContactPageContent() {
         address: `${formData.org ? formData.org + ", " : ""}${formData.district}`,
         budget: formData.message.trim() || "Website Contact Form Submission",
         source: "website_contact_page",
+        honeypot: formData.honeypot,
       };
 
       const res = await fetch("/api/v1/commercial/inquiries", {
@@ -143,7 +144,7 @@ export default function ContactPageContent() {
         className="contact-layout-grid"
         style={{
           display: "grid",
-          gridTemplateColumns: "minmax(0, 1.4fr) minmax(320px, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
           gap: "clamp(24px, 3.5vw, 40px)",
           alignItems: "start",
           marginTop: 20,

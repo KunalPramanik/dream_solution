@@ -1722,3 +1722,87 @@ nav span,
     background: var(--color-surface);
   }
 }
+
+/* Equal Box Grid & Card Geometry (INSTRUCTIONS.md §15 & §18) */
+.ds-equal-grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--card-gap, 18px);
+}
+
+.ds-media-frame {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ds-card-actions {
+  margin-block-start: auto;
+  padding-block-start: var(--space-4, 12px);
+  display: flex;
+  gap: var(--space-3, 8px);
+  flex-wrap: wrap;
+}
+
+.ds-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ds-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ds-section {
+  padding-block: var(--section-space-desktop, 64px);
+  padding-inline: max(var(--site-pad-x, 20px), env(safe-area-inset-inline-start));
+}
+
+@media (max-width: 767px) {
+  .ds-section {
+    padding-block: var(--section-space-mobile, 40px);
+  }
+}
+
+@media (max-width: 480px) {
+  .mob-lang-select,
+  .mob-call-label {
+    display: none !important;
+  }
+  .site-nav {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .booking-wizard-container {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* Indic Script Typography Guard: Never apply letter-spacing on Bengali or Hindi */
+html[lang="bn"] *,
+html[lang="hi"] * {
+  letter-spacing: normal !important;
+  line-height: 1.65;
+}

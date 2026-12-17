@@ -25,8 +25,9 @@ export function GlassPanel({
       onPointerMove={handlePointerMove}
       className={`ds-glass-panel ${className}`}
       style={{
-        borderRadius: 18,
-        padding: "var(--space-6)",
+        borderRadius: "var(--radius-card, 20px)",
+        padding: "var(--card-padding, 24px)",
+        gap: "var(--card-gap, 18px)",
         ...style,
       }}
       {...rest}
@@ -54,8 +55,10 @@ export function Card({
       style={{
         background: "var(--color-surface)",
         border: "1px solid var(--color-border-subtle)",
-        borderRadius: 18,
-        padding: "var(--space-6)",
+        borderRadius: "var(--radius-card, 20px)",
+        padding: "var(--card-padding, 24px)",
+        gap: "var(--card-gap, 18px)",
+        height: "100%",
         boxShadow: "var(--shadow-1)",
         display: "flex",
         flexDirection: "column",

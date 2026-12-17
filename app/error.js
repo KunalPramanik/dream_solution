@@ -8,7 +8,7 @@ export default function AppErrorBoundary({ error, reset }) {
   return (
     <section
       style={{
-        minHeight: "65vh",
+        minHeight: "65dvh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -33,6 +33,9 @@ export default function AppErrorBoundary({ error, reset }) {
           </h2>
           <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
             An unexpected application error occurred. Your session and data remain safe.
+          </p>
+          <p className="mono" style={{ margin: 0, fontSize: 13, color: "var(--color-text-muted)" }}>
+            Reference: {error?.digest || "DS-ERR-REF"}
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
             <button type="button" className="ds-btn-signal" style={{ minHeight: 44 }} onClick={() => reset?.()}>

@@ -30,7 +30,11 @@ export async function GET(req) {
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { name, phone, email, service, scale, dates, address, budget, source, captchaToken } = body;
+    const { name, phone, email, service, scale, dates, address, budget, source, captchaToken, honeypot } = body;
+
+    if (honeypot) {
+      return json({ success: true, message: "Thank you! Your surveillance inquiry has been logged." }, { status: 201 });
+    }
 
     const clientIp = req.headers.get("x-forwarded-for") || "127.0.0.1";
 

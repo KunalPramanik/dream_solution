@@ -25,8 +25,8 @@ export function ServiceCardShell({ kind = "cabling", children }) {
       onBlur={() => setActive(false)}
       tabIndex={0}
       style={{
-        padding: 22,
-        borderRadius: 16,
+        padding: "var(--card-padding, 24px)",
+        borderRadius: "var(--radius-card, 20px)",
         display: "flex",
         flexDirection: "column",
         height: "100%",

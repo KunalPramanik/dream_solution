@@ -12,7 +12,7 @@ export default function NotFoundPage() {
   return (
     <section
       style={{
-        minHeight: "65vh",
+        minHeight: "65dvh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

@@ -50,7 +50,7 @@ export default function ServicesPage() {
         p="Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations."
       />
 
-      <div className="grid" style={{ marginBottom: 40 }}>
+      <div className="grid ds-equal-grid" style={{ marginBottom: 40 }}>
         {SERVICES.map((s, i) => (
           <Reveal key={s.id || s.t} delay={(i % 3) * 60}>
             <ServiceCardShell kind={getServiceGraphicKind(s)}>
@@ -61,11 +61,11 @@ export default function ServicesPage() {
                 {s.tagline && <span className="tag">{s.tagline}</span>}
               </div>
 
-              <h3 style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
+              <h3 className="ds-clamp-2" style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
                 {s.t}
               </h3>
 
-              <p style={{ margin: "0 0 12px", fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
+              <p className="ds-clamp-3" style={{ margin: "0 0 12px", fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
                 {s.d}
               </p>
 

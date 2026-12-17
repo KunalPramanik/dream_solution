@@ -10,9 +10,36 @@ const GUESSABLE_PORTAL_PATHS = [
   "/internal",
 ];
 
+function buildCsp(nonce) {
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'unsafe-inline'`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+  ].join("; ");
+}
+
+function applySecurityHeaders(response, nonce) {
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
+  response.headers.set("Content-Security-Policy", buildCsp(nonce));
+  if (process.env.NODE_ENV === "production") {
+    response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+  }
+  return response;
+}
+
 export function middleware(request) {
   const { pathname } = request.nextUrl;
   const portalBasePath = process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q";
+  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
 
   // 1. Block guessable portal and administrative paths with strict 404.
   // Never trust client-supplied x-ds-portal-internal headers on external requests;
@@ -33,6 +60,7 @@ export function middleware(request) {
     // Forward with internal authorization header and noindex headers
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-ds-portal-internal", "1");
+    requestHeaders.set("x-nonce", nonce);
 
     const response = NextResponse.rewrite(targetUrl, {
       request: {
@@ -42,19 +70,32 @@ export function middleware(request) {
 
     // Master Prompt §7: Mandatory security & crawler rejection headers
     response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
-    response.headers.set("X-Frame-Options", "DENY");
-    response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Cache-Control", "no-store, max-age=0");
-
-    return response;
+    return applySecurityHeaders(response, nonce);
   }
 
-  // 3. Standard public response with security headers
-  const response = NextResponse.next();
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  // 3. Language-prefixed public routes (/bn/... and /hi/...)
+  const langMatch = pathname.match(/^\/(bn|hi)(\/.*)?$/);
+  if (langMatch) {
+    const langCode = langMatch[1];
+    const restPath = langMatch[2] || "/";
+    const targetUrl = new URL(restPath + request.nextUrl.search, request.url);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-ds-lang", langCode);
+    requestHeaders.set("x-nonce", nonce);
 
-  return response;
+    const response = NextResponse.rewrite(targetUrl, {
+      request: { headers: requestHeaders },
+    });
+    response.headers.set("Content-Language", langCode);
+    return applySecurityHeaders(response, nonce);
+  }
+
+  // 4. Standard public response with security headers
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  return applySecurityHeaders(response, nonce);
 }
 
 export const config = {

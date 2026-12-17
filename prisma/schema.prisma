@@ -711,3 +711,132 @@ model CameraProduct {
   @@index([cameraType])
   @@index([active])
 }
+
+// ============================================================
+// SPRINT 8A: MULTI-TENANT PORTAL RENTAL & DELEGATED ACCESS
+// ============================================================
+
+enum BillingPeriod {
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+enum TenantAccountState {
+  PENDING_PAYMENT
+  ACTIVE
+  PAST_DUE
+  SUSPENDED
+  TERMINATED
+}
+
+model RentalPlan {
+  id             String        @id @default(uuid())
+  name           String
+  period         BillingPeriod @default(MONTHLY)
+  pricePaise     Int
+  userLimit      Int
+  cameraLimit    Int
+  storageMbLimit Int
+  active         Boolean       @default(true)
+  tenants        Tenant[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Tenant {
+  id                  String               @id @default(uuid())
+  accountId           String               @unique
+  personNameEnc       String
+  organisation        String
+  businessType        String
+  gstinEnc            String?
+  billingAddressEnc   String
+  billingState        String
+  phoneEnc            String
+  phoneBlindIndex     String               @unique
+  emailEnc            String
+  emailBlindIndex     String               @unique
+  authorisedPersonEnc String
+  planId              String
+  plan                RentalPlan           @relation(fields: [planId], references: [id])
+  accountState        TenantAccountState   @default(PENDING_PAYMENT)
+  onboardingStep      Int                  @default(1)
+  tempPasswordHash    String?
+  tempPasswordSalt    String?
+  tempPasswordExpires DateTime?
+  tempPasswordUsed    Boolean              @default(false)
+  passwordHash        String?
+  passwordSalt        String?
+  pinHash             String?
+  pinSalt             String?
+  termsVersion        String?
+  termsAcceptedAt     DateTime?
+  termsAcceptedIp     String?
+  envelopeKeyEnc      String
+  startDate           DateTime
+  expiresAt           DateTime
+  subUsers            TenantSubUser[]
+  invoices            TenantInvoice[]
+  supportGrants       TenantSupportGrant[]
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+}
+
+model TenantSubUser {
+  id           String    @id @default(uuid())
+  tenantId     String
+  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  userId       String    @unique
+  name         String
+  permissions  Json      @default("[]")
+  pinHash      String?
+  pinSalt      String?
+  tempPinExp   DateTime?
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+
+  @@index([tenantId])
+}
+
+model TenantInvoice {
+  id            String   @id @default(uuid())
+  invoiceNumber String   @unique
+  tenantId      String
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  amountPaise   Int
+  gstPaise      Int
+  totalPaise    Int
+  status        String   @default("UNPAID")
+  gatewayRef    String?
+  paidAt        DateTime?
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId])
+}
+
+model DelegateProfile {
+  id          String    @id @default(uuid())
+  userId      String    @unique
+  name        String
+  phoneEnc    String
+  emailEnc    String
+  template    String
+  permissions Json      @default("[]")
+  startsAt    DateTime?
+  endsAt      DateTime?
+  revoked     Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model TenantSupportGrant {
+  id          String   @id @default(uuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  approvedBy  String
+  expiresAt   DateTime
+  revoked     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([tenantId])
+}

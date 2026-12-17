@@ -29,8 +29,8 @@ export function Select({
         className={`ds-select ${className}`}
         style={{
           width: "100%",
-          height: 40,
-          minHeight: 40,
+          height: "var(--field-height, 48px)",
+          minHeight: "var(--field-height, 48px)",
           boxSizing: "border-box",
           padding: "8px 12px",
           borderRadius: "var(--radius-md)",

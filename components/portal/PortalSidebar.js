@@ -18,6 +18,8 @@ export const PORTAL_NAV_ITEMS = [
   { id: "attendance", labelKey: "portal.attendance", fallback: "Attendance", href: "/portal/attendance", shortcut: "F10", icon: "⏱️", roles: ["owner", "technical_admin", "technician"] },
   { id: "expenses", labelKey: "portal.expenses", fallback: "Expenses & Bills", href: "/portal/expenses", shortcut: "F12", icon: "💳", roles: ["owner", "technical_admin", "technician"] },
   { id: "audit", labelKey: "portal.audit", fallback: "Audit Chain", href: "/portal/audit", shortcut: "F11", icon: "🔒", roles: ["owner", "technical_admin"] },
+  { id: "tenants", labelKey: "portal.tenants", fallback: "Tenants & Plans", href: "/portal/tenants", shortcut: "Alt+6", icon: "🏢", roles: ["owner"] },
+  { id: "delegates", labelKey: "portal.delegates", fallback: "Delegates", href: "/portal/delegates", shortcut: "Alt+7", icon: "🔑", roles: ["owner"] },
   { id: "authority", labelKey: "portal.authority", fallback: "Authority Observability", href: "/portal/authority", shortcut: "Alt+8", icon: "🏛️", roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"] },
   { id: "feeds", labelKey: "portal.feeds", fallback: "Live CCTV Feeds", href: "/portal/feeds", shortcut: "Alt+9", icon: "📹", roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"] },
 ];

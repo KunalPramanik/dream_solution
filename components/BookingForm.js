@@ -484,7 +484,7 @@ function BookingFormContent() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))",
           gap: 8,
           marginBottom: 28,
           borderBottom: "1px solid var(--color-border-subtle)",
@@ -981,7 +981,7 @@ function BookingFormContent() {
           </div>
 
           <Field label="Payment Preference" required>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 12 }}>
               {[
                 { id: "online_advance", label: `Pay ${formatInr(advancePayable)} Advance Online (UPI / Card via Razorpay)` },
                 { id: "pay_on_site", label: "Pay Advance on Site Visit / NEFT Transfer" },

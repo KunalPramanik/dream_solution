@@ -177,10 +177,9 @@ export default function CameraCatalogClient({ cameras = [] }) {
         </GlassPanel>
       ) : (
         <div
+          className="ds-equal-grid"
           style={{
-            display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-            gap: 20,
           }}
         >
           {filtered.map((cam, idx) => {
@@ -192,18 +191,18 @@ export default function CameraCatalogClient({ cameras = [] }) {
                   <GlassPanel
                     data-scene-avoid
                     style={{
-                      padding: 20,
                       height: "100%",
                       display: "flex",
                       flexDirection: "column",
-                      gap: 12,
+                      gap: "var(--card-gap, 18px)",
                     }}
                   >
-                    <CameraImage
-                      src={cam.photos?.[0]}
-                      alt={`${cam.brand || ""} ${cam.name}`.trim()}
-                      style={{ height: 196, objectFit: "contain", width: "100%" }}
-                    />
+                    <div className="ds-media-frame">
+                      <CameraImage
+                        src={cam.photos?.[0]}
+                        alt={`${cam.brand || ""} ${cam.name}`.trim()}
+                      />
+                    </div>
 
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
@@ -212,27 +211,25 @@ export default function CameraCatalogClient({ cameras = [] }) {
                       {cam.resolution && <span className="tag">{cam.resolution}</span>}
                     </div>
 
-                    <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
+                    <h2 className="ds-clamp-2" style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
                       {cam.name}
                     </h2>
 
-                    <div style={{ fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
+                    <div className="ds-clamp-3" style={{ fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
                       {[cam.type, cam.nightVision, cam.weatherproof].filter(Boolean).join(" · ")}
                     </div>
 
-                    {(rentPrice || buyPrice) && (
-                      <div style={{ fontSize: 15, fontWeight: 600, color: "var(--color-text)" }}>
-                        {rentPrice ? `Rent: ${rentPrice}/day` : ""}
-                        {rentPrice && buyPrice ? " · " : ""}
-                        {buyPrice ? `Install: ${buyPrice}` : ""}
-                      </div>
-                    )}
+                    <div style={{ fontSize: 15, fontWeight: 600, color: "var(--color-text)" }}>
+                      {rentPrice || buyPrice
+                        ? `Starting from ${[rentPrice ? `${rentPrice}/day rent` : "", buyPrice ? `${buyPrice} install` : ""].filter(Boolean).join(" · ")}`
+                        : "Request a quote"}
+                    </div>
 
-                    <div style={{ marginTop: "auto", paddingTop: 10 }}>
+                    <div className="ds-card-actions">
                       <Link
                         href={`/cameras/${cam.slug}`}
                         className="ds-btn-signal"
-                        style={{ width: "100%", minHeight: 44, textAlign: "center" }}
+                        style={{ width: "100%", minHeight: "var(--btn-height, 46px)", textAlign: "center" }}
                       >
                         View specs &amp; callouts
                       </Link>
