@@ -263,7 +263,7 @@ export default async function Home() {
             }}
           >
             {DEPLOYMENT_COVERAGE.map((item, idx) => (
-              <BentoGlassCard key={item.code} delay={idx * 70}>
+              <BentoGlassCard key={item.code} delay={idx * 70} className="glass--strong" data-scene-avoid>
                 <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
                   {item.code}
                 </span>
@@ -320,7 +320,7 @@ export default async function Home() {
           }}
         >
           {COMPARISON_CARDS.map((item, idx) => (
-            <BentoGlassCard key={item.title} delay={idx * 70}>
+            <BentoGlassCard key={item.title} delay={idx * 70} className="glass--strong" data-scene-avoid>
               <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
                 {item.title}
               </h3>

@@ -257,7 +257,7 @@ export function KineticText({ text, delay = 0, style = {}, className = "" }) {
 /**
  * BentoGlassCard: Responsive 3D tilt + Viewfinder focus marks for both phone and desktop.
  */
-export function BentoGlassCard({ children, delay = 0, maxTilt = 5, style = {}, className = "" }) {
+export function BentoGlassCard({ children, delay = 0, maxTilt = 5, style = {}, className = "", ...rest }) {
   const [focused, setFocused] = useState(false);
   return (
     <Reveal delay={delay} style={{ height: "100%" }}>
@@ -266,6 +266,7 @@ export function BentoGlassCard({ children, delay = 0, maxTilt = 5, style = {}, c
           <div
             className={`ds-glass-panel glass--strong ${className}`}
             data-scene-avoid
+            {...rest}
             onMouseEnter={() => setFocused(true)}
             onMouseLeave={() => setFocused(false)}
             onFocus={() => setFocused(true)}
