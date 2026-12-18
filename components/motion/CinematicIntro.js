@@ -1,14 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import CameraModel3D from "../3d/CameraModel3D";
 
 const STORAGE_KEY = "ds_intro_seen_v1";
 
 /**
  * Cinematic First-Visit 3D Welcome Intro
+ * - Combines the liquid-chrome sculpture backdrop & photorealistic PTZ dome aperture.
  * - Appears on first visit only (persisted in localStorage).
- * - Returning visitors enter the homepage immediately.
  * - Supports Skip Intro, Explore Website, Escape key, Replay event, and prefers-reduced-motion.
  */
 export default function CinematicIntro() {
@@ -20,9 +19,7 @@ export default function CinematicIntro() {
     setClosing(true);
     try {
       window.localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Ignore storage failures in private browsing
-    }
+    } catch {}
     window.setTimeout(() => {
       setVisible(false);
       setClosing(false);
@@ -50,7 +47,7 @@ export default function CinematicIntro() {
     };
     window.addEventListener("ds:replay-intro", onReplay);
     return () => window.removeEventListener("ds:replay-intro", onReplay);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!visible) return;
@@ -65,7 +62,7 @@ export default function CinematicIntro() {
     };
   }, [visible]);
 
-    if (!visible || pathname !== "/") return null;
+  if (!visible || pathname !== "/") return null;
 
   return (
     <div
@@ -76,17 +73,44 @@ export default function CinematicIntro() {
         position: "fixed",
         inset: 0,
         zIndex: 20000,
-        background: "radial-gradient(circle at 50% 42%, #132126 0%, #0A1014 72%)",
+        background: "#0A1014",
         color: "#F0EEE7",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         padding: "clamp(20px, 4vw, 40px)",
+        overflow: "hidden",
         opacity: closing ? 0 : 1,
         transition: "opacity 360ms ease",
       }}
     >
+      {/* Liquid Chrome Ambient Backdrop */}
+      <img
+        src="/assets/showcase/chrome-sculpture.jpg"
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.24,
+          filter: "blur(2px) contrast(1.1)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "radial-gradient(circle at 50% 45%, rgba(19, 33, 38, 0.45) 0%, #0A1014 74%)",
+          pointerEvents: "none",
+        }}
+      />
+
       <button
         type="button"
         onClick={dismiss}
@@ -94,11 +118,12 @@ export default function CinematicIntro() {
           position: "absolute",
           top: 20,
           right: 20,
+          zIndex: 2,
           minHeight: 40,
           padding: "0 16px",
           borderRadius: 8,
-          border: "1px solid rgba(240, 238, 231, 0.24)",
-          background: "rgba(19, 29, 34, 0.72)",
+          border: "1px solid rgba(240, 238, 231, 0.28)",
+          background: "rgba(19, 29, 34, 0.8)",
           color: "#F0EEE7",
           fontSize: 13,
           fontWeight: 600,
@@ -108,11 +133,28 @@ export default function CinematicIntro() {
         Skip Intro
       </button>
 
-      <div style={{ width: "100%", maxWidth: 420 }}>
-        <CameraModel3D model="ptz" nightMode showCone={false} interactive={false} height={260} />
+      {/* Photorealistic PTZ Optical Aperture Medallion */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          width: "min(340px, 78vw)",
+          height: 200,
+          borderRadius: 20,
+          overflow: "hidden",
+          border: "1px solid rgba(196, 164, 112, 0.42)",
+          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.65)",
+          marginBottom: 22,
+        }}
+      >
+        <img
+          src="/assets/showcase/ptz-dome-studio.jpg"
+          alt="Dream Solutions PTZ Dome Optics"
+          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+        />
       </div>
 
-      <div style={{ textAlign: "center", maxWidth: 620, marginTop: 8 }}>
+      <div style={{ textAlign: "center", maxWidth: 620, position: "relative", zIndex: 2 }}>
         <p
           style={{
             margin: "0 0 8px",
@@ -141,7 +183,7 @@ export default function CinematicIntro() {
           style={{
             margin: "0 0 24px",
             fontSize: "clamp(15px, 2vw, 18px)",
-            color: "#B8B4A8",
+            color: "#D4D0C5",
             lineHeight: 1.5,
           }}
         >

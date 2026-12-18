@@ -19,21 +19,24 @@ import { CO } from "../lib/data";
 const DEPLOYMENT_COVERAGE = [
   {
     code: "01 / COMMERCIAL & RETAIL",
-    title: "Shops, offices & warehouses",
+    title: "Shops, offices & architectural spaces",
     desc: "Structured indoor dome and outdoor bullet camera layouts with clean NVR cabling and local recording.",
-    href: "/services",
+    href: "/business-security",
+    image: "/assets/showcase/arch-interior.jpg",
   },
   {
     code: "02 / ELECTION & EXAM VENUES",
-    title: "Temporary high-compliance setups",
+    title: "Temporary high-compliance command",
     desc: "Rapid deployment, on-site technicians, and power-backed recording for booths, centres, and public halls.",
-    href: "/services",
+    href: "/election-cctv",
+    image: "/assets/showcase/command-vault.jpg",
   },
   {
-    code: "03 / HOME & EVENTS",
-    title: "Residences, Puja & festivals",
-    desc: "Weather-sealed night-vision coverage and short-term rental packages installed and removed on schedule.",
-    href: "/packages",
+    code: "03 / LIVE TELEMETRY & HOME",
+    title: "Residences, Puja & remote monitoring",
+    desc: "Weather-sealed night-vision coverage, short-term rental packages, and real-time operational oversight.",
+    href: "/home-security",
+    image: "/assets/showcase/portal-3d-hud.jpg",
   },
 ];
 
@@ -221,6 +224,22 @@ export default async function Home() {
           >
             {DEPLOYMENT_COVERAGE.map((item, idx) => (
               <BentoGlassCard key={item.code} delay={idx * 70} className="glass--strong" data-scene-avoid>
+                <div
+                  style={{
+                    borderRadius: 12,
+                    overflow: "hidden",
+                    height: 164,
+                    border: "1px solid var(--color-border-subtle)",
+                    marginBottom: 4,
+                  }}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                </div>
                 <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
                   {item.code}
                 </span>

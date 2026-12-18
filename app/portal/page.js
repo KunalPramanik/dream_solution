@@ -603,9 +603,18 @@ export default function PortalPage() {
                   border: "1px solid var(--color-border-subtle)",
                   marginBottom: 14,
                   overflow: "hidden",
+                  position: "relative",
+                  height: 180,
                 }}
               >
-                <CameraModel3D model="turret" nightMode={step === 2 && authMode === "otp"} interactive={false} height={180} />
+                <img
+                  src="/assets/showcase/ptz-dome-studio.jpg"
+                  alt="Surveillance Operations Dome"
+                  style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.42, display: "block" }}
+                />
+                <div style={{ position: "absolute", inset: 0 }}>
+                  <CameraModel3D model="turret" nightMode={step === 2 && authMode === "otp"} interactive={false} height={180} />
+                </div>
               </div>
               <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>
                 Identity → Verification → Workspace
