@@ -58,13 +58,17 @@ export async function POST(req) {
       if (!name) return json({ error: "Camera name is required." }, { status: 400 });
 
       const slug = slugifyCamera(String(formData.get("slug") || name));
-      const photoFile = formData.get("photo");
+      const rawFiles = [
+        ...formData.getAll("photos"),
+        ...(formData.get("photo") ? [formData.get("photo")] : []),
+      ].filter((f) => f && typeof f !== "string" && f.size > 0);
       const uploadedPhotos = [];
 
-      if (photoFile && typeof photoFile !== "string") {
+      for (let i = 0; i < rawFiles.length; i++) {
+        const photoFile = rawFiles[i];
         const buf = Buffer.from(await photoFile.arrayBuffer());
         if (buf.length > 5 * 1024 * 1024) {
-          return json({ error: "Photo exceeds 5 MB limit." }, { status: 400 });
+          return json({ error: "Each photo must be 5 MB or smaller." }, { status: 400 });
         }
         const check = validateFileContent(buf);
         if (!check.valid || !["image/jpeg", "image/png", "image/webp"].includes(check.mime)) {
@@ -78,7 +82,7 @@ export async function POST(req) {
 
         const targetDir = path.resolve(CAMERAS_PUBLIC_DIR, slug);
         if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
-        const fileName = `photo-${Date.now()}.${check.ext}`;
+        const fileName = `photo-${Date.now()}-${i}.${check.ext}`;
         fs.writeFileSync(path.resolve(targetDir, fileName), cleanBuf);
         uploadedPhotos.push(`/assets/cameras/${slug}/${fileName}`);
       }
@@ -89,21 +93,36 @@ export async function POST(req) {
         if (rawCallouts) callouts = JSON.parse(String(rawCallouts));
       } catch {}
 
+      const rentPaiseRaw = formData.get("priceRentPaise");
+      const buyPaiseRaw = formData.get("priceBuyPaise");
+      const rentRupeesRaw = formData.get("dailyRentalRupees");
+      const buyRupeesRaw = formData.get("purchaseRupees");
+
       const camera = upsertCamera(
         {
           slug,
           name,
-          cameraType: formData.get("cameraType") || "DOME",
+          cameraType: formData.get("cameraType") || formData.get("type") || "DOME",
+          type: formData.get("type") || formData.get("cameraType") || "Dome",
           brand: formData.get("brand") || "",
           resolution: formData.get("resolution") || "",
+          nightVision: formData.get("nightVision") || "",
+          weatherproof: formData.get("weatherproof") || "",
+          description: formData.get("description") || "",
+          glbPath: formData.get("glbPath") ? String(formData.get("glbPath")) : undefined,
           photos: uploadedPhotos,
           datasheetCallouts: callouts,
-          dailyRentalPaise: formData.get("dailyRentalRupees")
-            ? Math.round(Number(formData.get("dailyRentalRupees")) * 100)
+          dailyRentalPaise: rentPaiseRaw
+            ? Math.round(Number(rentPaiseRaw))
+            : rentRupeesRaw
+            ? Math.round(Number(rentRupeesRaw) * 100)
             : null,
-          purchasePaise: formData.get("purchaseRupees")
-            ? Math.round(Number(formData.get("purchaseRupees")) * 100)
+          purchasePaise: buyPaiseRaw
+            ? Math.round(Number(buyPaiseRaw))
+            : buyRupeesRaw
+            ? Math.round(Number(buyRupeesRaw) * 100)
             : null,
+          active: formData.get("active") === "false" ? false : true,
         },
         auth.user.id
       );

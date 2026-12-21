@@ -30,7 +30,9 @@ export default function CameraCatalogManager() {
   const [glbPath, setGlbPath] = useState("");
   const [calloutLabel, setCalloutLabel] = useState("Lens & Sensor");
   const [calloutSpec, setCalloutSpec] = useState("");
-  const [photoFile, setPhotoFile] = useState(null);
+  const [photoFiles, setPhotoFiles] = useState([]);
+  const [editingSlug, setEditingSlug] = useState("");
+  const [published, setPublished] = useState(true);
 
   const loadCameras = async () => {
     setLoading(true);
@@ -76,9 +78,13 @@ export default function CameraCatalogManager() {
           JSON.stringify([{ label: calloutLabel.trim(), spec: calloutSpec.trim(), x: 50, y: 45 }])
         );
       }
-      if (photoFile) {
-        formData.append("photo", photoFile);
+      if (photoFiles.length > 0) {
+        photoFiles.forEach((f) => formData.append("photos", f));
       }
+      if (editingSlug) {
+        formData.append("slug", editingSlug);
+      }
+      formData.append("active", String(published));
 
       const data = await portalFetch("/api/v1/commercial/cameras", {
         method: "POST",
@@ -90,9 +96,10 @@ export default function CameraCatalogManager() {
 
       setMessage(`Saved camera "${data.camera?.name || name}" to catalogue.`);
       setName("");
+      setEditingSlug("");
       setDescription("");
       setCalloutSpec("");
-      setPhotoFile(null);
+      setPhotoFiles([]);
       await loadCameras();
     } catch (err) {
       setError(err.message || "Error saving camera.");
@@ -101,18 +108,49 @@ export default function CameraCatalogManager() {
     }
   };
 
+  const handleEdit = (cam) => {
+    setError("");
+    setMessage("");
+    setEditingSlug(cam.slug || "");
+    setName(cam.name || "");
+    setBrand(cam.brand || "CP Plus");
+    setType(cam.type || cam.cameraType || "Dome");
+    setResolution(cam.resolution || "4MP");
+    setNightVision(cam.nightVision || "30m Smart IR");
+    setWeatherproof(cam.weatherproof || "IP67");
+    setRentRupees(cam.dailyRentalPaise != null ? String(cam.dailyRentalPaise / 100) : "");
+    setBuyRupees(cam.purchasePaise != null ? String(cam.purchasePaise / 100) : "");
+    setDescription(cam.description || "");
+    setGlbPath(cam.glbPath || "");
+    setPublished(cam.active !== false);
+  };
+
+  const handleToggleActive = async (cam) => {
+    setError("");
+    setMessage("");
+    try {
+      await portalFetch("/api/v1/commercial/cameras", {
+        method: "POST",
+        body: JSON.stringify({
+          slug: cam.slug,
+          name: cam.name,
+          active: cam.active === false,
+        }),
+      });
+      setMessage(`${cam.name} is now ${cam.active === false ? "Published" : "Draft (Hidden)"}.`);
+      await loadCameras();
+    } catch (err) {
+      setError(err.message || "Failed to update visibility.");
+    }
+  };
+
   const handleDelete = async (slug) => {
     setError("");
     setMessage("");
     try {
-      const res = await fetch(`/api/v1/commercial/cameras?slug=${encodeURIComponent(slug)}`, {
+      await portalFetch(`/api/v1/commercial/cameras?slug=${encodeURIComponent(slug)}`, {
         method: "DELETE",
-        credentials: "include",
       });
-      const data = await res.json();
-      if (!res.ok || data.error) {
-        throw new Error(data.error || "Delete failed.");
-      }
       setMessage(`Removed camera "${slug}".`);
       await loadCameras();
     } catch (err) {
@@ -215,11 +253,12 @@ export default function CameraCatalogManager() {
             <Field label="Optional 3D .glb Asset Path">
               <Input value={glbPath} onChange={(e) => setGlbPath(e.target.value)} placeholder="/assets/cameras/model/camera.glb" />
             </Field>
-            <Field label="Real Product Photo (WebP/PNG/JPG)">
+            <Field label="Real Product Photos (WebP/PNG/JPG, Multi-Upload)">
               <input
                 type="file"
+                multiple
                 accept="image/webp,image/png,image/jpeg"
-                onChange={(e) => setPhotoFile(e.target.files?.[0] || null)}
+                onChange={(e) => setPhotoFiles(Array.from(e.target.files || []))}
                 style={{ minHeight: 44, paddingTop: 8, fontSize: 14, color: "var(--color-text)" }}
               />
             </Field>
@@ -271,14 +310,20 @@ export default function CameraCatalogManager() {
                     {cam.brand} {cam.name}
                   </strong>
                   <Badge
-                    status={cam.hasRealPhoto ? "success" : "warning"}
-                    label={cam.hasRealPhoto ? "VISIBLE" : "NEEDS PHOTO"}
+                    status={cam.hasRealPhoto && cam.active !== false ? "success" : "warning"}
+                    label={!cam.hasRealPhoto ? "NEEDS PHOTO" : cam.active === false ? "DRAFT" : "PUBLISHED"}
                   />
                 </div>
                 <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
-                  {[cam.type, cam.resolution, cam.nightVision, cam.weatherproof].filter(Boolean).join(" · ")}
+                  {[cam.type || cam.cameraType, cam.resolution, cam.nightVision, cam.weatherproof].filter(Boolean).join(" · ")}
                 </div>
-                <div style={{ marginTop: "auto", display: "flex", justifyContent: "flex-end" }}>
+                <div style={{ marginTop: "auto", display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "wrap" }}>
+                  <Button type="button" variant="secondary" size="sm" onClick={() => handleEdit(cam)}>
+                    Edit
+                  </Button>
+                  <Button type="button" variant="secondary" size="sm" onClick={() => handleToggleActive(cam)}>
+                    {cam.active === false ? "Publish" : "Unpublish"}
+                  </Button>
                   <Button type="button" variant="secondary" size="sm" onClick={() => handleDelete(cam.slug)}>
                     Remove
                   </Button>
