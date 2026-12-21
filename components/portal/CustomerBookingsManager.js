@@ -66,7 +66,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
       }
       await reloadData();
     } catch (err) {
-      alert(`Invoice generation failed: ${err.message}`);
+      setBannerMsg(`Invoice generation failed: ${err.message}`);
     } finally {
       setCreatingInvoiceId(null);
     }
@@ -80,7 +80,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
       });
       await reloadData();
     } catch (e) {
-      alert(e.message);
+      setBannerMsg(`Status update failed: ${e.message}`);
     }
   };
 

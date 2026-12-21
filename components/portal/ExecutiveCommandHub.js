@@ -5,6 +5,7 @@ import { Button } from "../ui/Button";
 import { Badge } from "../ui/Badge";
 import { KpiCard } from "../ui/AnalyticsCards";
 import { ScannerSheet } from "../scanner/ScannerSheet";
+import { portalFetch } from "../../lib/api/portal-client.js";
 
 export function ExecutiveCommandHub({ user, onNavigate }) {
   const [kpiData, setKpiData] = useState(null);
@@ -19,10 +20,10 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
     setLoading(true);
     try {
       const [kpiRes, telRes, alertRes, aiRes] = await Promise.all([
-        fetch("/api/v1/command/kpis", { credentials: "include" }).then((r) => r.json()).catch(() => ({})),
-        fetch("/api/v1/command/telemetry", { credentials: "include" }).then((r) => r.json()).catch(() => ({})),
-        fetch("/api/v1/command/alerts", { credentials: "include" }).then((r) => r.json()).catch(() => ({ alerts: [] })),
-        fetch("/api/v1/command/ai-analysis", { credentials: "include" }).then((r) => r.json()).catch(() => null),
+        portalFetch("/api/v1/command/kpis").catch(() => ({})),
+        portalFetch("/api/v1/command/telemetry").catch(() => ({})),
+        portalFetch("/api/v1/command/alerts").catch(() => ({ alerts: [] })),
+        portalFetch("/api/v1/command/ai-analysis").catch(() => null),
       ]);
 
       if (kpiRes?.kpis) setKpiData(kpiRes);
@@ -49,9 +50,8 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
 
   const handleDismissAlert = async (alertId) => {
     try {
-      await fetch(`/api/v1/command/alerts/mark-seen`, {
+      await portalFetch(`/api/v1/command/alerts/mark-seen`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ alertId }),
       });
       setAlerts((prev) => prev.filter((a) => a.id !== alertId));
@@ -77,7 +77,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
       {/* AI Operational Analysis Card */}
       {aiAnalysis && (
         <Card
-          title="✨ AI Operational Analysis"
+          title="Operational Diagnostics"
           subtitle={`Live diagnostics computed at ${new Date(aiAnalysis.generatedAt).toLocaleTimeString("en-IN")} • Health Score: ${aiAnalysis.healthScore}/100`}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

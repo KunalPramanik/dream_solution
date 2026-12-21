@@ -80,13 +80,11 @@ export default function CameraCatalogManager() {
         formData.append("photo", photoFile);
       }
 
-      const res = await fetch("/api/v1/commercial/cameras", {
+      const data = await portalFetch("/api/v1/commercial/cameras", {
         method: "POST",
         body: formData,
-        credentials: "include",
       });
-      const data = await res.json();
-      if (!res.ok || data.error) {
+      if (data?.error) {
         throw new Error(data.error || "Failed to save camera.");
       }
 
