@@ -174,12 +174,12 @@ export default function PopularPackagesShowcase({ onSelectPackage }) {
       <div
         style={{
           display: "flex",
+          flexWrap: "wrap",
           alignItems: "center",
-          gap: 10,
-          overflowX: "auto",
+          gap: 8,
+          maxWidth: "100%",
           paddingBottom: 8,
           marginBottom: 24,
-          scrollbarWidth: "none",
         }}
       >
         <span style={{ fontSize: 13, fontWeight: 700, color: "var(--mut)", whiteSpace: "nowrap", marginRight: 6 }}>
@@ -215,7 +215,7 @@ export default function PopularPackagesShowcase({ onSelectPackage }) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
           gap: 24,
           alignItems: "stretch",
         }}

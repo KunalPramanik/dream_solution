@@ -32,8 +32,8 @@ export default function CameraDetailClient({ camera }) {
   const [activeCallout, setActiveCallout] = useState(0);
 
   const activePhoto = photos[photoIdx] || photos[0] || null;
-  const rentPrice = formatInrFromPaise(camera?.priceRentPaise);
-  const buyPrice = formatInrFromPaise(camera?.priceBuyPaise);
+  const rentPrice = formatInrFromPaise(camera?.dailyRentalPaise ?? camera?.priceRentPaise);
+  const buyPrice = formatInrFromPaise(camera?.purchasePaise ?? camera?.priceBuyPaise);
 
   const specRows = [
     ["Brand", camera?.brand],

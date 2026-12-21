@@ -51,7 +51,7 @@ export function ServiceCardShell({ kind = "cabling", children }) {
           }}
         >
           {kind === "cabling" && (
-            <div style={{ width: "100%", display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ width: "100%", maxWidth: "100%", overflow: "hidden", display: "flex", alignItems: "center", gap: 8 }}>
               <span
                 style={{
                   width: 10,

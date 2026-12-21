@@ -34,15 +34,18 @@ export default function PackagePriceSummary({
       style={{
         position: "sticky",
         top: 24,
+        maxWidth: "100%",
+        minWidth: 0,
+        boxSizing: "border-box",
         background: "var(--color-surface)",
         border: "1px solid var(--color-border)",
         borderRadius: "var(--radius-lg, 12px)",
-        padding: 24,
+        padding: "clamp(16px, 3vw, 24px)",
         boxShadow: "var(--shadow-2)",
         color: "var(--color-text)",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
         <h3 style={{ margin: 0, fontSize: 18, color: "var(--color-text)" }}>Order Summary</h3>
         <span
           style={{

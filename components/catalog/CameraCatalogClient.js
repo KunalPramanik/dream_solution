@@ -183,8 +183,8 @@ export default function CameraCatalogClient({ cameras = [] }) {
           }}
         >
           {filtered.map((cam, idx) => {
-            const rentPrice = formatInrFromPaise(cam.priceRentPaise);
-            const buyPrice = formatInrFromPaise(cam.priceBuyPaise);
+            const rentPrice = formatInrFromPaise(cam.dailyRentalPaise ?? cam.priceRentPaise);
+            const buyPrice = formatInrFromPaise(cam.purchasePaise ?? cam.priceBuyPaise);
             return (
               <Reveal key={cam.slug} delay={(idx % 3) * 60}>
                 <FocusMarks style={{ height: "100%" }}>

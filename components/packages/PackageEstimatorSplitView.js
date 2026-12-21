@@ -211,13 +211,7 @@ export default function PackageEstimatorSplitView() {
         </div>
 
         <div
-          className="package-estimator-split-view"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0, 1.4fr) minmax(320px, 1fr)",
-            gap: 32,
-            alignItems: "start",
-          }}
+          className="package-estimator-split-view ds-estimator-split"
         >
           {/* Left Column: Configurator & Calendar */}
           <div>
@@ -324,7 +318,7 @@ export default function PackageEstimatorSplitView() {
         className="hud"
         style={{
           marginTop: 48,
-          padding: "clamp(24px, 3.5vw, 36px)",
+          padding: "clamp(16px, 3.5vw, 36px)",
           borderRadius: "var(--radius-lg, 12px)",
           background: "linear-gradient(135deg, rgba(11, 95, 209, 0.08) 0%, rgba(0, 229, 255, 0.04) 100%)",
           border: "1px solid var(--a)",
@@ -333,9 +327,11 @@ export default function PackageEstimatorSplitView() {
           alignItems: "center",
           justifyContent: "space-between",
           gap: 24,
+          maxWidth: "100%",
+          boxSizing: "border-box",
         }}
       >
-        <div style={{ flex: 1, minWidth: 280 }}>
+        <div style={{ flex: 1, minWidth: "min(100%, 240px)" }}>
           <span className="tag" style={{ margin: 0, marginBottom: 8, display: "inline-block" }}>
             GOVERNMENT &amp; LARGE TENDERS
           </span>
@@ -348,18 +344,22 @@ export default function PackageEstimatorSplitView() {
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", maxWidth: "100%", minWidth: 0 }}>
           <button
             type="button"
             className="btn"
             onClick={() => setTenderCallbackOpen(true)}
             style={{
-              padding: "12px 20px",
-              fontSize: 13.5,
+              padding: "12px 16px",
+              fontSize: 13,
               display: "inline-flex",
               alignItems: "center",
+              justifyContent: "center",
               gap: 8,
               minHeight: 44,
+              maxWidth: "100%",
+              whiteSpace: "normal",
+              textAlign: "center",
             }}
           >
             <Icons.Phone width={16} height={16} /> Request Tender Call Back

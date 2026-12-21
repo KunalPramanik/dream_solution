@@ -153,7 +153,6 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 18 }}>🛡️</span>
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)" }}>
               Operational Quick Actions
@@ -166,21 +165,21 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Button variant="primary" size="sm" onClick={() => setScannerOpen(true)}>
-            📷 Scan Asset Tag (Barcode/QR)
+            Scan Asset Tag (Barcode/QR)
           </Button>
           {onNavigate && (
             <>
               <Button variant="secondary" size="sm" onClick={() => onNavigate("deployments")}>
-                📍 New Deployment
+                New Deployment
               </Button>
               <Button variant="secondary" size="sm" onClick={() => onNavigate("stock")}>
-                🏷️ Stock Ledger
+                Stock Ledger
               </Button>
               <Button variant="secondary" size="sm" onClick={() => onNavigate("billing")}>
-                🧾 Invoices &amp; GST
+                Invoices &amp; GST
               </Button>
               <Button variant="secondary" size="sm" onClick={() => onNavigate("cameras")}>
-                📸 Camera Catalogue
+                Camera Catalogue
               </Button>
             </>
           )}
@@ -283,19 +282,19 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                 <div style={{ background: "var(--color-surface-2)", padding: 12, borderRadius: 8 }}>
                   <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Avg Fleet Uptime</div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-success)", marginTop: 2 }}>
-                    {telemetry.summary?.averageUptimePercent || "99.85"}%
+                    {telemetry.summary?.averageUptimePercent != null ? `${telemetry.summary.averageUptimePercent}%` : "—"}
                   </div>
                 </div>
                 <div style={{ background: "var(--color-surface-2)", padding: 12, borderRadius: 8 }}>
                   <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Bandwidth Peak</div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-primary)", marginTop: 2 }}>
-                    {telemetry.summary?.peakBandwidthKbps || "10,240"} Kbps
+                    {telemetry.summary?.peakBandwidthKbps != null ? `${telemetry.summary.peakBandwidthKbps} Kbps` : "—"}
                   </div>
                 </div>
                 <div style={{ background: "var(--color-surface-2)", padding: 12, borderRadius: 8 }}>
                   <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Avg Packet Loss</div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-text)", marginTop: 2 }}>
-                    {telemetry.summary?.averagePacketLossPercent || "0.02"}%
+                    {telemetry.summary?.averagePacketLossPercent != null ? `${telemetry.summary.averagePacketLossPercent}%` : "—"}
                   </div>
                 </div>
               </div>

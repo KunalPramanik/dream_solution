@@ -562,7 +562,7 @@ export default function PortalPage() {
           style={{
             flex: 1,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 310px), 1fr))",
             gap: "clamp(24px, 5vw, 72px)",
             alignItems: "center",
             maxWidth: 1240,
