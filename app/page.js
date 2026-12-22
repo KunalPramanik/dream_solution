@@ -12,6 +12,7 @@ import {
   CameraExplodedStory,
   DayNightIllustration,
 } from "../components/3d/ViewfinderShowcase";
+import SurveillanceHub3D from "../components/3d/SurveillanceHub3D";
 import { Reveal, BentoGlassCard } from "../components/motion/MotionKit";
 import { listCameras } from "../lib/catalog/camera-catalog";
 import { CO } from "../lib/data";
@@ -256,6 +257,53 @@ export default async function Home() {
                 </div>
               </BentoGlassCard>
             ))}
+          </div>
+
+          {/* Live 3D Surveillance Network Visualization */}
+          <div
+            className="glass--strong"
+            style={{
+              marginTop: 28,
+              padding: "clamp(20px, 3vw, 32px)",
+              borderRadius: 18,
+              border: "1px solid var(--color-border-subtle)",
+              background: "var(--color-surface)",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: 24,
+              alignItems: "center",
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
+                02B / COVERAGE ARCHITECTURE
+              </span>
+              <h3 style={{ margin: 0, fontSize: "clamp(22px, 2.8vw, 32px)", color: "var(--color-text)" }}>
+                Connected Perimeter &amp; Command Radar
+              </h3>
+              <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
+                Multi-camera nodes link directly into NVR/PoE storage and live command monitoring so every entry gate, corridor, and perimeter zone stays synchronized.
+              </p>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 4 }}>
+                <Link href="/services" className="ds-btn-signal" style={{ minHeight: 44 }}>
+                  Explore Coverage Services
+                </Link>
+                <Link href="/booking" className="ds-btn-glass" style={{ minHeight: 44 }}>
+                  Book Site Survey
+                </Link>
+              </div>
+            </div>
+            <div
+              style={{
+                height: 260,
+                borderRadius: 14,
+                background: "var(--color-bg)",
+                border: "1px solid var(--color-border-subtle)",
+                overflow: "hidden",
+              }}
+            >
+              <SurveillanceHub3D />
+            </div>
           </div>
         </div>
       </section>

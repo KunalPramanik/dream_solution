@@ -1,5 +1,6 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
+import CameraModel3D from "./CameraModel3D";
 
 const CAMERA_PARTS = [
   {
@@ -33,35 +34,21 @@ const CAMERA_PARTS = [
 ];
 
 export function CameraExplodedStory({ camera = null }) {
-  const containerRef = useRef(null);
-  const [separation, setSeparation] = useState(0); // 0..1
+  const [exploded, setExploded] = useState(false);
+  const [nightMode, setNightMode] = useState(false);
+  const [modelType, setModelType] = useState("ptz");
+  const [resetCount, setResetCount] = useState(0);
   const [activePart, setActivePart] = useState("lens");
 
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const onScroll = () => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const progress = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.7)));
-      // Separate up to midpoint, then re-assemble gently
-      const curve = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
-      setSeparation(Number(curve.toFixed(2)));
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const resolvedModel =
+    camera?.type?.toLowerCase().includes("bullet")
+      ? "bullet"
+      : camera?.type?.toLowerCase().includes("dome") || camera?.type?.toLowerCase().includes("turret")
+      ? "turret"
+      : modelType;
 
   return (
     <div
-      ref={containerRef}
       className="glass--strong"
       style={{
         padding: "clamp(20px, 3vw, 32px)",
@@ -73,76 +60,92 @@ export function CameraExplodedStory({ camera = null }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
         <div>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
-            INSIDE THE CAMERA
+            INSIDE THE CAMERA · ILLUSTRATIVE 3D MODEL
           </div>
           <h3 style={{ margin: "4px 0 0", fontSize: "clamp(20px, 2.4vw, 28px)", color: "var(--color-text)" }}>
-            Four layers engineered for clear footage
+            {camera?.name ? `${camera.name} — Optical Stack` : "Four layers engineered for clear footage"}
           </h3>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {!camera && (
+            <div role="group" aria-label="Select 3D camera form factor" style={{ display: "inline-flex", gap: 6 }}>
+              {[
+                { id: "ptz", label: "PTZ" },
+                { id: "bullet", label: "Bullet" },
+                { id: "turret", label: "Turret" },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setModelType(opt.id)}
+                  className={resolvedModel === opt.id ? "btn" : "btn o"}
+                  style={{ minHeight: 44, padding: "0 12px", fontSize: 13 }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            className={nightMode ? "btn" : "btn o"}
+            style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
+            onClick={() => setNightMode((v) => !v)}
+          >
+            {nightMode ? "Daylight" : "Night IR"}
+          </button>
+          <button
+            type="button"
+            className={exploded ? "btn" : "btn o"}
+            style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
+            onClick={() => setExploded((v) => !v)}
+          >
+            {exploded ? "Assemble 3D" : "Explode 3D"}
+          </button>
           <button
             type="button"
             className="btn o"
             style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
-            onClick={() => setSeparation((s) => (s > 0.5 ? 0 : 1))}
+            onClick={() => setResetCount((c) => c + 1)}
           >
-            {separation > 0.5 ? "Assemble camera" : "Separate parts"}
+            Reset View
           </button>
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24, alignItems: "center" }}>
-        {/* Layered Interactive Camera Assembly */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 24, alignItems: "center" }}>
+        {/* Mesh-based 3D Exploded Camera Assembly */}
         <div
-          aria-label="Interactive camera assembly diagram"
+          aria-label="Interactive 3D exploded camera assembly"
           style={{
-            minHeight: 240,
+            minHeight: 280,
             borderRadius: 12,
             background: "var(--color-bg)",
             border: "1px solid var(--color-border-subtle)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
             position: "relative",
             overflow: "hidden",
-            perspective: 900,
-            padding: 24,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: Math.round(separation * 18), transition: "gap 240ms var(--ease-standard)" }}>
-            {CAMERA_PARTS.map((part, idx) => {
-              const isSelected = activePart === part.id;
-              const sizes = [
-                { w: 46, h: 46, r: "50%", bg: "linear-gradient(135deg, #1F5EFF, #101C2C)" },
-                { w: 38, h: 52, r: "8px", bg: "linear-gradient(135deg, #435568, #18283D)" },
-                { w: 54, h: 54, r: "50%", bg: "radial-gradient(circle, #FFB020 18%, #20334D 65%)" },
-                { w: 68, h: 56, r: "14px", bg: "linear-gradient(135deg, #CBD5E1, #64748B)" },
-              ][idx];
-              return (
-                <button
-                  key={part.id}
-                  type="button"
-                  onClick={() => setActivePart(part.id)}
-                  aria-label={`Inspect ${part.name}`}
-                  className="vf-focus"
-                  data-selected={isSelected ? "true" : "false"}
-                  style={{
-                    width: sizes.w,
-                    height: sizes.h,
-                    borderRadius: sizes.r,
-                    background: sizes.bg,
-                    border: isSelected ? "2px solid var(--color-signal)" : "1px solid var(--color-border)",
-                    cursor: "pointer",
-                    transform: `translateX(${Math.round(part.offset * separation * 0.28)}px)`,
-                    transition: "transform 280ms var(--ease-standard), border-color 200ms var(--ease-standard)",
-                    minWidth: 44,
-                    minHeight: 44,
-                    boxShadow: "var(--shadow-1)",
-                  }}
-                />
-              );
-            })}
-          </div>
+          <CameraModel3D
+            model={resolvedModel}
+            nightMode={nightMode}
+            exploded={exploded}
+            interactive
+            height={280}
+            resetViewToken={resetCount}
+          />
+          <span
+            style={{
+              position: "absolute",
+              bottom: 8,
+              left: 12,
+              fontSize: 11,
+              color: "var(--color-text-muted)",
+              pointerEvents: "none",
+            }}
+          >
+            Illustrative 3D model · Drag or use arrow keys to orbit
+          </span>
         </div>
 
         {/* Part Explanations */}
@@ -319,37 +322,22 @@ const CAMERA_TYPES = [
 ];
 
 export function CameraTypeViewer({ cameras = [] }) {
-  // Hide cleanly when no real camera products with photos exist (AGENTS.md: Real cameras only)
   const validCameras = Array.isArray(cameras)
     ? cameras.filter((c) => Array.isArray(c.photos) && c.photos.length > 0)
     : [];
+
+  const [selected, setSelected] = useState("dome");
+  const [nightMode, setNightMode] = useState(false);
+  const [exploded, setExploded] = useState(false);
+  const [resetCount, setResetCount] = useState(0);
+
+  // Hide cleanly when no real camera products with photos exist (AGENTS.md: Real cameras only)
   if (validCameras.length === 0) {
     return null;
   }
 
-  const [selected, setSelected] = useState(validCameras[0].id || "dome");
-  const [yaw, setYaw] = useState(-18);
-  const [pitch, setPitch] = useState(8);
-  const dragRef = useRef({ active: false, x: 0, y: 0 });
-
   const current = CAMERA_TYPES.find((c) => c.id === selected) || CAMERA_TYPES[0];
-
-  const handlePointerDown = (e) => {
-    dragRef.current = { active: true, x: e.clientX, y: e.clientY };
-  };
-
-  const handlePointerMove = (e) => {
-    if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.x;
-    const dy = e.clientY - dragRef.current.y;
-    dragRef.current = { active: true, x: e.clientX, y: e.clientY };
-    setYaw((prev) => Math.max(-75, Math.min(75, prev + dx * 0.6)));
-    setPitch((prev) => Math.max(-35, Math.min(35, prev - dy * 0.4)));
-  };
-
-  const handlePointerUp = () => {
-    dragRef.current.active = false;
-  };
+  const threeModel = selected === "dome" ? "turret" : selected;
 
   return (
     <div
@@ -364,7 +352,7 @@ export function CameraTypeViewer({ cameras = [] }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
         <div>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
-            CAMERA TYPE VIEWER
+            CAMERA TYPE VIEWER · ILLUSTRATIVE 3D MODEL
           </div>
           <h3 style={{ margin: "4px 0 0", fontSize: "clamp(20px, 2.4vw, 28px)", color: "var(--color-text)" }}>
             Inspect Dome, Bullet &amp; PTZ models
@@ -383,77 +371,55 @@ export function CameraTypeViewer({ cameras = [] }) {
               {cam.name}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setNightMode((v) => !v)}
+            className={nightMode ? "btn" : "btn o"}
+            style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
+          >
+            {nightMode ? "Daylight" : "Night IR"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setExploded((v) => !v)}
+            className={exploded ? "btn" : "btn o"}
+            style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
+          >
+            {exploded ? "Assemble" : "Explode 3D"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setResetCount((c) => c + 1)}
+            className="btn o"
+            style={{ minHeight: 44, padding: "0 14px", fontSize: 13 }}
+          >
+            Reset View
+          </button>
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24, alignItems: "center" }}>
-        {/* Interactive Drag-to-Rotate 3D Stage */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 24, alignItems: "center" }}>
+        {/* Native Three.js 3D Stage */}
         <div
-          role="region"
-          aria-label={`${current.name} interactive 3D viewer. Drag or use arrow keys to rotate.`}
-          tabIndex={0}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") setYaw((y) => Math.max(-75, y - 10));
-            if (e.key === "ArrowRight") setYaw((y) => Math.min(75, y + 10));
-          }}
           style={{
-            minHeight: 220,
+            minHeight: 260,
             borderRadius: 12,
             background: "var(--color-bg)",
             border: "1px solid var(--color-border-subtle)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            perspective: 900,
-            cursor: "grab",
-            userSelect: "none",
-            touchAction: "pan-y",
             position: "relative",
+            overflow: "hidden",
           }}
         >
-          <div
-            style={{
-              transform: `rotateX(${pitch}deg) rotateY(${yaw}deg)`,
-              transformStyle: "preserve-3d",
-              transition: dragRef.current.active ? "none" : "transform 220ms var(--ease-standard)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
-          >
-            {selected === "dome" && (
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <div style={{ width: 112, height: 22, borderRadius: 999, background: "#435568", boxShadow: "var(--shadow-1)" }} />
-                <div style={{ width: 96, height: 64, borderRadius: "0 0 56px 56px", background: "linear-gradient(145deg, #CBD5E1, #64748B)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <div style={{ width: 34, height: 34, borderRadius: "50%", background: "#101C2C", border: "3px solid #FFB020" }} />
-                </div>
-              </div>
-            )}
-            {selected === "bullet" && (
-              <div style={{ display: "flex", alignItems: "center" }}>
-                <div style={{ width: 22, height: 52, borderRadius: 6, background: "#435568" }} />
-                <div style={{ width: 124, height: 58, borderRadius: "8px 18px 18px 8px", background: "linear-gradient(180deg, #E2E8EE, #64748B)", borderTop: "6px solid #18283D", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 8 }}>
-                  <div style={{ width: 34, height: 34, borderRadius: "50%", background: "#101C2C", border: "3px solid #FFB020" }} />
-                </div>
-              </div>
-            )}
-            {selected === "ptz" && (
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                <div style={{ width: 88, height: 24, borderRadius: 8, background: "#435568" }} />
-                <div style={{ width: 32, height: 26, background: "#94A3B8" }} />
-                <div style={{ width: 92, height: 92, borderRadius: "50%", background: "linear-gradient(145deg, #E2E8EE, #475569)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "var(--shadow-2)" }}>
-                  <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#101C2C", border: "3px solid #FFB020" }} />
-                </div>
-              </div>
-            )}
-          </div>
-          <span style={{ position: "absolute", bottom: 10, fontSize: 12, color: "var(--color-text-muted)" }}>
-            Drag or use ← / → keys to rotate ({Math.round(yaw)}°)
+          <CameraModel3D
+            model={threeModel}
+            nightMode={nightMode}
+            exploded={exploded}
+            interactive
+            height={260}
+            resetViewToken={resetCount}
+          />
+          <span style={{ position: "absolute", bottom: 8, left: 12, fontSize: 11, color: "var(--color-text-muted)", pointerEvents: "none" }}>
+            Illustrative 3D model · Drag or use ← / → keys to orbit
           </span>
         </div>
 

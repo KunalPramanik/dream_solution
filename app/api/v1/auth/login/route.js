@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { initializeUserStore, findUserByIdentifier, findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
 import { verifyPinHash } from "../../../../../lib/auth/pin-policy.js";
 import { verifyPassword } from "../../../../../lib/auth/password-policy.js";
-import { verifyOtp, createOtp } from "../../../../../lib/auth/otp-service.js";
+import { verifyOtpAsync, createOtp } from "../../../../../lib/auth/otp-service.js";
 import { createSession, signToken, verifyToken } from "../../../../../lib/auth/jwt-session.js";
 import { appendAuditLog } from "../../../../../lib/audit/hash-chain.js";
 import { computeGateProgress, GateState } from "../../../../../lib/auth/gate-state-machine.js";
@@ -78,7 +78,7 @@ export async function POST(req) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
       }
 
-      const otpRes = verifyOtp(ownerUser.email, otp);
+      const otpRes = await verifyOtpAsync(ownerUser.email, otp);
       if (!otpRes.success) {
         return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
       }
@@ -176,7 +176,7 @@ export async function POST(req) {
       if (!otp) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
       }
-      const otpRes = verifyOtp(user.mobile || user.email, otp);
+      const otpRes = await verifyOtpAsync(user.mobile || user.email, otp);
       if (!otpRes.success) {
         return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
       }
@@ -245,7 +245,7 @@ export async function POST(req) {
 
       if (shouldRequireOwnerOtp) {
         if (otp) {
-          const otpRes = verifyOtp(user.email, otp);
+          const otpRes = await verifyOtpAsync(user.email, otp);
           if (!otpRes.success) {
             return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
           }

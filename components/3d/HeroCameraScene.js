@@ -6,45 +6,15 @@ import CameraModel3D from "./CameraModel3D";
 
 const MODES = [
   {
-    id: "bullet-studio",
-    index: "01",
-    wordmark: "BULLET",
-    label: "Bullet Studio",
-    category: "OUTDOOR · IP67",
-    type: "image",
-    src: "/assets/showcase/bullet-lens-studio.jpg",
-    glow: "radial-gradient(circle at 50% 48%, rgba(196, 164, 112, 0.24) 0%, rgba(56, 189, 248, 0.1) 42%, var(--color-bg) 78%)",
-    specs: [
-      { title: "Multi-Layer Glass Lens", sub: "LOW-DISTORTION OPTICS" },
-      { title: "Dual-Light Night IR", sub: "PERIMETER VISIBILITY" },
-      { title: "Anodized IP67 Chassis", sub: "MONSOON & DUST SEALED" },
-    ],
-  },
-  {
-    id: "dome-studio",
-    index: "02",
-    wordmark: "PTZ DOME",
-    label: "PTZ Dome Array",
-    category: "360° COVERAGE",
-    type: "image",
-    src: "/assets/showcase/ptz-dome-studio.jpg",
-    glow: "radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.22) 0%, rgba(31, 52, 55, 0.14) 44%, var(--color-bg) 78%)",
-    specs: [
-      { title: "Smoked Optical Dome", sub: "DISCREET CEILING MOUNT" },
-      { title: "Wide Dynamic Range", sub: "ENTRANCE GLARE BALANCE" },
-      { title: "NVR & PoE Ready", sub: "SINGLE-CABLE DEPLOYMENT" },
-    ],
-  },
-  {
     id: "orbit-ptz",
-    index: "03",
+    index: "01",
     wordmark: "3D PTZ",
     label: "3D PTZ Orbit",
     category: "INTERACTIVE 3D",
     type: "3d",
     model: "ptz",
     src: "/assets/showcase/ptz-dome-studio.jpg",
-    glow: "radial-gradient(circle at 50% 48%, rgba(196, 164, 112, 0.22) 0%, rgba(38, 58, 58, 0.16) 44%, var(--color-bg) 78%)",
+    glow: "radial-gradient(circle at 50% 48%, rgba(199, 255, 69, 0.14) 0%, rgba(16, 59, 43, 0.28) 44%, var(--color-bg) 78%)",
     specs: [
       { title: "Interactive 3D Gimbal", sub: "DRAG TO ORBIT · 360°" },
       { title: "Exploded Optical View", sub: "4-LAYER HARDWARE STACK" },
@@ -53,18 +23,48 @@ const MODES = [
   },
   {
     id: "orbit-bullet",
-    index: "04",
+    index: "02",
     wordmark: "3D BULLET",
     label: "3D Bullet Orbit",
     category: "INTERACTIVE 3D",
     type: "3d",
     model: "bullet",
     src: "/assets/showcase/bullet-lens-studio.jpg",
-    glow: "radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.18) 0%, rgba(56, 189, 248, 0.12) 44%, var(--color-bg) 78%)",
+    glow: "radial-gradient(circle at 50% 48%, rgba(241, 138, 101, 0.16) 0%, rgba(16, 59, 43, 0.26) 44%, var(--color-bg) 78%)",
     specs: [
       { title: "Beveled Glass Plinth", sub: "STUDIO TURNTABLE" },
       { title: "Separable Hood & Lens", sub: "EXPLODE 3D INSPECTION" },
       { title: "Wall & Pole Bracket", sub: "SITE-SURVEY READY" },
+    ],
+  },
+  {
+    id: "bullet-studio",
+    index: "03",
+    wordmark: "BULLET",
+    label: "Bullet Studio",
+    category: "OUTDOOR · IP67",
+    type: "image",
+    src: "/assets/showcase/bullet-lens-studio.jpg",
+    glow: "radial-gradient(circle at 50% 48%, rgba(16, 59, 43, 0.26) 0%, rgba(56, 189, 248, 0.1) 42%, var(--color-bg) 78%)",
+    specs: [
+      { title: "Multi-Layer Glass Lens", sub: "LOW-DISTORTION OPTICS" },
+      { title: "Dual-Light Night IR", sub: "PERIMETER VISIBILITY" },
+      { title: "Anodized IP67 Chassis", sub: "MONSOON & DUST SEALED" },
+    ],
+  },
+  {
+    id: "dome-studio",
+    index: "04",
+    wordmark: "PTZ DOME",
+    label: "PTZ Dome Array",
+    category: "360° COVERAGE",
+    type: "image",
+    src: "/assets/showcase/ptz-dome-studio.jpg",
+    glow: "radial-gradient(circle at 50% 48%, rgba(199, 255, 69, 0.12) 0%, rgba(16, 59, 43, 0.24) 44%, var(--color-bg) 78%)",
+    specs: [
+      { title: "Smoked Optical Dome", sub: "DISCREET CEILING MOUNT" },
+      { title: "Wide Dynamic Range", sub: "ENTRANCE GLARE BALANCE" },
+      { title: "NVR & PoE Ready", sub: "SINGLE-CABLE DEPLOYMENT" },
     ],
   },
 ];
@@ -80,6 +80,7 @@ const MODES = [
 export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) {
   const [focused, setFocused] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [transitionDir, setTransitionDir] = useState("next");
   const [nightMode, setNightMode] = useState(false);
   const [exploded, setExploded] = useState(false);
   const [viewDbPhoto, setViewDbPhoto] = useState(false);
@@ -91,8 +92,17 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
 
   const stepMode = (delta) => {
     setViewDbPhoto(false);
+    setTransitionDir(delta >= 0 ? "next" : "prev");
     setSelectedIdx((i) => (i + delta + MODES.length) % MODES.length);
   };
+
+  const selectModeIdx = (idx) => {
+    setViewDbPhoto(false);
+    setTransitionDir(idx >= selectedIdx ? "next" : "prev");
+    setSelectedIdx(idx);
+  };
+
+  const readinessPct = Math.min(100, 45 + (selectedIdx > 0 ? 20 : 0) + (nightMode ? 18 : 0) + (exploded ? 17 : 0));
 
   return (
     <DepthTilt maxTilt={5} style={{ width: "100%", maxWidth: 640, margin: "0 auto" }}>
@@ -126,32 +136,70 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
             zIndex: 3,
           }}
         >
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "5px 11px",
-              borderRadius: 999,
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              background: "var(--color-surface)",
-              border: "1px solid var(--color-border-subtle)",
-              color: "var(--color-text)",
-            }}
-          >
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span
-              aria-hidden="true"
               style={{
-                width: 7,
-                height: 7,
-                borderRadius: "50%",
-                background: nightMode ? "var(--color-danger)" : "var(--color-success)",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "5px 11px",
+                borderRadius: 999,
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border-subtle)",
+                color: "var(--color-text)",
               }}
-            />
-            {nightMode ? "NIGHT IR ACTIVE" : `${activeMeta.index} · ${activeMeta.category}`}
-          </span>
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 7,
+                  height: 7,
+                  borderRadius: "50%",
+                  background: nightMode ? "var(--color-danger)" : "var(--color-success)",
+                }}
+              />
+              {nightMode ? "NIGHT IR ACTIVE" : `${activeMeta.index} · ${activeMeta.category}`}
+            </span>
+            <span
+              aria-label={`Studio inspection readiness ${readinessPct}%`}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "4px 9px",
+                borderRadius: 999,
+                fontSize: 10,
+                fontWeight: 700,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border-subtle)",
+                color: "var(--color-text-muted)",
+              }}
+            >
+              <span>READY {readinessPct}%</span>
+              <span style={{ width: 34, height: 4, borderRadius: 999, background: "var(--color-surface-2)", overflow: "hidden", display: "inline-block" }}>
+                <span style={{ width: `${readinessPct}%`, height: "100%", background: "var(--color-primary)", display: "block", transition: "width 280ms ease" }} />
+              </span>
+            </span>
+          </div>
+
+          {is3D && (
+            <span
+              style={{
+                fontSize: 10,
+                fontWeight: 600,
+                padding: "4px 8px",
+                borderRadius: 999,
+                background: "var(--color-surface-2)",
+                color: "var(--color-text-muted)",
+                border: "1px solid var(--color-border-subtle)",
+              }}
+            >
+              Illustrative 3D Model
+            </span>
+          )}
 
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
             <button
@@ -159,8 +207,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
               onClick={() => setNightMode((v) => !v)}
               aria-pressed={nightMode}
               style={{
-                minHeight: 34,
-                padding: "0 11px",
+                minHeight: 44,
+                padding: "0 12px",
                 borderRadius: 8,
                 fontSize: 12,
                 fontWeight: 600,
@@ -178,8 +226,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
                 onClick={() => setExploded((v) => !v)}
                 aria-pressed={exploded}
                 style={{
-                  minHeight: 34,
-                  padding: "0 11px",
+                  minHeight: 44,
+                  padding: "0 12px",
                   borderRadius: 8,
                   fontSize: 12,
                   fontWeight: 600,
@@ -198,8 +246,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
                 onClick={() => setViewDbPhoto((v) => !v)}
                 aria-pressed={viewDbPhoto}
                 style={{
-                  minHeight: 34,
-                  padding: "0 11px",
+                  minHeight: 44,
+                  padding: "0 12px",
                   borderRadius: 8,
                   fontSize: 12,
                   fontWeight: 600,
@@ -230,6 +278,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
         >
           {/* Giant Background Display Wordmark behind camera */}
           <div
+            key={`wm-${activeMeta.id}`}
+            className="ds-wordmark-enter"
             aria-hidden="true"
             style={{
               position: "absolute",
@@ -242,7 +292,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
               fontWeight: 800,
               letterSpacing: "-0.03em",
               color: "var(--color-text)",
-              opacity: 0.08,
+              opacity: 0.09,
               userSelect: "none",
               pointerEvents: "none",
               zIndex: 0,
@@ -296,6 +346,10 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
 
           {/* Central Camera Showcase */}
           <FocusMarks active={focused} style={{ width: "100%", position: "relative", zIndex: 2 }}>
+            <div
+              key={`${activeMeta.id}-${transitionDir}`}
+              className={transitionDir === "next" ? "ds-stage-sweep-next" : "ds-stage-sweep-prev"}
+            >
             {viewDbPhoto && heroPhoto ? (
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: 8 }}>
                 <img
@@ -342,6 +396,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
                 />
               </div>
             )}
+            </div>
           </FocusMarks>
 
           {/* Right-Side Frosted Glass Engineering Spec Stack (video reference) */}
@@ -379,10 +434,12 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
               </div>
             </div>
 
-            {activeMeta.specs.map((sp) => (
+            {activeMeta.specs.map((sp, spIdx) => (
               <div
-                key={sp.title}
+                key={`${activeMeta.id}-${sp.title}`}
+                className="ds-spec-enter"
                 style={{
+                  animationDelay: `${spIdx * 55}ms`,
                   padding: "8px 10px",
                   borderRadius: 10,
                   background: "var(--color-glass)",
@@ -419,8 +476,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
               aria-label="Previous hardware view"
               onClick={() => stepMode(-1)}
               style={{
-                width: 34,
-                height: 34,
+                width: 44,
+                height: 44,
                 borderRadius: "50%",
                 border: "1px solid var(--color-border-subtle)",
                 background: "var(--color-surface)",
@@ -438,23 +495,20 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
                   key={m.id}
                   type="button"
                   role="tab"
+                  className="ds-hero-thumb"
                   aria-selected={active}
                   aria-label={m.label}
-                  onClick={() => {
-                    setViewDbPhoto(false);
-                    setSelectedIdx(idx);
-                  }}
+                  onClick={() => selectModeIdx(idx)}
                   style={{
-                    width: 36,
-                    height: 36,
+                    width: 44,
+                    height: 44,
                     borderRadius: "50%",
                     padding: 2,
                     overflow: "hidden",
                     cursor: "pointer",
                     border: active ? "2px solid var(--color-primary)" : "1px solid var(--color-border-subtle)",
                     background: "var(--color-surface)",
-                    transform: active ? "scale(1.1)" : "scale(1)",
-                    transition: "transform 180ms ease, border-color 180ms ease",
+                    transform: active ? "scale(1.08)" : undefined,
                   }}
                 >
                   <img
@@ -470,8 +524,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
               aria-label="Next hardware view"
               onClick={() => stepMode(1)}
               style={{
-                width: 34,
-                height: 34,
+                width: 44,
+                height: 44,
                 borderRadius: "50%",
                 border: "1px solid var(--color-border-subtle)",
                 background: "var(--color-surface)",
@@ -487,7 +541,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
           <Link
             href="/booking"
             className="ds-btn-signal"
-            style={{ minHeight: 38, padding: "0 16px", fontSize: 12, borderRadius: 999 }}
+            style={{ minHeight: 44, padding: "0 16px", fontSize: 12, borderRadius: 999 }}
           >
             Request a quote →
           </Link>

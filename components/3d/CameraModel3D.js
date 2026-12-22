@@ -18,15 +18,16 @@ export default function CameraModel3D({
   showCone = true,
   interactive = true,
   height = 320,
+  resetViewToken = 0,
 }) {
   const mountRef = useRef(null);
-  const stateRef = useRef({ model, nightMode, exploded, showCone });
+  const stateRef = useRef({ model, nightMode, exploded, showCone, resetViewToken });
 
   const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
-    stateRef.current = { model, nightMode, exploded, showCone };
-  }, [model, nightMode, exploded, showCone]);
+    stateRef.current = { model, nightMode, exploded, showCone, resetViewToken };
+  }, [model, nightMode, exploded, showCone, resetViewToken]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -161,7 +162,37 @@ export default function CameraModel3D({
       glass: new THREE.Group(),
     };
 
+    const sharedMaterials = new Set([
+      matShell,
+      matDarkAlloy,
+      matBrass,
+      matOptic,
+      matDomeGlass,
+      matIrLed,
+      matStatusLed,
+      matCone,
+      matOpticalGlow,
+      matPedestalGlass,
+    ]);
+
+    function disposeGroupResources(g) {
+      g.traverse((obj) => {
+        if (obj.geometry) {
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            if (!sharedMaterials.has(m)) {
+              m.dispose();
+            }
+          }
+        }
+      });
+    }
+
     function clearGroup(g) {
+      disposeGroupResources(g);
       while (g.children.length > 0) g.remove(g.children[0]);
     }
 
@@ -369,6 +400,7 @@ export default function CameraModel3D({
     let currentYaw = targetYaw;
     let currentPitch = targetPitch;
     let explodeProgress = 0;
+    let lastResetToken = stateRef.current.resetViewToken;
 
     const dom = renderer.domElement;
     dom.style.cursor = interactive ? "grab" : "default";
@@ -401,6 +433,23 @@ export default function CameraModel3D({
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp);
 
+    const onKeyDown = (e) => {
+      if (!interactive) return;
+      if (e.key === "ArrowLeft") {
+        targetYaw -= 0.14;
+      } else if (e.key === "ArrowRight") {
+        targetYaw += 0.14;
+      } else if (e.key === "ArrowUp") {
+        targetPitch = Math.max(-0.55, targetPitch - 0.1);
+      } else if (e.key === "ArrowDown") {
+        targetPitch = Math.min(0.65, targetPitch + 0.1);
+      } else if (e.key === "r" || e.key === "R") {
+        targetYaw = -0.35;
+        targetPitch = 0.16;
+      }
+    };
+    container.addEventListener("keydown", onKeyDown);
+
     // Theme observer
     const themeObs = new MutationObserver(() => {
       const dark = getIsDark();
@@ -425,13 +474,73 @@ export default function CameraModel3D({
     resizeObs.observe(container);
 
     let rafId = 0;
+    let isInView = true;
+    let isTabVisible = typeof document === "undefined" ? true : document.visibilityState !== "hidden";
+    let isDisposed = false;
+    let contextLost = false;
     const clock = new THREE.Clock();
 
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (isDisposed || contextLost || !isInView || !isTabVisible || rafId) return;
+      clock.getDelta();
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const intersectionObs =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((entry) => entry.isIntersecting);
+              isInView = visible;
+              if (visible) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+    if (intersectionObs) intersectionObs.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = document.visibilityState !== "hidden";
+      if (isTabVisible) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    const onContextLost = (e) => {
+      e.preventDefault();
+      contextLost = true;
+      stopLoop();
+      setWebglFailed(true);
+    };
+    const onContextRestored = () => {
+      contextLost = false;
+      setWebglFailed(false);
+      startLoop();
+    };
+    dom.addEventListener("webglcontextlost", onContextLost);
+    dom.addEventListener("webglcontextrestored", onContextRestored);
+
     const renderFrame = () => {
+      rafId = 0;
+      if (isDisposed || contextLost || !isInView || !isTabVisible) return;
       rafId = requestAnimationFrame(renderFrame);
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
-      const { model: m, nightMode: night, exploded: exp, showCone: coneVisible } = stateRef.current;
+      const { model: m, nightMode: night, exploded: exp, showCone: coneVisible, resetViewToken: rvt } = stateRef.current;
+
+      if (rvt !== lastResetToken) {
+        lastResetToken = rvt;
+        targetYaw = -0.35;
+        targetPitch = 0.16;
+      }
 
       if (m !== builtType) {
         builtType = m;
@@ -468,65 +577,74 @@ export default function CameraModel3D({
       renderer.render(scene, camera);
     };
 
-    renderFrame();
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      isDisposed = true;
+      stopLoop();
       dom.removeEventListener("pointerdown", onPointerDown);
+      dom.removeEventListener("webglcontextlost", onContextLost);
+      dom.removeEventListener("webglcontextrestored", onContextRestored);
+      container.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (intersectionObs) intersectionObs.disconnect();
       themeObs.disconnect();
       resizeObs.disconnect();
+      clearGroup(root);
+      sharedMaterials.forEach((m) => m.dispose());
       renderer.dispose();
       if (dom.parentNode === container) container.removeChild(dom);
     };
   }, [height, interactive]);
 
-  if (webglFailed) {
-    return (
+  return (
+    <div style={{ width: "100%", height, position: "relative", userSelect: "none" }}>
       <div
+        ref={mountRef}
+        tabIndex={interactive && !webglFailed ? 0 : undefined}
         style={{
-          height,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 10,
-          color: "var(--color-text-muted)",
-          textAlign: "center",
-          padding: 20,
+          width: "100%",
+          height: "100%",
+          position: "relative",
+          display: webglFailed ? "none" : "block",
         }}
-      >
+        aria-label={`Interactive 3D ${model.toUpperCase()} CCTV camera model. Use arrow keys to rotate or R to reset view.`}
+      />
+      {webglFailed && (
         <div
           style={{
-            width: 88,
-            height: 88,
-            borderRadius: "50%",
-            border: "2px solid var(--color-signal)",
+            position: "absolute",
+            inset: 0,
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
+            gap: 10,
+            color: "var(--color-text-muted)",
+            textAlign: "center",
+            padding: 20,
           }}
         >
-          <div style={{ width: 34, height: 34, borderRadius: "50%", background: "var(--color-primary)" }} />
+          <div
+            style={{
+              width: 88,
+              height: 88,
+              borderRadius: "50%",
+              border: "2px solid var(--color-signal)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <div style={{ width: 34, height: 34, borderRadius: "50%", background: "var(--color-primary)" }} />
+          </div>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
+            {model.toUpperCase()} Optical Hardware Preview
+          </span>
         </div>
-        <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
-          {model.toUpperCase()} Optical Hardware Preview
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      ref={mountRef}
-      style={{
-        width: "100%",
-        height,
-        position: "relative",
-        userSelect: "none",
-      }}
-      aria-label={`Interactive 3D ${model.toUpperCase()} CCTV camera model`}
-    />
+      )}
+    </div>
   );
 }

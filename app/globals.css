@@ -1907,14 +1907,92 @@ html[lang="hi"] * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-route-enter {
-    animation: none;
+  .ds-route-enter,
+  .ds-wordmark-enter,
+  .ds-stage-sweep-next,
+  .ds-stage-sweep-prev,
+  .ds-spec-enter {
+    animation: none !important;
   }
   .ds-button:hover:not(:disabled),
   .ds-button:active:not(:disabled),
-  .ds-card-hoverable:hover {
+  .ds-card-hoverable:hover,
+  .ds-hero-thumb:hover {
     transform: none;
   }
+}
+
+/* Reference Video (video_20261219_133340.mp4) Spatial 3D Carousel Animations */
+@keyframes dsWordmarkSweep {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 0.09;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dsStageSweepNext {
+  from {
+    opacity: 0.25;
+    transform: perspective(900px) translateX(46px) scale(0.84) rotateY(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateX(0) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes dsStageSweepPrev {
+  from {
+    opacity: 0.25;
+    transform: perspective(900px) translateX(-46px) scale(0.84) rotateY(14deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateX(0) scale(1) rotateY(0deg);
+  }
+}
+
+@keyframes dsSpecCardEnter {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ds-wordmark-enter {
+  animation: dsWordmarkSweep 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ds-stage-sweep-next {
+  animation: dsStageSweepNext 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ds-stage-sweep-prev {
+  animation: dsStageSweepPrev 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ds-spec-enter {
+  animation: dsSpecCardEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ds-hero-thumb {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.ds-hero-thumb:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.ds-hero-thumb:active {
+  transform: scale(0.94);
 }
 
 :root[data-theme="light"] .ds-hero-stage {

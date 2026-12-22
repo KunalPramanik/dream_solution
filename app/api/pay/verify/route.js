@@ -70,6 +70,12 @@ export async function POST(req) {
       }
     }
     if (paidPaise <= 0) {
+      if (process.env.NODE_ENV === "production" && keyId && secret) {
+        return Response.json(
+          { error: "Unable to verify authoritative payment amount from gateway." },
+          { status: 502 }
+        );
+      }
       paidPaise = Math.round(Number(amountPaise || (amount ? Number(amount) * 100 : 0)));
     }
     const db = readDB();
@@ -78,6 +84,17 @@ export async function POST(req) {
     if (ref && String(ref).startsWith("BK")) {
       const b = (db.book || []).find((x) => x.id === ref);
       if (b) {
+        if (b.lastPaymentId === razorpay_payment_id) {
+          return Response.json({
+            ok: true,
+            verified: true,
+            alreadyProcessed: true,
+            orderId: razorpay_order_id,
+            paymentId: razorpay_payment_id,
+            amountPaise: paidPaise,
+          });
+        }
+        b.lastPaymentId = razorpay_payment_id;
         b.paymentStatus = paidPaise > 0 ? "Advance Paid" : b.paymentStatus;
         b.status = b.status === "New" ? "Confirmed" : b.status;
         logAudit(db, {
@@ -92,6 +109,16 @@ export async function POST(req) {
       const v = (db.invoices || []).find((x) => x.id === ref || x.invoiceNumber === ref);
       if (v) {
         if (!v.payments) v.payments = [];
+        if (v.payments.some((p) => p.ref === razorpay_payment_id)) {
+          return Response.json({
+            ok: true,
+            verified: true,
+            alreadyProcessed: true,
+            orderId: razorpay_order_id,
+            paymentId: razorpay_payment_id,
+            amountPaise: paidPaise,
+          });
+        }
         const remainingTotal = (v.total || 0) - v.payments.reduce((s, p) => s + +p.amt, 0);
         // SEC-07: Never credit full balance if actual paid amount is smaller
         const actualCreditedRupees = paidPaise > 0 ? paidPaise / 100 : remainingTotal;

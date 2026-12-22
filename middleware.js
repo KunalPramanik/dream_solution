@@ -11,16 +11,19 @@ const GUESSABLE_PORTAL_PATHS = [
 ];
 
 function buildCsp(nonce) {
+  const isProd = process.env.NODE_ENV === "production";
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'unsafe-inline'`,
+    `script-src 'self' 'nonce-${nonce}' ${isProd ? "" : "'unsafe-eval' 'unsafe-inline' "}https://checkout.razorpay.com`.replace(/\s+/g, " "),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com",
+    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com https://lumberjack.razorpay.com https://api.razorpay.com",
+    "frame-src 'self' https://api.razorpay.com https://checkout.stripe.com",
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
+    "form-action 'self'",
   ].join("; ");
 }
 
@@ -29,6 +32,8 @@ function applySecurityHeaders(response, nonce) {
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
+  response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
   response.headers.set("Content-Security-Policy", buildCsp(nonce));
   if (process.env.NODE_ENV === "production") {
     response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");

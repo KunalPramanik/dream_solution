@@ -168,8 +168,57 @@ export default function RouteSceneCanvas({ variant = "services", height = 180 })
     resizeObs.observe(container);
 
     let rafId = 0;
+    let isInView = true;
+    let isTabVisible = typeof document === "undefined" ? true : document.visibilityState !== "hidden";
+    let isDisposed = false;
+    let contextLost = false;
     const clock = new THREE.Clock();
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (isDisposed || contextLost || !isInView || !isTabVisible || rafId) return;
+      clock.getDelta();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const intersectionObs =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((entry) => entry.isIntersecting);
+              isInView = visible;
+              if (visible) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+    if (intersectionObs) intersectionObs.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = document.visibilityState !== "hidden";
+      if (isTabVisible) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    const onContextLost = (e) => {
+      e.preventDefault();
+      contextLost = true;
+      stopLoop();
+      setFallback(true);
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+
     const tick = () => {
+      rafId = 0;
+      if (isDisposed || contextLost || !isInView || !isTabVisible) return;
       rafId = requestAnimationFrame(tick);
       const t = clock.elapsedTime;
       clock.getDelta();
@@ -180,13 +229,27 @@ export default function RouteSceneCanvas({ variant = "services", height = 180 })
       }
       renderer.render(scene, camera);
     };
-    tick();
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      isDisposed = true;
+      stopLoop();
       container.removeEventListener("pointermove", onMove);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      if (intersectionObs) intersectionObs.disconnect();
       themeObs.disconnect();
       resizeObs.disconnect();
+      group.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => m.dispose());
+        }
+      });
+      matGlass.dispose();
+      matAlloy.dispose();
+      matBrass.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
