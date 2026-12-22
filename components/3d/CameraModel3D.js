@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { createStudioEnvironment } from "./studioEnvironment";
 
 /**
  * Procedural 3D CCTV Hardware Studio (Three.js PBR)
@@ -58,6 +59,8 @@ export default function CameraModel3D({
     }
 
     const scene = new THREE.Scene();
+    const envTarget = createStudioEnvironment(renderer);
+    scene.environment = envTarget.texture;
     const camera = new THREE.PerspectiveCamera(38, width / (heightPx || 1), 0.1, 100);
     camera.position.set(0, 0.35, 5.2);
 
@@ -594,6 +597,7 @@ export default function CameraModel3D({
       resizeObs.disconnect();
       clearGroup(root);
       sharedMaterials.forEach((m) => m.dispose());
+      envTarget.dispose();
       renderer.dispose();
       if (dom.parentNode === container) container.removeChild(dom);
     };

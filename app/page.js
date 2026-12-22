@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import SceneLoader from "../components/SceneLoader";
 import HeroCameraScene from "../components/3d/HeroCameraScene";
-import HomeHeroCopy from "../components/home/HomeHeroCopy";
 import HowItWorksSection from "../components/home/HowItWorksSection";
 import {
   HomeServiceSearchFilter,
@@ -80,28 +79,16 @@ export default async function Home() {
     <>
       <SceneLoader />
 
-      {/* Clear Glass Hero */}
+      {/* Full-Bleed 3D Spatial Studio Hero */}
       <section
-        className="hero"
         data-scene="showcase"
         style={{
           minHeight: "auto",
-          paddingTop: "clamp(96px, 11vw, 132px)",
-          paddingBottom: "clamp(48px, 6vw, 80px)",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
-          gap: "clamp(28px, 4vw, 48px)",
-          alignItems: "center",
-          maxWidth: 1440,
-          margin: "0 auto",
+          padding: 0,
+          width: "100%",
         }}
       >
-        <HomeHeroCopy />
-
-        {/* Interactive Clear Glass Stage (real camera photo when supplied, abstract Viewfinder otherwise) */}
-        <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
-          <HeroCameraScene heroPhoto={heroPhoto} heroLabel={heroLabel} />
-        </div>
+        <HeroCameraScene heroPhoto={heroPhoto} heroLabel={heroLabel} />
       </section>
 
       {/* Proprietorship Trust Strip */}

@@ -45,39 +45,79 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
     const hubGroup = new THREE.Group();
     scene.add(hubGroup);
 
-    // 1. Central Core Sphere (Optical Atelier Slate & Brass Wireframe)
-    const coreGeo = new THREE.IcosahedronGeometry(1.05, 2);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: getIsDark() ? 0x0a1418 : 0x1f3437,
-      wireframe: false,
+    // 1. Central Dome Camera Node (Replacing abstract icosahedron with real camera hardware)
+    const camMountMat = new THREE.MeshStandardMaterial({
+      color: getIsDark() ? 0x1e2530 : 0xdce2e8,
+      roughness: 0.28,
+      metalness: 0.72,
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    hubGroup.add(coreMesh);
-
-    // Core Wireframe Overlay
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xc4a470,
-      wireframe: true,
+    const camAlloyMat = new THREE.MeshStandardMaterial({
+      color: 0x10141a,
+      roughness: 0.34,
+      metalness: 0.82,
+    });
+    const camDomeGlassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x121d26,
+      roughness: 0.06,
+      metalness: 0.05,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.44,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      side: THREE.DoubleSide,
     });
-    const wireMesh = new THREE.Mesh(coreGeo, wireMat);
-    hubGroup.add(wireMesh);
+    const camBrassMat = new THREE.MeshStandardMaterial({
+      color: 0xe2c185,
+      roughness: 0.26,
+      metalness: 0.88,
+    });
+
+    const coreBase = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.22, 40), camMountMat);
+    coreBase.position.y = 0.55;
+    hubGroup.add(coreBase);
+
+    const coreTrim = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.025, 14, 48), camBrassMat);
+    coreTrim.rotation.x = Math.PI / 2;
+    coreTrim.position.y = 0.44;
+    hubGroup.add(coreTrim);
+
+    const coreBody = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 24), camAlloyMat);
+    coreBody.position.y = 0.08;
+    hubGroup.add(coreBody);
+
+    const coreLens = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.3, 28), camMountMat);
+    coreLens.rotation.x = Math.PI / 2;
+    coreLens.position.set(0, 0.02, 0.52);
+    hubGroup.add(coreLens);
+
+    const coreDome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.88, 36, 24, 0, Math.PI * 2, 0, Math.PI * 0.54),
+      camDomeGlassMat
+    );
+    coreDome.rotation.x = Math.PI;
+    coreDome.position.y = 0.38;
+    hubGroup.add(coreDome);
+
+    const ambientLight = new THREE.AmbientLight(0xf4f6f8, getIsDark() ? 0.9 : 1.35);
+    scene.add(ambientLight);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
 
     // 2. Concentric Orbit Rings & Radar Sweep Sector
-    const ring1Geo = new THREE.TorusGeometry(1.85, 0.02, 16, 100);
-    const ring1Mat = new THREE.MeshBasicMaterial({ color: 0xc4a470, transparent: true, opacity: 0.8 });
+    const ring1Geo = new THREE.TorusGeometry(1.85, 0.018, 16, 100);
+    const ring1Mat = new THREE.MeshBasicMaterial({ color: 0xe2c185, transparent: true, opacity: 0.72 });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
     hubGroup.add(ring1);
 
-    const ring2Geo = new THREE.TorusGeometry(2.3, 0.015, 16, 100);
-    const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
+    const ring2Geo = new THREE.TorusGeometry(2.3, 0.014, 16, 100);
+    const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x9bd6ff, transparent: true, opacity: 0.45 });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2.rotation.x = Math.PI / 3;
     hubGroup.add(ring2);
 
-    const ring3Geo = new THREE.TorusGeometry(2.7, 0.012, 16, 100);
-    const ring3Mat = new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.45 });
+    const ring3Geo = new THREE.TorusGeometry(2.7, 0.01, 16, 100);
+    const ring3Mat = new THREE.MeshBasicMaterial({ color: 0xf4f6f8, transparent: true, opacity: 0.25 });
     const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
     ring3.rotation.y = Math.PI / 4;
     hubGroup.add(ring3);
@@ -85,7 +125,7 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
     // Radar sweep sector
     const sweepGeo = new THREE.CircleGeometry(2.65, 32, 0, Math.PI * 0.42);
     const sweepMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x9bd6ff,
       transparent: true,
       opacity: 0.14,
       side: THREE.DoubleSide,
@@ -96,28 +136,28 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
     hubGroup.add(sweepSector);
 
     // Signal Pulse Ring
-    const pulseGeo = new THREE.TorusGeometry(1.2, 0.018, 12, 64);
+    const pulseGeo = new THREE.TorusGeometry(1.2, 0.016, 12, 64);
     const pulseMat = new THREE.MeshBasicMaterial({
-      color: 0x4ade80,
+      color: 0xe2c185,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.65,
     });
     const pulseRing = new THREE.Mesh(pulseGeo, pulseMat);
     pulseRing.rotation.x = Math.PI / 3;
     hubGroup.add(pulseRing);
 
-    // Connected Camera Nodes + Coverage Cones
-    const nodeGeo = new THREE.SphereGeometry(0.11, 14, 14);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xc4a470 });
+    // Connected Satellite Camera Nodes + Coverage Cones
+    const nodeGeo = new THREE.CylinderGeometry(0.11, 0.13, 0.16, 18);
+    const nodeMat = new THREE.MeshStandardMaterial({ color: 0xe2c185, roughness: 0.3, metalness: 0.85 });
     const coneGeo = new THREE.ConeGeometry(0.36, 0.85, 20, 1, true);
     const coneMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x9bd6ff,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.15,
       side: THREE.DoubleSide,
       depthWrite: false,
     });
-    const linkMat = new THREE.LineBasicMaterial({ color: 0x657b79, transparent: true, opacity: 0.45 });
+    const linkMat = new THREE.LineBasicMaterial({ color: 0x9aa4b2, transparent: true, opacity: 0.4 });
 
     for (let i = 0; i < 4; i++) {
       const angle = (i / 4) * Math.PI * 2 + Math.PI / 8;
@@ -231,9 +271,10 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
 
     const themeObs = new MutationObserver(() => {
       const dark = getIsDark();
-      coreMat.color.setHex(dark ? 0x0a1418 : 0x1f3437);
+      camMountMat.color.setHex(dark ? 0x1e2530 : 0xdce2e8);
+      ambientLight.intensity = dark ? 0.9 : 1.35;
       sweepMat.opacity = dark ? 0.14 : 0.18;
-      coneMat.opacity = dark ? 0.16 : 0.2;
+      coneMat.opacity = dark ? 0.15 : 0.19;
     });
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -248,13 +289,13 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
         hubGroup.rotation.y += (targetRotY - hubGroup.rotation.y) * 0.05;
         hubGroup.rotation.x += (targetRotX - hubGroup.rotation.x) * 0.05;
 
-        // Autonomous radar sweep, ring rotation & signal pulse
+        // Autonomous radar sweep, ring rotation, camera dome pan & signal pulse
         ring1.rotation.z += 0.007;
         ring2.rotation.x += 0.005;
         ring2.rotation.y += 0.004;
         ring3.rotation.y += 0.005;
         sweepSector.rotation.z -= 0.018;
-        wireMesh.rotation.y += 0.003;
+        coreBody.rotation.y += 0.006;
         particles.rotation.y -= 0.002;
 
         pulsePhase = (pulsePhase + 0.012) % 1;

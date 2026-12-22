@@ -31,7 +31,10 @@ export default function FloatingCallbackButton() {
         className="floating-callback-container"
         style={{
           position: "fixed",
-          bottom: "max(24px, calc(16px + env(safe-area-inset-bottom)))",
+          bottom:
+            pathname === "/"
+              ? "max(84px, calc(76px + env(safe-area-inset-bottom)))"
+              : "max(24px, calc(16px + env(safe-area-inset-bottom)))",
           right: "max(24px, calc(16px + env(safe-area-inset-right)))",
           zIndex: 89,
           display: "flex",
