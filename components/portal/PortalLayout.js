@@ -151,7 +151,7 @@ export function PortalLayout({
             {isAdmin && (
               <div style={{ padding: "0 14px", flexShrink: 0 }}>
                 <Button type="button" size="sm" variant="outline" onClick={() => setPermModalOpen(true)}>
-                  🛡️ Role Permissions
+                  Role Permissions
                 </Button>
               </div>
             )}
@@ -173,19 +173,19 @@ export function PortalLayout({
             <div key={activeSection} className="ds-route-enter">
               {activeSection === "hub" && (
                 <div
-                  className="ds-glass-panel ds-hero-stage"
+                  className="ds-portal-surface"
                   style={{
-                    borderRadius: "var(--radius-card, 20px)",
-                    padding: "14px 20px",
-                    marginBottom: 20,
+                    borderRadius: 8,
+                    padding: "14px 18px",
+                    marginBottom: 18,
                     display: "grid",
-                    gridTemplateColumns: "1fr 120px",
+                    gridTemplateColumns: "minmax(0, 1fr) 120px",
                     gap: 16,
                     alignItems: "center",
                   }}
                 >
                   <div>
-                    <div className="ds-kicker" style={{ margin: "0 0 4px", fontSize: 11, color: "var(--color-primary)" }}>
+                    <div className="ds-kicker" style={{ margin: "0 0 4px", fontSize: 11, color: "var(--color-accent)" }}>
                       OPERATIONS TELEMETRY
                     </div>
                     <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
@@ -195,7 +195,7 @@ export function PortalLayout({
                       Live role-scoped workspace connected to encrypted session &amp; audit trail.
                     </div>
                   </div>
-                  <div style={{ borderRadius: 12, background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", overflow: "hidden" }}>
+                  <div style={{ borderRadius: 6, background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", overflow: "hidden" }}>
                     <RouteSceneCanvas variant="portal" height={84} />
                   </div>
                 </div>

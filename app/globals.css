@@ -516,8 +516,7 @@ p.l {
 }
 
 .hud:hover::before, .hud:hover::after {
-  border-color: #00ffff;
-  filter: drop-shadow(0 0 4px var(--a));
+  border-color: var(--color-accent);
 }
 
 .hud::before {
@@ -2007,6 +2006,92 @@ html[lang="hi"] * {
     grid-template-columns: 1fr;
     width: 100%;
   }
+}
+
+/* Distinct Architectural Layout Families (Phase 2 Reconstruction) */
+.ds-arch-frame {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: inset 0 1px 0 var(--color-glass-highlight), var(--shadow-1);
+}
+
+.ds-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+.ds-editorial-split > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .ds-editorial-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ds-timeline-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 2px solid var(--color-border-subtle);
+  padding-left: clamp(16px, 2.5vw, 28px);
+  margin-left: 8px;
+}
+
+.ds-timeline-step {
+  position: relative;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ds-timeline-step:last-child {
+  border-bottom: none;
+}
+
+.ds-timeline-step::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * clamp(16px, 2.5vw, 28px) - 6px);
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+}
+
+.ds-spec-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ds-spec-ledger th,
+.ds-spec-ledger td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ds-spec-ledger th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+}
+
+.ds-portal-surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  box-shadow: var(--shadow-1);
 }
 
 :root[data-theme="light"] .ds-hero-stage {

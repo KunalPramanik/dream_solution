@@ -267,7 +267,13 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
       stopLoop();
       setWebglFailed(true);
     };
+    const onContextRestored = () => {
+      contextLost = false;
+      setWebglFailed(false);
+      startLoop();
+    };
     renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+    renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
 
     const themeObs = new MutationObserver(() => {
       const dark = getIsDark();
@@ -329,6 +335,7 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
       if (intersectionObs) intersectionObs.disconnect();
       themeObs.disconnect();
       if (renderer.domElement && container.contains(renderer.domElement)) {
@@ -345,32 +352,8 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
     };
   }, []);
 
-  if (webglFailed) {
-    return (
-      <div
-        className={className}
-        style={{
-          width: "100%",
-          height: "100%",
-          minHeight: 220,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 8,
-          color: "var(--color-text-muted)",
-          ...style,
-        }}
-      >
-        <div style={{ width: 64, height: 64, borderRadius: "50%", border: "2px solid var(--color-signal)" }} />
-        <span style={{ fontSize: 12, fontWeight: 600 }}>Surveillance Hub Telemetry</span>
-      </div>
-    );
-  }
-
   return (
     <div
-      ref={mountRef}
       className={className}
       style={{
         width: "100%",
@@ -383,6 +366,35 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
         pointerEvents: "auto",
         ...style,
       }}
-    />
+    >
+      <div
+        ref={mountRef}
+        style={{
+          width: "100%",
+          height: "100%",
+          minHeight: 220,
+          display: webglFailed ? "none" : "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      />
+      {webglFailed && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 8,
+            color: "var(--color-text-muted)",
+          }}
+        >
+          <div style={{ width: 64, height: 64, borderRadius: "50%", border: "2px solid var(--color-signal)" }} />
+          <span style={{ fontSize: 12, fontWeight: 600 }}>Surveillance Hub Telemetry</span>
+        </div>
+      )}
+    </div>
   );
 }
