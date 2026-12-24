@@ -1,20 +1,15 @@
 import { NextResponse } from "next/server.js";
 
-const GUESSABLE_PORTAL_PATHS = [
-  "/portal",
-  "/admin",
-  "/login",
-  "/dashboard",
-  "/staff",
-  "/console",
-  "/internal",
-];
+const GUESSABLE_PORTAL_PATHS = ["/portal", "/admin", "/login", "/dashboard", "/staff", "/console", "/internal"];
 
 function buildCsp(nonce) {
   const isProd = process.env.NODE_ENV === "production";
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' ${isProd ? "" : "'unsafe-eval' 'unsafe-inline' "}https://checkout.razorpay.com`.replace(/\s+/g, " "),
+    `script-src 'self' 'nonce-${nonce}' ${isProd ? "" : "'unsafe-eval' 'unsafe-inline' "}https://checkout.razorpay.com`.replace(
+      /\s+/g,
+      " "
+    ),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",

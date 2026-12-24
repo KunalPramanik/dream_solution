@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+backups/
+data/
+public/
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo

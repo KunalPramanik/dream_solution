@@ -27,10 +27,7 @@ function scanDir(dir, filter = (file) => file.endsWith(".js")) {
 console.log("=== RUNNING CODEBASE HYGIENE CHECK ===");
 
 // 1. Scan app/api and lib for banned patterns
-const apiAndLibFiles = [
-  ...scanDir("app/api"),
-  ...scanDir("lib"),
-];
+const apiAndLibFiles = [...scanDir("app/api"), ...scanDir("lib")];
 
 for (const file of apiAndLibFiles) {
   const content = fs.readFileSync(file, "utf8");
@@ -61,5 +58,7 @@ if (failed) {
   console.error("\n❌ Codebase hygiene check failed. Fix errors above.");
   process.exit(1);
 } else {
-  console.log("✅ Codebase hygiene check passed: zero banned patterns, zero secret leaks, zero raw console.log in routes.");
+  console.log(
+    "✅ Codebase hygiene check passed: zero banned patterns, zero secret leaks, zero raw console.log in routes."
+  );
 }

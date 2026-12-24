@@ -13,7 +13,10 @@ const PORTAL_FORBIDDEN_PATTERNS = [
   { pattern: /beforeinstallprompt/i, name: "Public beforeinstallprompt listener" },
 ];
 
-function scanDirectory(dir, filter = (file) => file.endsWith(".js") || file.endsWith(".jsx") || file.endsWith(".html")) {
+function scanDirectory(
+  dir,
+  filter = (file) => file.endsWith(".js") || file.endsWith(".jsx") || file.endsWith(".html")
+) {
   const files = [];
   if (!fs.existsSync(dir)) return files;
   const entries = fs.readdirSync(dir, { withFileTypes: true });

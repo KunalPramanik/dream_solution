@@ -27,25 +27,16 @@ async function main() {
   };
 
   // 06 §5.1: Owner email defaults to dreamsolution97@gmail.com
-  const email = (
-    getArg("--email") ||
-    process.env.OWNER_EMAIL ||
-    "dreamsolution97@gmail.com"
-  ).toLowerCase().trim();
+  const email = (getArg("--email") || process.env.OWNER_EMAIL || "dreamsolution97@gmail.com").toLowerCase().trim();
 
   const mobile = getArg("--mobile") || process.env.OWNER_PHONE || "9832000000";
   const name = getArg("--name") || "Gopal Chakraborty";
 
   // Bootstrap password from env or generated
   const bootstrapPassword =
-    process.env.OWNER_BOOTSTRAP_PASSWORD ||
-    getArg("--password") ||
-    generateSecureTempPassword();
+    process.env.OWNER_BOOTSTRAP_PASSWORD || getArg("--password") || generateSecureTempPassword();
 
-  const bootstrapPin =
-    process.env.OWNER_BOOTSTRAP_PIN ||
-    getArg("--pin") ||
-    generateSecureTempPin();
+  const bootstrapPin = process.env.OWNER_BOOTSTRAP_PIN || getArg("--pin") || generateSecureTempPin();
 
   console.log("==================================================");
   console.log(" M/S DREAM SOLUTIONS – OWNER BOOTSTRAP UTILITY");
@@ -71,7 +62,7 @@ async function main() {
     email,
     mobile,
     accountState: GateState.TEMP_PIN, // Initial gate progression
-    mustChangePassword: true,          // 06 §5.2: Forced password change
+    mustChangePassword: true, // 06 §5.2: Forced password change
     tempPasswordExpiresAt: tempExpiresAt,
     salt: pinSalt,
     pinHash,
