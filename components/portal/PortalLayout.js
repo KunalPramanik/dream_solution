@@ -29,6 +29,7 @@ export function PortalLayout({
   const [permModalOpen, setPermModalOpen] = useState(false);
   const [permDraft, setPermDraft] = useState(null);
   const [permSaving, setPermSaving] = useState(false);
+  const [permError, setPermError] = useState("");
 
   const isAdmin = ["owner", "technical_admin"].includes(String(user?.role || "").toLowerCase());
 
@@ -56,6 +57,7 @@ export function PortalLayout({
   const handleSavePermissions = async () => {
     if (!permDraft) return;
     setPermSaving(true);
+    setPermError("");
     try {
       const res = await portalFetch("/api/v1/auth/permissions", {
         method: "POST",
@@ -67,7 +69,7 @@ export function PortalLayout({
       }
       setPermModalOpen(false);
     } catch (e) {
-      alert(e.message || "Failed to save permissions.");
+      setPermError(e.message || "Failed to save permissions. Please try again.");
     } finally {
       setPermSaving(false);
     }
@@ -257,6 +259,21 @@ export function PortalLayout({
               <p style={{ margin: 0, fontSize: 12, color: "var(--color-text-muted)" }}>
                 Configure which portal dashboard modules each role can view and access. Owner always retains full access.
               </p>
+              {permError && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: "8px 12px",
+                    borderRadius: "var(--radius-md)",
+                    background: "var(--color-danger-bg)",
+                    color: "var(--color-danger)",
+                    border: "1px solid var(--color-danger)",
+                    fontSize: 13,
+                  }}
+                >
+                  {permError}
+                </div>
+              )}
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, textAlign: "left" }}>
                   <thead>

@@ -32,21 +32,34 @@ export async function POST(req) {
     }
 
     const event = JSON.parse(rawBody);
+    const eventId = req.headers.get("x-razorpay-event-id") || "";
     const db = readDB();
     const today = getTodayIST();
+
+    if (!Array.isArray(db.processedWebhookEvents)) {
+      db.processedWebhookEvents = [];
+    }
+    if (eventId && db.processedWebhookEvents.includes(eventId)) {
+      return Response.json({ status: "ok", duplicate: true });
+    }
 
     if (event.event === "payment.captured" || event.event === "order.paid") {
       const payment = event.payload?.payment?.entity;
       const order = event.payload?.order?.entity;
       const receipt = order?.receipt || payment?.notes?.ref;
       const amountPaise = Number(payment?.amount || 0); // Razorpay amount in paise
+      const currency = String(payment?.currency || "INR").toUpperCase();
+      if (!Number.isFinite(amountPaise) || amountPaise <= 0 || currency !== "INR") {
+        return Response.json({ error: "Invalid payment amount or currency." }, { status: 400 });
+      }
       const amountRupees = amountPaise / 100;
 
       if (receipt && receipt.startsWith("BK")) {
         const b = (db.book || []).find((x) => x.id === receipt);
-        if (b) {
+        if (b && (!payment?.id || b.paymentRef !== payment.id)) {
           b.paymentStatus = "Advance Paid";
           b.status = b.status === "New" ? "Confirmed" : b.status;
+          if (payment?.id) b.paymentRef = payment.id;
           logAudit(db, {
             userId: "WEBHOOK",
             userName: "Razorpay Webhook",
@@ -96,6 +109,12 @@ export async function POST(req) {
         }
       }
 
+      if (eventId) {
+        db.processedWebhookEvents.push(eventId);
+        if (db.processedWebhookEvents.length > 500) {
+          db.processedWebhookEvents = db.processedWebhookEvents.slice(-500);
+        }
+      }
       writeDB(db);
     }
 

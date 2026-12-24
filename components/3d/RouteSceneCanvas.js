@@ -214,7 +214,13 @@ export default function RouteSceneCanvas({ variant = "services", height = 180 })
       stopLoop();
       setFallback(true);
     };
+    const onContextRestored = () => {
+      contextLost = false;
+      setFallback(false);
+      startLoop();
+    };
     renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+    renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
 
     const tick = () => {
       rafId = 0;
@@ -237,6 +243,7 @@ export default function RouteSceneCanvas({ variant = "services", height = 180 })
       container.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
       if (intersectionObs) intersectionObs.disconnect();
       themeObs.disconnect();
       resizeObs.disconnect();

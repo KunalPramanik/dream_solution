@@ -61,23 +61,24 @@
 }
 
 :root[data-theme="dark"] {
-  /* Surface & Background — Deep Obsidian Studio */
-  --color-bg: #080A0D;
-  --color-surface: #11151B;
-  --color-surface-2: #1A2029;
-  --color-surface-raised: #1A2029;
-  --color-glass: rgba(17, 21, 27, 0.72);
-  --color-glass-highlight: rgba(255, 255, 255, 0.12);
+  /* Surface & Background — SKILL.md B4 Dark Palette */
+  --color-bg: #000000;
+  --color-surface: #181818;
+  --color-surface-2: #1F1F1F;
+  --color-surface-raised: #272727;
+  --color-surface-warm: #131209;
+  --color-glass: rgba(24, 24, 24, 0.82);
+  --color-glass-highlight: rgba(255, 255, 255, 0.10);
   --glass-blur: 22px;
 
   /* Borders (>=3:1 vs background & surface) */
   --color-border: #6E7887;
   --color-border-strong: #9AA4B2;
-  --color-border-subtle: #252C37;
+  --color-border-subtle: #313131;
 
   /* Text & Typography (>=4.5:1 vs background & surface) */
   --color-text: #F4F6F8;
-  --color-text-muted: #9AA4B2;
+  --color-text-muted: #9B9B9B;
   --color-text-disabled: #6B7482;
 
   /* Primary Brand Action, Crisp Silver-White & Warm Optical Rim */
@@ -121,18 +122,21 @@
 
 /* Global Scale Tokens Shared Across Themes */
 :root {
-  /* Spacing Scale (px) */
+  /* Spacing Scale (px — SKILL.md B2 discrete steps) */
+  --space-0: 0px;
   --space-1: 2px;
   --space-2: 4px;
   --space-3: 8px;
   --space-4: 12px;
   --space-5: 16px;
-  --space-6: 20px;
+  --space-6: 24px;
   --space-7: 24px;
   --space-8: 32px;
   --space-9: 40px;
   --space-10: 48px;
   --space-11: 64px;
+  --space-12: 80px;
+  --space-13: 96px;
 
   /* Border Radius */
   --radius-sm: 4px;
@@ -147,7 +151,7 @@
   --control-default: 48px;
   --control-large: 56px;
   --card-padding: 24px;
-  --card-gap: 18px;
+  --card-gap: 16px;
   --field-height: var(--control-default);
   --btn-height: var(--control-default);
   --section-space-desktop: 64px;
@@ -161,17 +165,18 @@
   --z-toast: 10000;
   --z-tooltip: 10001;
 
-  /* Animation & Motion (200-400ms per §11) */
-  --duration-hover: 200ms;
-  --duration-menu: 240ms;
-  --duration-modal: 320ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Animation & Motion (SKILL.md B7: weighted deceleration curve) */
+  --duration-hover: 300ms;
+  --duration-menu: 300ms;
+  --duration-modal: 500ms;
+  --duration-reveal: 700ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Typography Stack (Archivo + Source Sans 3 with system fallbacks) */
-  --font-heading: "Archivo", system-ui, -apple-system, sans-serif;
+  /* Typography Stack (Geist + Geist Mono with Indic fallbacks) */
+  --font-heading: "Geist", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   --font-display: var(--font-heading);
-  --font-sans: "Source Sans 3", system-ui, -apple-system, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Geist", "Noto Sans Bengali", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* Reduced Motion Override */

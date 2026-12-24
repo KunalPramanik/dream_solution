@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { readDB, writeDB, session, notify, raise } from "../../../lib/server";
 
 export const dynamic = "force-dynamic";
@@ -59,19 +60,26 @@ async function run(db, only) {
   return out;
 }
 
-// Scheduled invocation: GET /api/cron (Authorization: Bearer CRON_SECRET, or ?key= in non-production)
+// Scheduled invocation: GET /api/cron (Authorization: Bearer CRON_SECRET, or ?key= strictly in non-production)
 export async function GET(req) {
   const url = new URL(req.url);
-  const k = url.searchParams.get("key");
+  const k = url.searchParams.get("key") || "";
   const authHeader = req.headers.get("authorization") || "";
-  const cronSecret = process.env.CRON_SECRET;
+  const cronSecret = process.env.CRON_SECRET || "";
   const allowQueryKey =
-    process.env.NODE_ENV !== "production" || process.env.ALLOW_CRON_QUERY_KEY === "true";
+    process.env.NODE_ENV !== "production" && process.env.ALLOW_CRON_QUERY_KEY === "true";
 
+  const safeEqual = (a, b) => {
+    if (!a || !b) return false;
+    const bufA = Buffer.from(String(a), "utf8");
+    const bufB = Buffer.from(String(b), "utf8");
+    return bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
+  };
+
+  const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
   const isAuthorized =
-    (cronSecret && authHeader === `Bearer ${cronSecret}`) ||
-    (allowQueryKey && cronSecret && k === cronSecret) ||
-    req.headers.get("x-vercel-cron") === "1";
+    (cronSecret && safeEqual(bearerToken, cronSecret)) ||
+    (allowQueryKey && cronSecret && safeEqual(k, cronSecret));
 
   if (!isAuthorized) {
     return Response.json({ error: "Forbidden: valid cron key required." }, { status: 403 });

@@ -18,6 +18,13 @@ export default function CameraGlbViewer({ glbPath, modelName = "Camera 3D Model"
     let frameId = 0;
     let renderer = null;
     let controls = null;
+    let loadedModel = null;
+    let onResize = null;
+    let onVisibility = null;
+    let onContextLost = null;
+    let intersectionObs = null;
+    let inView = true;
+    let tabVisible = typeof document === "undefined" ? true : document.visibilityState !== "hidden";
 
     async function init() {
       try {
@@ -64,6 +71,7 @@ export default function CameraGlbViewer({ glbPath, modelName = "Camera 3D Model"
             const scale = 1.6 / maxDim;
             model.scale.setScalar(scale);
             model.position.sub(center.multiplyScalar(scale));
+            loadedModel = model;
             scene.add(model);
           },
           undefined,
@@ -72,15 +80,23 @@ export default function CameraGlbViewer({ glbPath, modelName = "Camera 3D Model"
           }
         );
 
+        const stopLoop = () => {
+          if (frameId) {
+            window.cancelAnimationFrame(frameId);
+            frameId = 0;
+          }
+        };
+
         const animate = () => {
-          if (disposed) return;
+          frameId = 0;
+          if (disposed || !inView || !tabVisible) return;
           controls?.update();
           renderer?.render(scene, camera);
           frameId = window.requestAnimationFrame(animate);
         };
-        animate();
+        if (inView && tabVisible) animate();
 
-        const onResize = () => {
+        onResize = () => {
           if (!containerRef.current || !renderer) return;
           const w = containerRef.current.clientWidth || 360;
           camera.aspect = w / height;
@@ -89,9 +105,31 @@ export default function CameraGlbViewer({ glbPath, modelName = "Camera 3D Model"
         };
         window.addEventListener("resize", onResize);
 
-        return () => {
-          window.removeEventListener("resize", onResize);
+        onVisibility = () => {
+          tabVisible = document.visibilityState !== "hidden";
+          if (tabVisible && inView && !frameId) animate();
+          else if (!tabVisible) stopLoop();
         };
+        document.addEventListener("visibilitychange", onVisibility);
+
+        onContextLost = (e) => {
+          e.preventDefault();
+          stopLoop();
+          if (!disposed) setError("3D preview paused (WebGL context lost).");
+        };
+        renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+
+        if (typeof IntersectionObserver !== "undefined") {
+          intersectionObs = new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((entry) => entry.isIntersecting);
+              if (inView && tabVisible && !frameId) animate();
+              else if (!inView) stopLoop();
+            },
+            { threshold: 0.05 }
+          );
+          intersectionObs.observe(container);
+        }
       } catch {
         if (!disposed) setError("3D preview is unavailable on this device.");
       }
@@ -102,6 +140,24 @@ export default function CameraGlbViewer({ glbPath, modelName = "Camera 3D Model"
     return () => {
       disposed = true;
       if (frameId) window.cancelAnimationFrame(frameId);
+      if (onResize) window.removeEventListener("resize", onResize);
+      if (onVisibility) document.removeEventListener("visibilitychange", onVisibility);
+      if (onContextLost && renderer?.domElement) {
+        renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      }
+      intersectionObs?.disconnect();
+      if (loadedModel) {
+        loadedModel.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const m of mats) {
+              if (m?.map) m.map.dispose();
+              m?.dispose?.();
+            }
+          }
+        });
+      }
       controls?.dispose?.();
       renderer?.dispose?.();
     };

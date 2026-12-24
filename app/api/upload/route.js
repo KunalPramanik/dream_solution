@@ -56,14 +56,17 @@ export async function POST(req) {
     // Signed URL for temporary viewing
     const signedUrl = generateSignedDocUrl(fileId, s.name);
 
-    // Log to audit trail
+    // Log to audit trail with sanitized filename
+    const safeOriginalName = String(file.name || "file")
+      .replace(/[\r\n\t"\\]/g, "_")
+      .slice(0, 120);
     const db = readDB();
     logAudit(db, {
       userId: s.id,
       userName: s.name,
       action: "upload_file",
       targetId: fileId,
-      details: `Uploaded ${file.name || "file"} (${check.mime}, ${cleanBuffer.length} bytes) for user ${targetUserId}`,
+      details: `Uploaded ${safeOriginalName} (${check.mime}, ${cleanBuffer.length} bytes) for user ${targetUserId}`,
     });
     writeDB(db);
 
@@ -73,7 +76,7 @@ export async function POST(req) {
       mime: check.mime,
       url: signedUrl,
       size: cleanBuffer.length,
-      originalName: file.name,
+      originalName: safeOriginalName,
     });
   } catch (err) {
     console.error("Upload error:", err);

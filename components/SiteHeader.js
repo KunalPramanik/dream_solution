@@ -38,7 +38,7 @@ export default function SiteHeader() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "light";
+      const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "dark";
       setTheme(saved);
       document.documentElement.setAttribute("data-theme", saved);
     } catch (e) {}

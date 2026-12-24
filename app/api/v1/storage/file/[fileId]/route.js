@@ -43,11 +43,17 @@ export async function GET(req, { params }) {
       return Response.json({ error: "File not found." }, { status: 404 });
     }
 
+    const safeFilename = String(file.filename || "document")
+      .replace(/[^\w.\-]/g, "_")
+      .slice(0, 120);
+    const safeInlineMimes = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const disposition = safeInlineMimes.has(file.mime) ? "inline" : "attachment";
+
     return new Response(file.buffer, {
       status: 200,
       headers: {
         "Content-Type": file.mime,
-        "Content-Disposition": `inline; filename="${file.filename}"`,
+        "Content-Disposition": `${disposition}; filename="${safeFilename}"`,
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "private, no-transform, max-age=3600",
       },

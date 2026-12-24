@@ -67,10 +67,10 @@ export function Reveal({ children, delay = 0, style = {}, className = "" }) {
       className={className}
       style={{
         opacity: visible || reduced ? 1 : 0,
-        transform: visible || reduced ? "translate3d(0, 0, 0) scale(1)" : "translate3d(0, 16px, 0) scale(0.985)",
+        transform: visible || reduced ? "translate3d(0, 0, 0)" : "translate3d(0, 32px, 0)",
         transition: reduced
           ? "none"
-          : `opacity 420ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 460ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
+          : `opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 680ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
         ...style,
       }}
     >

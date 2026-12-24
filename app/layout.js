@@ -1,8 +1,9 @@
-import "@fontsource/archivo/600.css";
-import "@fontsource/archivo/700.css";
-import "@fontsource/source-sans-3/400.css";
-import "@fontsource/source-sans-3/600.css";
-import "@fontsource/source-sans-3/700.css";
+import "@fontsource/geist/400.css";
+import "@fontsource/geist/500.css";
+import "@fontsource/geist/600.css";
+import "@fontsource/geist/700.css";
+import "@fontsource/geist-mono/400.css";
+import "@fontsource/geist-mono/600.css";
 import "@fontsource/noto-sans-bengali/400.css";
 import "@fontsource/noto-sans-bengali/600.css";
 import "@fontsource/noto-sans-devanagari/400.css";
@@ -206,6 +207,9 @@ export default async function RootLayout({ children }) {
           <BackgroundMount />
           <CinematicIntro />
           <div className="site-shell">
+            <a href="#main-content" className="skip-to-content">
+              Skip to content
+            </a>
             <SiteHeader />
             <main id="main-content">
               <PageTransitionShell>{children}</PageTransitionShell>

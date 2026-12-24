@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import SceneLoader from "../components/SceneLoader";
 import HeroCameraScene from "../components/3d/HeroCameraScene";
+import TaglineRevealSection from "../components/home/TaglineRevealSection";
 import HowItWorksSection from "../components/home/HowItWorksSection";
 import {
   HomeServiceSearchFilter,
@@ -26,15 +27,15 @@ const DEPLOYMENT_COVERAGE = [
   },
   {
     code: "02 / ELECTION & EXAM VENUES",
-    title: "Temporary high-compliance command",
-    desc: "Rapid deployment, on-site technicians, and power-backed recording for booths, centres, and public halls.",
+    title: "Temporary high compliance command",
+    desc: "Rapid deployment, on site technicians, and power backed recording for booths, centres, and public halls.",
     href: "/election-cctv",
     image: "/assets/showcase/command-vault.jpg",
   },
   {
     code: "03 / LIVE TELEMETRY & HOME",
     title: "Residences, Puja & remote monitoring",
-    desc: "Weather-sealed night-vision coverage, short-term rental packages, and real-time operational oversight.",
+    desc: "Weather sealed night vision coverage, short term rental packages, and real time operational oversight.",
     href: "/home-security",
     image: "/assets/showcase/portal-3d-hud.jpg",
   },
@@ -134,6 +135,8 @@ export default async function Home() {
           </div>
         </Reveal>
       </section>
+
+      <TaglineRevealSection />
 
       {/* 01 / FIND YOUR SOLUTION */}
       <section

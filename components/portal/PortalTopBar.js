@@ -12,7 +12,7 @@ export function PortalTopBar({
   unreadAlertCount = 0,
 }) {
   const { language, setLanguage, t } = useTranslation();
-  const [theme, setTheme] = useState("system");
+  const [theme, setTheme] = useState("dark");
 
   const applyTheme = (nextTheme) => {
     try {
@@ -27,12 +27,12 @@ export function PortalTopBar({
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "system";
+      const saved = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "dark";
       setTheme(saved);
       applyTheme(saved);
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
       const onChange = () => {
-        const cur = window.localStorage.getItem("theme") || "system";
+        const cur = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "dark";
         if (cur === "system") applyTheme("system");
       };
       mq.addEventListener?.("change", onChange);
@@ -59,7 +59,7 @@ export function PortalTopBar({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "0 20px",
+        padding: "0 var(--space-5)",
         gap: "var(--space-4)",
       }}
     >

@@ -76,7 +76,7 @@ export function PortalSidebar({
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontSize: 16, color: "var(--color-primary)" }} aria-hidden="true">◉</span>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 800, color: "var(--color-text)", letterSpacing: "0.04em" }}>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text)", letterSpacing: "0.04em" }}>
                 DREAM SOLUTIONS
               </div>
               <div style={{ fontSize: 10, color: "var(--color-primary)", fontWeight: 700, letterSpacing: "0.06em" }}>

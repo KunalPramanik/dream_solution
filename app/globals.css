@@ -69,6 +69,73 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+p, li, dd {
+  text-wrap: pretty;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: var(--z-tooltip, 10001);
+  padding: 8px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: transform var(--duration-hover, 300ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.skip-to-content:focus {
+  top: 16px;
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* SKILL.md B1 Named Typography Scale */
+.heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; text-wrap: balance; }
+.heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; text-wrap: balance; }
+.heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; text-wrap: balance; }
+.heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; text-wrap: balance; }
+.heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; text-wrap: balance; }
+.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+.title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+.body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+/* SKILL.md B5 Sole Permitted Text-Only Hero Heading Gradient */
+.hero-heading-gradient {
+  background: linear-gradient(90deg, #000000 0%, #666666 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="dark"] .hero-heading-gradient {
+  background: linear-gradient(90deg, #FFFFFF 0%, #9B9B9B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Signature Viewfinder Focus Effect (four corner marks closing in) */
@@ -97,7 +164,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Typography Helpers */
 .mono, .tag, label, pre, code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: var(--font-mono);
   font-display: swap;
 }
 
@@ -128,10 +195,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--color-bg) 82%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 55%, transparent) 45%,
-    color-mix(in srgb, var(--color-bg) 12%, transparent) 100%);
+  background: color-mix(in srgb, var(--color-bg) 52%, transparent);
 }
 
 @media (max-width: 767px) {
@@ -159,20 +223,20 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
 }
 
-/* Ambient Vignette & Smooth Atmosphere (Zero harsh grid lines) */
+/* Flat Atmospheric Overlay (Zero background gradients per SKILL.md B4) */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 25%, transparent 55%, rgba(0, 50, 100, 0.08) 100%);
-  opacity: 0.35;
+  background: transparent;
+  opacity: 0;
 }
 
 :root[data-theme="dark"] body::after {
-  background: radial-gradient(circle at 50% 25%, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
-  opacity: 0.55;
+  background: transparent;
+  opacity: 0;
 }
 
 main, nav, footer {
@@ -1417,8 +1481,8 @@ nav span,
 }
 
 :root[data-theme="light"] .ds-hero-camera-stage {
-  background: linear-gradient(145deg, #0b1f27 0%, #10242e 100%);
-  border-color: rgba(19, 123, 112, 0.25);
+  background: #181818;
+  border-color: var(--color-border-subtle);
 }
 
 .ds-hero-camera-rig {
@@ -1575,12 +1639,12 @@ nav span,
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background-image: linear-gradient(137deg, rgba(23, 61, 72, 0.92) 0%, rgba(7, 19, 27, 0.96) 83%);
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+  background-color: #181818;
+  transition: transform var(--duration-hover, 300ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1)), border-color var(--duration-hover, 300ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 :root[data-theme="light"] .ds-demo-feed-card {
-  background-image: linear-gradient(137deg, #10242e 0%, #07131b 83%);
+  background-color: #181818;
 }
 
 .ds-demo-feed-card:hover {
@@ -1690,9 +1754,9 @@ nav span,
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle 280px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(163, 138, 98, 0.12), transparent 72%);
+  background: transparent;
   opacity: 0;
-  transition: opacity 260ms ease;
+  transition: opacity var(--duration-hover, 300ms) var(--ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
   pointer-events: none;
 }
 
