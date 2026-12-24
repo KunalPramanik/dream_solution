@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CameraModel3D from "../../components/3d/CameraModel3D";
+import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
   title: "Home Security & Residential CCTV | M/S Dream Solutions",
@@ -28,6 +29,7 @@ const RESIDENTIAL_ZONES = [
 export default function HomeSecurityPage() {
   return (
     <section style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
+      <Reveal>
       <div className="ds-editorial-split">
         <div>
           <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
@@ -81,6 +83,7 @@ export default function HomeSecurityPage() {
           </p>
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }

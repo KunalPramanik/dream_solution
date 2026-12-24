@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Route3DBanner from "../../components/3d/Route3DBanner";
+import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
   title: "Election, Exam & Festival CCTV Rental | M/S Dream Solutions",
@@ -32,6 +34,16 @@ const DEPLOYMENT_PHASES = [
 export default function ElectionCctvPage() {
   return (
     <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
+      <Reveal>
+        <div style={{ marginBottom: 28 }}>
+          <Route3DBanner
+            variant="booking"
+            kicker="ELECTION & EXAM COMMAND"
+            caption="Rapid 4G failover & strongroom telemetry"
+            height={190}
+          />
+        </div>
+      </Reveal>
       <div className="ds-editorial-split">
         <div>
           <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Head } from "../../components/UI";
 import { GlassPanel } from "../../components/ui/index";
+import Route3DBanner from "../../components/3d/Route3DBanner";
 import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
@@ -35,6 +36,17 @@ export default function LiveFeedsPage() {
         t="One view. Every angle."
         p="Real surveillance architecture for election booths, examination centres, commercial premises, and festival venues — configured around your site survey."
       />
+
+      <Reveal>
+        <div style={{ marginBottom: 24 }}>
+          <Route3DBanner
+            variant="services"
+            kicker="TELEMETRY & NVR ARCHITECTURE"
+            caption="Multi-zone optical coverage & failover routing"
+            height={180}
+          />
+        </div>
+      </Reveal>
 
       <div
         style={{

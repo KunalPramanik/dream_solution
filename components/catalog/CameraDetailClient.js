@@ -14,6 +14,22 @@ const CameraGlbViewer = dynamic(() => import("./CameraGlbViewer"), {
   ),
 });
 
+const CameraModel3D = dynamic(() => import("../3d/CameraModel3D"), {
+  ssr: false,
+  loading: () => (
+    <div style={{ height: 320, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-text-muted)" }}>
+      Initializing 3D hardware view...
+    </div>
+  ),
+});
+
+function inferModelVariant(typeStr = "") {
+  const t = String(typeStr).toLowerCase();
+  if (t.includes("bullet") || t.includes("4g") || t.includes("solar")) return "bullet";
+  if (t.includes("turret") || t.includes("eyeball")) return "turret";
+  return "ptz";
+}
+
 function formatInrFromPaise(paise) {
   const num = Number(paise);
   if (!Number.isFinite(num) || num <= 0) return null;
@@ -270,10 +286,10 @@ export default function CameraDetailClient({ camera }) {
                 <tbody>
                   {specRows.map(([label, val]) => (
                     <tr key={label}>
-                      <th style={{ textAlign: "left", fontWeight: 600, color: "var(--color-text-muted)" }}>
+                      <th className="mono" style={{ textAlign: "left", fontWeight: 600, color: "var(--color-text-muted)", fontSize: 13 }}>
                         {label}
                       </th>
-                      <td style={{ fontWeight: 600, color: "var(--color-text)" }}>{val}</td>
+                      <td className="mono" style={{ fontWeight: 600, color: "var(--color-text)", fontSize: 14 }}>{val}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -296,20 +312,26 @@ export default function CameraDetailClient({ camera }) {
         </Reveal>
       </div>
 
-      {/* Optional 3D .glb Viewer ONLY when a verified .glb file exists */}
-      {camera.glbPath && (
-        <Reveal delay={120}>
-          <GlassPanel data-scene-avoid style={{ padding: "clamp(20px, 3vw, 28px)" }}>
-            <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
-              INTERACTIVE 3D HARDWARE VIEW
-            </span>
-            <h2 style={{ margin: "8px 0 14px", fontSize: 22, color: "var(--color-text)" }}>
-              Inspect {camera.name} in 3D
-            </h2>
+      {/* 3D Hardware Showcase: GLB when available, procedural CameraModel3D fallback otherwise */}
+      <Reveal delay={120}>
+        <GlassPanel data-scene-avoid style={{ padding: "clamp(20px, 3vw, 28px)" }}>
+          <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
+            INTERACTIVE 3D HARDWARE VIEW
+          </span>
+          <h2 style={{ margin: "8px 0 14px", fontSize: 22, color: "var(--color-text)" }}>
+            Inspect {camera.name} in 3D
+          </h2>
+          {camera.glbPath ? (
             <CameraGlbViewer glbPath={camera.glbPath} modelName={camera.name} />
-          </GlassPanel>
-        </Reveal>
-      )}
+          ) : (
+            <CameraModel3D
+              model={inferModelVariant(camera.type)}
+              nightMode={viewMode === "night"}
+              height={320}
+            />
+          )}
+        </GlassPanel>
+      </Reveal>
     </div>
   );
 }

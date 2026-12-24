@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Route3DBanner from "../../components/3d/Route3DBanner";
+import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
   title: "IT Hardware Rental – Laptops, Monitors & Printers | M/S Dream Solutions",
@@ -47,6 +49,17 @@ export default function ItRentalPage() {
           Pre-tested laptops, control-room displays, printers, and UPS units rented alongside CCTV deployments or as standalone office infrastructure.
         </p>
       </div>
+
+      <Reveal>
+        <div style={{ marginBottom: 28 }}>
+          <Route3DBanner
+            variant="packages"
+            kicker="CONTROL ROOM HARDWARE"
+            caption="Workstations, displays & backup power units"
+            height={190}
+          />
+        </div>
+      </Reveal>
 
       <div className="ds-arch-frame" style={{ overflowX: "auto", marginBottom: 28 }}>
         <table className="ds-spec-ledger">

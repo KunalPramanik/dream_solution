@@ -21,11 +21,10 @@ const MODES = [
     category: "MOTORIZED OPTICS",
     model: "ptz",
     src: "/assets/showcase/ptz-dome-studio.jpg",
-    glow: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(226, 193, 133, 0.14) 0%, rgba(155, 214, 255, 0.06) 42%, var(--color-bg) 82%)",
     specs: [
       { title: "360° Motorized Gimbal", sub: "DRAG OR ARROW KEYS TO ORBIT" },
       { title: "Crystal Smoked Dome", sub: "STUDIO CLEARCOAT OPTICS" },
-      { title: "Exploded 4-Layer Stack", sub: "IR RING · BARREL · HOUSING" },
+      { title: "Exploded 4 Layer Stack", sub: "IR RING · BARREL · HOUSING" },
     ],
   },
   {
@@ -36,11 +35,10 @@ const MODES = [
     category: "OUTDOOR PERIMETER",
     model: "bullet",
     src: "/assets/showcase/bullet-lens-studio.jpg",
-    glow: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(155, 214, 255, 0.14) 0%, rgba(226, 193, 133, 0.07) 42%, var(--color-bg) 82%)",
     specs: [
       { title: "Anodized IP67 Barrel", sub: "MONSOON & DUST SEALED" },
-      { title: "Dual-Light Optical Halo", sub: "NIGHT IR ILLUMINATION" },
-      { title: "Wall & Pole Knuckle", sub: "SITE-SURVEY READY" },
+      { title: "Dual Light Optical Halo", sub: "NIGHT IR ILLUMINATION" },
+      { title: "Wall & Pole Knuckle", sub: "SITE SURVEY READY" },
     ],
   },
   {
@@ -51,11 +49,10 @@ const MODES = [
     category: "ARCHITECTURAL DOME",
     model: "turret",
     src: "/assets/showcase/ptz-dome-studio.jpg",
-    glow: "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(244, 246, 248, 0.10) 0%, rgba(226, 193, 133, 0.08) 42%, var(--color-bg) 82%)",
     specs: [
-      { title: "Zero-Glare Eyeball", sub: "RECESSED IR ARRAY" },
+      { title: "Zero Glare Eyeball", sub: "RECESSED IR ARRAY" },
       { title: "Wide Dynamic Range", sub: "ENTRANCE CONTRAST BALANCE" },
-      { title: "Single-Cable PoE", sub: "CLEAN NVR DEPLOYMENT" },
+      { title: "Single Cable PoE", sub: "CLEAN NVR DEPLOYMENT" },
     ],
   },
 ];
@@ -97,8 +94,8 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
         flexDirection: "column",
         justifyContent: "space-between",
         overflow: "hidden",
-        background: activeMeta.glow,
-        transition: "background 480ms ease",
+        background: "var(--color-bg)",
+        transition: "background-color 500ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
     >
       {/* Top Floating Glass HUD Row */}
@@ -166,7 +163,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
           >
             <span>READY {readinessPct}%</span>
             <span style={{ width: 38, height: 4, borderRadius: 999, background: "var(--color-surface-2)", overflow: "hidden", display: "inline-block" }}>
-              <span style={{ width: `${readinessPct}%`, height: "100%", background: "var(--color-accent)", display: "block", transition: "width 280ms ease" }} />
+              <span style={{ width: "100%", height: "100%", background: "var(--color-accent)", display: "block", transformOrigin: "left", transform: `scaleX(${readinessPct / 100})`, transition: "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)" }} />
             </span>
           </span>
 
@@ -305,7 +302,7 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
             justifyContent: "center",
             fontFamily: "var(--font-display)",
             fontSize: "clamp(64px, 14vw, 188px)",
-            fontWeight: 800,
+            fontWeight: 700,
             letterSpacing: "-0.04em",
             color: "var(--color-text)",
             opacity: 0.08,
@@ -357,21 +354,21 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
           margin: "0 auto",
         }}
       >
-        <div style={{ maxWidth: 420 }}>
+        <div style={{ maxWidth: 680 }}>
           <h1
+            className="hero-heading-gradient"
             style={{
               margin: 0,
-              fontSize: "clamp(28px, 3.6vw, 46px)",
-              fontWeight: 700,
+              fontSize: "clamp(28px, 3.6vw, 48px)",
+              fontWeight: 600,
               letterSpacing: "-0.025em",
               lineHeight: 1.05,
-              color: "var(--color-text)",
             }}
           >
-            Every angle. Under control.
+            Advanced CCTV for a <span style={{ color: "var(--color-accent)" }}>Safer</span> World.
           </h1>
-          <p style={{ margin: "8px 0 0", fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
-            CCTV rental, installation &amp; election webcasting across West Bengal and pan-India.
+          <p style={{ margin: "8px 0 0", fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.5, maxWidth: 680 }}>
+            CCTV rental, installation &amp; election webcasting across West Bengal and pan India.
           </p>
         </div>
 
