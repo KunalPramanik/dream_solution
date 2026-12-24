@@ -165,12 +165,13 @@ export function InventoryStockManager({ user }) {
 
       {statusMessage && (
         <div
+          role="status"
           style={{
             padding: "10px 14px",
-            background: "rgba(0, 229, 255, 0.12)",
-            border: "1px solid var(--color-primary)",
+            background: "var(--color-surface-2)",
+            border: "1px solid var(--color-border-strong)",
             borderRadius: "var(--radius-md)",
-            color: "var(--color-primary)",
+            color: "var(--color-text)",
             fontSize: 13,
             fontWeight: 600,
           }}
@@ -296,7 +297,7 @@ export function InventoryStockManager({ user }) {
                     key={asset.serialNumber}
                     style={{
                       borderBottom: "1px solid var(--color-border-subtle)",
-                      background: activeAsset?.serialNumber === asset.serialNumber ? "rgba(0, 229, 255, 0.05)" : "transparent",
+                      background: activeAsset?.serialNumber === asset.serialNumber ? "var(--color-surface-2)" : "transparent",
                     }}
                   >
                     <td style={{ padding: "12px 16px", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--color-primary)" }}>

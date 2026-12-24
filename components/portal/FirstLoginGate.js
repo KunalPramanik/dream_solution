@@ -264,10 +264,10 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
       >
         {/* Left Editorial / Security Panel (PDF 02 Pages 1-20) */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", color: "#7DA2FF" }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", color: "var(--color-accent)" }}>
             OPERATIONS / IN FOCUS
           </div>
-          <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.15, margin: 0, color: "#EEF2F5" }}>
+          <h1 style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15, margin: 0, color: "#F4F8F5" }}>
             One workspace.<br />A clearer picture.
           </h1>
           <p style={{ fontSize: 14, color: "rgba(214, 240, 237, 0.74)", lineHeight: 1.6, margin: 0 }}>

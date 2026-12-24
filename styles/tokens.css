@@ -2,35 +2,35 @@
 
 :root,
 :root[data-theme="light"] {
-  /* Surface & Background — Pearl Alabaster Studio */
-  --color-bg: #F5F6F8;
+  /* Surface & Background — Approved Crystal Optics Light (Mist Sage & Optical White) */
+  --color-bg: #F4F7F4;
   --color-surface: #FFFFFF;
-  --color-surface-2: #E8ECF0;
+  --color-surface-2: #E8F0EA;
   --color-surface-raised: #FFFFFF;
-  --color-glass: rgba(255, 255, 255, 0.74);
-  --color-glass-highlight: rgba(255, 255, 255, 0.90);
+  --color-glass: rgba(255, 255, 255, 0.78);
+  --color-glass-highlight: rgba(255, 255, 255, 0.92);
   --glass-blur: 22px;
 
   /* Borders (>=3:1 vs background & surface) */
-  --color-border: #687382;
-  --color-border-strong: #3E4856;
-  --color-border-subtle: #D5DCE4;
+  --color-border: #5E786B;
+  --color-border-strong: #2E483B;
+  --color-border-subtle: #D0DDD4;
 
   /* Text & Typography (>=4.5:1 vs background & surface) */
-  --color-text: #0E1318;
-  --color-text-muted: #4A5564;
-  --color-text-disabled: #6B7685;
+  --color-text: #10251B;
+  --color-text-muted: #425E50;
+  --color-text-disabled: #657F72;
 
-  /* Primary Brand Action, Obsidian Studio & Warm Platinum Accent */
-  --color-primary: #0E1318;
-  --color-primary-hover: #1E2730;
+  /* Primary Brand Action — Deep Emerald + Signal Lime Cue */
+  --color-primary: #103B2B;
+  --color-primary-hover: #0B2A1E;
   --color-on-primary: #FFFFFF;
-  --color-secondary: #8A5D2B;
-  --color-signal: #0E1318;
+  --color-secondary: #F18A65;
+  --color-signal: #C7FF45;
   --color-brand-crimson: #B80B27;
 
   /* Accent Highlight */
-  --color-accent: #8A5D2B;
+  --color-accent: #103B2B;
 
   /* Semantic Feedback Statuses */
   --color-success: #0F6B3A;
@@ -39,58 +39,58 @@
   --color-warning-bg: #FBF0D9;
   --color-danger: #B80B27;
   --color-danger-bg: #FBE6EA;
-  --color-info: #0E1318;
+  --color-info: #103B2B;
 
   /* Focus Indicator (2px ring + 2px offset) */
-  --color-focus-ring: #0E1318;
+  --color-focus-ring: #103B2B;
 
   /* Chart Series (Color-Blind Safe) */
-  --color-chart-1: #0E1318;
-  --color-chart-2: #8A5D2B;
-  --color-chart-3: #0F6B3A;
+  --color-chart-1: #103B2B;
+  --color-chart-2: #0F6B3A;
+  --color-chart-3: #F18A65;
   --color-chart-4: #5C4B8A;
   --color-chart-5: #B80B27;
-  --color-chart-6: #4A5564;
+  --color-chart-6: #425E50;
 
   /* Elevation Shadows (Two levels only) */
-  --shadow-1: 0 1px 3px rgba(8, 10, 13, 0.07), 0 1px 2px rgba(8, 10, 13, 0.04);
-  --shadow-2: 0 14px 36px -8px rgba(8, 10, 13, 0.14), 0 4px 10px -2px rgba(8, 10, 13, 0.05);
+  --shadow-1: 0 1px 3px rgba(7, 17, 13, 0.07), 0 1px 2px rgba(7, 17, 13, 0.04);
+  --shadow-2: 0 14px 36px -8px rgba(7, 17, 13, 0.14), 0 4px 10px -2px rgba(7, 17, 13, 0.05);
   --shadow-3: var(--shadow-2);
 
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  /* Surface & Background — SKILL.md B4 Dark Palette */
-  --color-bg: #000000;
-  --color-surface: #181818;
-  --color-surface-2: #1F1F1F;
-  --color-surface-raised: #272727;
+  /* Surface & Background — Approved Crystal Optics Dark (Obsidian Forest & Deep Emerald) */
+  --color-bg: #07110D;
+  --color-surface: #0D1E17;
+  --color-surface-2: #103B2B;
+  --color-surface-raised: #142B22;
   --color-surface-warm: #131209;
-  --color-glass: rgba(24, 24, 24, 0.82);
-  --color-glass-highlight: rgba(255, 255, 255, 0.10);
+  --color-glass: rgba(13, 30, 23, 0.80);
+  --color-glass-highlight: rgba(199, 255, 69, 0.10);
   --glass-blur: 22px;
 
   /* Borders (>=3:1 vs background & surface) */
-  --color-border: #6E7887;
-  --color-border-strong: #9AA4B2;
-  --color-border-subtle: #313131;
+  --color-border: #6D8879;
+  --color-border-strong: #9CB6A7;
+  --color-border-subtle: #1D3B2E;
 
   /* Text & Typography (>=4.5:1 vs background & surface) */
-  --color-text: #F4F6F8;
-  --color-text-muted: #9B9B9B;
-  --color-text-disabled: #6B7482;
+  --color-text: #F4F8F5;
+  --color-text-muted: #A6BEB0;
+  --color-text-disabled: #6B8275;
 
-  /* Primary Brand Action, Crisp Silver-White & Warm Optical Rim */
-  --color-primary: #F4F6F8;
-  --color-primary-hover: #FFFFFF;
-  --color-on-primary: #080A0D;
-  --color-secondary: #E2C185;
-  --color-signal: #E2C185;
-  --color-brand-crimson: #E04F62;
+  /* Primary Brand Action — Signal Lime on Obsidian Forest + Warm Coral Accent */
+  --color-primary: #C7FF45;
+  --color-primary-hover: #D4FF6E;
+  --color-on-primary: #07110D;
+  --color-secondary: #F18A65;
+  --color-signal: #C7FF45;
+  --color-brand-crimson: #FF8A95;
 
   /* Accent Highlight */
-  --color-accent: #E2C185;
+  --color-accent: #C7FF45;
 
   /* Semantic Feedback Statuses */
   --color-success: #4ADE80;

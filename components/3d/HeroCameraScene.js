@@ -276,189 +276,240 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
         </div>
       </div>
 
-      {/* Central Full-Bleed 3D Stage + Giant Background Wordmark */}
+      {/* Main Asymmetric 2-Column Hero Split (Approved Reference Composition) */}
       <div
         style={{
           position: "relative",
           width: "100%",
           maxWidth: 1440,
-          margin: "0 auto",
+          margin: "12px auto 0",
           flex: 1,
-          display: "flex",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+          gap: "clamp(20px, 4vw, 48px)",
           alignItems: "center",
-          justifyContent: "center",
-          minHeight: 330,
-        }}
-      >
-        <div
-          key={`wm-${activeMeta.id}`}
-          className="ds-wordmark-enter"
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(64px, 14vw, 188px)",
-            fontWeight: 700,
-            letterSpacing: "-0.04em",
-            color: "var(--color-text)",
-            opacity: 0.08,
-            userSelect: "none",
-            pointerEvents: "none",
-            zIndex: 0,
-            whiteSpace: "nowrap",
-          }}
-        >
-          {activeMeta.wordmark}
-        </div>
-
-        <div style={{ width: "100%", position: "relative", zIndex: 2 }}>
-          {viewDbPhoto && heroPhoto ? (
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, padding: 16 }}>
-              <img
-                src={heroPhoto}
-                alt={heroLabel || "CCTV camera hardware"}
-                loading="eager"
-                style={{ width: "100%", maxHeight: 360, objectFit: "contain", display: "block" }}
-              />
-              {heroLabel && (
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{heroLabel}</span>
-              )}
-            </div>
-          ) : (
-            <HeroSpatialCarousel3D
-              activeIndex={selectedIdx}
-              nightMode={nightMode}
-              exploded={exploded}
-              height={360}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* Bottom Floating Studio Footer: Headline + Circular Switcher + Quote CTA */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-end",
-          flexWrap: "wrap",
-          gap: 16,
-          position: "relative",
           zIndex: 4,
-          maxWidth: 1440,
-          width: "100%",
-          margin: "0 auto",
         }}
       >
-        <div style={{ maxWidth: 680 }}>
+        {/* Left Column: Editorial Headline, Copy & Dual Pill CTAs */}
+        <div style={{ maxWidth: 620, display: "flex", flexDirection: "column", gap: 16 }}>
           <h1
             className="hero-heading-gradient"
             style={{
               margin: 0,
-              fontSize: "clamp(28px, 3.6vw, 48px)",
+              fontSize: "clamp(34px, 4.4vw, 58px)",
               fontWeight: 600,
-              letterSpacing: "-0.025em",
-              lineHeight: 1.05,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.06,
             }}
           >
-            Advanced CCTV for a <span style={{ color: "var(--color-accent)" }}>Safer</span> World.
+            Advanced CCTV
+            <br />
+            for a <span style={{ color: "var(--color-accent)" }}>Safer</span> World.
           </h1>
-          <p style={{ margin: "8px 0 0", fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.5, maxWidth: 680 }}>
-            CCTV rental, installation &amp; election webcasting across West Bengal and pan India.
+          <p style={{ margin: 0, fontSize: "clamp(15px, 1.3vw, 17px)", color: "var(--color-text-muted)", lineHeight: 1.55, maxWidth: 540 }}>
+            Smart Surveillance. Trusted Security. Powered by Innovation — CCTV rental, installation &amp; election webcasting across West Bengal and pan India.
           </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginTop: 4 }}>
+            <Link
+              href="/services"
+              className="ds-btn-signal"
+              style={{ minHeight: 48, padding: "0 22px", fontSize: 14, borderRadius: 999 }}
+            >
+              Explore Solutions →
+            </Link>
+            <Link
+              href="/booking"
+              className="ds-btn-glass"
+              style={{ minHeight: 48, padding: "0 20px", fontSize: 14, borderRadius: 999 }}
+            >
+              Get a Quote
+            </Link>
+            <Link
+              href="/packages"
+              className="ds-btn-glass"
+              style={{ minHeight: 48, padding: "0 18px", fontSize: 13, borderRadius: 999 }}
+            >
+              Plan cameras
+            </Link>
+          </div>
         </div>
 
-        {/* Bottom Circular Thumbnail Switcher */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }} role="tablist" aria-label="CCTV Hardware Switcher">
-          <button
-            type="button"
-            aria-label="Previous hardware view"
-            onClick={() => stepMode(-1)}
+        {/* Right Column: Large 3D PTZ Camera Stage + Circular Switcher */}
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+          <div
+            key={`wm-${activeMeta.id}`}
+            className="ds-wordmark-enter"
+            aria-hidden="true"
             style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              border: "1px solid var(--color-border-subtle)",
-              background: "var(--color-glass)",
-              backdropFilter: "blur(var(--glass-blur, 20px))",
-              color: "var(--color-text)",
-              cursor: "pointer",
+              position: "absolute",
+              inset: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(48px, 8vw, 118px)",
               fontWeight: 700,
+              letterSpacing: "-0.04em",
+              color: "var(--color-text)",
+              opacity: 0.06,
+              userSelect: "none",
+              pointerEvents: "none",
+              zIndex: 0,
+              whiteSpace: "nowrap",
             }}
           >
-            ‹
-          </button>
-          {MODES.map((m, idx) => {
-            const active = selectedIdx === idx && !viewDbPhoto;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                role="tab"
-                className="ds-hero-thumb"
-                aria-selected={active}
-                aria-label={m.label}
-                onClick={() => selectModeIdx(idx)}
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: "50%",
-                  padding: 2,
-                  overflow: "hidden",
-                  cursor: "pointer",
-                  border: active ? "2px solid var(--color-primary)" : "1px solid var(--color-border-subtle)",
-                  background: "var(--color-surface)",
-                  transform: active ? "scale(1.1)" : undefined,
-                }}
-              >
+            {activeMeta.wordmark}
+          </div>
+
+          <div style={{ width: "100%", position: "relative", zIndex: 2 }}>
+            {viewDbPhoto && heroPhoto ? (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, padding: 16 }}>
                 <img
-                  src={m.src}
-                  alt=""
-                  style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }}
+                  src={heroPhoto}
+                  alt={heroLabel || "CCTV camera hardware"}
+                  loading="eager"
+                  style={{ width: "100%", maxHeight: 360, objectFit: "contain", display: "block" }}
                 />
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            aria-label="Next hardware view"
-            onClick={() => stepMode(1)}
+                {heroLabel && (
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{heroLabel}</span>
+                )}
+              </div>
+            ) : (
+              <HeroSpatialCarousel3D
+                activeIndex={selectedIdx}
+                nightMode={nightMode}
+                exploded={exploded}
+                height={380}
+              />
+            )}
+          </div>
+
+          {/* Circular Hardware Switcher directly under 3D Camera */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, position: "relative", zIndex: 3 }} role="tablist" aria-label="CCTV Hardware Switcher">
+            <button
+              type="button"
+              aria-label="Previous hardware view"
+              onClick={() => stepMode(-1)}
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: "50%",
+                border: "1px solid var(--color-border-subtle)",
+                background: "var(--color-glass)",
+                backdropFilter: "blur(var(--glass-blur, 20px))",
+                color: "var(--color-text)",
+                cursor: "pointer",
+                fontWeight: 700,
+              }}
+            >
+              ‹
+            </button>
+            {MODES.map((m, idx) => {
+              const active = selectedIdx === idx && !viewDbPhoto;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="tab"
+                  className="ds-hero-thumb"
+                  aria-selected={active}
+                  aria-label={m.label}
+                  onClick={() => selectModeIdx(idx)}
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "50%",
+                    padding: 2,
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    border: active ? "2px solid var(--color-primary)" : "1px solid var(--color-border-subtle)",
+                    background: "var(--color-surface)",
+                    transform: active ? "scale(1.1)" : undefined,
+                  }}
+                >
+                  <img
+                    src={m.src}
+                    alt=""
+                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }}
+                  />
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              aria-label="Next hardware view"
+              onClick={() => stepMode(1)}
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: "50%",
+                border: "1px solid var(--color-border-subtle)",
+                background: "var(--color-glass)",
+                backdropFilter: "blur(var(--glass-blur, 20px))",
+                color: "var(--color-text)",
+                cursor: "pointer",
+                fontWeight: 700,
+              }}
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Crystal-Glass Capability Bar (Reference Concept Strip) */}
+      <div
+        style={{
+          maxWidth: 1440,
+          width: "100%",
+          margin: "16px auto 0",
+          position: "relative",
+          zIndex: 4,
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: 12,
+          padding: "12px 16px",
+          borderRadius: 14,
+          background: "var(--color-glass)",
+          border: "1px solid var(--color-border-subtle)",
+          backdropFilter: "blur(var(--glass-blur, 20px))",
+        }}
+      >
+        {[
+          { code: "01", label: "24/7 Monitoring Support" },
+          { code: "02", label: "4G & NVR Architecture" },
+          { code: "03", label: "Authorized Hardware" },
+          { code: "04", label: "On Site Field Engineers" },
+        ].map((item) => (
+          <div
+            key={item.code}
             style={{
-              width: 44,
-              height: 44,
-              borderRadius: "50%",
-              border: "1px solid var(--color-border-subtle)",
-              background: "var(--color-glass)",
-              backdropFilter: "blur(var(--glass-blur, 20px))",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontSize: 13,
+              fontWeight: 600,
               color: "var(--color-text)",
-              cursor: "pointer",
-              fontWeight: 700,
             }}
           >
-            ›
-          </button>
-        </div>
-
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <Link
-            href="/packages"
-            className="ds-btn-glass"
-            style={{ minHeight: 44, padding: "0 18px", fontSize: 13, borderRadius: 999 }}
-          >
-            Plan cameras
-          </Link>
-          <Link
-            href="/booking"
-            className="ds-btn-signal"
-            style={{ minHeight: 44, padding: "0 20px", fontSize: 13, borderRadius: 999 }}
-          >
-            Request a quote →
-          </Link>
-        </div>
+            <span
+              className="mono"
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: "3px 7px",
+                borderRadius: 6,
+                background: "var(--color-surface-2)",
+                color: "var(--color-accent)",
+                border: "1px solid var(--color-border-subtle)",
+              }}
+            >
+              {item.code}
+            </span>
+            <span>{item.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

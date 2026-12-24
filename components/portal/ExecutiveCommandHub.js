@@ -141,14 +141,14 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
-            OPERATIONS / HUB
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)" }}>
+            OPERATIONS / REAL-TIME SECURITY INTELLIGENCE
           </div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, color: "var(--color-text)", margin: 0, letterSpacing: "-0.02em" }}>
-            Executive command hub
+          <h1 style={{ fontSize: 24, fontWeight: 700, color: "var(--color-text)", margin: 0, letterSpacing: "-0.02em" }}>
+            Operations Dashboard
           </h1>
           <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: 0 }}>
-            Real-time field surveillance telemetry, fleet deployments, and module directory across all West Bengal &amp; pan-India operations.
+            Live surveillance telemetry, fleet deployments, and operational controls across West Bengal &amp; pan India.
           </p>
         </div>
 
@@ -188,12 +188,13 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
 
       {scannedFeedback && (
         <div
+          role="status"
           style={{
             padding: "10px 16px",
-            background: "rgba(0, 229, 255, 0.1)",
-            border: "1px solid var(--color-primary)",
+            background: "var(--color-success-bg)",
+            border: "1px solid var(--color-success)",
             borderRadius: "var(--radius-md)",
-            color: "var(--color-primary)",
+            color: "var(--color-success)",
             fontSize: 13,
             fontWeight: 600,
           }}

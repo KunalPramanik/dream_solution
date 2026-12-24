@@ -59,12 +59,13 @@ export function LossFaultDashboard({ user }) {
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {statusMessage && (
           <div
+            role="status"
             style={{
               padding: "10px 14px",
-              background: "rgba(0, 229, 255, 0.12)",
-              border: "1px solid var(--color-primary)",
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-strong)",
               borderRadius: "var(--radius-md)",
-              color: "var(--color-primary)",
+              color: "var(--color-text)",
               fontSize: 13,
               fontWeight: 600,
             }}

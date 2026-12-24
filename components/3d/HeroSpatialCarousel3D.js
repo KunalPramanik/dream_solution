@@ -71,21 +71,21 @@ export default function HeroSpatialCarousel3D({
     };
 
     const matShell = new THREE.MeshStandardMaterial({
-      color: getIsDark() ? 0x1d232c : 0xe4e8ee,
+      color: getIsDark() ? 0x10281e : 0xe8f0ea,
       roughness: 0.24,
       metalness: 0.72,
       envMapIntensity: 1.35,
     });
     const matDarkAlloy = new THREE.MeshStandardMaterial({
-      color: 0x0f1319,
+      color: 0x07110d,
       roughness: 0.28,
       metalness: 0.85,
       envMapIntensity: 1.3,
     });
     const matPlatinumRim = new THREE.MeshStandardMaterial({
-      color: 0xe2c185,
+      color: 0xc7ff45,
       roughness: 0.22,
-      metalness: 0.92,
+      metalness: 0.88,
       envMapIntensity: 1.4,
     });
     const matOptic = new THREE.MeshPhysicalMaterial({
@@ -99,7 +99,7 @@ export default function HeroSpatialCarousel3D({
       envMapIntensity: 1.6,
     });
     const matCrystalDome = new THREE.MeshPhysicalMaterial({
-      color: 0x16222c,
+      color: 0x103b2b,
       roughness: 0.04,
       metalness: 0.05,
       transparent: true,
@@ -110,14 +110,14 @@ export default function HeroSpatialCarousel3D({
       envMapIntensity: 1.6,
       side: THREE.DoubleSide,
     });
-    const matIrLed = new THREE.MeshBasicMaterial({ color: 0x5c1922 });
+    const matIrLed = new THREE.MeshBasicMaterial({ color: 0xf18a65 });
     const matOpticalHalo = new THREE.MeshBasicMaterial({
-      color: 0x9bd6ff,
+      color: 0xc7ff45,
       transparent: true,
       opacity: 0.78,
     });
     const matCone = new THREE.MeshBasicMaterial({
-      color: 0xe2c185,
+      color: 0xc7ff45,
       transparent: true,
       opacity: 0.0,
       depthWrite: false,

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import LocalizedText from "../../components/ui/LocalizedText";
+import Route3DBanner from "../../components/3d/Route3DBanner";
+import { Reveal } from "../../components/motion/MotionKit";
 import { CO, BRANDS } from "../../lib/data";
 
 export const metadata = {
@@ -28,6 +30,16 @@ const PILLARS = [
 export default function AboutPage() {
   return (
     <section style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
+      <Reveal>
+        <div style={{ marginBottom: 28 }}>
+          <Route3DBanner
+            variant="about"
+            kicker="FIELD ACCOUNTABILITY"
+            caption="Proprietor-led surveillance engineering across West Bengal"
+            height={180}
+          />
+        </div>
+      </Reveal>
       <div className="ds-editorial-split" style={{ marginBottom: 36 }}>
         <div>
           <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
