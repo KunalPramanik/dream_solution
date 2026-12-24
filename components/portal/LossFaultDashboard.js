@@ -35,7 +35,10 @@ export function LossFaultDashboard({ user }) {
         body: JSON.stringify({
           reportId,
           approvedCondition: condition,
-          recoveryPlan: condition === "REPAIR" ? "Send to authorized CP Plus service center" : "Deduct from security deposit / vendor PO",
+          recoveryPlan:
+            condition === "REPAIR"
+              ? "Send to authorized CP Plus service center"
+              : "Deduct from security deposit / vendor PO",
         }),
       });
 
@@ -110,7 +113,9 @@ export function LossFaultDashboard({ user }) {
               <th style={{ padding: "10px 14px", color: "var(--color-text-muted)" }}>Condition</th>
               <th style={{ padding: "10px 14px", color: "var(--color-text-muted)" }}>Reported Reason</th>
               <th style={{ padding: "10px 14px", color: "var(--color-text-muted)" }}>Reported By</th>
-              <th style={{ padding: "10px 14px", color: "var(--color-text-muted)", textAlign: "right" }}>Review Action</th>
+              <th style={{ padding: "10px 14px", color: "var(--color-text-muted)", textAlign: "right" }}>
+                Review Action
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -123,7 +128,14 @@ export function LossFaultDashboard({ user }) {
             ) : (
               incidents.map((inc) => (
                 <tr key={inc.reportId} style={{ borderBottom: "1px solid var(--color-border-subtle)" }}>
-                  <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--color-primary)" }}>
+                  <td
+                    style={{
+                      padding: "10px 14px",
+                      fontFamily: "var(--font-mono)",
+                      fontWeight: 700,
+                      color: "var(--color-primary)",
+                    }}
+                  >
                     {inc.serialNumber}
                     <div style={{ fontSize: 10, color: "var(--color-text-muted)", fontFamily: "var(--font-sans)" }}>
                       Report #{inc.reportId}
@@ -146,18 +158,10 @@ export function LossFaultDashboard({ user }) {
                   </td>
                   <td style={{ padding: "10px 14px", textAlign: "right" }}>
                     <div style={{ display: "inline-flex", gap: 6 }}>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => handleApprove(inc.reportId, "REPAIR")}
-                      >
+                      <Button variant="secondary" size="sm" onClick={() => handleApprove(inc.reportId, "REPAIR")}>
                         Route Repair
                       </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleApprove(inc.reportId, "LOST")}
-                      >
+                      <Button variant="outline" size="sm" onClick={() => handleApprove(inc.reportId, "LOST")}>
                         Write Off
                       </Button>
                     </div>

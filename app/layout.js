@@ -109,74 +109,74 @@ export default async function RootLayout({ children }) {
       {
         "@type": "LocalBusiness",
         "@id": "https://dreamsolutions.in/#business",
-        "name": CO.name,
-        "image": "https://dreamsolutions.in/logo.png",
-        "founder": {
+        name: CO.name,
+        image: "https://dreamsolutions.in/logo.png",
+        founder: {
           "@type": "Person",
-          "name": CO.owner,
-          "jobTitle": CO.title,
+          name: CO.owner,
+          jobTitle: CO.title,
         },
-        "address": {
+        address: {
           "@type": "PostalAddress",
-          "streetAddress": "Kasthasali, Purbasthali",
-          "addressLocality": "Purba Bardhaman",
-          "addressRegion": "West Bengal",
-          "postalCode": "713513",
-          "addressCountry": "IN",
+          streetAddress: "Kasthasali, Purbasthali",
+          addressLocality: "Purba Bardhaman",
+          addressRegion: "West Bengal",
+          postalCode: "713513",
+          addressCountry: "IN",
         },
-        "geo": {
+        geo: {
           "@type": "GeoCoordinates",
-          "latitude": 23.4542,
-          "longitude": 88.3378,
+          latitude: 23.4542,
+          longitude: 88.3378,
         },
-        "email": CO.email,
-        "url": "https://dreamsolutions.in",
-        "areaServed": [
-          { "@type": "AdministrativeArea", "name": "Purba Bardhaman" },
-          { "@type": "AdministrativeArea", "name": "Kolkata" },
-          { "@type": "AdministrativeArea", "name": "West Bengal" },
-          { "@type": "Country", "name": "India" },
+        email: CO.email,
+        url: "https://dreamsolutions.in",
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Purba Bardhaman" },
+          { "@type": "AdministrativeArea", name: "Kolkata" },
+          { "@type": "AdministrativeArea", name: "West Bengal" },
+          { "@type": "Country", name: "India" },
         ],
-        "openingHoursSpecification": [
+        openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "00:00",
-            "closes": "23:59",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "00:00",
+            closes: "23:59",
           },
         ],
-        "priceRange": "₹₹",
-        "description":
+        priceRange: "₹₹",
+        description:
           "Professional CCTV camera rental, election webcasting, permanent security installation, and IT hardware rental across West Bengal and pan-India.",
       },
       {
         "@type": "WebSite",
         "@id": "https://dreamsolutions.in/#website",
-        "url": "https://dreamsolutions.in",
-        "name": CO.name,
-        "potentialAction": {
+        url: "https://dreamsolutions.in",
+        name: CO.name,
+        potentialAction: {
           "@type": "SearchAction",
-          "target": "https://dreamsolutions.in/packages?q={search_term_string}",
+          target: "https://dreamsolutions.in/packages?q={search_term_string}",
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "FAQPage",
-        "mainEntity": [
+        mainEntity: [
           {
             "@type": "Question",
-            "name": "Does M/S Dream Solutions provide CCTV rental for Elections, Board Exams, and Durga Puja?",
-            "acceptedAnswer": {
+            name: "Does M/S Dream Solutions provide CCTV rental for Elections, Board Exams, and Durga Puja?",
+            acceptedAnswer: {
               "@type": "Answer",
-              "text": "Yes. M/S Dream Solutions provides turnkey CCTV camera rental, 4G/RTSP live webcasting, NVR/DVR recording, and on-site technicians for Elections, Board/University Exams, Puja Pandals, Melas, and Industrial sites across West Bengal and India.",
+              text: "Yes. M/S Dream Solutions provides turnkey CCTV camera rental, 4G/RTSP live webcasting, NVR/DVR recording, and on-site technicians for Elections, Board/University Exams, Puja Pandals, Melas, and Industrial sites across West Bengal and India.",
             },
           },
           {
             "@type": "Question",
-            "name": "Which CCTV camera brands do you install and rent?",
-            "acceptedAnswer": {
+            name: "Which CCTV camera brands do you install and rent?",
+            acceptedAnswer: {
               "@type": "Answer",
-              "text": "We supply and install authorized CP Plus, TrueView, and NexusView HD, IP, PTZ, and 4G solar surveillance cameras with full GST billing.",
+              text: "We supply and install authorized CP Plus, TrueView, and NexusView HD, IP, PTZ, and 4G solar surveillance cameras with full GST billing.",
             },
           },
         ],

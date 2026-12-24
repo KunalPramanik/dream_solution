@@ -106,13 +106,12 @@ export function CallbackModal({ isOpen, onClose, defaultNote = "" }) {
         <span className="tag">DIRECT CALL BACK</span>
         <h3 style={{ margin: "4px 0 14px", color: "var(--a)" }}>Request a Call Back</h3>
         <p className="l" style={{ fontSize: 14, marginBottom: 16 }}>
-          Leave your number and preferred time. Proprietor Gopal Chakraborty or an authorized engineer will call you directly.
+          Leave your number and preferred time. Proprietor Gopal Chakraborty or an authorized engineer will call you
+          directly.
         </p>
 
         {status && (
-          <p style={{ color: status.ok ? "var(--g)" : "var(--r)", fontSize: 14, margin: "8px 0" }}>
-            {status.msg}
-          </p>
+          <p style={{ color: status.ok ? "var(--g)" : "var(--r)", fontSize: 14, margin: "8px 0" }}>{status.msg}</p>
         )}
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>

@@ -10,7 +10,12 @@ const T = {
       ["name", "Your Name *"],
       ["mobile", "Mobile Number *", "tel"],
       ["email", "Email Address", "email"],
-      ["sys", "System Type", null, ["DVR System", "NVR System", "WiFi Cameras", "Camera Only", "Monitor / Display", "Wiring / Power", "Other"]],
+      [
+        "sys",
+        "System Type",
+        null,
+        ["DVR System", "NVR System", "WiFi Cameras", "Camera Only", "Monitor / Display", "Wiring / Power", "Other"],
+      ],
       ["brand", "Current Brand / Model (e.g. CP Plus, TrueView)"],
       ["issue", "Problem or Modifications Needed", "area"],
       ["addr", "Site Address", "area"],
@@ -65,8 +70,7 @@ export default function RequestForms() {
   const fields = T[tab].f;
 
   const msg = (r) =>
-    `Request ${r.id}: ${tab}\n` +
-    fields.map((x) => `${x[1].replace("*", "").trim()}: ${r[x[0]] || "-"}`).join("\n");
+    `Request ${r.id}: ${tab}\n` + fields.map((x) => `${x[1].replace("*", "").trim()}: ${r[x[0]] || "-"}`).join("\n");
 
   const go = async () => {
     if (!(f.name || "").trim() || (f.mobile || "").replace(/\D/g, "").length !== 10) {
@@ -113,11 +117,18 @@ export default function RequestForms() {
         <span className="tag">REQUEST RECORDED · {done.id}</span>
         <h3>Request received</h3>
         <p className="l">
-          Your details have been submitted directly to Dream Solutions operations. We will review and reach out promptly.
+          Your details have been submitted directly to Dream Solutions operations. We will review and reach out
+          promptly.
         </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "16px 0" }}>
-          <a className="btn wa" href={waUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44 }}>
+          <a
+            className="btn wa"
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 44 }}
+          >
             <Icons.WhatsApp /> Connect on WhatsApp
           </a>
           <a className="btn o" href={mailUrl} style={{ minHeight: 44 }}>
@@ -174,15 +185,7 @@ export default function RequestForms() {
 
         <div className="fg">
           {fields.map(([k, l, t, o]) => (
-            <F
-              key={tab + k}
-              full={t === "area"}
-              l={l}
-              v={f[k] || (o ? o[0] : "")}
-              s={u(k)}
-              t={t || "text"}
-              o={o}
-            />
+            <F key={tab + k} full={t === "area"} l={l} v={f[k] || (o ? o[0] : "")} s={u(k)} t={t || "text"} o={o} />
           ))}
         </div>
 

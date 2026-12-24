@@ -88,18 +88,10 @@ export function FileDrop({
         <line x1="12" y1="3" x2="12" y2="15" />
       </svg>
 
-      <div style={{ fontWeight: 600, fontSize: 14, color: "var(--color-text)" }}>
-        {label}
-      </div>
-      <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: "var(--space-1)" }}>
-        {hint}
-      </div>
+      <div style={{ fontWeight: 600, fontSize: 14, color: "var(--color-text)" }}>{label}</div>
+      <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: "var(--space-1)" }}>{hint}</div>
 
-      {error && (
-        <div style={{ fontSize: 12, color: "var(--color-danger)", marginTop: "var(--space-2)" }}>
-          {error}
-        </div>
-      )}
+      {error && <div style={{ fontSize: 12, color: "var(--color-danger)", marginTop: "var(--space-2)" }}>{error}</div>}
     </div>
   );
 }

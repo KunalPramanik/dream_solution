@@ -66,7 +66,9 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
       const [listRes, summRes, advRes] = await Promise.all([
         portalFetch("/api/v1/expenses"),
         portalFetch("/api/v1/expenses?summary=true").catch(() => ({ summary: null })),
-        portalFetch(`/api/v1/expenses?advanceBalance=${encodeURIComponent(currentEmployeeId)}`).catch(() => ({ balance: { outstandingPaise: 0 } })),
+        portalFetch(`/api/v1/expenses?advanceBalance=${encodeURIComponent(currentEmployeeId)}`).catch(() => ({
+          balance: { outstandingPaise: 0 },
+        })),
       ]);
       setExpenses(listRes.expenses || []);
       setSummary(summRes.summary || null);
@@ -224,7 +226,8 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
             Employee Expense & Travel Reimbursement Engine
           </h2>
           <p className="text-xs text-slate-400">
-            Master Prompt §7C: Track who spent how much, on what, for which job, with attached bills, fuel odometer validation, and advance recovery.
+            Master Prompt §7C: Track who spent how much, on what, for which job, with attached bills, fuel odometer
+            validation, and advance recovery.
           </p>
         </div>
 
@@ -232,9 +235,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
           <button
             onClick={() => setTab("my_expenses")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-              tab === "my_expenses"
-                ? "bg-violet-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              tab === "my_expenses" ? "bg-violet-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
           >
             Submit Expense
@@ -242,9 +243,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
           <button
             onClick={() => setTab("approvals")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold relative transition ${
-              tab === "approvals"
-                ? "bg-violet-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              tab === "approvals" ? "bg-violet-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
           >
             Approvals Queue
@@ -257,9 +256,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
           <button
             onClick={() => setTab("analytics")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-              tab === "analytics"
-                ? "bg-violet-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              tab === "analytics" ? "bg-violet-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
           >
             Owner Analytics
@@ -364,7 +361,8 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
 
                   {odometerStart && odometerEnd && Number(odometerEnd) > Number(odometerStart) && (
                     <div className="text-[11px] text-emerald-400">
-                      Calculated Distance: {Number(odometerEnd) - Number(odometerStart)} KM • Estimated Standard Allowance: ₹{((Number(odometerEnd) - Number(odometerStart)) * 3.5).toFixed(2)}
+                      Calculated Distance: {Number(odometerEnd) - Number(odometerStart)} KM • Estimated Standard
+                      Allowance: ₹{((Number(odometerEnd) - Number(odometerStart)) * 3.5).toFixed(2)}
                     </div>
                   )}
                 </div>
@@ -516,7 +514,9 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
                       <div className="flex justify-between items-start mb-1">
                         <div>
                           <span className="font-semibold text-white">{exp.category}</span>
-                          <div className="text-[10px] text-slate-400">{exp.vendorName} • {exp.billDate}</div>
+                          <div className="text-[10px] text-slate-400">
+                            {exp.vendorName} • {exp.billDate}
+                          </div>
                         </div>
                         <div className="text-right">
                           <span className="font-mono font-bold text-white">₹{(exp.amountPaise / 100).toFixed(2)}</span>
@@ -526,8 +526,8 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
                                 exp.status === ExpenseStatus.APPROVED || exp.status === ExpenseStatus.PAID
                                   ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
                                   : exp.status === ExpenseStatus.REJECTED
-                                  ? "bg-rose-950 text-rose-400 border border-rose-800"
-                                  : "bg-amber-950 text-amber-400 border border-amber-800"
+                                    ? "bg-rose-950 text-rose-400 border border-rose-800"
+                                    : "bg-amber-950 text-amber-400 border border-amber-800"
                               }`}
                             >
                               {exp.status}
@@ -536,9 +536,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
                         </div>
                       </div>
                       {exp.policyWarnings && exp.policyWarnings.length > 0 && (
-                        <div className="text-[10px] text-amber-400/90 mt-1">
-                          ⚠️ {exp.policyWarnings[0].message}
-                        </div>
+                        <div className="text-[10px] text-amber-400/90 mt-1">⚠️ {exp.policyWarnings[0].message}</div>
                       )}
                     </div>
                   ))
@@ -554,7 +552,9 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-sm font-bold text-white">Pending Approval Queue ({pendingApprovals.length} Items)</h3>
-            <span className="text-xs text-slate-400">Dual Authorization: Supervisor Approval &gt; Owner Settlement</span>
+            <span className="text-xs text-slate-400">
+              Dual Authorization: Supervisor Approval &gt; Owner Settlement
+            </span>
           </div>
 
           <div className="overflow-x-auto">
@@ -593,7 +593,8 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
                         <div className="text-[10px] text-slate-400">{exp.vendorName}</div>
                         {exp.petrolData && (
                           <div className="text-[10px] text-violet-300">
-                            {exp.petrolData.distanceKm} km (Odo: {exp.petrolData.odometerStart} - {exp.petrolData.odometerEnd})
+                            {exp.petrolData.distanceKm} km (Odo: {exp.petrolData.odometerStart} -{" "}
+                            {exp.petrolData.odometerEnd})
                           </div>
                         )}
                       </td>
@@ -664,9 +665,7 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
             </div>
             <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl">
               <span className="text-xs text-slate-400">Total Claims Processed</span>
-              <div className="text-xl font-bold font-mono text-blue-400 mt-1">
-                {summary.totalClaimsCount}
-              </div>
+              <div className="text-xl font-bold font-mono text-blue-400 mt-1">{summary.totalClaimsCount}</div>
             </div>
           </div>
 
@@ -677,10 +676,15 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
               <h4 className="text-sm font-bold text-white mb-3">Top Spenders (Staff)</h4>
               <div className="space-y-2">
                 {summary.topSpenders.map((s, idx) => (
-                  <div key={idx} className="flex justify-between items-center p-3 bg-slate-950 border border-slate-800/80 rounded-lg text-xs">
+                  <div
+                    key={idx}
+                    className="flex justify-between items-center p-3 bg-slate-950 border border-slate-800/80 rounded-lg text-xs"
+                  >
                     <div>
                       <div className="font-semibold text-white">{s.employeeName}</div>
-                      <div className="text-[10px] font-mono text-slate-400">{s.employeeId} • {s.count} claims</div>
+                      <div className="text-[10px] font-mono text-slate-400">
+                        {s.employeeId} • {s.count} claims
+                      </div>
                     </div>
                     <div className="text-right font-mono font-bold text-emerald-400">
                       ₹{(s.totalPaise / 100).toFixed(2)}
@@ -695,7 +699,10 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
               <h4 className="text-sm font-bold text-white mb-3">Spend by Operational Category</h4>
               <div className="space-y-2">
                 {Object.entries(summary.spendByCategory).map(([cat, paise], idx) => (
-                  <div key={idx} className="flex justify-between items-center p-3 bg-slate-950 border border-slate-800/80 rounded-lg text-xs">
+                  <div
+                    key={idx}
+                    className="flex justify-between items-center p-3 bg-slate-950 border border-slate-800/80 rounded-lg text-xs"
+                  >
                     <span className="text-slate-200">{cat}</span>
                     <span className="font-mono font-bold text-white">₹{(paise / 100).toFixed(2)}</span>
                   </div>
@@ -717,7 +724,9 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
                   <div key={idx} className="p-3 bg-slate-950 border border-slate-800 rounded-lg text-xs">
                     <div className="font-mono text-[10px] text-blue-400">{g.expenseId}</div>
                     <div className="font-bold text-white my-1">₹{(g.amountPaise / 100).toFixed(2)}</div>
-                    <div className="text-[10px] text-slate-400">{g.employeeName} • {g.category}</div>
+                    <div className="text-[10px] text-slate-400">
+                      {g.employeeName} • {g.category}
+                    </div>
                     <div className="mt-2 text-[10px] text-emerald-400 font-mono">
                       ✓ {g.files.length} Receipt Encrypted
                     </div>
@@ -735,7 +744,9 @@ export default function ExpenseManagementHub({ activeRole = "owner", currentEmpl
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-sm w-full shadow-2xl">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-sm font-bold text-white">Issue Staff Operational Advance</h3>
-              <button onClick={() => setShowAdvanceModal(false)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setShowAdvanceModal(false)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             <form onSubmit={handleIssueAdvance} className="space-y-3 text-xs">

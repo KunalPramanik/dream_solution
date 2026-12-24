@@ -50,9 +50,7 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const documentType = searchParams.get("documentType");
   const docs = getStore();
-  const filtered = documentType && documentType !== "ALL"
-    ? docs.filter((d) => d.documentType === documentType)
-    : docs;
+  const filtered = documentType && documentType !== "ALL" ? docs.filter((d) => d.documentType === documentType) : docs;
 
   return Response.json({ success: true, count: filtered.length, documents: filtered });
 }
@@ -70,12 +68,15 @@ export async function POST(request) {
     const items = Array.isArray(body.items) ? body.items : [];
 
     if (!clientName || items.length === 0) {
-      return Response.json({ error: "Client/Department name and at least one line item are required." }, { status: 400 });
+      return Response.json(
+        { error: "Client/Department name and at least one line item are required." },
+        { status: 400 }
+      );
     }
 
     const normalizedItems = items.map((it) => {
       const qty = Number(it.quantity || 1);
-      const rateRupees = Number(it.rateRupees ?? (Number(it.unitPricePaise || 0) / 100));
+      const rateRupees = Number(it.rateRupees ?? Number(it.unitPricePaise || 0) / 100);
       const gstPercent = docType === "DELIVERY_CHALLAN" ? 0 : Number(it.gstPercent ?? 18);
       const taxableRupees = qty * rateRupees;
       const gstRupees = (taxableRupees * gstPercent) / 100;
@@ -102,8 +103,7 @@ export async function POST(request) {
     const now = new Date();
     const yymm = `${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, "0")}`;
     let documentNumber =
-      String(body.documentNumber || "").trim() ||
-      `${prefix}-${yymm}-${String(docs.length + 1).padStart(4, "0")}`;
+      String(body.documentNumber || "").trim() || `${prefix}-${yymm}-${String(docs.length + 1).padStart(4, "0")}`;
 
     let linkedInvoice = null;
     if (docType === "TAX_INVOICE") {
@@ -156,7 +156,9 @@ export async function POST(request) {
       signatoryName: body.signatoryName || "Gopal Chakraborty",
       signatoryTitle: body.signatoryTitle || "Proprietor, M/S Dream Solutions",
       notes: body.notes || "",
-      terms: body.terms || "1. Goods/equipment remain property of M/S Dream Solutions during rental period.\n2. Payment due within 15 days from date of bill/invoice.",
+      terms:
+        body.terms ||
+        "1. Goods/equipment remain property of M/S Dream Solutions during rental period.\n2. Payment due within 15 days from date of bill/invoice.",
       company: COMPANY_GST_PROFILE,
       linkedInvoiceNumber: linkedInvoice?.invoiceNumber || null,
       createdBy: auth.user.id,
@@ -167,6 +169,6 @@ export async function POST(request) {
     saveStore(next);
     return Response.json({ success: true, document: doc }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message || "Failed to create document." }, { status: 500 });
+    return Response.json({ error: "Failed to create document." }, { status: 500 });
   }
 }

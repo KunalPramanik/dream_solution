@@ -69,18 +69,12 @@ export function KpiCard({
           marginBottom: "var(--space-2)",
         }}
       >
-        <span style={{ fontSize: 13, fontWeight: 500, color: "var(--color-text-muted)" }}>
-          {label}
-        </span>
-        {sparklineData && sparklineData.length > 1 && (
-          <Sparkline data={sparklineData} />
-        )}
+        <span style={{ fontSize: 13, fontWeight: 500, color: "var(--color-text-muted)" }}>{label}</span>
+        {sparklineData && sparklineData.length > 1 && <Sparkline data={sparklineData} />}
       </div>
 
       {empty ? (
-        <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontStyle: "italic" }}>
-          No data yet
-        </div>
+        <div style={{ fontSize: 13, color: "var(--color-text-muted)", fontStyle: "italic" }}>No data yet</div>
       ) : (
         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
           <div

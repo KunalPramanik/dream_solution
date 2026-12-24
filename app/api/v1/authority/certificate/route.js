@@ -40,7 +40,7 @@ export async function GET(request) {
     const certificates = listCertificates({ scenario, district });
     return Response.json({ success: true, count: certificates.length, certificates });
   } catch (err) {
-    return Response.json({ error: err.message, code: "CERTIFICATE_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "CERTIFICATE_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -73,6 +73,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, certificate }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "CERTIFICATE_GEN_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "CERTIFICATE_GEN_ERROR" }, { status: 500 });
   }
 }

@@ -1,8 +1,4 @@
-import {
-  listAlerts,
-  createAlert,
-  getUnseenAlertCount,
-} from "../../../../../lib/alerts/alert-center.js";
+import { listAlerts, createAlert, getUnseenAlertCount } from "../../../../../lib/alerts/alert-center.js";
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
@@ -42,6 +38,6 @@ export async function POST(request) {
     const alert = createAlert(body);
     return Response.json({ success: true, alert }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message || "Invalid alert payload.", code: "ALERT_CREATE_ERROR" }, { status: 400 });
+    return Response.json({ error: "Invalid alert payload.", code: "ALERT_CREATE_ERROR" }, { status: 400 });
   }
 }

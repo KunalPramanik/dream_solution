@@ -20,6 +20,9 @@ export async function POST(req) {
     });
     return Response.json({ success: true, ...result }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message || "Sub-user creation failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Sub-user creation failed." },
+      { status: err.status || 500 }
+    );
   }
 }

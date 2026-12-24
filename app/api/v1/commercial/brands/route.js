@@ -45,6 +45,6 @@ export async function POST(req) {
       brand,
     });
   } catch (err) {
-    return json({ error: err.message || "Error adding brand." }, { status: 500 });
+    return json({ error: "Error adding brand." }, { status: 500 });
   }
 }

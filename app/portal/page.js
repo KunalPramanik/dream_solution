@@ -21,27 +21,72 @@ const DynamicModuleLoader = () => (
   </div>
 );
 
-const ExecutiveCommandHub = dynamic(() => import("../../components/portal/ExecutiveCommandHub").then((m) => m.ExecutiveCommandHub || m.default), { loading: DynamicModuleLoader });
-const InventoryStockManager = dynamic(() => import("../../components/portal/InventoryStockManager").then((m) => m.InventoryStockManager || m.default), { loading: DynamicModuleLoader });
-const DeploymentsManager = dynamic(() => import("../../components/portal/DeploymentsManager").then((m) => m.DeploymentsManager || m.default), { loading: DynamicModuleLoader });
-const LaptopConfigSheet = dynamic(() => import("../../components/portal/LaptopConfigSheet").then((m) => m.LaptopConfigSheet || m.default), { loading: DynamicModuleLoader });
-const LossFaultDashboard = dynamic(() => import("../../components/portal/LossFaultDashboard").then((m) => m.LossFaultDashboard || m.default), { loading: DynamicModuleLoader });
-const StaffRosterManager = dynamic(() => import("../../components/portal/StaffRosterManager"), { loading: DynamicModuleLoader });
-const AttendanceShiftTracker = dynamic(() => import("../../components/portal/AttendanceShiftTracker"), { loading: DynamicModuleLoader });
-const ExpenseManagementHub = dynamic(() => import("../../components/portal/ExpenseManagementHub"), { loading: DynamicModuleLoader });
-const FirstLoginGate = dynamic(() => import("../../components/portal/FirstLoginGate"), { loading: DynamicModuleLoader });
+const ExecutiveCommandHub = dynamic(
+  () => import("../../components/portal/ExecutiveCommandHub").then((m) => m.ExecutiveCommandHub || m.default),
+  { loading: DynamicModuleLoader }
+);
+const InventoryStockManager = dynamic(
+  () => import("../../components/portal/InventoryStockManager").then((m) => m.InventoryStockManager || m.default),
+  { loading: DynamicModuleLoader }
+);
+const DeploymentsManager = dynamic(
+  () => import("../../components/portal/DeploymentsManager").then((m) => m.DeploymentsManager || m.default),
+  { loading: DynamicModuleLoader }
+);
+const LaptopConfigSheet = dynamic(
+  () => import("../../components/portal/LaptopConfigSheet").then((m) => m.LaptopConfigSheet || m.default),
+  { loading: DynamicModuleLoader }
+);
+const LossFaultDashboard = dynamic(
+  () => import("../../components/portal/LossFaultDashboard").then((m) => m.LossFaultDashboard || m.default),
+  { loading: DynamicModuleLoader }
+);
+const StaffRosterManager = dynamic(() => import("../../components/portal/StaffRosterManager"), {
+  loading: DynamicModuleLoader,
+});
+const AttendanceShiftTracker = dynamic(() => import("../../components/portal/AttendanceShiftTracker"), {
+  loading: DynamicModuleLoader,
+});
+const ExpenseManagementHub = dynamic(() => import("../../components/portal/ExpenseManagementHub"), {
+  loading: DynamicModuleLoader,
+});
+const FirstLoginGate = dynamic(() => import("../../components/portal/FirstLoginGate"), {
+  loading: DynamicModuleLoader,
+});
 const CameraModel3D = dynamic(() => import("../../components/3d/CameraModel3D"), { ssr: false, loading: () => null });
-const InquiryPipelineManager = dynamic(() => import("../../components/portal/InquiryPipelineManager"), { loading: DynamicModuleLoader });
-const CustomerBookingsManager = dynamic(() => import("../../components/portal/CustomerBookingsManager"), { loading: DynamicModuleLoader });
-const CameraCatalogManager = dynamic(() => import("../../components/portal/CameraCatalogManager"), { loading: DynamicModuleLoader });
-const RateMatrixManager = dynamic(() => import("../../components/portal/RateMatrixManager"), { loading: DynamicModuleLoader });
-const BillingGstManager = dynamic(() => import("../../components/portal/BillingGstManager"), { loading: DynamicModuleLoader });
-const AuditAlertCenter = dynamic(() => import("../../components/portal/AuditAlertCenter"), { loading: DynamicModuleLoader });
-const TenantsManager = dynamic(() => import("../../components/portal/TenantsManager"), { loading: DynamicModuleLoader });
-const DelegatesManager = dynamic(() => import("../../components/portal/DelegatesManager"), { loading: DynamicModuleLoader });
-const AuthorityDashboard = dynamic(() => import("../../components/portal/AuthorityDashboard"), { loading: DynamicModuleLoader });
-const LiveStreamQuadViewer = dynamic(() => import("../../components/portal/LiveStreamQuadViewer"), { loading: DynamicModuleLoader });
-const ProfilePasswordView = dynamic(() => import("../../components/portal/ProfilePasswordView"), { loading: DynamicModuleLoader });
+const InquiryPipelineManager = dynamic(() => import("../../components/portal/InquiryPipelineManager"), {
+  loading: DynamicModuleLoader,
+});
+const CustomerBookingsManager = dynamic(() => import("../../components/portal/CustomerBookingsManager"), {
+  loading: DynamicModuleLoader,
+});
+const CameraCatalogManager = dynamic(() => import("../../components/portal/CameraCatalogManager"), {
+  loading: DynamicModuleLoader,
+});
+const RateMatrixManager = dynamic(() => import("../../components/portal/RateMatrixManager"), {
+  loading: DynamicModuleLoader,
+});
+const BillingGstManager = dynamic(() => import("../../components/portal/BillingGstManager"), {
+  loading: DynamicModuleLoader,
+});
+const AuditAlertCenter = dynamic(() => import("../../components/portal/AuditAlertCenter"), {
+  loading: DynamicModuleLoader,
+});
+const TenantsManager = dynamic(() => import("../../components/portal/TenantsManager"), {
+  loading: DynamicModuleLoader,
+});
+const DelegatesManager = dynamic(() => import("../../components/portal/DelegatesManager"), {
+  loading: DynamicModuleLoader,
+});
+const AuthorityDashboard = dynamic(() => import("../../components/portal/AuthorityDashboard"), {
+  loading: DynamicModuleLoader,
+});
+const LiveStreamQuadViewer = dynamic(() => import("../../components/portal/LiveStreamQuadViewer"), {
+  loading: DynamicModuleLoader,
+});
+const ProfilePasswordView = dynamic(() => import("../../components/portal/ProfilePasswordView"), {
+  loading: DynamicModuleLoader,
+});
 
 export default function PortalPage() {
   const { t, language, setLanguage } = useTranslation();
@@ -90,10 +135,7 @@ export default function PortalPage() {
           setSession({ user: parsed.user });
         }
       }
-      const savedTheme =
-        window.localStorage.getItem("theme") ||
-        window.localStorage.getItem("ds_theme") ||
-        "system";
+      const savedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "system";
       setTheme(savedTheme);
     } catch {}
 
@@ -420,8 +462,8 @@ export default function PortalPage() {
                           ? strengthScore <= 1
                             ? "var(--color-danger)"
                             : strengthScore <= 2
-                            ? "var(--color-warning)"
-                            : "var(--color-success)"
+                              ? "var(--color-warning)"
+                              : "var(--color-success)"
                           : "var(--color-surface-2)",
                       transition: "background 0.2s ease",
                     }}
@@ -446,10 +488,19 @@ export default function PortalPage() {
               <span style={{ color: newPassword.length >= 12 ? "var(--color-success)" : "inherit" }}>
                 {newPassword.length >= 12 ? "✓" : "○"} At least 12 characters long
               </span>
-              <span style={{ color: /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? "var(--color-success)" : "inherit" }}>
+              <span
+                style={{
+                  color: /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? "var(--color-success)" : "inherit",
+                }}
+              >
                 {/[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? "✓" : "○"} Upper and lowercase letters
               </span>
-              <span style={{ color: /[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? "var(--color-success)" : "inherit" }}>
+              <span
+                style={{
+                  color:
+                    /[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? "var(--color-success)" : "inherit",
+                }}
+              >
                 {/[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? "✓" : "○"} Numbers and symbols
               </span>
             </div>
@@ -499,7 +550,9 @@ export default function PortalPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 18, color: "var(--color-primary)" }} aria-hidden="true">◉</span>
+            <span style={{ fontSize: 18, color: "var(--color-primary)" }} aria-hidden="true">
+              ◉
+            </span>
             <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: "0.06em", color: "var(--color-text)" }}>
               DREAM SOLUTIONS
             </span>
@@ -585,16 +638,19 @@ export default function PortalPage() {
               }}
             >
               One workspace.
-              <br />
-              A clearer picture.
+              <br />A clearer picture.
             </h1>
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)", maxWidth: 480 }}>
               Deployments, people and assets. Connected by role-based operational controls.
             </p>
             <div className="ds-figma-card" style={{ padding: 24, maxWidth: 500 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-                <span style={{ color: "var(--color-primary)" }} aria-hidden="true">◉</span>
-                <span className="ds-eyebrow" style={{ margin: 0 }}>SECURE ACCESS</span>
+                <span style={{ color: "var(--color-primary)" }} aria-hidden="true">
+                  ◉
+                </span>
+                <span className="ds-eyebrow" style={{ margin: 0 }}>
+                  SECURE ACCESS
+                </span>
               </div>
               <div
                 style={{
@@ -613,12 +669,15 @@ export default function PortalPage() {
                   style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.42, display: "block" }}
                 />
                 <div style={{ position: "absolute", inset: 0 }}>
-                  <CameraModel3D model="turret" nightMode={step === 2 && authMode === "otp"} interactive={false} height={180} />
+                  <CameraModel3D
+                    model="turret"
+                    nightMode={step === 2 && authMode === "otp"}
+                    interactive={false}
+                    height={180}
+                  />
                 </div>
               </div>
-              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>
-                Identity → Verification → Workspace
-              </div>
+              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>Identity → Verification → Workspace</div>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
                 Credentials, device binding, and permissions follow verified session roles.
               </p>
@@ -684,324 +743,378 @@ export default function PortalPage() {
                         {turnedAway
                           ? "Privacy shield active"
                           : step === 2 && authMode === "otp"
-                          ? "Focus ring ready for 6-digit code"
-                          : "Viewfinder security active"}
+                            ? "Focus ring ready for 6-digit code"
+                            : "Viewfinder security active"}
                       </div>
                       <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-                        {turnedAway
-                          ? "Password input is masked."
-                          : "Encrypted portal authentication"}
+                        {turnedAway ? "Password input is masked." : "Encrypted portal authentication"}
                       </div>
                     </div>
                   </div>
-            {step === 1 ? (
-              /* STEP 1: IDENTIFIER */
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-                  <span className="ds-eyebrow" style={{ margin: 0 }}>SECURE SIGN IN</span>
-                  <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 1 of 2</span>
-                </div>
-                <h2 style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>
-                  {t("auth.loginTitle") || "Welcome back."}
-                </h2>
-                <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--color-text-muted)" }}>
-                  Enter your identifier to access the operations portal.
-                </p>
-
-              {authError && (
-                <div
-                  style={{
-                    background: "var(--color-danger-bg)",
-                    border: "1px solid var(--color-danger)",
-                    color: "var(--color-danger)",
-                    padding: "10px 12px",
-                    borderRadius: "var(--radius-md)",
-                    fontSize: 13,
-                    marginBottom: 16,
-                    fontWeight: 500,
-                  }}
-                  role="alert"
-                >
-                  {authError}
-                </div>
-              )}
-
-              <form onSubmit={handleContinueIdentifier} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <Field label={t("auth.userIdLabel") || "Email Address or Mobile Number"} required>
-                  <Input
-                    type="text"
-                    required
-                    placeholder="e.g. dreamsolution97@gmail.com"
-                    value={identifier}
-                    onFocus={() => setLoginFocus("identifier")}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    autoFocus
-                  />
-                </Field>
-
-                <Button type="submit" variant="primary" size="default" fullWidth style={{ marginTop: 8 }}>
-                  Continue →
-                </Button>
-              </form>
-            </div>
-          ) : (
-            /* STEP 2: CHOOSE PASSWORD OR EMAIL OTP (06 §5.3) */
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: "var(--color-primary)",
-                    fontSize: 13,
-                    cursor: "pointer",
-                    padding: 0,
-                  }}
-                >
-                  ← Change account
-                </button>
-                <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 2 of 2</span>
-              </div>
-
-              <div
-                style={{
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: "var(--color-text)",
-                  marginBottom: 14,
-                  wordBreak: "break-all",
-                }}
-              >
-                {identifier}
-              </div>
-
-              {/* Sign-in Tabs: Password vs PIN vs Email code */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, marginBottom: 16 }}>
-                <Button
-                  variant={authMode === "password" ? "primary" : "secondary"}
-                  size="sm"
-                  fullWidth
-                  onClick={() => setAuthMode("password")}
-                >
-                  Password
-                </Button>
-                <Button
-                  variant={authMode === "pin" ? "primary" : "secondary"}
-                  size="sm"
-                  fullWidth
-                  onClick={() => setAuthMode("pin")}
-                >
-                  PIN
-                </Button>
-                <Button
-                  variant={authMode === "otp" ? "primary" : "secondary"}
-                  size="sm"
-                  fullWidth
-                  onClick={() => {
-                    setAuthMode("otp");
-                    if (!otpSent) handleRequestOtp();
-                  }}
-                >
-                  Email OTP
-                </Button>
-              </div>
-
-              {authError && (
-                <div
-                  style={{
-                    background: "var(--color-danger-bg)",
-                    border: "1px solid var(--color-danger)",
-                    color: "var(--color-danger)",
-                    padding: "10px 12px",
-                    borderRadius: "var(--radius-md)",
-                    fontSize: 13,
-                    marginBottom: 16,
-                    fontWeight: 500,
-                  }}
-                  role="alert"
-                >
-                  {authError}
-                </div>
-              )}
-
-              {authSuccess && (
-                <div
-                  style={{
-                    background: "var(--color-success-bg)",
-                    border: "1px solid var(--color-success)",
-                    color: "var(--color-success)",
-                    padding: "10px 12px",
-                    borderRadius: "var(--radius-md)",
-                    fontSize: 13,
-                    marginBottom: 16,
-                    fontWeight: 500,
-                  }}
-                >
-                  {authSuccess}
-                </div>
-              )}
-
-              <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                {authMode === "password" ? (
-                  /* Password Tab */
-                  <div>
-                    <Field label="Password" required>
-                      <div style={{ position: "relative" }}>
-                        <Input
-                          type={showPassword ? "text" : "password"}
-                          required
-                          value={password}
-                          onFocus={() => setLoginFocus("password")}
-                          onBlur={() => setLoginFocus("idle")}
-                          onChange={(e) => setPassword(e.target.value)}
-                          onKeyDown={(e) => setCapsLockOn(e.getModifierState("CapsLock"))}
-                          placeholder="Enter your password"
-                          autoFocus
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          aria-label={showPassword ? "Hide password" : "Show password"}
-                          style={{
-                            position: "absolute",
-                            right: 12,
-                            top: "50%",
-                            transform: "translateY(-50%)",
-                            background: "none",
-                            border: "none",
-                            color: "var(--color-text-muted)",
-                            cursor: "pointer",
-                            fontSize: 13,
-                          }}
-                        >
-                          {showPassword ? "Hide" : "Show"}
-                        </button>
-                      </div>
-                    </Field>
-
-                    {capsLockOn && (
-                      <div role="status" style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warning)", marginTop: 6 }}>
-                        Caps Lock is active
-                      </div>
-                    )}
-                  </div>
-                ) : authMode === "pin" ? (
-                  /* PIN Tab (Owner, Admin, Staff) */
-                  <div>
-                    <Field label={t("auth.pinLabel") || "Security PIN (4-8 digits)"} required>
-                      <div style={{ position: "relative" }}>
-                        <Input
-                          type={showPassword ? "text" : "password"}
-                          inputMode="numeric"
-                          autoComplete="off"
-                          pattern="[0-9]{4,8}"
-                          maxLength={8}
-                          required
-                          value={pinCode}
-                          onFocus={() => setLoginFocus("password")}
-                          onBlur={() => setLoginFocus("idle")}
-                          onChange={(e) => setPinCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
-                          placeholder="Enter your PIN"
-                          autoFocus
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          aria-label={showPassword ? "Hide PIN" : "Show PIN"}
-                          style={{
-                            position: "absolute",
-                            right: 12,
-                            top: "50%",
-                            transform: "translateY(-50%)",
-                            background: "none",
-                            border: "none",
-                            color: "var(--color-text-muted)",
-                            cursor: "pointer",
-                            fontSize: 13,
-                          }}
-                        >
-                          {showPassword ? "Hide" : "Show"}
-                        </button>
-                      </div>
-                    </Field>
-                  </div>
-                ) : (
-                  /* Email OTP Tab */
-                  <div onFocus={() => setLoginFocus("otp")}>
-                    <Field label={t("auth.otpTitle") || "6-Digit Verification Code"} required>
-                      <OtpBoxes
-                        length={6}
-                        value={otpCode}
-                        onChange={setOtpCode}
-                        hasError={Boolean(authError)}
-                      />
-                    </Field>
-
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 8 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        {otpCooldown > 0 && (
-                          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9" fill="none" stroke="var(--color-border-subtle)" strokeWidth="2.5" />
-                            <circle
-                              cx="12"
-                              cy="12"
-                              r="9"
-                              fill="none"
-                              stroke="var(--color-signal)"
-                              strokeWidth="2.5"
-                              strokeDasharray="56.5"
-                              strokeDashoffset={56.5 * (1 - Math.min(1, otpCooldown / 60))}
-                              transform="rotate(-90 12 12)"
-                            />
-                          </svg>
-                        )}
-                        <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-                          {otpCooldown > 0 ? `Resend in ${otpCooldown}s` : "Didn't receive code?"}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleRequestOtp}
-                        disabled={otpCooldown > 0 || loading}
+                  {step === 1 ? (
+                    /* STEP 1: IDENTIFIER */
+                    <div>
+                      <div
                         style={{
-                          minHeight: 44,
-                          background: "none",
-                          border: "none",
-                          color: otpCooldown > 0 ? "var(--color-text-disabled)" : "var(--color-primary)",
-                          fontSize: 13,
-                          cursor: otpCooldown > 0 ? "not-allowed" : "pointer",
-                          fontWeight: 600,
-                          padding: "0 6px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          marginBottom: 14,
                         }}
                       >
-                        {t("auth.otpResend") || "Resend code"}
-                      </button>
+                        <span className="ds-eyebrow" style={{ margin: 0 }}>
+                          SECURE SIGN IN
+                        </span>
+                        <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 1 of 2</span>
+                      </div>
+                      <h2 style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em" }}>
+                        {t("auth.loginTitle") || "Welcome back."}
+                      </h2>
+                      <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--color-text-muted)" }}>
+                        Enter your identifier to access the operations portal.
+                      </p>
+
+                      {authError && (
+                        <div
+                          style={{
+                            background: "var(--color-danger-bg)",
+                            border: "1px solid var(--color-danger)",
+                            color: "var(--color-danger)",
+                            padding: "10px 12px",
+                            borderRadius: "var(--radius-md)",
+                            fontSize: 13,
+                            marginBottom: 16,
+                            fontWeight: 500,
+                          }}
+                          role="alert"
+                        >
+                          {authError}
+                        </div>
+                      )}
+
+                      <form
+                        onSubmit={handleContinueIdentifier}
+                        style={{ display: "flex", flexDirection: "column", gap: 14 }}
+                      >
+                        <Field label={t("auth.userIdLabel") || "Email Address or Mobile Number"} required>
+                          <Input
+                            type="text"
+                            required
+                            placeholder="e.g. dreamsolution97@gmail.com"
+                            value={identifier}
+                            onFocus={() => setLoginFocus("identifier")}
+                            onChange={(e) => setIdentifier(e.target.value)}
+                          />
+                        </Field>
+
+                        <Button type="submit" variant="primary" size="default" fullWidth style={{ marginTop: 8 }}>
+                          Continue →
+                        </Button>
+                      </form>
                     </div>
+                  ) : (
+                    /* STEP 2: CHOOSE PASSWORD OR EMAIL OTP (06 §5.3) */
+                    <div>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          marginBottom: 16,
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setStep(1)}
+                          style={{
+                            background: "none",
+                            border: "none",
+                            color: "var(--color-primary)",
+                            fontSize: 13,
+                            cursor: "pointer",
+                            padding: 0,
+                          }}
+                        >
+                          ← Change account
+                        </button>
+                        <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>Step 2 of 2</span>
+                      </div>
+
+                      <div
+                        style={{
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: "var(--color-text)",
+                          marginBottom: 14,
+                          wordBreak: "break-all",
+                        }}
+                      >
+                        {identifier}
+                      </div>
+
+                      {/* Sign-in Tabs: Password vs PIN vs Email code */}
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, marginBottom: 16 }}>
+                        <Button
+                          variant={authMode === "password" ? "primary" : "secondary"}
+                          size="sm"
+                          fullWidth
+                          onClick={() => setAuthMode("password")}
+                        >
+                          Password
+                        </Button>
+                        <Button
+                          variant={authMode === "pin" ? "primary" : "secondary"}
+                          size="sm"
+                          fullWidth
+                          onClick={() => setAuthMode("pin")}
+                        >
+                          PIN
+                        </Button>
+                        <Button
+                          variant={authMode === "otp" ? "primary" : "secondary"}
+                          size="sm"
+                          fullWidth
+                          onClick={() => {
+                            setAuthMode("otp");
+                            if (!otpSent) handleRequestOtp();
+                          }}
+                        >
+                          Email OTP
+                        </Button>
+                      </div>
+
+                      {authError && (
+                        <div
+                          style={{
+                            background: "var(--color-danger-bg)",
+                            border: "1px solid var(--color-danger)",
+                            color: "var(--color-danger)",
+                            padding: "10px 12px",
+                            borderRadius: "var(--radius-md)",
+                            fontSize: 13,
+                            marginBottom: 16,
+                            fontWeight: 500,
+                          }}
+                          role="alert"
+                        >
+                          {authError}
+                        </div>
+                      )}
+
+                      {authSuccess && (
+                        <div
+                          style={{
+                            background: "var(--color-success-bg)",
+                            border: "1px solid var(--color-success)",
+                            color: "var(--color-success)",
+                            padding: "10px 12px",
+                            borderRadius: "var(--radius-md)",
+                            fontSize: 13,
+                            marginBottom: 16,
+                            fontWeight: 500,
+                          }}
+                        >
+                          {authSuccess}
+                        </div>
+                      )}
+
+                      <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                        {authMode === "password" ? (
+                          /* Password Tab */
+                          <div>
+                            <Field label="Password" required>
+                              <div style={{ position: "relative" }}>
+                                <Input
+                                  type={showPassword ? "text" : "password"}
+                                  required
+                                  value={password}
+                                  onFocus={() => setLoginFocus("password")}
+                                  onBlur={() => setLoginFocus("idle")}
+                                  onChange={(e) => setPassword(e.target.value)}
+                                  onKeyDown={(e) => setCapsLockOn(e.getModifierState("CapsLock"))}
+                                  placeholder="Enter your password"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => setShowPassword(!showPassword)}
+                                  aria-label={showPassword ? "Hide password" : "Show password"}
+                                  style={{
+                                    position: "absolute",
+                                    right: 12,
+                                    top: "50%",
+                                    transform: "translateY(-50%)",
+                                    background: "none",
+                                    border: "none",
+                                    color: "var(--color-text-muted)",
+                                    cursor: "pointer",
+                                    fontSize: 13,
+                                  }}
+                                >
+                                  {showPassword ? "Hide" : "Show"}
+                                </button>
+                              </div>
+                            </Field>
+
+                            {capsLockOn && (
+                              <div
+                                role="status"
+                                style={{ fontSize: 12, fontWeight: 600, color: "var(--color-warning)", marginTop: 6 }}
+                              >
+                                Caps Lock is active
+                              </div>
+                            )}
+                          </div>
+                        ) : authMode === "pin" ? (
+                          /* PIN Tab (Owner, Admin, Staff) */
+                          <div>
+                            <Field label={t("auth.pinLabel") || "Security PIN (4-8 digits)"} required>
+                              <div style={{ position: "relative" }}>
+                                <Input
+                                  type={showPassword ? "text" : "password"}
+                                  inputMode="numeric"
+                                  autoComplete="off"
+                                  pattern="[0-9]{4,8}"
+                                  maxLength={8}
+                                  required
+                                  value={pinCode}
+                                  onFocus={() => setLoginFocus("password")}
+                                  onBlur={() => setLoginFocus("idle")}
+                                  onChange={(e) => setPinCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
+                                  placeholder="Enter your PIN"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => setShowPassword(!showPassword)}
+                                  aria-label={showPassword ? "Hide PIN" : "Show PIN"}
+                                  style={{
+                                    position: "absolute",
+                                    right: 12,
+                                    top: "50%",
+                                    transform: "translateY(-50%)",
+                                    background: "none",
+                                    border: "none",
+                                    color: "var(--color-text-muted)",
+                                    cursor: "pointer",
+                                    fontSize: 13,
+                                  }}
+                                >
+                                  {showPassword ? "Hide" : "Show"}
+                                </button>
+                              </div>
+                            </Field>
+                          </div>
+                        ) : (
+                          /* Email OTP Tab */
+                          <div onFocus={() => setLoginFocus("otp")}>
+                            <Field label={t("auth.otpTitle") || "6-Digit Verification Code"} required>
+                              <OtpBoxes
+                                length={6}
+                                value={otpCode}
+                                onChange={setOtpCode}
+                                hasError={Boolean(authError)}
+                              />
+                            </Field>
+
+                            <div
+                              style={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                marginTop: 8,
+                              }}
+                            >
+                              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                                {otpCooldown > 0 && (
+                                  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle
+                                      cx="12"
+                                      cy="12"
+                                      r="9"
+                                      fill="none"
+                                      stroke="var(--color-border-subtle)"
+                                      strokeWidth="2.5"
+                                    />
+                                    <circle
+                                      cx="12"
+                                      cy="12"
+                                      r="9"
+                                      fill="none"
+                                      stroke="var(--color-signal)"
+                                      strokeWidth="2.5"
+                                      strokeDasharray="56.5"
+                                      strokeDashoffset={56.5 * (1 - Math.min(1, otpCooldown / 60))}
+                                      transform="rotate(-90 12 12)"
+                                    />
+                                  </svg>
+                                )}
+                                <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
+                                  {otpCooldown > 0 ? `Resend in ${otpCooldown}s` : "Didn't receive code?"}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={handleRequestOtp}
+                                disabled={otpCooldown > 0 || loading}
+                                style={{
+                                  minHeight: 44,
+                                  background: "none",
+                                  border: "none",
+                                  color: otpCooldown > 0 ? "var(--color-text-disabled)" : "var(--color-primary)",
+                                  fontSize: 13,
+                                  cursor: otpCooldown > 0 ? "not-allowed" : "pointer",
+                                  fontWeight: 600,
+                                  padding: "0 6px",
+                                }}
+                              >
+                                {t("auth.otpResend") || "Resend code"}
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        <Button
+                          type="submit"
+                          variant="primary"
+                          size="default"
+                          loading={loading}
+                          fullWidth
+                          style={{ marginTop: 8 }}
+                        >
+                          Sign In →
+                        </Button>
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            fontSize: 12,
+                            color: "var(--color-text-muted)",
+                          }}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setAuthMode("otp")}
+                            style={{
+                              background: "none",
+                              border: "none",
+                              color: "var(--color-primary)",
+                              cursor: "pointer",
+                              padding: 0,
+                              fontSize: 12,
+                              fontWeight: 600,
+                            }}
+                          >
+                            {t("auth.forgotPin") || "Forgot PIN / Recovery"}
+                          </button>
+                          <span>15m lockout &amp; 24h recovery enforced</span>
+                        </div>
+                      </form>
+                    </div>
+                  )}
+
+                  <div style={{ marginTop: 18, textAlign: "center", fontSize: 12, color: "var(--color-text-muted)" }}>
+                    Encrypted session custody under official administration of M/S Dream Solutions.
                   </div>
-                )}
-
-                <Button type="submit" variant="primary" size="default" loading={loading} fullWidth style={{ marginTop: 8 }}>
-                  Sign In →
-                </Button>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "var(--color-text-muted)" }}>
-                  <button
-                    type="button"
-                    onClick={() => setAuthMode("otp")}
-                    style={{ background: "none", border: "none", color: "var(--color-primary)", cursor: "pointer", padding: 0, fontSize: 12, fontWeight: 600 }}
-                  >
-                    {t("auth.forgotPin") || "Forgot PIN / Recovery"}
-                  </button>
-                  <span>15m lockout &amp; 24h recovery enforced</span>
-                </div>
-              </form>
-            </div>
-          )}
-
-          <div style={{ marginTop: 18, textAlign: "center", fontSize: 12, color: "var(--color-text-muted)" }}>
-            Encrypted session custody under official administration of M/S Dream Solutions.
-          </div>
                 </Card>
               </ScanningRingFrame>
             );
@@ -1025,11 +1138,7 @@ export default function PortalPage() {
           alignItems: "center",
         }}
       >
-        <GateStepper
-          user={session.user}
-          token={session.accessToken}
-          onGateCompleted={handleGateCompleted}
-        />
+        <GateStepper user={session.user} token={session.accessToken} onGateCompleted={handleGateCompleted} />
       </div>
     );
   }
@@ -1043,91 +1152,74 @@ export default function PortalPage() {
       onSelectSection={setActiveSection}
     >
       {/* Dynamic Module Content View */}
-      {activeSection === "hub" && (
-        <ExecutiveCommandHub user={session.user} onNavigate={setActiveSection} />
-      )}
+      {activeSection === "hub" && <ExecutiveCommandHub user={session.user} onNavigate={setActiveSection} />}
 
-      {activeSection === "stock" && (
-        <InventoryStockManager user={session.user} />
-      )}
+      {activeSection === "stock" && <InventoryStockManager user={session.user} />}
 
-      {(activeSection === "deployments" || activeSection === "manifest") && (
-        <DeploymentsManager user={session.user} />
-      )}
+      {(activeSection === "deployments" || activeSection === "manifest") && <DeploymentsManager user={session.user} />}
 
-      {activeSection === "config" && (
-        <LaptopConfigSheet />
-      )}
+      {activeSection === "config" && <LaptopConfigSheet />}
 
-      {activeSection === "loss" && (
-        <LossFaultDashboard user={session.user} />
-      )}
+      {activeSection === "loss" && <LossFaultDashboard user={session.user} />}
 
-      {activeSection === "roster" && (
-        <StaffRosterManager />
-      )}
+      {activeSection === "roster" && <StaffRosterManager />}
 
-      {activeSection === "attendance" && (
-        <AttendanceShiftTracker />
-      )}
+      {activeSection === "attendance" && <AttendanceShiftTracker />}
 
       {activeSection === "expenses" && (
         <ExpenseManagementHub activeRole={session.user?.role} currentEmployeeId={session.user?.id} />
       )}
 
-      {activeSection === "gate" && (
-        <FirstLoginGate initialUser={session.user} onGateComplete={handleGateCompleted} />
-      )}
+      {activeSection === "gate" && <FirstLoginGate initialUser={session.user} onGateComplete={handleGateCompleted} />}
 
-      {activeSection === "inquiries" && (
-        <InquiryPipelineManager onConvertLead={() => setActiveSection("bookings")} />
-      )}
+      {activeSection === "inquiries" && <InquiryPipelineManager onConvertLead={() => setActiveSection("bookings")} />}
 
       {activeSection === "bookings" && (
         <CustomerBookingsManager onNavigateToInvoice={() => setActiveSection("billing")} />
       )}
 
-      {activeSection === "cameras" && (
-        <CameraCatalogManager />
-      )}
+      {activeSection === "cameras" && <CameraCatalogManager />}
 
-      {activeSection === "rates" && (
-        <RateMatrixManager />
-      )}
+      {activeSection === "rates" && <RateMatrixManager />}
 
-      {activeSection === "billing" && (
-        <BillingGstManager />
-      )}
+      {activeSection === "billing" && <BillingGstManager />}
 
-      {activeSection === "audit" && (
-        <AuditAlertCenter />
-      )}
+      {activeSection === "audit" && <AuditAlertCenter />}
 
-      {activeSection === "tenants" && (
-        <TenantsManager />
-      )}
+      {activeSection === "tenants" && <TenantsManager />}
 
-      {activeSection === "delegates" && (
-        <DelegatesManager />
-      )}
+      {activeSection === "delegates" && <DelegatesManager />}
 
-      {activeSection === "authority" && (
-        <AuthorityDashboard user={session.user} />
-      )}
+      {activeSection === "authority" && <AuthorityDashboard user={session.user} />}
 
-      {activeSection === "feeds" && (
-        <LiveStreamQuadViewer user={session.user} />
-      )}
+      {activeSection === "feeds" && <LiveStreamQuadViewer user={session.user} />}
 
-      {activeSection === "profile" && (
-        <ProfilePasswordView user={session.user} />
-      )}
+      {activeSection === "profile" && <ProfilePasswordView user={session.user} />}
 
-      {!["hub", "stock", "deployments", "manifest", "config", "loss", "roster", "attendance", "expenses", "gate", "inquiries", "bookings", "cameras", "rates", "billing", "audit", "tenants", "delegates", "authority", "feeds", "profile"].includes(activeSection) && (
-        <Card
-          title={activeSection.toUpperCase()}
-          subtitle="Module ready for live operations"
-        >
+      {![
+        "hub",
+        "stock",
+        "deployments",
+        "manifest",
+        "config",
+        "loss",
+        "roster",
+        "attendance",
+        "expenses",
+        "gate",
+        "inquiries",
+        "bookings",
+        "cameras",
+        "rates",
+        "billing",
+        "audit",
+        "tenants",
+        "delegates",
+        "authority",
+        "feeds",
+        "profile",
+      ].includes(activeSection) && (
+        <Card title={activeSection.toUpperCase()} subtitle="Module ready for live operations">
           <EmptyState
             title={`No ${activeSection} items pending action`}
             description="Use the command palette (Ctrl+K) or hotkey ribbons to execute operations."

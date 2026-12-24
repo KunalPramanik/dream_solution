@@ -4,22 +4,14 @@ import { useTranslation, SUPPORTED_LANGUAGES } from "../../lib/i18n";
 import { Badge } from "../ui/Badge";
 import { Avatar } from "../ui/NavigationControls";
 
-export function PortalTopBar({
-  user,
-  onOpenCommandPalette,
-  onOpenProfile,
-  onLogout,
-  unreadAlertCount = 0,
-}) {
+export function PortalTopBar({ user, onOpenCommandPalette, onOpenProfile, onLogout, unreadAlertCount = 0 }) {
   const { language, setLanguage, t } = useTranslation();
   const [theme, setTheme] = useState("dark");
 
   const applyTheme = (nextTheme) => {
     try {
       const isDark =
-        nextTheme === "dark" ||
-        (nextTheme === "system" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
+        nextTheme === "dark" || (nextTheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
       document.documentElement.dataset.theme = isDark ? "dark" : "light";
       document.documentElement.style.colorScheme = isDark ? "dark" : "light";
     } catch {}
@@ -165,7 +157,15 @@ export function PortalTopBar({
               padding: 4,
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
@@ -206,9 +206,7 @@ export function PortalTopBar({
             >
               <Avatar name={user.name || "User"} size={30} />
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
-                  {user.name}
-                </span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{user.name}</span>
                 <span style={{ fontSize: 10, color: "var(--color-primary)", fontWeight: 700 }}>
                   {user.role?.toUpperCase()} · Profile
                 </span>

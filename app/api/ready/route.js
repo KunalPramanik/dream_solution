@@ -23,7 +23,7 @@ export async function GET() {
     return Response.json(
       {
         status: "not_ready",
-        error: err.message,
+        error: "Request failed.",
       },
       { status: 503 }
     );

@@ -63,7 +63,10 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (err) {
-    return json({ error: err.message || "Error submitting inquiry." }, { status: err.status || 500 });
+    return json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Error submitting inquiry." },
+      { status: err.status || 500 }
+    );
   }
 }
 

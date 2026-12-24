@@ -23,7 +23,7 @@ export async function GET(request) {
     const venues = listVenues({ district, scenario });
     return Response.json({ success: true, count: venues.length, venues });
   } catch (err) {
-    return Response.json({ error: err.message, code: "VENUE_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "VENUE_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -42,6 +42,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, venue }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "VENUE_REGISTRATION_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "VENUE_REGISTRATION_FAILED" }, { status: 400 });
   }
 }

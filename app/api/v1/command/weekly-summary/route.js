@@ -26,6 +26,9 @@ export async function GET(request) {
 
     return Response.json({ success: true, ...summary });
   } catch {
-    return Response.json({ error: "Failed to generate weekly summary.", code: "WEEKLY_SUMMARY_ERROR" }, { status: 500 });
+    return Response.json(
+      { error: "Failed to generate weekly summary.", code: "WEEKLY_SUMMARY_ERROR" },
+      { status: 500 }
+    );
   }
 }

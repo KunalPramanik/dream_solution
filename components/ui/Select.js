@@ -30,8 +30,18 @@ export function Select({
         className={`ds-select ${className}`}
         style={{
           width: "100%",
-          height: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
-          minHeight: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
+          height:
+            size === "compact"
+              ? "var(--control-compact, 40px)"
+              : size === "large"
+                ? "var(--control-large, 56px)"
+                : "var(--control-default, 48px)",
+          minHeight:
+            size === "compact"
+              ? "var(--control-compact, 40px)"
+              : size === "large"
+                ? "var(--control-large, 56px)"
+                : "var(--control-default, 48px)",
           boxSizing: "border-box",
           padding: "8px 12px",
           borderRadius: "var(--radius-md)",
@@ -64,9 +74,7 @@ export function Select({
               );
             })
           : children}
-        {allowCustom && (
-          <option value="__custom__">{customOptionLabel}</option>
-        )}
+        {allowCustom && <option value="__custom__">{customOptionLabel}</option>}
       </select>
       {isCustomSelected && (
         <input
@@ -107,14 +115,10 @@ export function Combobox({
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
 
-  const formattedOptions = options.map((opt) =>
-    typeof opt === "object" ? opt : { value: opt, label: opt }
-  );
+  const formattedOptions = options.map((opt) => (typeof opt === "object" ? opt : { value: opt, label: opt }));
 
   const filtered = query
-    ? formattedOptions.filter((opt) =>
-        opt.label.toLowerCase().includes(query.toLowerCase())
-      )
+    ? formattedOptions.filter((opt) => opt.label.toLowerCase().includes(query.toLowerCase()))
     : formattedOptions;
 
   const selectedOpt = formattedOptions.find((opt) => opt.value === value);
@@ -208,8 +212,7 @@ export function Combobox({
                   borderRadius: "var(--radius-sm)",
                   cursor: "pointer",
                   color: "var(--color-text)",
-                  background:
-                    opt.value === value ? "var(--color-surface-2)" : "transparent",
+                  background: opt.value === value ? "var(--color-surface-2)" : "transparent",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = "var(--color-surface-2)";

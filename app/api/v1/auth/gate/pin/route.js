@@ -1,4 +1,5 @@
-import { verifyToken, signToken } from "../../../../../../lib/auth/jwt-session.js";
+import { signToken } from "../../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
 import { findUserById, updateUser, getPinHistory, addPinToHistory } from "../../../../../../lib/auth/user-store.js";
 import { validatePin, hashPin } from "../../../../../../lib/auth/pin-policy.js";
 import { GateState, canTransition, computeGateProgress } from "../../../../../../lib/auth/gate-state-machine.js";
@@ -8,19 +9,10 @@ const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    let token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
-    if (!token) {
-      const cookieHeader = req.headers.get("cookie") || "";
-      const m = cookieHeader.match(/(?:^|;\s*)(?:__Host-)?ds_session=([^;]+)/);
-      if (m) token = decodeURIComponent(m[1]);
-    }
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Invalid or expired session token." }, { status: 401 });
-    }
-
-    const user = findUserById(decoded.sub);
+    const user = findUserById(auth.user.id);
     if (!user) {
       return json({ error: "User not found." }, { status: 404 });
     }
@@ -38,10 +30,7 @@ export async function POST(req) {
 
     // Check transition validity
     if (!canTransition(user.accountState, GateState.PIN_CHANGED)) {
-      return json(
-        { error: `Cannot change PIN from current state: ${user.accountState}` },
-        { status: 400 }
-      );
+      return json({ error: `Cannot change PIN from current state: ${user.accountState}` }, { status: 400 });
     }
 
     // Validate against comprehensive PIN security policies
@@ -79,10 +68,14 @@ export async function POST(req) {
       payload: { previousState: user.accountState, nextState: GateState.PIN_CHANGED },
     });
 
-    const updatedToken = signToken({
-      ...decoded,
-      accountState: GateState.PIN_CHANGED,
-    });
+    const updatedToken = signToken(
+      {
+        ...auth.decoded,
+        accountState: updatedUser?.accountState || GateState.PIN_CHANGED,
+      },
+      undefined,
+      "access"
+    );
 
     return json({
       success: true,

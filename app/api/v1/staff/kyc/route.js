@@ -61,6 +61,6 @@ export async function POST(req) {
       document: record,
     });
   } catch (err) {
-    return json({ error: err.message || "Error saving KYC document." }, { status: 500 });
+    return json({ error: "Error saving KYC document." }, { status: 500 });
   }
 }

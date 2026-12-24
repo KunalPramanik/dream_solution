@@ -103,9 +103,7 @@ export function CommandPalette({
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#7DA2FF" }}>
               OPERATIONS / PREVIEW
             </div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#EEF2F5", marginTop: 2 }}>
-              Command palette
-            </div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "#EEF2F5", marginTop: 2 }}>Command palette</div>
           </div>
           <button
             type="button"

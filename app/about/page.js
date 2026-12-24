@@ -6,7 +6,8 @@ import { CO, BRANDS } from "../../lib/data";
 
 export const metadata = {
   title: "About Us – M/S Dream Solutions",
-  description: "About M/S Dream Solutions, Proprietor Gopal Chakraborty, and our surveillance and IT rental operations.",
+  description:
+    "About M/S Dream Solutions, Proprietor Gopal Chakraborty, and our surveillance and IT rental operations.",
 };
 
 const PILLARS = [
@@ -18,12 +19,14 @@ const PILLARS = [
   {
     code: "02 / GEOGRAPHIC REACH",
     title: "23 Districts + Pan-India",
-    detail: "Permanent residential and commercial installations across West Bengal, plus mobile election and institutional teams pan-India.",
+    detail:
+      "Permanent residential and commercial installations across West Bengal, plus mobile election and institutional teams pan-India.",
   },
   {
     code: "03 / TRANSPARENT TERMS",
     title: "Itemized Quotes & Clean Cabling",
-    detail: "Surveillance-rated hard drives, neat concealed conduit work, and plain-language rental & security deposit receipts.",
+    detail:
+      "Surveillance-rated hard drives, neat concealed conduit work, and plain-language rental & security deposit receipts.",
   },
 ];
 
@@ -45,16 +48,32 @@ export default function AboutPage() {
           <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
             ABOUT M/S DREAM SOLUTIONS
           </span>
-          <h1 style={{ margin: "10px 0 14px", fontSize: "clamp(34px, 4.6vw, 56px)", lineHeight: 1.04, color: "var(--color-text)" }}>
+          <h1
+            style={{
+              margin: "10px 0 14px",
+              fontSize: "clamp(34px, 4.6vw, 56px)",
+              lineHeight: 1.04,
+              color: "var(--color-text)",
+            }}
+          >
             <LocalizedText k="pages.aboutTitle" fallback="People behind the picture." />
           </h1>
           <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.65, color: "var(--color-text-muted)", maxWidth: 620 }}>
-            {CO.name} is a proprietorship directed by {CO.owner} ({CO.title}), delivering permanent CCTV engineering, live election/exam webcasting, and IT hardware rental across West Bengal and pan-India.
+            {CO.name} is a proprietorship directed by {CO.owner} ({CO.title}), delivering permanent CCTV engineering,
+            live election/exam webcasting, and IT hardware rental across West Bengal and pan-India.
           </p>
         </div>
 
         <div className="ds-arch-frame" style={{ padding: "22px 24px" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)", marginBottom: 8 }}>
+          <div
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              color: "var(--color-accent)",
+              marginBottom: 8,
+            }}
+          >
             AUTHORIZED HARDWARE ECOSYSTEM
           </div>
           <p style={{ margin: "0 0 14px", fontSize: 14, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
@@ -81,7 +100,14 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 18, marginBottom: 32 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+          gap: 18,
+          marginBottom: 32,
+        }}
+      >
         {PILLARS.map((p) => (
           <div key={p.code} className="ds-arch-frame" style={{ padding: "20px 22px" }}>
             <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)" }}>
@@ -90,9 +116,7 @@ export default function AboutPage() {
             <h2 style={{ margin: "8px 0 6px", fontSize: 19, fontWeight: 700, color: "var(--color-text)" }}>
               {p.title}
             </h2>
-            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-              {p.detail}
-            </p>
+            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--color-text-muted)" }}>{p.detail}</p>
           </div>
         ))}
       </div>

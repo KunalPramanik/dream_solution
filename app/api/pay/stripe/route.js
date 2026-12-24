@@ -57,7 +57,10 @@ export async function POST(req) {
     });
   } catch (err) {
     return Response.json(
-      { error: err.message || "Payment session failed.", code: err.code || "PAYMENT_ERROR" },
+      {
+        error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Payment session failed.",
+        code: err.code || "PAYMENT_ERROR",
+      },
       { status: err.status || 500 }
     );
   }

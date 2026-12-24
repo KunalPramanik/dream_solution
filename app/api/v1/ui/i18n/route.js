@@ -8,6 +8,6 @@ export async function GET(request) {
     const data = getLocaleDictionary(lang);
     return Response.json({ success: true, ...data });
   } catch (err) {
-    return Response.json({ error: err.message, code: "I18N_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "I18N_ERROR" }, { status: 500 });
   }
 }

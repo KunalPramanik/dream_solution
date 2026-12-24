@@ -145,16 +145,7 @@ export function PhoneInput({
   );
 }
 
-export function DatePicker({
-  value,
-  onChange,
-  min,
-  max,
-  disabled = false,
-  className = "",
-  style = {},
-  ...rest
-}) {
+export function DatePicker({ value, onChange, min, max, disabled = false, className = "", style = {}, ...rest }) {
   return (
     <input
       type="date"

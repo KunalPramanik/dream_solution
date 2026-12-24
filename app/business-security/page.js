@@ -38,16 +38,33 @@ const COMMERCIAL_BLUEPRINT = [
 export default function BusinessSecurityPage() {
   return (
     <section style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 20, marginBottom: 32 }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: 20,
+          marginBottom: 32,
+        }}
+      >
         <div style={{ maxWidth: 680 }}>
           <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
             COMMERCIAL &amp; INDUSTRIAL SURVEILLANCE
           </span>
-          <h1 style={{ margin: "10px 0 12px", fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.06, color: "var(--color-text)" }}>
+          <h1
+            style={{
+              margin: "10px 0 12px",
+              fontSize: "clamp(32px, 4.4vw, 52px)",
+              lineHeight: 1.06,
+              color: "var(--color-text)",
+            }}
+          >
             Engineered for retail floors, offices &amp; factories.
           </h1>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-            Structured NVR/PoE topologies with surge protection, UPS backup, and preventive AMC schedules so critical business footage never drops.
+            Structured NVR/PoE topologies with surge protection, UPS backup, and preventive AMC schedules so critical
+            business footage never drops.
           </p>
         </div>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -94,13 +111,24 @@ export default function BusinessSecurityPage() {
         </table>
       </div>
 
-      <div className="ds-arch-frame" style={{ padding: "20px 24px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+      <div
+        className="ds-arch-frame"
+        style={{
+          padding: "20px 24px",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 16,
+        }}
+      >
         <div>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)" }}>
             PREVENTIVE AMC &amp; UPGRADES
           </div>
           <p style={{ margin: "4px 0 0", fontSize: 14.5, color: "var(--color-text-muted)" }}>
-            Scheduled quarterly lens calibration, hard-drive SMART diagnostics, and rapid replacement support across West Bengal.
+            Scheduled quarterly lens calibration, hard-drive SMART diagnostics, and rapid replacement support across
+            West Bengal.
           </p>
         </div>
         <Link href="/requests" className="ds-btn-glass" style={{ minHeight: 44 }}>

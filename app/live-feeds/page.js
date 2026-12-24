@@ -58,16 +58,15 @@ export default function LiveFeedsPage() {
       >
         {MONITORING_SCENARIOS.map((item, idx) => (
           <Reveal key={item.code} delay={idx * 70}>
-            <GlassPanel data-scene-avoid style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 10 }}>
+            <GlassPanel
+              data-scene-avoid
+              style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 10 }}
+            >
               <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
                 {item.code}
               </span>
-              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
-                {item.title}
-              </h2>
-              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
-                {item.desc}
-              </p>
+              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>{item.title}</h2>
+              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}>{item.desc}</p>
             </GlassPanel>
           </Reveal>
         ))}

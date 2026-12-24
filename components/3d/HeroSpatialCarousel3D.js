@@ -13,12 +13,7 @@ import { createStudioEnvironment } from "./studioEnvironment";
  *   IntersectionObserver + visibilitychange pause, WebGL context loss/restore,
  *   and prefers-reduced-motion.
  */
-export default function HeroSpatialCarousel3D({
-  activeIndex = 0,
-  nightMode = false,
-  exploded = false,
-  height = 420,
-}) {
+export default function HeroSpatialCarousel3D({ activeIndex = 0, nightMode = false, exploded = false, height = 420 }) {
   const mountRef = useRef(null);
   const stateRef = useRef({ activeIndex, nightMode, exploded });
   const [webglFailed, setWebglFailed] = useState(false);
@@ -32,8 +27,7 @@ export default function HeroSpatialCarousel3D({
     if (!container) return;
 
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let width = container.clientWidth || 720;
     let heightPx = container.clientHeight || height;
@@ -465,7 +459,7 @@ export default function HeroSpatialCarousel3D({
       const lerpFactor = prefersReduced ? 1 : 0.1;
 
       rigs.forEach((item, idx) => {
-        const rel = ((idx - activeIdx) % 3 + 3) % 3; // 0 = center, 1 = right, 2 = left
+        const rel = (((idx - activeIdx) % 3) + 3) % 3; // 0 = center, 1 = right, 2 = left
         const isCenter = rel === 0;
         const targetX = isCenter ? 0 : rel === 1 ? 3.15 : -3.15;
         const targetY = isCenter ? (prefersReduced ? 0.08 : 0.08 + Math.sin(t * 1.3) * 0.05) : -0.22;
@@ -564,9 +558,7 @@ export default function HeroSpatialCarousel3D({
           >
             <div style={{ width: 34, height: 34, borderRadius: "50%", background: "var(--color-primary)" }} />
           </div>
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
-            3D Optical Studio Preview
-          </span>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>3D Optical Studio Preview</span>
         </div>
       )}
     </div>

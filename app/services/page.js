@@ -48,29 +48,56 @@ export default function ServicesPage() {
       <Head
         k="SERVICES"
         t={<LocalizedText k="pages.servicesTitle" fallback="Security starts with the right system." />}
-        p={<LocalizedText k="pages.servicesSubtitle" fallback="Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations." />}
+        p={
+          <LocalizedText
+            k="pages.servicesSubtitle"
+            fallback="Surveillance, deployment and rental solutions, built for West Bengal and pan-India operations."
+          />
+        }
       />
 
       <div className="grid ds-equal-grid" style={{ marginBottom: 40 }}>
         {SERVICES.map((s, i) => (
           <Reveal key={s.id || s.t} delay={(i % 3) * 60}>
             <ServiceCardShell kind={getServiceGraphicKind(s)}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 8,
+                  marginBottom: 8,
+                }}
+              >
                 <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
                   0{i + 1} / SERVICE
                 </span>
                 {s.tagline && <span className="tag">{s.tagline}</span>}
               </div>
 
-              <h3 className="ds-clamp-2" style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
+              <h3
+                className="ds-clamp-2"
+                style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}
+              >
                 {s.t}
               </h3>
 
-              <p className="ds-clamp-3" style={{ margin: "0 0 12px", fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
+              <p
+                className="ds-clamp-3"
+                style={{ margin: "0 0 12px", fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}
+              >
                 {s.d}
               </p>
 
-              <ul style={{ margin: "0 0 16px", paddingLeft: 18, fontSize: 15, lineHeight: 1.6, color: "var(--color-text)" }}>
+              <ul
+                style={{
+                  margin: "0 0 16px",
+                  paddingLeft: 18,
+                  fontSize: 15,
+                  lineHeight: 1.6,
+                  color: "var(--color-text)",
+                }}
+              >
                 {s.i.map((x) => (
                   <li key={x} style={{ marginBottom: 4 }}>
                     {x}
@@ -118,8 +145,11 @@ export default function ServicesPage() {
           <h3 style={{ fontSize: 22, margin: "12px 0 8px", color: "var(--color-text)" }}>
             Which camera system is needed for your project?
           </h3>
-          <p style={{ color: "var(--color-text-muted)", fontSize: 16, marginBottom: 20, maxWidth: 840, lineHeight: 1.5 }}>
-            Camera selection depends on viewing distance, room lighting, compliance requirements, and whether live streaming is mandatory. Use our quick guide below to pick the right resolution and recorder.
+          <p
+            style={{ color: "var(--color-text-muted)", fontSize: 16, marginBottom: 20, maxWidth: 840, lineHeight: 1.5 }}
+          >
+            Camera selection depends on viewing distance, room lighting, compliance requirements, and whether live
+            streaming is mandatory. Use our quick guide below to pick the right resolution and recorder.
           </p>
 
           <div className="tw">
@@ -190,9 +220,7 @@ export default function ServicesPage() {
                 <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
                   {res.mp}
                 </span>
-                <h4 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--color-text)" }}>
-                  {res.label}
-                </h4>
+                <h4 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--color-text)" }}>{res.label}</h4>
                 <p style={{ margin: 0, fontSize: 15, color: "var(--color-text)", lineHeight: 1.5 }}>{res.details}</p>
                 <div style={{ fontSize: 14, color: "var(--color-text-muted)" }}>
                   <div>
@@ -231,7 +259,8 @@ export default function ServicesPage() {
           </h3>
           <p style={{ color: "var(--color-text-muted)", fontSize: 16, lineHeight: 1.55 }}>
             We supply and service authentic cameras, recorders, and accessories from:{" "}
-            <b style={{ color: "var(--color-primary)" }}>{activeBrandList.join(" · ")}</b>. All installations come with genuine manufacturer warranty and on-call local support.
+            <b style={{ color: "var(--color-primary)" }}>{activeBrandList.join(" · ")}</b>. All installations come with
+            genuine manufacturer warranty and on-call local support.
           </p>
           <div style={{ marginTop: 16, display: "flex", gap: 12, flexWrap: "wrap" }}>
             <Link className="ds-btn-signal" href="/packages" style={{ minHeight: 44 }}>

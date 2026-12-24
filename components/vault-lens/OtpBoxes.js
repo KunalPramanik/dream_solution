@@ -5,13 +5,17 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
   const inputRef = useRef(null);
   const [focused, setFocused] = useState(false);
 
-  const clean = String(value || "").replace(/\D/g, "").slice(0, length);
+  const clean = String(value || "")
+    .replace(/\D/g, "")
+    .slice(0, length);
   const digits = clean.split("");
   const activeIndex = Math.min(digits.length, length - 1);
   const isComplete = clean.length === length && !hasError;
 
   const handleChange = (e) => {
-    const next = String(e.target.value || "").replace(/\D/g, "").slice(0, length);
+    const next = String(e.target.value || "")
+      .replace(/\D/g, "")
+      .slice(0, length);
     onChange(next);
   };
 
@@ -40,7 +44,16 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
           color: isComplete ? "var(--color-success)" : "var(--color-primary)",
         }}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="4" y="11" width="16" height="10" rx="2" />
           <path d="M8 11V7a4 4 0 0 1 8 0v4" />
         </svg>
@@ -106,17 +119,17 @@ export default function OtpBoxes({ length = 6, value = "", onChange, hasError = 
                 border: hasError
                   ? "2px solid var(--color-danger)"
                   : isComplete
-                  ? "2px solid var(--color-success)"
-                  : isCurrent
-                  ? "2px solid var(--color-primary)"
-                  : isFilled
-                  ? "1.5px solid var(--color-border-strong)"
-                  : "1.5px solid var(--color-border-subtle)",
+                    ? "2px solid var(--color-success)"
+                    : isCurrent
+                      ? "2px solid var(--color-primary)"
+                      : isFilled
+                        ? "1.5px solid var(--color-border-strong)"
+                        : "1.5px solid var(--color-border-subtle)",
                 boxShadow: isCurrent
                   ? "0 0 0 3px rgba(196, 164, 112, 0.24), inset 0 1px 0 rgba(255,255,255,0.22)"
                   : isComplete
-                  ? "0 0 0 3px rgba(15, 123, 63, 0.16)"
-                  : "inset 0 1px 0 rgba(255,255,255,0.12)",
+                    ? "0 0 0 3px rgba(15, 123, 63, 0.16)"
+                    : "inset 0 1px 0 rgba(255,255,255,0.12)",
                 transform: isCurrent ? "scale(1.08)" : "scale(1)",
                 transition:
                   "transform 200ms var(--ease-standard), border-color 200ms var(--ease-standard), box-shadow 200ms var(--ease-standard)",

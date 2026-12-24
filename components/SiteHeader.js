@@ -173,7 +173,9 @@ export default function SiteHeader() {
                   lineHeight: 1.2,
                 }}
               >
-                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0, minWidth: "max-content" }}>{displayLabel}</span>
+                <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", flexShrink: 0, minWidth: "max-content" }}>
+                  {displayLabel}
+                </span>
               </Link>
             );
           })}
@@ -268,7 +270,11 @@ export default function SiteHeader() {
             }}
           >
             {SUPPORTED_LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code} style={{ background: "var(--color-surface, #1e293b)", color: "var(--color-text, #ffffff)" }}>
+              <option
+                key={l.code}
+                value={l.code}
+                style={{ background: "var(--color-surface, #1e293b)", color: "var(--color-text, #ffffff)" }}
+              >
                 {l.nativeName}
               </option>
             ))}
@@ -305,7 +311,16 @@ export default function SiteHeader() {
           >
             {theme === "dark" ? (
               <>
-                <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="#ff9f1c" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width={14}
+                  height={14}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#ff9f1c"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <circle cx="12" cy="12" r="5" />
                   <line x1="12" y1="1" x2="12" y2="3" />
                   <line x1="12" y1="21" x2="12" y2="23" />
@@ -320,7 +335,16 @@ export default function SiteHeader() {
               </>
             ) : (
               <>
-                <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="var(--a)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width={14}
+                  height={14}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="var(--a)"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
                 <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>Dark</span>
@@ -351,7 +375,9 @@ export default function SiteHeader() {
             }}
           >
             <Icons.Phone width={14} height={14} />
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>{t("common.callBack") || "Call Back"}</span>
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>
+              {t("common.callBack") || "Call Back"}
+            </span>
           </button>
 
           {/* WhatsApp CTA (server-side number via /go/whatsapp) */}
@@ -400,7 +426,9 @@ export default function SiteHeader() {
               lineHeight: 1,
             }}
           >
-            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>{t("common.bookNow") || "Book Now"}</span>
+            <span style={{ whiteSpace: "nowrap", wordBreak: "keep-all", minWidth: "max-content" }}>
+              {t("common.bookNow") || "Book Now"}
+            </span>
           </Link>
         </div>
 
@@ -428,7 +456,11 @@ export default function SiteHeader() {
             }}
           >
             {SUPPORTED_LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code} style={{ background: "var(--color-surface, #1e293b)", color: "var(--color-text, #ffffff)" }}>
+              <option
+                key={l.code}
+                value={l.code}
+                style={{ background: "var(--color-surface, #1e293b)", color: "var(--color-text, #ffffff)" }}
+              >
                 {l.nativeName}
               </option>
             ))}
@@ -481,7 +513,16 @@ export default function SiteHeader() {
             }}
           >
             {theme === "dark" ? (
-              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#ff9f1c" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width={16}
+                height={16}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#ff9f1c"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <circle cx="12" cy="12" r="5" />
                 <line x1="12" y1="1" x2="12" y2="3" />
                 <line x1="12" y1="21" x2="12" y2="23" />
@@ -493,7 +534,16 @@ export default function SiteHeader() {
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
               </svg>
             ) : (
-              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="var(--a)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width={16}
+                height={16}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--a)"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
@@ -520,7 +570,9 @@ export default function SiteHeader() {
               flexShrink: 0,
             }}
           >
-            {menuOpen ? <Icons.Close /> : (
+            {menuOpen ? (
+              <Icons.Close />
+            ) : (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="3" y1="12" x2="21" y2="12" />
                 <line x1="3" y1="6" x2="21" y2="6" />
@@ -566,7 +618,9 @@ export default function SiteHeader() {
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-              <span className="logo" style={{ fontSize: 16 }}>DREAM SOLUTIONS</span>
+              <span className="logo" style={{ fontSize: 16 }}>
+                DREAM SOLUTIONS
+              </span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
@@ -614,7 +668,16 @@ export default function SiteHeader() {
               })}
             </div>
 
-            <div style={{ marginTop: "auto", paddingTop: 24, borderTop: "1px solid var(--line)", display: "flex", flexDirection: "column", gap: 12 }}>
+            <div
+              style={{
+                marginTop: "auto",
+                paddingTop: 24,
+                borderTop: "1px solid var(--line)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
               <button
                 type="button"
                 className="btn o"

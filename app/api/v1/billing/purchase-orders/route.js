@@ -1,7 +1,4 @@
-import {
-  createPurchaseOrder,
-  listPurchaseOrders,
-} from "../../../../../lib/billing/repairs-vendors.js";
+import { createPurchaseOrder, listPurchaseOrders } from "../../../../../lib/billing/repairs-vendors.js";
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
@@ -19,7 +16,7 @@ export async function GET(request) {
     const orders = listPurchaseOrders({ vendorId, status });
     return Response.json({ success: true, count: orders.length, purchaseOrders: orders });
   } catch (err) {
-    return Response.json({ error: err.message, code: "PO_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "PO_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -42,6 +39,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, purchaseOrder: po }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "PO_CREATION_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "PO_CREATION_FAILED" }, { status: 400 });
   }
 }

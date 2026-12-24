@@ -6,7 +6,8 @@ import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
   title: "Book CCTV Rental & Site Visit – M/S Dream Solutions",
-  description: "3-Step online booking wizard for surveillance cameras, IT webcasting, and site security visits across West Bengal and Pan-India.",
+  description:
+    "3-Step online booking wizard for surveillance cameras, IT webcasting, and site security visits across West Bengal and Pan-India.",
 };
 
 export default function BookingPage() {

@@ -1,61 +1,51 @@
-import { verifyToken, signToken } from "../../../../../../lib/auth/jwt-session.js";
+import { signToken } from "../../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
 import { findUserById, updateUser } from "../../../../../../lib/auth/user-store.js";
-import { GateState, canTransition, computeGateProgress } from "../../../../../../lib/auth/gate-state-machine.js";
+import { GateState, computeGateProgress } from "../../../../../../lib/auth/gate-state-machine.js";
 import { appendAuditLog } from "../../../../../../lib/audit/hash-chain.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    let token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
-    if (!token) {
-      const cookieHeader = req.headers.get("cookie") || "";
-      const m = cookieHeader.match(/(?:^|;\s*)(?:__Host-)?ds_session=([^;]+)/);
-      if (m) token = decodeURIComponent(m[1]);
-    }
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Invalid or expired session token." }, { status: 401 });
-    }
-
-    const user = findUserById(decoded.sub);
+    const user = findUserById(auth.user.id);
     if (!user) {
       return json({ error: "User not found." }, { status: 404 });
     }
 
-    // Verify user has changed temporary PIN first!
-    if (user.accountState === GateState.TEMP_PIN) {
+    // Profile edits are only valid during the onboarding gate (after PIN change, before email verification).
+    if (user.accountState !== GateState.PIN_CHANGED && user.accountState !== GateState.PROFILE_DRAFT) {
       return json(
-        { error: "Must set confidential PIN before editing profile.", requiredStep: GateState.TEMP_PIN },
+        {
+          error: "Profile step is not available in the current account state.",
+          requiredStep: user.accountState === GateState.TEMP_PIN ? GateState.TEMP_PIN : undefined,
+        },
         { status: 403 }
       );
     }
 
     const body = await req.json();
-    const {
-      name,
-      guardianName,
-      dob,
-      gender,
-      email,
-      emergencyContact,
-      address,
-      declarationAccepted,
-      photoUrl,
-    } = body;
+    const { name, guardianName, dob, gender, email, emergencyContact, address, declarationAccepted, photoUrl } = body;
 
     if (!name || !guardianName || !dob || !email) {
-      return json(
-        { error: "Full Name, Father's Name, DOB, and Email are mandatory." },
-        { status: 400 }
-      );
+      return json({ error: "Full Name, Father's Name, DOB, and Email are mandatory." }, { status: 400 });
     }
 
     if (!declarationAccepted) {
+      return json({ error: "You must accept the Terms and Device Responsibility Declaration." }, { status: 400 });
+    }
+
+    const requestedEmail = String(email).trim().toLowerCase();
+    const boundEmail = String(user.email || "")
+      .trim()
+      .toLowerCase();
+    if (boundEmail && requestedEmail !== boundEmail) {
       return json(
-        { error: "You must accept the Terms and Device Responsibility Declaration." },
-        { status: 400 }
+        { error: "Your official email is bound to this account and cannot be changed during onboarding." },
+        { status: 403 }
       );
     }
 
@@ -64,7 +54,7 @@ export async function POST(req) {
       guardianName: String(guardianName).trim(),
       dob: String(dob).trim(),
       gender: gender || "Male",
-      email: String(email).trim().toLowerCase(),
+      email: requestedEmail,
       emergencyContact: emergencyContact || null,
       address: address || null,
       photoUrl: photoUrl || null,
@@ -72,7 +62,7 @@ export async function POST(req) {
       declarationTimestamp: new Date().toISOString(),
     };
 
-    const targetState = user.accountState === GateState.PIN_CHANGED ? GateState.PROFILE_DRAFT : user.accountState;
+    const targetState = GateState.PROFILE_DRAFT;
 
     updateUser(user.id, {
       name: profileData.name,
@@ -82,6 +72,7 @@ export async function POST(req) {
       gender: profileData.gender,
       profile: profileData,
       accountState: targetState,
+      ...(boundEmail ? {} : { emailVerifiedAt: null }),
     });
 
     appendAuditLog({
@@ -93,11 +84,15 @@ export async function POST(req) {
       payload: { accountState: targetState },
     });
 
-    const updatedToken = signToken({
-      ...decoded,
-      name: profileData.name,
-      accountState: targetState,
-    });
+    const updatedToken = signToken(
+      {
+        ...auth.decoded,
+        name: profileData.name,
+        accountState: targetState,
+      },
+      undefined,
+      "access"
+    );
 
     return json({
       success: true,

@@ -139,13 +139,7 @@ export default function PopularPackagesShowcase({ onSelectPackage }) {
   const [callbackOpen, setCallbackOpen] = useState(false);
   const [selectedPkgTitle, setSelectedPkgTitle] = useState("");
 
-  const categories = [
-    "All Packages",
-    "Retail & Home",
-    "Factory & Industrial",
-    "Elections & Exams",
-    "IT Hardware",
-  ];
+  const categories = ["All Packages", "Retail & Home", "Factory & Industrial", "Elections & Exams", "IT Hardware"];
 
   const filteredPackages =
     activeCategory === "All Packages"
@@ -254,12 +248,8 @@ export default function PopularPackagesShowcase({ onSelectPackage }) {
               <span style={{ fontSize: 12, color: "var(--mut)" }}>{pkg.category}</span>
             </div>
 
-            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--fg)", lineHeight: 1.3 }}>
-              {pkg.title}
-            </h3>
-            <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--mut)", lineHeight: 1.5 }}>
-              {pkg.tagline}
-            </p>
+            <h3 style={{ margin: "0 0 8px", fontSize: 18, color: "var(--fg)", lineHeight: 1.3 }}>{pkg.title}</h3>
+            <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--mut)", lineHeight: 1.5 }}>{pkg.tagline}</p>
 
             {/* Price Guide Strip */}
             <div
@@ -285,7 +275,16 @@ export default function PopularPackagesShowcase({ onSelectPackage }) {
 
             {/* Inclusions Feature List */}
             <div style={{ flex: 1, marginBottom: 20 }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: "var(--fg)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+              <div
+                style={{
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: "var(--fg)",
+                  marginBottom: 8,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.04em",
+                }}
+              >
                 What&apos;s Included:
               </div>
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 1.6, color: "var(--mut)" }}>
@@ -298,7 +297,16 @@ export default function PopularPackagesShowcase({ onSelectPackage }) {
             </div>
 
             {/* Action Buttons */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: "auto", paddingTop: 14, borderTop: "1px solid var(--line)" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
+                marginTop: "auto",
+                paddingTop: 14,
+                borderTop: "1px solid var(--line)",
+              }}
+            >
               <button
                 type="button"
                 className="btn"

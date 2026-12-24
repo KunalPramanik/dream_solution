@@ -135,9 +135,7 @@ export function ScannerSheet({
             <h3 id="scanner-sheet-title" style={{ margin: 0, fontSize: 16, color: "var(--color-text, #fff)" }}>
               {title}
             </h3>
-            <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted, #94a3b8)" }}>
-              {subtitle}
-            </p>
+            <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted, #94a3b8)" }}>{subtitle}</p>
           </div>
           <button
             type="button"
@@ -170,9 +168,7 @@ export function ScannerSheet({
           }}
         >
           {cameraError ? (
-            <div style={{ textAlign: "center", padding: 24, color: "#ff6b6b", fontSize: 13 }}>
-              ⚠️ {cameraError}
-            </div>
+            <div style={{ textAlign: "center", padding: 24, color: "#ff6b6b", fontSize: 13 }}>⚠️ {cameraError}</div>
           ) : (
             <video
               ref={videoRef}
@@ -200,10 +196,54 @@ export function ScannerSheet({
               }}
             >
               {/* Corner Accents */}
-              <div style={{ position: "absolute", top: -2, left: -2, width: 24, height: 24, borderTop: "4px solid #00e5ff", borderLeft: "4px solid #00e5ff", borderTopLeftRadius: 16 }} />
-              <div style={{ position: "absolute", top: -2, right: -2, width: 24, height: 24, borderTop: "4px solid #00e5ff", borderRight: "4px solid #00e5ff", borderTopRightRadius: 16 }} />
-              <div style={{ position: "absolute", bottom: -2, left: -2, width: 24, height: 24, borderBottom: "4px solid #00e5ff", borderLeft: "4px solid #00e5ff", borderBottomLeftRadius: 16 }} />
-              <div style={{ position: "absolute", bottom: -2, right: -2, width: 24, height: 24, borderBottom: "4px solid #00e5ff", borderRight: "4px solid #00e5ff", borderBottomRightRadius: 16 }} />
+              <div
+                style={{
+                  position: "absolute",
+                  top: -2,
+                  left: -2,
+                  width: 24,
+                  height: 24,
+                  borderTop: "4px solid #00e5ff",
+                  borderLeft: "4px solid #00e5ff",
+                  borderTopLeftRadius: 16,
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  top: -2,
+                  right: -2,
+                  width: 24,
+                  height: 24,
+                  borderTop: "4px solid #00e5ff",
+                  borderRight: "4px solid #00e5ff",
+                  borderTopRightRadius: 16,
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: -2,
+                  left: -2,
+                  width: 24,
+                  height: 24,
+                  borderBottom: "4px solid #00e5ff",
+                  borderLeft: "4px solid #00e5ff",
+                  borderBottomLeftRadius: 16,
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: -2,
+                  right: -2,
+                  width: 24,
+                  height: 24,
+                  borderBottom: "4px solid #00e5ff",
+                  borderRight: "4px solid #00e5ff",
+                  borderBottomRightRadius: 16,
+                }}
+              />
             </div>
           )}
 
@@ -266,7 +306,9 @@ export function ScannerSheet({
               justifyContent: "space-between",
             }}
           >
-            <span>✓ Scanned: <b>{lastFeedback.code}</b></span>
+            <span>
+              ✓ Scanned: <b>{lastFeedback.code}</b>
+            </span>
             <span>{lastFeedback.time}</span>
           </div>
         )}

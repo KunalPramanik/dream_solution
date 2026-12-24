@@ -127,14 +127,30 @@ export default function SiteFooter() {
           <div>
             <h4 style={{ margin: "0 0 10px", fontSize: 12, letterSpacing: "0.08em" }}>SOLUTIONS</h4>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 12px" }}>
-              <Link href="/services" className="footer-nav-link">All Services</Link>
-              <Link href="/cameras" className="footer-nav-link">Cameras</Link>
-              <Link href="/packages" className="footer-nav-link">Packages</Link>
-              <Link href="/booking" className="footer-nav-link">Online Booking</Link>
-              <Link href="/home-security" className="footer-nav-link">Home Security</Link>
-              <Link href="/business-security" className="footer-nav-link">Business CCTV</Link>
-              <Link href="/election-cctv" className="footer-nav-link">Election &amp; Exam</Link>
-              <Link href="/it-rental" className="footer-nav-link">IT Rental</Link>
+              <Link href="/services" className="footer-nav-link">
+                All Services
+              </Link>
+              <Link href="/cameras" className="footer-nav-link">
+                Cameras
+              </Link>
+              <Link href="/packages" className="footer-nav-link">
+                Packages
+              </Link>
+              <Link href="/booking" className="footer-nav-link">
+                Online Booking
+              </Link>
+              <Link href="/home-security" className="footer-nav-link">
+                Home Security
+              </Link>
+              <Link href="/business-security" className="footer-nav-link">
+                Business CCTV
+              </Link>
+              <Link href="/election-cctv" className="footer-nav-link">
+                Election &amp; Exam
+              </Link>
+              <Link href="/it-rental" className="footer-nav-link">
+                IT Rental
+              </Link>
             </div>
           </div>
 
@@ -142,16 +158,36 @@ export default function SiteFooter() {
           <div>
             <h4 style={{ margin: "0 0 10px", fontSize: 12, letterSpacing: "0.08em" }}>COMPANY &amp; LEGAL</h4>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 12px" }}>
-              <Link href="/about" className="footer-nav-link">About Us</Link>
-              <Link href="/why-us" className="footer-nav-link">Why Us</Link>
-              <Link href="/service-areas" className="footer-nav-link">Service Areas</Link>
-              <Link href="/faq" className="footer-nav-link">FAQ</Link>
-              <Link href="/projects" className="footer-nav-link">Projects</Link>
-              <Link href="/contact" className="footer-nav-link">Contact</Link>
-              <Link href="/service-policy" className="footer-nav-link">Service Policy</Link>
-              <Link href="/rental-policy" className="footer-nav-link">Rental Policy</Link>
-              <Link href="/privacy" className="footer-nav-link">Privacy</Link>
-              <Link href="/terms" className="footer-nav-link">Terms</Link>
+              <Link href="/about" className="footer-nav-link">
+                About Us
+              </Link>
+              <Link href="/why-us" className="footer-nav-link">
+                Why Us
+              </Link>
+              <Link href="/service-areas" className="footer-nav-link">
+                Service Areas
+              </Link>
+              <Link href="/faq" className="footer-nav-link">
+                FAQ
+              </Link>
+              <Link href="/projects" className="footer-nav-link">
+                Projects
+              </Link>
+              <Link href="/contact" className="footer-nav-link">
+                Contact
+              </Link>
+              <Link href="/service-policy" className="footer-nav-link">
+                Service Policy
+              </Link>
+              <Link href="/rental-policy" className="footer-nav-link">
+                Rental Policy
+              </Link>
+              <Link href="/privacy" className="footer-nav-link">
+                Privacy
+              </Link>
+              <Link href="/terms" className="footer-nav-link">
+                Terms
+              </Link>
             </div>
           </div>
 
@@ -175,7 +211,9 @@ export default function SiteFooter() {
               &copy; {currentYear} {CO.name} · Purba Bardhaman, West Bengal
             </span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <span>Proprietor: <b>{CO.owner}</b></span>
+              <span>
+                Proprietor: <b>{CO.owner}</b>
+              </span>
               {pathname === "/" && (
                 <button
                   type="button"

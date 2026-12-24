@@ -12,7 +12,8 @@ const COVERAGE_ZONES = [
   {
     code: "HQ · PURBA BARDHAMAN",
     title: "Purbasthali, Kalna, Katwa & Bardhaman",
-    detail: "Same-day site surveys, permanent home/shop wiring, and rapid technician dispatch from our Purbasthali headquarters.",
+    detail:
+      "Same-day site surveys, permanent home/shop wiring, and rapid technician dispatch from our Purbasthali headquarters.",
   },
   {
     code: "SOUTH BENGAL",
@@ -27,7 +28,8 @@ const COVERAGE_ZONES = [
   {
     code: "NORTH BENGAL & PAN-INDIA",
     title: "Siliguri, Malda, Murshidabad & Multi-State Projects",
-    detail: "Dedicated mobile engineering crews for Parliamentary/Assembly elections, university exams, and large institutional venues.",
+    detail:
+      "Dedicated mobile engineering crews for Parliamentary/Assembly elections, university exams, and large institutional venues.",
   },
 ];
 

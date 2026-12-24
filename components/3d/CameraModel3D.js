@@ -35,8 +35,7 @@ export default function CameraModel3D({
     if (!container) return;
 
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let width = container.clientWidth || 420;
     let heightPx = container.clientHeight || height;
@@ -537,7 +536,13 @@ export default function CameraModel3D({
       rafId = requestAnimationFrame(renderFrame);
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
-      const { model: m, nightMode: night, exploded: exp, showCone: coneVisible, resetViewToken: rvt } = stateRef.current;
+      const {
+        model: m,
+        nightMode: night,
+        exploded: exp,
+        showCone: coneVisible,
+        resetViewToken: rvt,
+      } = stateRef.current;
 
       if (rvt !== lastResetToken) {
         lastResetToken = rvt;

@@ -51,68 +51,68 @@ export function EmptyState({
             ...style,
           }}
         >
-      <div
-        style={{
-          width: 56,
-          height: 56,
-          borderRadius: "50%",
-          background: "var(--color-surface-2)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "var(--color-text-muted)",
-          marginBottom: "var(--space-4)",
-        }}
-      >
-        {icon || (
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+          <div
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: "50%",
+              background: "var(--color-surface-2)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "var(--color-text-muted)",
+              marginBottom: "var(--space-4)",
+            }}
           >
-            <rect x="2" y="3" width="20" height="14" rx="2" />
-            <line x1="8" y1="21" x2="16" y2="21" />
-            <line x1="12" y1="17" x2="12" y2="21" />
-          </svg>
-        )}
-      </div>
+            {icon || (
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            )}
+          </div>
 
-      <h4
-        style={{
-          margin: 0,
-          fontSize: 16,
-          fontWeight: 600,
-          color: "var(--color-text)",
-        }}
-      >
-        {title}
-      </h4>
+          <h4
+            style={{
+              margin: 0,
+              fontSize: 16,
+              fontWeight: 600,
+              color: "var(--color-text)",
+            }}
+          >
+            {title}
+          </h4>
 
-      {description && (
-        <p
-          style={{
-            margin: "var(--space-2) 0 var(--space-5)",
-            fontSize: 14,
-            color: "var(--color-text-muted)",
-            maxWidth: 380,
-            lineHeight: 1.5,
-          }}
-        >
-          {description}
-        </p>
-      )}
+          {description && (
+            <p
+              style={{
+                margin: "var(--space-2) 0 var(--space-5)",
+                fontSize: 14,
+                color: "var(--color-text-muted)",
+                maxWidth: 380,
+                lineHeight: 1.5,
+              }}
+            >
+              {description}
+            </p>
+          )}
 
-      {actionLabel && onAction && (
-        <Button variant="primary" onClick={onAction}>
-          {actionLabel}
-        </Button>
-      )}
+          {actionLabel && onAction && (
+            <Button variant="primary" onClick={onAction}>
+              {actionLabel}
+            </Button>
+          )}
         </div>
       </FocusMarks>
     </Reveal>

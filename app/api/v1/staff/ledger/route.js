@@ -1,10 +1,6 @@
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
-import {
-  getStaffBalance,
-  recordLedgerEntry,
-  executePayrollRecovery,
-} from "../../../../../lib/staff/advance-ledger.js";
+import { getStaffBalance, recordLedgerEntry, executePayrollRecovery } from "../../../../../lib/staff/advance-ledger.js";
 
 const json = (data, init) => Response.json(data, init);
 
@@ -22,9 +18,15 @@ export async function GET(req) {
       return json({ error: "staffId is required." }, { status: 400 });
     }
 
+    // Technicians may only inspect their own ledger balance.
+    if (auth.user.role === Roles.TECHNICIAN && staffId !== auth.user.id) {
+      return json({ error: "Forbidden: technicians may only view their own ledger." }, { status: 403 });
+    }
+
     const balanceData = getStaffBalance(staffId);
     return json({ success: true, data: balanceData });
   } catch (err) {
+    console.error("Staff ledger GET error:", err);
     return json({ error: "Error fetching staff ledger." }, { status: 500 });
   }
 }
@@ -78,6 +80,7 @@ export async function POST(req) {
       currentBalance: updated,
     });
   } catch (err) {
-    return json({ error: err.message || "Error recording ledger transaction." }, { status: 500 });
+    console.error("Staff ledger POST error:", err);
+    return json({ error: "Error recording ledger transaction." }, { status: 500 });
   }
 }

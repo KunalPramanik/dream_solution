@@ -4,14 +4,8 @@ import SceneLoader from "../components/SceneLoader";
 import HeroCameraScene from "../components/3d/HeroCameraScene";
 import TaglineRevealSection from "../components/home/TaglineRevealSection";
 import HowItWorksSection from "../components/home/HowItWorksSection";
-import {
-  HomeServiceSearchFilter,
-  HomeFaqAccordion,
-} from "../components/home/HomeInteractiveSections";
-import {
-  CameraExplodedStory,
-  DayNightIllustration,
-} from "../components/3d/ViewfinderShowcase";
+import { HomeServiceSearchFilter, HomeFaqAccordion } from "../components/home/HomeInteractiveSections";
+import { CameraExplodedStory, DayNightIllustration } from "../components/3d/ViewfinderShowcase";
 import SurveillanceHub3D from "../components/3d/SurveillanceHub3D";
 import { Reveal, BentoGlassCard } from "../components/motion/MotionKit";
 import { listCameras } from "../lib/catalog/camera-catalog";
@@ -115,8 +109,7 @@ export default async function Home() {
             <div style={{ minWidth: 240, maxWidth: 320 }}>
               <p className="ds-kicker" style={{ lineHeight: 1.45 }}>
                 A PROPRIETORSHIP.
-                <br />
-                A PERSONAL COMMITMENT.
+                <br />A PERSONAL COMMITMENT.
               </p>
             </div>
             <p
@@ -129,8 +122,8 @@ export default async function Home() {
                 maxWidth: 720,
               }}
             >
-              A considered approach to security, supported by people on the ground. Administered by{" "}
-              <b>{CO.owner}</b> ({CO.name}).
+              A considered approach to security, supported by people on the ground. Administered by <b>{CO.owner}</b> (
+              {CO.name}).
             </p>
           </div>
         </Reveal>
@@ -201,7 +194,8 @@ export default async function Home() {
                 Clarity for every site type.
               </h2>
               <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", maxWidth: 680 }}>
-                Every deployment is surveyed on site before installation so blind spots, cable runs, and storage are planned accurately.
+                Every deployment is surveyed on site before installation so blind spots, cable runs, and storage are
+                planned accurately.
               </p>
             </div>
           </Reveal>
@@ -234,9 +228,7 @@ export default async function Home() {
                 <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
                   {item.code}
                 </span>
-                <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
-                  {item.title}
-                </h3>
+                <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>{item.title}</h3>
                 <p style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
                   {item.desc}
                 </p>
@@ -272,7 +264,8 @@ export default async function Home() {
                 Connected Perimeter &amp; Command Radar
               </h3>
               <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-                Multi-camera nodes link directly into NVR/PoE storage and live command monitoring so every entry gate, corridor, and perimeter zone stays synchronized.
+                Multi-camera nodes link directly into NVR/PoE storage and live command monitoring so every entry gate,
+                corridor, and perimeter zone stays synchronized.
               </p>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 4 }}>
                 <Link href="/services" className="ds-btn-signal" style={{ minHeight: 44 }}>
@@ -335,9 +328,7 @@ export default async function Home() {
         >
           {COMPARISON_CARDS.map((item, idx) => (
             <BentoGlassCard key={item.title} delay={idx * 70} className="glass--strong" data-scene-avoid>
-              <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>
-                {item.title}
-              </h3>
+              <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, color: "var(--color-text)" }}>{item.title}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {item.points.map((pt) => (
                   <p key={pt} style={{ margin: 0, fontSize: 16, color: "var(--color-text-muted)" }}>
@@ -346,10 +337,7 @@ export default async function Home() {
                 ))}
               </div>
               <div style={{ marginTop: "auto", paddingTop: 6 }}>
-                <Link
-                  href={item.href}
-                  className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}
-                >
+                <Link href={item.href} className={item.highlighted ? "ds-btn-signal" : "ds-btn-glass"}>
                   Explore services
                 </Link>
               </div>

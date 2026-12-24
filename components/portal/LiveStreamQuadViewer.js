@@ -24,7 +24,9 @@ export default function LiveStreamQuadViewer({ user }) {
     reloadStreams();
     const timer = setInterval(() => {
       const now = new Date();
-      setCurrentTime(now.toLocaleTimeString("en-IN", { hour12: false }) + "." + String(now.getMilliseconds()).padStart(3, "0"));
+      setCurrentTime(
+        now.toLocaleTimeString("en-IN", { hour12: false }) + "." + String(now.getMilliseconds()).padStart(3, "0")
+      );
     }, 100);
     return () => clearInterval(timer);
   }, [user]);
@@ -33,8 +35,8 @@ export default function LiveStreamQuadViewer({ user }) {
     gridMode === "1x1"
       ? "grid-cols-1"
       : gridMode === "2x2"
-      ? "grid-cols-1 sm:grid-cols-2"
-      : "grid-cols-2 sm:grid-cols-4";
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-2 sm:grid-cols-4";
 
   return (
     <div className="space-y-6">
@@ -77,7 +79,8 @@ export default function LiveStreamQuadViewer({ user }) {
           </div>
           <h3 className="text-sm font-bold text-white">No Active Camera Streams Registered</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
-            No live camera feeds have been installed or verified for this jurisdiction. Install and scan cameras in the Deployments Manifest to register live feeds.
+            No live camera feeds have been installed or verified for this jurisdiction. Install and scan cameras in the
+            Deployments Manifest to register live feeds.
           </p>
         </div>
       ) : (
@@ -104,9 +107,7 @@ export default function LiveStreamQuadViewer({ user }) {
                     <span className="px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold tracking-wider">
                       {s.tag || "[DEMO]"}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-black/70 text-slate-200">
-                      CH-0{s.channelNumber}
-                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-black/70 text-slate-200">CH-0{s.channelNumber}</span>
                   </div>
 
                   <span className="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-bold flex items-center gap-1">
@@ -119,7 +120,9 @@ export default function LiveStreamQuadViewer({ user }) {
                 <div className="absolute bottom-2 left-2 right-2 flex justify-between items-end text-[10px] font-mono z-10 pointer-events-none">
                   <div>
                     <div className="text-white font-bold drop-shadow">{s.venueName}</div>
-                    <div className="text-slate-400 text-[9px] drop-shadow">{s.district} • Cam: {s.cameraSerial}</div>
+                    <div className="text-slate-400 text-[9px] drop-shadow">
+                      {s.district} • Cam: {s.cameraSerial}
+                    </div>
                   </div>
 
                   <div className="text-right">
@@ -148,7 +151,9 @@ export default function LiveStreamQuadViewer({ user }) {
                   {focusedStream.venueName} (Channel 0{focusedStream.channelNumber})
                 </h3>
               </div>
-              <button onClick={() => setFocusedStream(null)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setFocusedStream(null)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             {/* Large Stream View */}
@@ -169,7 +174,9 @@ export default function LiveStreamQuadViewer({ user }) {
                 </div>
                 <div className="text-right">
                   <div className="text-amber-400 font-bold">{currentTime}</div>
-                  <div className="text-[10px] text-emerald-400">FPS: {focusedStream.fps} • Bitrate: {focusedStream.bitrateKbps} Kbps</div>
+                  <div className="text-[10px] text-emerald-400">
+                    FPS: {focusedStream.fps} • Bitrate: {focusedStream.bitrateKbps} Kbps
+                  </div>
                 </div>
               </div>
             </div>

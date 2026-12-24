@@ -57,9 +57,7 @@ export function InventoryStockManager({ user }) {
   const handleScan = (scannedCode) => {
     const clean = scannedCode.trim().toUpperCase();
     const found = assets.find(
-      (a) =>
-        a.serialNumber.toUpperCase() === clean ||
-        (a.barcode && a.barcode.toUpperCase() === clean)
+      (a) => a.serialNumber.toUpperCase() === clean || (a.barcode && a.barcode.toUpperCase() === clean)
     );
 
     if (found) {
@@ -104,7 +102,7 @@ export function InventoryStockManager({ user }) {
     if (!staffId) return;
 
     try {
-      await portalFetch("/api/v1/inventory/movement", {
+      const data = await portalFetch("/api/v1/inventory/movement", {
         method: "POST",
         body: JSON.stringify({
           action,
@@ -115,7 +113,7 @@ export function InventoryStockManager({ user }) {
       });
 
       fetchAssets();
-      setStatusMessage(`✓ ${data.message}`);
+      setStatusMessage(`OK: ${data.message || "Stock movement recorded."}`);
       setTimeout(() => setStatusMessage(""), 4000);
     } catch (err) {
       alert(err.message);
@@ -145,9 +143,7 @@ export function InventoryStockManager({ user }) {
         }}
       >
         <div>
-          <h2 style={{ margin: 0, fontSize: 20, color: "var(--color-text)" }}>
-            Inventory Depot &amp; Hardware Assets
-          </h2>
+          <h2 style={{ margin: 0, fontSize: 20, color: "var(--color-text)" }}>Inventory Depot &amp; Hardware Assets</h2>
           <p style={{ margin: "2px 0 0", fontSize: 13, color: "var(--color-text-muted)" }}>
             Track physical cameras, NVRs, and IT webcasting equipment with barcode tag verification
           </p>
@@ -189,25 +185,53 @@ export function InventoryStockManager({ user }) {
             gap: 12,
           }}
         >
-          <div style={{ background: "var(--color-surface)", padding: 14, borderRadius: 8, border: "1px solid var(--color-border)" }}>
+          <div
+            style={{
+              background: "var(--color-surface)",
+              padding: 14,
+              borderRadius: 8,
+              border: "1px solid var(--color-border)",
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Total Registered</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: "var(--color-text)", marginTop: 2 }}>
               {summary.totalCount} units
             </div>
           </div>
-          <div style={{ background: "var(--color-surface)", padding: 14, borderRadius: 8, border: "1px solid var(--color-border)" }}>
+          <div
+            style={{
+              background: "var(--color-surface)",
+              padding: 14,
+              borderRadius: 8,
+              border: "1px solid var(--color-border)",
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>In Depot / Ready</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: "var(--color-success)", marginTop: 2 }}>
               {summary.inDepot} units
             </div>
           </div>
-          <div style={{ background: "var(--color-surface)", padding: 14, borderRadius: 8, border: "1px solid var(--color-border)" }}>
+          <div
+            style={{
+              background: "var(--color-surface)",
+              padding: 14,
+              borderRadius: 8,
+              border: "1px solid var(--color-border)",
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Deployed In Field</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: "var(--color-primary)", marginTop: 2 }}>
               {summary.deployed} units
             </div>
           </div>
-          <div style={{ background: "var(--color-surface)", padding: 14, borderRadius: 8, border: "1px solid var(--color-border)" }}>
+          <div
+            style={{
+              background: "var(--color-surface)",
+              padding: 14,
+              borderRadius: 8,
+              border: "1px solid var(--color-border)",
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Under Repair</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: "var(--color-warning)", marginTop: 2 }}>
               {summary.inRepair} units
@@ -297,10 +321,18 @@ export function InventoryStockManager({ user }) {
                     key={asset.serialNumber}
                     style={{
                       borderBottom: "1px solid var(--color-border-subtle)",
-                      background: activeAsset?.serialNumber === asset.serialNumber ? "var(--color-surface-2)" : "transparent",
+                      background:
+                        activeAsset?.serialNumber === asset.serialNumber ? "var(--color-surface-2)" : "transparent",
                     }}
                   >
-                    <td style={{ padding: "12px 16px", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--color-primary)" }}>
+                    <td
+                      style={{
+                        padding: "12px 16px",
+                        fontFamily: "var(--font-mono)",
+                        fontWeight: 700,
+                        color: "var(--color-primary)",
+                      }}
+                    >
                       {asset.serialNumber}
                       {asset.barcode && (
                         <div style={{ fontSize: 10, color: "var(--color-text-muted)", fontFamily: "var(--font-mono)" }}>
@@ -312,13 +344,12 @@ export function InventoryStockManager({ user }) {
                       <div style={{ fontWeight: 600, color: "var(--color-text)" }}>
                         {asset.brand} {asset.model}
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{asset.specs || asset.category}</div>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                        {asset.specs || asset.category}
+                      </div>
                     </td>
                     <td style={{ padding: "12px 16px" }}>
-                      <Badge
-                        status={isDeployed ? "info" : "success"}
-                        label={isDeployed ? "IN FIELD" : "IN DEPOT"}
-                      />
+                      <Badge status={isDeployed ? "info" : "success"} label={isDeployed ? "IN FIELD" : "IN DEPOT"} />
                     </td>
                     <td style={{ padding: "12px 16px" }}>
                       <span
@@ -337,19 +368,11 @@ export function InventoryStockManager({ user }) {
                     <td style={{ padding: "12px 16px", textAlign: "right" }}>
                       <div style={{ display: "inline-flex", gap: 6 }}>
                         {!isDeployed ? (
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => handleMovement("issue", asset)}
-                          >
+                          <Button variant="secondary" size="sm" onClick={() => handleMovement("issue", asset)}>
                             Checkout →
                           </Button>
                         ) : (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleMovement("return", asset)}
-                          >
+                          <Button variant="outline" size="sm" onClick={() => handleMovement("return", asset)}>
                             Check-In ↵
                           </Button>
                         )}
@@ -392,7 +415,13 @@ export function InventoryStockManager({ user }) {
               <button
                 type="button"
                 onClick={() => setIsRegisterOpen(false)}
-                style={{ background: "transparent", border: "none", color: "var(--text-muted, #8A98AD)", cursor: "pointer", fontSize: 18 }}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "var(--text-muted, #8A98AD)",
+                  cursor: "pointer",
+                  fontSize: 18,
+                }}
               >
                 ✕
               </button>

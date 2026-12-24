@@ -162,8 +162,27 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
             }}
           >
             <span>READY {readinessPct}%</span>
-            <span style={{ width: 38, height: 4, borderRadius: 999, background: "var(--color-surface-2)", overflow: "hidden", display: "inline-block" }}>
-              <span style={{ width: "100%", height: "100%", background: "var(--color-accent)", display: "block", transformOrigin: "left", transform: `scaleX(${readinessPct / 100})`, transition: "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)" }} />
+            <span
+              style={{
+                width: 38,
+                height: 4,
+                borderRadius: 999,
+                background: "var(--color-surface-2)",
+                overflow: "hidden",
+                display: "inline-block",
+              }}
+            >
+              <span
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  background: "var(--color-accent)",
+                  display: "block",
+                  transformOrigin: "left",
+                  transform: `scaleX(${readinessPct / 100})`,
+                  transition: "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+              />
             </span>
           </span>
 
@@ -307,8 +326,17 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
             <br />
             for a <span style={{ color: "var(--color-accent)" }}>Safer</span> World.
           </h1>
-          <p style={{ margin: 0, fontSize: "clamp(15px, 1.3vw, 17px)", color: "var(--color-text-muted)", lineHeight: 1.55, maxWidth: 540 }}>
-            Smart Surveillance. Trusted Security. Powered by Innovation — CCTV rental, installation &amp; election webcasting across West Bengal and pan India.
+          <p
+            style={{
+              margin: 0,
+              fontSize: "clamp(15px, 1.3vw, 17px)",
+              color: "var(--color-text-muted)",
+              lineHeight: 1.55,
+              maxWidth: 540,
+            }}
+          >
+            Smart Surveillance. Trusted Security. Powered by Innovation — CCTV rental, installation &amp; election
+            webcasting across West Bengal and pan India.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginTop: 4 }}>
             <Link
@@ -376,17 +404,16 @@ export default function HeroCameraScene({ heroPhoto = null, heroLabel = null }) 
                 )}
               </div>
             ) : (
-              <HeroSpatialCarousel3D
-                activeIndex={selectedIdx}
-                nightMode={nightMode}
-                exploded={exploded}
-                height={380}
-              />
+              <HeroSpatialCarousel3D activeIndex={selectedIdx} nightMode={nightMode} exploded={exploded} height={380} />
             )}
           </div>
 
           {/* Circular Hardware Switcher directly under 3D Camera */}
-          <div style={{ display: "flex", alignItems: "center", gap: 8, position: "relative", zIndex: 3 }} role="tablist" aria-label="CCTV Hardware Switcher">
+          <div
+            style={{ display: "flex", alignItems: "center", gap: 8, position: "relative", zIndex: 3 }}
+            role="tablist"
+            aria-label="CCTV Hardware Switcher"
+          >
             <button
               type="button"
               aria-label="Previous hardware view"

@@ -12,22 +12,26 @@ const DEPLOYMENT_PHASES = [
   {
     phase: "STAGE 01 · PRE-EVENT SURVEY & MANIFEST",
     title: "Booth, Hall & Pandal Coverage Mapping",
-    detail: "Camera counts, blind-spot angles, and NVR rack positions are locked into a signed manifest prior to dispatch.",
+    detail:
+      "Camera counts, blind-spot angles, and NVR rack positions are locked into a signed manifest prior to dispatch.",
   },
   {
     phase: "STAGE 02 · RAPID COMMISSIONING",
     title: "4G Multi-SIM Failover & Strongroom Feeds",
-    detail: "Pre-tested kits with dual recording redundancy and encrypted live webcasting commissioned on schedule across districts.",
+    detail:
+      "Pre-tested kits with dual recording redundancy and encrypted live webcasting commissioned on schedule across districts.",
   },
   {
     phase: "STAGE 03 · CONTINUOUS FIELD SUPPORT",
     title: "UPS Power Backup & On-Site Technicians",
-    detail: "Dedicated field engineers monitor uptime, storage health, and power failover throughout polling, exams, or festival nights.",
+    detail:
+      "Dedicated field engineers monitor uptime, storage health, and power failover throughout polling, exams, or festival nights.",
   },
   {
     phase: "STAGE 04 · VERIFIED HANDOVER",
     title: "Clean Dismantling & Footage Archival",
-    detail: "Prompt post-event tear-down with zero property damage and verified archive handover to authorized coordinators.",
+    detail:
+      "Prompt post-event tear-down with zero property damage and verified archive handover to authorized coordinators.",
   },
 ];
 
@@ -49,15 +53,31 @@ export default function ElectionCctvPage() {
           <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
             TEMPORARY HIGH-COMPLIANCE DEPLOYMENT
           </span>
-          <h1 style={{ margin: "10px 0 14px", fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.06, color: "var(--color-text)" }}>
+          <h1
+            style={{
+              margin: "10px 0 14px",
+              fontSize: "clamp(32px, 4.4vw, 52px)",
+              lineHeight: 1.06,
+              color: "var(--color-text)",
+            }}
+          >
             Election, Examination &amp; Festival CCTV.
           </h1>
           <p style={{ margin: "0 0 24px", fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-            Turnkey temporary surveillance and live webcasting engineered for Parliamentary/Assembly booths, board exam halls, and high-traffic Puja pandals.
+            Turnkey temporary surveillance and live webcasting engineered for Parliamentary/Assembly booths, board exam
+            halls, and high-traffic Puja pandals.
           </p>
 
           <div className="ds-arch-frame" style={{ padding: "20px 22px", marginBottom: 24 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)", marginBottom: 8 }}>
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                color: "var(--color-accent)",
+                marginBottom: 8,
+              }}
+            >
               MISSION-CRITICAL READINESS
             </div>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, lineHeight: 1.75, color: "var(--color-text)" }}>
@@ -78,7 +98,15 @@ export default function ElectionCctvPage() {
         </div>
 
         <div className="ds-arch-frame" style={{ padding: "22px 26px" }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-text-muted)", marginBottom: 10 }}>
+          <div
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              color: "var(--color-text-muted)",
+              marginBottom: 10,
+            }}
+          >
             DEPLOYMENT LIFECYCLE
           </div>
           <div className="ds-timeline-rail">

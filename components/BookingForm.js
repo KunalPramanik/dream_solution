@@ -174,9 +174,7 @@ function BookingFormContent() {
   const baseRatePerCameraBuy = liveBuyCamRate;
 
   const estimatedHardwareCost =
-    billingMode === "Rent"
-      ? safeCamCount * baseRatePerCameraPerDay * daysCount
-      : safeCamCount * baseRatePerCameraBuy;
+    billingMode === "Rent" ? safeCamCount * baseRatePerCameraPerDay * daysCount : safeCamCount * baseRatePerCameraBuy;
 
   const electricianFee = electricianRequired ? safeCamCount * liveElecPerCam : 0;
   const subtotalBeforeGst = estimatedHardwareCost + electricianFee;
@@ -333,103 +331,120 @@ function BookingFormContent() {
             width: "100%",
           }}
         >
-        {/* Booking-Done Camera Focus Animation */}
-        <div
-          aria-hidden="true"
-          style={{
-            width: 80,
-            height: 80,
-            borderRadius: "50%",
-            background: "var(--color-bg)",
-            border: "3px solid var(--color-signal)",
-            boxShadow: "0 0 0 6px rgba(255, 176, 32, 0.16)",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: 16,
-            position: "relative",
-            animation: "pulse 1.4s ease-out 1",
-          }}
-        >
+          {/* Booking-Done Camera Focus Animation */}
           <div
+            aria-hidden="true"
             style={{
-              width: 38,
-              height: 38,
+              width: 80,
+              height: 80,
               borderRadius: "50%",
-              background: "var(--color-primary)",
-              color: "var(--color-on-primary)",
-              fontSize: 20,
-              fontWeight: 700,
-              display: "flex",
+              background: "var(--color-bg)",
+              border: "3px solid var(--color-signal)",
+              boxShadow: "0 0 0 6px rgba(255, 176, 32, 0.16)",
+              display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
+              marginBottom: 16,
+              position: "relative",
+              animation: "pulse 1.4s ease-out 1",
             }}
           >
-            ✓
+            <div
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: "50%",
+                background: "var(--color-primary)",
+                color: "var(--color-on-primary)",
+                fontSize: 20,
+                fontWeight: 700,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              ✓
+            </div>
           </div>
-        </div>
-        <h2 style={{ margin: "0 0 8px", fontSize: 24, color: "var(--text)" }}>Booking Request Received!</h2>
-        <p style={{ margin: "0 0 16px", color: "var(--text-muted)", fontSize: 15 }}>
-          Your service order has been logged into our command ledger under reference:
-        </p>
-        <div
-          style={{
-            display: "inline-block",
-            padding: "8px 20px",
-            background: "var(--surface-raised)",
-            border: "1px dashed var(--primary)",
-            borderRadius: 8,
-            fontSize: 20,
-            fontWeight: 700,
-            color: "var(--primary)",
-            fontFamily: "var(--font-mono)",
-            marginBottom: 24,
-          }}
-        >
-          {bookingReference}
-        </div>
-
-        <div
-          style={{
-            background: "var(--surface-raised)",
-            border: "1px solid var(--border-subtle)",
-            borderRadius: 8,
-            padding: 16,
-            textAlign: "left",
-            fontSize: 13,
-            lineHeight: 1.6,
-            marginBottom: 24,
-            color: "var(--text)",
-          }}
-        >
-          <div><b>Client:</b> {clientName} (+91 {mobileNumber})</div>
-          <div><b>Deployment:</b> {cameraCountUnsure ? "Not sure (Technician to advise)" : `${cameraCount} Cameras (${cameraBrand})`} • {billingMode}</div>
-          {cameraPlan?.cameras?.length > 0 && (
-            <div><b>Floor Plan Guide:</b> {cameraPlan.cameras.length} camera(s) placed ({cameraPlan.spaceType})</div>
-          )}
-          <div><b>Location:</b> {installationDistrict}</div>
-          <div><b>Dates:</b> {startDate} to {endDate} ({daysCount} days)</div>
-          <div><b>Estimated Total:</b> {formatInr(totalAmount)} (incl. 18% GST)</div>
-          <div><b>Advance:</b> {formatInr(advancePayable)} ({paymentPreference === "online_advance" ? "UPI/Online Requested" : "Pay on Delivery"})</div>
-        </div>
-
-        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <a href={waUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
-            <Button variant="primary" size="md">
-              💬 Open WhatsApp Confirmation
-            </Button>
-          </a>
-          <Button
-            variant="outline"
-            size="md"
-            onClick={() => {
-              setSubmissionCompleted(false);
-              setCurrentStep(1);
+          <h2 style={{ margin: "0 0 8px", fontSize: 24, color: "var(--text)" }}>Booking Request Received!</h2>
+          <p style={{ margin: "0 0 16px", color: "var(--text-muted)", fontSize: 15 }}>
+            Your service order has been logged into our command ledger under reference:
+          </p>
+          <div
+            style={{
+              display: "inline-block",
+              padding: "8px 20px",
+              background: "var(--surface-raised)",
+              border: "1px dashed var(--primary)",
+              borderRadius: 8,
+              fontSize: 20,
+              fontWeight: 700,
+              color: "var(--primary)",
+              fontFamily: "var(--font-mono)",
+              marginBottom: 24,
             }}
           >
-            Create Another Booking
-          </Button>
-        </div>
+            {bookingReference}
+          </div>
+
+          <div
+            style={{
+              background: "var(--surface-raised)",
+              border: "1px solid var(--border-subtle)",
+              borderRadius: 8,
+              padding: 16,
+              textAlign: "left",
+              fontSize: 13,
+              lineHeight: 1.6,
+              marginBottom: 24,
+              color: "var(--text)",
+            }}
+          >
+            <div>
+              <b>Client:</b> {clientName} (+91 {mobileNumber})
+            </div>
+            <div>
+              <b>Deployment:</b>{" "}
+              {cameraCountUnsure ? "Not sure (Technician to advise)" : `${cameraCount} Cameras (${cameraBrand})`} •{" "}
+              {billingMode}
+            </div>
+            {cameraPlan?.cameras?.length > 0 && (
+              <div>
+                <b>Floor Plan Guide:</b> {cameraPlan.cameras.length} camera(s) placed ({cameraPlan.spaceType})
+              </div>
+            )}
+            <div>
+              <b>Location:</b> {installationDistrict}
+            </div>
+            <div>
+              <b>Dates:</b> {startDate} to {endDate} ({daysCount} days)
+            </div>
+            <div>
+              <b>Estimated Total:</b> {formatInr(totalAmount)} (incl. 18% GST)
+            </div>
+            <div>
+              <b>Advance:</b> {formatInr(advancePayable)} (
+              {paymentPreference === "online_advance" ? "UPI/Online Requested" : "Pay on Delivery"})
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+              <Button variant="primary" size="md">
+                💬 Open WhatsApp Confirmation
+              </Button>
+            </a>
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => {
+                setSubmissionCompleted(false);
+                setCurrentStep(1);
+              }}
+            >
+              Create Another Booking
+            </Button>
+          </div>
         </GlassPanel>
       </FocusMarks>
     );
@@ -512,7 +527,11 @@ function BookingFormContent() {
                   width: 26,
                   height: 26,
                   borderRadius: "50%",
-                  background: isDone ? "var(--color-success)" : isActive ? "var(--color-primary)" : "var(--color-surface-2)",
+                  background: isDone
+                    ? "var(--color-success)"
+                    : isActive
+                      ? "var(--color-primary)"
+                      : "var(--color-surface-2)",
                   color: isDone || isActive ? "var(--color-on-primary)" : "var(--color-text-muted)",
                   fontWeight: 700,
                   fontSize: 12,
@@ -550,9 +569,7 @@ function BookingFormContent() {
       {/* Step 1: Event / Site Type */}
       {currentStep === 1 && (
         <div>
-          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--text)" }}>
-            Step 1: Purpose &amp; Site Scale
-          </h3>
+          <h3 style={{ margin: "0 0 16px", fontSize: 18, color: "var(--text)" }}>Step 1: Purpose &amp; Site Scale</h3>
           <Field label="Deployment Sector / Purpose" required error={errors.eventType}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 10 }}>
               {EVENT_TYPES.map((type) => {
@@ -656,8 +673,21 @@ function BookingFormContent() {
             </div>
           </Field>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, alignItems: "start", marginTop: 14 }}>
-            <Field label="Number of Cameras" required={!cameraCountUnsure} error={errors.cameraCount} style={{ marginBottom: 0 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 16,
+              alignItems: "start",
+              marginTop: 14,
+            }}
+          >
+            <Field
+              label="Number of Cameras"
+              required={!cameraCountUnsure}
+              error={errors.cameraCount}
+              style={{ marginBottom: 0 }}
+            >
               <Input
                 type="number"
                 min={1}
@@ -673,7 +703,17 @@ function BookingFormContent() {
                   if (!cameraCountUnsure && (!cameraCount || Number(cameraCount) < 1)) setCameraCount(1);
                 }}
               />
-              <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, fontSize: 13, color: "var(--color-text-muted)", cursor: "pointer" }}>
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  marginTop: 8,
+                  fontSize: 13,
+                  color: "var(--color-text-muted)",
+                  cursor: "pointer",
+                }}
+              >
                 <input
                   type="checkbox"
                   checked={cameraCountUnsure}
@@ -685,7 +725,9 @@ function BookingFormContent() {
 
             <Field label="Recorder System" required style={{ marginBottom: 0 }}>
               <Select
-                value={["NVR", "DVR", "WiFi cameras (no recorder)"].includes(recorderType) ? recorderType : "__custom__"}
+                value={
+                  ["NVR", "DVR", "WiFi cameras (no recorder)"].includes(recorderType) ? recorderType : "__custom__"
+                }
                 onChange={(val) => {
                   if (val === "__custom__") setRecorderType(customRecorder || "NVR");
                   else setRecorderType(val);
@@ -708,7 +750,15 @@ function BookingFormContent() {
             </Field>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, alignItems: "start", marginTop: 14 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 16,
+              alignItems: "start",
+              marginTop: 14,
+            }}
+          >
             <Field label="Hardware Brand" required style={{ marginBottom: 0 }}>
               <Select
                 value={BRANDS.includes(cameraBrand) ? cameraBrand : "__custom__"}
@@ -756,11 +806,16 @@ function BookingFormContent() {
               type="button"
               onClick={() => setShowPlanner((v) => !v)}
               className="btn o"
-              style={{ width: "100%", minHeight: 44, justifyContent: "space-between", display: "flex", alignItems: "center", padding: "0 16px" }}
+              style={{
+                width: "100%",
+                minHeight: 44,
+                justifyContent: "space-between",
+                display: "flex",
+                alignItems: "center",
+                padding: "0 16px",
+              }}
             >
-              <span>
-                {showPlanner ? "Hide Camera Planner" : "Plan my cameras (3D / 2D Floor Guide)"}
-              </span>
+              <span>{showPlanner ? "Hide Camera Planner" : "Plan my cameras (3D / 2D Floor Guide)"}</span>
               <span style={{ fontSize: 12, color: "var(--color-primary)", fontWeight: 700 }}>
                 {cameraPlan?.cameras?.length > 0 ? `${cameraPlan.cameras.length} placed` : "Optional"}
               </span>
@@ -810,7 +865,14 @@ function BookingFormContent() {
           </Field>
 
           {billingMode === "Rent" && (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 16, alignItems: "start" }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+                gap: 16,
+                alignItems: "start",
+              }}
+            >
               <Field label="Deployment Start Date" required error={errors.startDate} style={{ marginBottom: 0 }}>
                 <DatePicker
                   value={startDate}
@@ -823,11 +885,7 @@ function BookingFormContent() {
               </Field>
 
               <Field label="End Date" required error={errors.endDate} style={{ marginBottom: 0 }}>
-                <DatePicker
-                  value={endDate}
-                  min={startDate || todayIST}
-                  onChange={(val) => setEndDate(val)}
-                />
+                <DatePicker value={endDate} min={startDate || todayIST} onChange={(val) => setEndDate(val)} />
               </Field>
 
               <Field label="Rental Days" required style={{ marginBottom: 0 }}>
@@ -855,16 +913,34 @@ function BookingFormContent() {
           )}
 
           <div style={{ marginTop: 8 }}>
-            <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text)", cursor: "pointer" }}>
+            <label
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                fontSize: 13,
+                color: "var(--text)",
+                cursor: "pointer",
+              }}
+            >
               <input
                 type="checkbox"
                 checked={electricianRequired}
                 onChange={(e) => setElectricianRequired(e.target.checked)}
               />
-              <span>Include certified technician for on-site cable laying and live camera aiming (+₹{liveElecPerCam}/camera)</span>
+              <span>
+                Include certified technician for on-site cable laying and live camera aiming (+₹{liveElecPerCam}/camera)
+              </span>
             </label>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 16 }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 16,
+              marginTop: 16,
+            }}
+          >
             <Field label="Full Name / Representative" required error={errors.clientName}>
               <Input
                 placeholder="e.g. Gopal Chakraborty"
@@ -919,12 +995,29 @@ function BookingFormContent() {
               color: "var(--color-text)",
             }}
           >
-            <div><b>Client:</b> {clientName} (+91 {mobileNumber})</div>
-            <div><b>Site &amp; District:</b> {venueAddress}, {installationDistrict}</div>
-            <div><b>Cameras:</b> {cameraCountUnsure ? "Not sure (technician will advise)" : `${cameraCount} × ${cameraBrand} (${cameraResolution})`} • {billingMode}</div>
-            {billingMode === "Rent" && <div><b>Schedule:</b> {startDate} to {endDate} ({daysCount} day{daysCount > 1 ? "s" : ""})</div>}
+            <div>
+              <b>Client:</b> {clientName} (+91 {mobileNumber})
+            </div>
+            <div>
+              <b>Site &amp; District:</b> {venueAddress}, {installationDistrict}
+            </div>
+            <div>
+              <b>Cameras:</b>{" "}
+              {cameraCountUnsure
+                ? "Not sure (technician will advise)"
+                : `${cameraCount} × ${cameraBrand} (${cameraResolution})`}{" "}
+              • {billingMode}
+            </div>
+            {billingMode === "Rent" && (
+              <div>
+                <b>Schedule:</b> {startDate} to {endDate} ({daysCount} day{daysCount > 1 ? "s" : ""})
+              </div>
+            )}
             {cameraPlan?.cameras?.length > 0 && (
-              <div><b>Camera Floor Plan:</b> {cameraPlan.spaceType} ({cameraPlan.cameras.length} camera position{cameraPlan.cameras.length > 1 ? "s" : ""} attached)</div>
+              <div>
+                <b>Camera Floor Plan:</b> {cameraPlan.spaceType} ({cameraPlan.cameras.length} camera position
+                {cameraPlan.cameras.length > 1 ? "s" : ""} attached)
+              </div>
             )}
           </div>
 
@@ -983,9 +1076,18 @@ function BookingFormContent() {
           </div>
 
           <Field label="Payment Preference" required>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 12 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+                gap: 12,
+              }}
+            >
               {[
-                { id: "online_advance", label: `Pay ${formatInr(advancePayable)} Advance Online (UPI / Card via Razorpay)` },
+                {
+                  id: "online_advance",
+                  label: `Pay ${formatInr(advancePayable)} Advance Online (UPI / Card via Razorpay)`,
+                },
                 { id: "pay_on_site", label: "Pay Advance on Site Visit / NEFT Transfer" },
               ].map((opt) => {
                 const isSelected = paymentPreference === opt.id;
@@ -1059,12 +1161,7 @@ function BookingFormContent() {
             Next Step →
           </Button>
         ) : (
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={handleSubmitBooking}
-            disabled={isSubmitting}
-          >
+          <Button variant="primary" size="lg" onClick={handleSubmitBooking} disabled={isSubmitting}>
             {isSubmitting ? "Logging Booking..." : "Submit Booking & Confirm →"}
           </Button>
         )}

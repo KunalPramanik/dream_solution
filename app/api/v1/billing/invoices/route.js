@@ -33,7 +33,7 @@ export async function GET(request) {
     const invoices = listInvoices({ clientName, status, bookingId });
     return Response.json({ success: true, count: invoices.length, invoices });
   } catch (err) {
-    return Response.json({ error: err.message, code: "INVOICE_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "INVOICE_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -89,6 +89,6 @@ export async function POST(request) {
     });
     return Response.json({ success: true, invoice }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "INVOICE_CREATE_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "INVOICE_CREATE_ERROR" }, { status: 500 });
   }
 }

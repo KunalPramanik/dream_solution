@@ -15,9 +15,7 @@ export const metadata = {
 export default async function VerifyIDPage({ params }) {
   const { empId } = await params;
   const db = readDB();
-  const employee = (db.emp || []).find(
-    (e) => String(e.id).toUpperCase() === String(empId).toUpperCase()
-  );
+  const employee = (db.emp || []).find((e) => String(e.id).toUpperCase() === String(empId).toUpperCase());
 
   const verificationTimestamp = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
@@ -39,26 +37,29 @@ export default async function VerifyIDPage({ params }) {
           boxShadow: "var(--shadow-md)",
         }}
       >
-          <div style={{ margin: "0 auto 12px" }}>
-            <p className="ds-eyebrow" style={{ margin: "0 0 8px" }}>DREAM SOLUTIONS / STAFF VERIFICATION RESULT</p>
-            <div
-              style={{
-                display: "inline-block",
-                padding: "4px 12px",
-                borderRadius: 6,
-                background: "rgba(255, 59, 78, 0.12)",
-                border: "1px solid var(--danger)",
-                color: "var(--danger)",
-                fontSize: 12,
-                fontWeight: 700,
-              }}
-            >
-              RECORD NOT RECOGNIZED
-            </div>
+        <div style={{ margin: "0 auto 12px" }}>
+          <p className="ds-eyebrow" style={{ margin: "0 0 8px" }}>
+            DREAM SOLUTIONS / STAFF VERIFICATION RESULT
+          </p>
+          <div
+            style={{
+              display: "inline-block",
+              padding: "4px 12px",
+              borderRadius: 6,
+              background: "rgba(255, 59, 78, 0.12)",
+              border: "1px solid var(--danger)",
+              color: "var(--danger)",
+              fontSize: 12,
+              fontWeight: 700,
+            }}
+          >
+            RECORD NOT RECOGNIZED
           </div>
+        </div>
         <h2 style={{ margin: "0 0 12px", fontSize: 22, color: "var(--text)" }}>Invalid Duty Pass</h2>
         <p style={{ margin: "0 0 24px", color: "var(--text-muted)", fontSize: 14, lineHeight: 1.6 }}>
-          No official field staff record was found for ID reference <b>{empId}</b>. If you suspect an unauthorized person presenting this badge, please notify Dream Solutions management immediately.
+          No official field staff record was found for ID reference <b>{empId}</b>. If you suspect an unauthorized
+          person presenting this badge, please notify Dream Solutions management immediately.
         </p>
         <Link
           href="/"
@@ -82,7 +83,7 @@ export default async function VerifyIDPage({ params }) {
 
   const today = getTodayIST();
   const isPermanent = employee.empType === "permanent" || employee.duration === "3650";
-  const isDateValid = isPermanent || (!employee.from || !employee.to || (today >= employee.from && today <= employee.to));
+  const isDateValid = isPermanent || !employee.from || !employee.to || (today >= employee.from && today <= employee.to);
   const isAuthorized = Boolean(employee.active && isDateValid);
 
   const typeLabels = {
@@ -111,9 +112,7 @@ export default async function VerifyIDPage({ params }) {
   });
 
   // Mask PII (never display full Aadhaar or private identification)
-  const maskedAadhaar = employee.aadhaar
-    ? `•••• •••• ${String(employee.aadhaar).slice(-4)}`
-    : "•••• •••• 9412";
+  const maskedAadhaar = employee.aadhaar ? `•••• •••• ${String(employee.aadhaar).slice(-4)}` : "•••• •••• 9412";
 
   return (
     <div style={{ padding: "40px 16px", minHeight: "80vh", display: "flex", justifyContent: "center" }}>
@@ -257,9 +256,7 @@ export default async function VerifyIDPage({ params }) {
             <div style={{ fontSize: 13, fontFamily: "var(--font-mono)", color: "var(--primary)", fontWeight: 600 }}>
               ID: {employee.id}
             </div>
-            <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>
-              {typeLabel}
-            </div>
+            <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>{typeLabel}</div>
           </div>
 
           {/* Details Grid */}
@@ -276,7 +273,9 @@ export default async function VerifyIDPage({ params }) {
           >
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span style={{ color: "var(--text-muted)" }}>Duty Role</span>
-              <span style={{ fontWeight: 600, color: "var(--text)" }}>{employee.role || "Surveillance Technician"}</span>
+              <span style={{ fontWeight: 600, color: "var(--text)" }}>
+                {employee.role || "Surveillance Technician"}
+              </span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
               <span style={{ color: "var(--text-muted)" }}>Assignment Purpose</span>
@@ -292,7 +291,15 @@ export default async function VerifyIDPage({ params }) {
               <span style={{ color: "var(--text-muted)" }}>Masked Aadhaar Token</span>
               <span style={{ fontFamily: "var(--font-mono)", color: "var(--text)" }}>{maskedAadhaar}</span>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px dashed var(--border-subtle)", paddingTop: 6, marginTop: 4 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                borderTop: "1px dashed var(--border-subtle)",
+                paddingTop: 6,
+                marginTop: 4,
+              }}
+            >
               <span style={{ color: "var(--text-muted)" }}>Verified At (IST)</span>
               <span style={{ fontSize: 12, color: "var(--text-muted)" }}>{verificationTimestamp}</span>
             </div>

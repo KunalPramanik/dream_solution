@@ -31,6 +31,9 @@ export async function POST(req) {
     });
     return Response.json({ sessionId: session.id, url: session.url, amountPaise: plan.pricePaise });
   } catch (err) {
-    return Response.json({ error: err.message || "Tenant payment failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Tenant payment failed." },
+      { status: err.status || 500 }
+    );
   }
 }

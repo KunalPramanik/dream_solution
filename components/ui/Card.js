@@ -1,13 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 
-export function GlassPanel({
-  children,
-  className = "",
-  style = {},
-  onPointerMove,
-  ...rest
-}) {
+export function GlassPanel({ children, className = "", style = {}, onPointerMove, ...rest }) {
   const panelRef = useRef(null);
 
   const handlePointerMove = (e) => {
@@ -63,7 +57,8 @@ export function Card({
         display: "flex",
         flexDirection: "column",
         cursor: onClick ? "pointer" : "default",
-        transition: "box-shadow var(--duration-hover) var(--ease-standard), border-color var(--duration-hover) var(--ease-standard)",
+        transition:
+          "box-shadow var(--duration-hover) var(--ease-standard), border-color var(--duration-hover) var(--ease-standard)",
         ...style,
       }}
       {...rest}

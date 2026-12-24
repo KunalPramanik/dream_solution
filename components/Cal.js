@@ -18,10 +18,7 @@ export default function Cal({ from, to, onPick, booked = {}, total = 16 }) {
   const daysInMonth = new Date(y, mo + 1, 0).getDate();
   const todayStr = getTodayIST();
 
-  const cells = [
-    ...Array(firstDay).fill(null),
-    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
-  ];
+  const cells = [...Array(firstDay).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
 
   const pick = (dateStr) => {
     if (!from || to || dateStr < from) {
@@ -43,21 +40,11 @@ export default function Cal({ from, to, onPick, booked = {}, total = 16 }) {
   return (
     <div className="cal" role="region" aria-label="Camera Rental Availability Calendar">
       <div className="calh">
-        <button
-          type="button"
-          onClick={prevMonth}
-          aria-label="Previous month"
-          style={{ minWidth: 44, minHeight: 44 }}
-        >
+        <button type="button" onClick={prevMonth} aria-label="Previous month" style={{ minWidth: 44, minHeight: 44 }}>
           ‹
         </button>
         <b>{monthLabel}</b>
-        <button
-          type="button"
-          onClick={nextMonth}
-          aria-label="Next month"
-          style={{ minWidth: 44, minHeight: 44 }}
-        >
+        <button type="button" onClick={nextMonth} aria-label="Next month" style={{ minWidth: 44, minHeight: 44 }}>
           ›
         </button>
       </div>

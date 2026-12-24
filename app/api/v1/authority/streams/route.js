@@ -13,6 +13,6 @@ export async function GET(request) {
     return Response.json({ success: true, ...streamsResult });
   } catch (err) {
     const status = err.statusCode || 500;
-    return Response.json({ error: err.message, code: err.code || "STREAM_ACCESS_ERROR" }, { status });
+    return Response.json({ error: "Request failed.", code: err.code || "STREAM_ACCESS_ERROR" }, { status });
   }
 }

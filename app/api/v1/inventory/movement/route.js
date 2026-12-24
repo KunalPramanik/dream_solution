@@ -23,9 +23,15 @@ export async function GET(req) {
       return json({ error: "staffId is required." }, { status: 400 });
     }
 
+    // Technicians may only inspect their own issued holdings.
+    if (auth.user.role === Roles.TECHNICIAN && staffId !== auth.user.id) {
+      return json({ error: "Forbidden: technicians may only view their own holdings." }, { status: 403 });
+    }
+
     const holdings = getStaffHoldings(staffId);
     return json({ success: true, holdings });
   } catch (err) {
+    console.error("Inventory movement GET error:", err);
     return json({ error: "Error fetching staff holdings." }, { status: 500 });
   }
 }
@@ -68,6 +74,7 @@ export async function POST(req) {
 
     return json({ error: "Invalid action. Supported: 'issue' | 'return'." }, { status: 400 });
   } catch (err) {
-    return json({ error: err.message || "Error processing stock movement." }, { status: 500 });
+    console.error("Inventory movement POST error:", err);
+    return json({ error: "Error processing stock movement." }, { status: 500 });
   }
 }

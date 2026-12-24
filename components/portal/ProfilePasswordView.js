@@ -48,21 +48,52 @@ export default function ProfilePasswordView({ user }) {
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
       <Card title="My Account Profile" subtitle="Verified identity, role & jurisdiction scope">
         <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 13 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid var(--color-border-subtle)" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "8px 0",
+              borderBottom: "1px solid var(--color-border-subtle)",
+            }}
+          >
             <span style={{ color: "var(--color-text-muted)" }}>Staff ID</span>
             <strong style={{ fontFamily: "var(--font-mono)" }}>{user?.id || "—"}</strong>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid var(--color-border-subtle)" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "8px 0",
+              borderBottom: "1px solid var(--color-border-subtle)",
+            }}
+          >
             <span style={{ color: "var(--color-text-muted)" }}>Full Name</span>
             <strong>{user?.name || "—"}</strong>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid var(--color-border-subtle)" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "8px 0",
+              borderBottom: "1px solid var(--color-border-subtle)",
+            }}
+          >
             <span style={{ color: "var(--color-text-muted)" }}>Role</span>
             <Badge status="info" label={String(user?.role || "USER").toUpperCase()} />
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", borderBottom: "1px solid var(--color-border-subtle)" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "8px 0",
+              borderBottom: "1px solid var(--color-border-subtle)",
+            }}
+          >
             <span style={{ color: "var(--color-text-muted)" }}>Gate Status</span>
-            <Badge status={user?.accountState === "ACTIVE" ? "success" : "warning"} label={user?.accountState || "ACTIVE"} />
+            <Badge
+              status={user?.accountState === "ACTIVE" ? "success" : "warning"}
+              label={user?.accountState || "ACTIVE"}
+            />
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", padding: "8px 0" }}>
             <span style={{ color: "var(--color-text-muted)" }}>Jurisdiction</span>

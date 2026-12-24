@@ -20,8 +20,7 @@ export default function RouteSceneCanvas({ variant = "services", height = 180 })
     if (!container) return;
 
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let width = container.clientWidth || 320;
     let heightPx = container.clientHeight || height;

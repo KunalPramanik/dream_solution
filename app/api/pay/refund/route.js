@@ -28,6 +28,9 @@ export async function POST(req) {
 
     return Response.json({ success: true, refund });
   } catch (err) {
-    return Response.json({ error: err.message || "Refund failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Refund failed." },
+      { status: err.status || 500 }
+    );
   }
 }

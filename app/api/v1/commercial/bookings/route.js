@@ -82,7 +82,10 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (err) {
-    return json({ error: err.message || "Error creating booking." }, { status: err.status || 500 });
+    return json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Error creating booking." },
+      { status: err.status || 500 }
+    );
   }
 }
 
@@ -94,7 +97,8 @@ export async function PATCH(req) {
     if (!auth.ok) return auth.response;
     const caller = auth.user;
     const body = await req.json();
-    const { action, bookingId, newStatus, receiverName, receiverSignature, serialNumbersIssued, actualReturnDate } = body;
+    const { action, bookingId, newStatus, receiverName, receiverSignature, serialNumbersIssued, actualReturnDate } =
+      body;
 
     if (!bookingId) {
       return json({ error: "bookingId is required." }, { status: 400 });
@@ -166,6 +170,6 @@ export async function PATCH(req) {
 
     return json({ error: "Invalid action. Supported: 'issue_challan' | 'calculate_overdue'." }, { status: 400 });
   } catch (err) {
-    return json({ error: err.message || "Error updating booking." }, { status: 500 });
+    return json({ error: "Error updating booking." }, { status: 500 });
   }
 }

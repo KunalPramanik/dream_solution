@@ -14,8 +14,7 @@ export async function POST(req) {
     const body = await req.json().catch(() => ({}));
     const cookieHeader = req.headers.get("cookie") || "";
     const refreshMatch =
-      cookieHeader.match(/(?:^|;\s*)__Host-ds_refresh=([^;]+)/) ||
-      cookieHeader.match(/(?:^|;\s*)ds_refresh=([^;]+)/);
+      cookieHeader.match(/(?:^|;\s*)__Host-ds_refresh=([^;]+)/) || cookieHeader.match(/(?:^|;\s*)ds_refresh=([^;]+)/);
     const cookieRefresh = refreshMatch ? decodeURIComponent(refreshMatch[1]) : "";
     const refreshToken = body.refreshToken || cookieRefresh;
     const deviceId = body.deviceId || "default_device";
@@ -60,14 +59,17 @@ export async function POST(req) {
     if (isHttps) refreshCookie.push("Secure");
     headers.append("Set-Cookie", refreshCookie.join("; "));
 
-    return json({
-      status: "OK",
-      success: true,
-      tokens: {
-        accessToken: rotated.accessToken,
-        refreshToken: rotated.refreshToken,
+    return json(
+      {
+        status: "OK",
+        success: true,
+        tokens: {
+          accessToken: rotated.accessToken,
+          refreshToken: rotated.refreshToken,
+        },
       },
-    }, { headers });
+      { headers }
+    );
   } catch (err) {
     return json({ error: "Internal error refreshing token." }, { status: 500 });
   }

@@ -16,7 +16,12 @@ export default function WhyUsPage() {
       <Head
         k="WHY US"
         t={<LocalizedText k="pages.whyUsTitle" fallback="Considered systems. Connected support." />}
-        p={<LocalizedText k="pages.whyUsSubtitle" fallback="A clear view of our field experience, hardware standards, transparent pricing, and fast local deployment." />}
+        p={
+          <LocalizedText
+            k="pages.whyUsSubtitle"
+            fallback="A clear view of our field experience, hardware standards, transparent pricing, and fast local deployment."
+          />
+        }
       />
       <Reveal>
         <div style={{ marginBottom: 24 }}>
@@ -29,13 +34,13 @@ export default function WhyUsPage() {
         </div>
       </Reveal>
       <Reveal delay={60}>
-      <div className="grid">
-        {WHY.map(([t, d], i) => (
-          <Card key={t} cam={"0" + (i + 1)} t={t}>
-            <p style={{ lineHeight: 1.6 }}>{d}</p>
-          </Card>
-        ))}
-      </div>
+        <div className="grid">
+          {WHY.map(([t, d], i) => (
+            <Card key={t} cam={"0" + (i + 1)} t={t}>
+              <p style={{ lineHeight: 1.6 }}>{d}</p>
+            </Card>
+          ))}
+        </div>
       </Reveal>
       <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: 12 }}>
         <Link className="ds-btn-signal" href="/packages">

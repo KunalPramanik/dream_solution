@@ -13,7 +13,7 @@ export async function GET(request) {
     const history = listCheckIns({ staffId, venueId });
     return Response.json({ success: true, count: history.length, checkIns: history });
   } catch (err) {
-    return Response.json({ error: err.message, code: "CHECKIN_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "CHECKIN_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -54,6 +54,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, checkIn });
   } catch (err) {
-    return Response.json({ error: err.message, code: "CHECKIN_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "CHECKIN_FAILED" }, { status: 400 });
   }
 }

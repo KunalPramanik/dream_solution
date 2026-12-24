@@ -3,6 +3,11 @@
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
 
+const GeofenceStatus = {
+  INSIDE: "INSIDE",
+  OVERRIDDEN_INSIDE: "OVERRIDDEN_INSIDE",
+};
+
 const ShiftEventType = {
   START: "SHIFT_START",
   BREAK: "SHIFT_BREAK",
@@ -108,7 +113,9 @@ export default function AttendanceShiftTracker() {
         method: "POST",
         body: JSON.stringify({ events: offlineQueue }),
       });
-      setSyncStatus(`Sync Complete: ${syncResult.processedCount || offlineQueue.length} processed, ${syncResult.duplicatesCount || 0} duplicates.`);
+      setSyncStatus(
+        `Sync Complete: ${syncResult.processedCount || offlineQueue.length} processed, ${syncResult.duplicatesCount || 0} duplicates.`
+      );
       setOfflineQueue([]);
       await refreshData();
     } catch (err) {
@@ -227,7 +234,8 @@ export default function AttendanceShiftTracker() {
                 <span className="text-xs text-amber-400 font-medium">Simulate Offline Outbox Mode</span>
               </label>
               <p className="text-[10px] text-slate-500">
-                When enabled, shifts queue locally on the device (simulating zero network in remote booths) and sync idempotently on reconnect.
+                When enabled, shifts queue locally on the device (simulating zero network in remote booths) and sync
+                idempotently on reconnect.
               </p>
             </div>
 
@@ -306,7 +314,8 @@ export default function AttendanceShiftTracker() {
                       <td className="px-3 py-2.5">
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-medium ${
-                            ev.geofenceStatus === GeofenceStatus.INSIDE || ev.geofenceStatus === GeofenceStatus.OVERRIDDEN_INSIDE
+                            ev.geofenceStatus === GeofenceStatus.INSIDE ||
+                            ev.geofenceStatus === GeofenceStatus.OVERRIDDEN_INSIDE
                               ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
                               : "bg-rose-950 text-rose-400 border border-rose-800"
                           }`}

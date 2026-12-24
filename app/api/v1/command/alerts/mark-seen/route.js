@@ -1,8 +1,4 @@
-import {
-  markAlertSeen,
-  markAllAlertsSeen,
-  getUnseenAlertCount,
-} from "../../../../../../lib/alerts/alert-center.js";
+import { markAlertSeen, markAllAlertsSeen, getUnseenAlertCount } from "../../../../../../lib/alerts/alert-center.js";
 import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
 
 export async function POST(request) {

@@ -4,7 +4,8 @@ import { CLIENTS } from "../../lib/data";
 
 export const metadata = {
   title: "Clients & Sectors – M/S Dream Solutions",
-  description: "Organizations, government bodies, factories, exam centers, and communities served by M/S Dream Solutions.",
+  description:
+    "Organizations, government bodies, factories, exam centers, and communities served by M/S Dream Solutions.",
 };
 
 export default function ClientsPage() {

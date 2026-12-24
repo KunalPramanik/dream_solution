@@ -3,9 +3,11 @@ import Route3DBanner from "./3d/Route3DBanner.js";
 
 function inferSceneVariant(categoryText) {
   const s = String(categoryText || "").toUpperCase();
-  if (s.includes("PACKAGE") || s.includes("ESTIMATOR")) return { variant: "packages", caption: "3D Configuration Prisms" };
+  if (s.includes("PACKAGE") || s.includes("ESTIMATOR"))
+    return { variant: "packages", caption: "3D Configuration Prisms" };
   if (s.includes("BOOK") || s.includes("REQUEST")) return { variant: "booking", caption: "3D Viewfinder Gimbal" };
-  if (s.includes("SERVICE") || s.includes("CAMERA") || s.includes("FEED")) return { variant: "services", caption: "3D Surveillance Node" };
+  if (s.includes("SERVICE") || s.includes("CAMERA") || s.includes("FEED"))
+    return { variant: "services", caption: "3D Surveillance Node" };
   return { variant: "about", caption: "3D Architectural Optics" };
 }
 
@@ -25,8 +27,8 @@ export const Head = ({
     sceneVariant === false
       ? null
       : typeof sceneVariant === "string"
-      ? { variant: sceneVariant, caption: "Interactive 3D Optical Stage" }
-      : inferSceneVariant(displayCategory);
+        ? { variant: sceneVariant, caption: "Interactive 3D Optical Stage" }
+        : inferSceneVariant(displayCategory);
 
   const children = [];
   if (displayCategory) {
@@ -201,9 +203,7 @@ export const F = ({
         onChange: (e) => handleChange && handleChange(e.target.value),
         disabled,
       },
-      displayOptions.map((x) =>
-        React.createElement("option", { key: x, value: x }, x)
-      )
+      displayOptions.map((x) => React.createElement("option", { key: x, value: x }, x))
     );
   } else if (displayType === "area") {
     inputEl = React.createElement("textarea", {
@@ -227,12 +227,7 @@ export const F = ({
     });
   }
 
-  return React.createElement(
-    "label",
-    { className: isFull ? "full" : "" },
-    displayLabel,
-    inputEl
-  );
+  return React.createElement("label", { className: isFull ? "full" : "" }, displayLabel, inputEl);
 };
 
 // Consistent clean SVG Line Icons

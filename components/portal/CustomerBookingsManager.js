@@ -104,7 +104,8 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
             Customer Bookings & Event Ledger
           </h2>
           <p className="text-xs text-slate-400">
-            Real-time booking management, hardware allocation availability, advance payments, and one-click GST invoice conversion.
+            Real-time booking management, hardware allocation availability, advance payments, and one-click GST invoice
+            conversion.
           </p>
         </div>
 
@@ -113,9 +114,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
             type="button"
             onClick={() => setViewMode("table")}
             className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
-              viewMode === "table"
-                ? "bg-indigo-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              viewMode === "table" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
           >
             Table View
@@ -124,9 +123,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
             type="button"
             onClick={() => setViewMode("calendar")}
             className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
-              viewMode === "calendar"
-                ? "bg-indigo-600 text-white"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              viewMode === "calendar" ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
             }`}
           >
             Calendar View
@@ -165,9 +162,7 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
             Scheduled Visits &amp; Rental Calendar ({filtered.length} bookings)
           </div>
           {filtered.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-500">
-              No visits scheduled matching your filter.
-            </div>
+            <div className="py-8 text-center text-xs text-slate-500">No visits scheduled matching your filter.</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {Object.entries(
@@ -221,109 +216,113 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
           )}
         </div>
       ) : (
-      <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
-        <table className="w-full text-left text-xs text-slate-300">
-          <thead className="bg-slate-950 text-slate-400 uppercase font-semibold border-b border-slate-800">
-            <tr>
-              <th className="px-4 py-3">Booking ID</th>
-              <th className="px-4 py-3">Customer & Contact</th>
-              <th className="px-4 py-3">Rental Dates</th>
-              <th className="px-4 py-3">Total Amount</th>
-              <th className="px-4 py-3">Advance / Balance</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-800/60">
-            {filtered.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
+          <table className="w-full text-left text-xs text-slate-300">
+            <thead className="bg-slate-950 text-slate-400 uppercase font-semibold border-b border-slate-800">
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
-                  No bookings found matching query.
-                </td>
+                <th className="px-4 py-3">Booking ID</th>
+                <th className="px-4 py-3">Customer & Contact</th>
+                <th className="px-4 py-3">Rental Dates</th>
+                <th className="px-4 py-3">Total Amount</th>
+                <th className="px-4 py-3">Advance / Balance</th>
+                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 text-right">Actions</th>
               </tr>
-            ) : (
-              filtered.map((b) => (
-                <tr key={b.id} className="hover:bg-slate-800/40 transition">
-                  <td className="px-4 py-3 font-mono font-medium text-indigo-400">
-                    <div>{b.id}</div>
-                    <div className="text-[10px] text-slate-500">{b.venueName || "Assigned Site"}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="font-semibold text-white">{b.customerName}</div>
-                    <div className="text-[10px] text-slate-400">{b.customerPhone}</div>
-                  </td>
-                  <td className="px-4 py-3 text-[11px] text-slate-300">
-                    <div>{b.rentalStart}</div>
-                    <div className="text-[10px] text-slate-500">to {b.rentalEnd}</div>
-                  </td>
-                  <td className="px-4 py-3 font-mono font-bold text-white">
-                    ₹{((b.totalAmountPaise || 0) / 100).toFixed(2)}
-                  </td>
-                  <td className="px-4 py-3 text-[11px] font-mono">
-                    <span className="text-emerald-400">Paid: ₹{((b.advancePaidPaise || 0) / 100).toFixed(2)}</span>
-                    <div className="text-rose-400 text-[10px]">Due: ₹{((b.balanceDuePaise || 0) / 100).toFixed(2)}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-mono ${
-                        b.status === BookingStatus.CONFIRMED
-                          ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                          : b.status === BookingStatus.IN_PROGRESS
-                          ? "bg-blue-950 text-blue-400 border border-blue-800"
-                          : "bg-slate-800 text-slate-300 border border-slate-700"
-                      }`}
-                    >
-                      {b.status}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
-                    {b.customerPhone && (
-                      <a
-                        href={`tel:${b.customerPhone}`}
-                        className="inline-block px-2.5 py-1 bg-emerald-700 hover:bg-emerald-600 text-white rounded text-[11px] font-medium transition no-underline"
-                      >
-                        Call
-                      </a>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => handleViewBooking(b)}
-                      className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 rounded text-[11px] font-medium transition"
-                    >
-                      View
-                    </button>
-                    <button
-                      type="button"
-                      disabled={creatingInvoiceId === b.id}
-                      onClick={() => handleCreateInvoice(b.id)}
-                      className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded text-[11px] font-medium transition"
-                    >
-                      {creatingInvoiceId === b.id ? "Creating..." : "Invoice"}
-                    </button>
-                    <select
-                      value={b.status}
-                      onChange={(e) => handleStatusChange(b.id, e.target.value)}
-                      className="bg-slate-950 border border-slate-700 text-[10px] text-slate-300 rounded px-1.5 py-1"
-                    >
-                      <option value={BookingStatus.NEW}>NEW</option>
-                      <option value={BookingStatus.CONFIRMED}>CONFIRMED</option>
-                      <option value={BookingStatus.IN_PROGRESS}>IN_PROGRESS</option>
-                      <option value={BookingStatus.COMPLETED}>COMPLETED</option>
-                      <option value={BookingStatus.CANCELLED}>CANCELLED</option>
-                    </select>
+            </thead>
+            <tbody className="divide-y divide-slate-800/60">
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center text-slate-500">
+                    No bookings found matching query.
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              ) : (
+                filtered.map((b) => (
+                  <tr key={b.id} className="hover:bg-slate-800/40 transition">
+                    <td className="px-4 py-3 font-mono font-medium text-indigo-400">
+                      <div>{b.id}</div>
+                      <div className="text-[10px] text-slate-500">{b.venueName || "Assigned Site"}</div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="font-semibold text-white">{b.customerName}</div>
+                      <div className="text-[10px] text-slate-400">{b.customerPhone}</div>
+                    </td>
+                    <td className="px-4 py-3 text-[11px] text-slate-300">
+                      <div>{b.rentalStart}</div>
+                      <div className="text-[10px] text-slate-500">to {b.rentalEnd}</div>
+                    </td>
+                    <td className="px-4 py-3 font-mono font-bold text-white">
+                      ₹{((b.totalAmountPaise || 0) / 100).toFixed(2)}
+                    </td>
+                    <td className="px-4 py-3 text-[11px] font-mono">
+                      <span className="text-emerald-400">Paid: ₹{((b.advancePaidPaise || 0) / 100).toFixed(2)}</span>
+                      <div className="text-rose-400 text-[10px]">
+                        Due: ₹{((b.balanceDuePaise || 0) / 100).toFixed(2)}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-mono ${
+                          b.status === BookingStatus.CONFIRMED
+                            ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
+                            : b.status === BookingStatus.IN_PROGRESS
+                              ? "bg-blue-950 text-blue-400 border border-blue-800"
+                              : "bg-slate-800 text-slate-300 border border-slate-700"
+                        }`}
+                      >
+                        {b.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                      {b.customerPhone && (
+                        <a
+                          href={`tel:${b.customerPhone}`}
+                          className="inline-block px-2.5 py-1 bg-emerald-700 hover:bg-emerald-600 text-white rounded text-[11px] font-medium transition no-underline"
+                        >
+                          Call
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleViewBooking(b)}
+                        className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 rounded text-[11px] font-medium transition"
+                      >
+                        View
+                      </button>
+                      <button
+                        type="button"
+                        disabled={creatingInvoiceId === b.id}
+                        onClick={() => handleCreateInvoice(b.id)}
+                        className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded text-[11px] font-medium transition"
+                      >
+                        {creatingInvoiceId === b.id ? "Creating..." : "Invoice"}
+                      </button>
+                      <select
+                        value={b.status}
+                        onChange={(e) => handleStatusChange(b.id, e.target.value)}
+                        className="bg-slate-950 border border-slate-700 text-[10px] text-slate-300 rounded px-1.5 py-1"
+                      >
+                        <option value={BookingStatus.NEW}>NEW</option>
+                        <option value={BookingStatus.CONFIRMED}>CONFIRMED</option>
+                        <option value={BookingStatus.IN_PROGRESS}>IN_PROGRESS</option>
+                        <option value={BookingStatus.COMPLETED}>COMPLETED</option>
+                        <option value={BookingStatus.CANCELLED}>CANCELLED</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {bannerMsg && (
         <div className="p-3 bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs rounded-lg flex justify-between items-center">
           <span>✓ {bannerMsg}</span>
-          <button type="button" onClick={() => setBannerMsg("")} className="text-emerald-400 hover:text-white">✕</button>
+          <button type="button" onClick={() => setBannerMsg("")} className="text-emerald-400 hover:text-white">
+            ✕
+          </button>
         </div>
       )}
 
@@ -336,7 +335,8 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
                 <div className="text-xs font-mono text-indigo-400">{selectedBooking.id}</div>
                 <h3 className="text-lg font-bold text-white mt-0.5">{selectedBooking.customerName}</h3>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  {selectedBooking.customerPhone} {selectedBooking.customerEmail ? `• ${selectedBooking.customerEmail}` : ""}
+                  {selectedBooking.customerPhone}{" "}
+                  {selectedBooking.customerEmail ? `• ${selectedBooking.customerEmail}` : ""}
                 </div>
               </div>
               <button
@@ -366,7 +366,8 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
                   {selectedBooking.rentalStart} to {selectedBooking.rentalEnd}
                 </div>
                 <div className="text-slate-400 mt-1">
-                  Duration: <span className="text-emerald-400 font-semibold">{selectedBooking.rentalDays || 1} day(s)</span>
+                  Duration:{" "}
+                  <span className="text-emerald-400 font-semibold">{selectedBooking.rentalDays || 1} day(s)</span>
                 </div>
                 <div className="text-slate-400 mt-0.5">Status: {selectedBooking.status}</div>
               </div>
@@ -374,17 +375,23 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
               <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
                 <div className="text-slate-400 mb-1">Equipment &amp; Scope</div>
                 <div className="text-white">
-                  {selectedBooking.cameraCount ? `${selectedBooking.cameraCount} Cameras` : selectedBooking.serviceType || "CCTV Package"}
+                  {selectedBooking.cameraCount
+                    ? `${selectedBooking.cameraCount} Cameras`
+                    : selectedBooking.serviceType || "CCTV Package"}
                 </div>
                 {(selectedBooking.cameraBrand || selectedBooking.cameraResolution || selectedBooking.recorderType) && (
                   <div className="text-slate-400 mt-0.5">
-                    {[selectedBooking.cameraBrand, selectedBooking.cameraResolution, selectedBooking.recorderType].filter(Boolean).join(" • ")}
+                    {[selectedBooking.cameraBrand, selectedBooking.cameraResolution, selectedBooking.recorderType]
+                      .filter(Boolean)
+                      .join(" • ")}
                   </div>
                 )}
                 {Array.isArray(selectedBooking.items) && selectedBooking.items.length > 0 && (
                   <ul className="mt-1.5 space-y-0.5 text-slate-300">
                     {selectedBooking.items.map((it, idx) => (
-                      <li key={idx}>• {it.name || it.itemName} × {it.qty || it.quantity || 1}</li>
+                      <li key={idx}>
+                        • {it.name || it.itemName} × {it.qty || it.quantity || 1}
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -420,13 +427,14 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
                   <span className="font-semibold text-amber-400">
                     Customer Camera Floor Plan ({selectedBooking.cameraPlan.spaceType || "site"})
                   </span>
-                  <span className="text-slate-400">
-                    {selectedBooking.cameraPlan.cameras.length} camera(s) placed
-                  </span>
+                  <span className="text-slate-400">{selectedBooking.cameraPlan.cameras.length} camera(s) placed</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] text-slate-300">
                   {selectedBooking.cameraPlan.cameras.map((cam, idx) => (
-                    <div key={cam.id || idx} className="px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono">
+                    <div
+                      key={cam.id || idx}
+                      className="px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono"
+                    >
                       {cam.label || cam.id}: ({cam.x}%, {cam.y}%) • {cam.angle}°
                     </div>
                   ))}

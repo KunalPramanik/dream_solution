@@ -16,9 +16,29 @@ export async function GET(req) {
     });
     if (!auth.ok) return auth.response;
 
-    const reports = getIncidentReports();
+    let reports = getIncidentReports();
+
+    // Row-level jurisdiction scoping: DEO sees their district, technicians see their own reports.
+    if (auth.user.role === Roles.DEO) {
+      const district = String(auth.user.jurisdiction?.district || "")
+        .trim()
+        .toLowerCase();
+      if (!district) {
+        return json({ error: "District jurisdiction is not configured for this account." }, { status: 403 });
+      }
+      reports = reports.filter(
+        (r) =>
+          String(r.district || "")
+            .trim()
+            .toLowerCase() === district
+      );
+    } else if (auth.user.role === Roles.TECHNICIAN) {
+      reports = reports.filter((r) => r.reportedByStaffId === auth.user.id);
+    }
+
     return json({ success: true, count: reports.length, reports });
   } catch (err) {
+    console.error("Loss report GET error:", err);
     return json({ error: "Error fetching incident reports." }, { status: 500 });
   }
 }
@@ -31,7 +51,15 @@ export async function POST(req) {
     if (!auth.ok) return auth.response;
     const caller = auth.user;
     const body = await req.json();
-    const { serialNumber, conditionReported = AssetCondition.FAULTY, reason, photoUrl, gpsLocation, jobVenueId, district } = body;
+    const {
+      serialNumber,
+      conditionReported = AssetCondition.FAULTY,
+      reason,
+      photoUrl,
+      gpsLocation,
+      jobVenueId,
+      district,
+    } = body;
 
     if (!serialNumber || !reason) {
       return json({ error: "serialNumber and reason are required." }, { status: 400 });
@@ -45,7 +73,7 @@ export async function POST(req) {
       gpsLocation,
       jobVenueId,
       district,
-      reportedByStaffId: caller?.id || decoded.sub,
+      reportedByStaffId: caller.id,
     });
 
     return json({
@@ -54,7 +82,8 @@ export async function POST(req) {
       incident,
     });
   } catch (err) {
-    return json({ error: err.message || "Error submitting incident report." }, { status: 500 });
+    console.error("Loss report POST error:", err);
+    return json({ error: "Error submitting incident report." }, { status: 500 });
   }
 }
 
@@ -85,6 +114,7 @@ export async function PATCH(req) {
       incident: approved,
     });
   } catch (err) {
-    return json({ error: err.message || "Error approving loss incident." }, { status: 500 });
+    console.error("Loss report PATCH error:", err);
+    return json({ error: "Error approving loss incident." }, { status: 500 });
   }
 }

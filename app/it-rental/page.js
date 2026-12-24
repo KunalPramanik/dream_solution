@@ -42,11 +42,19 @@ export default function ItRentalPage() {
         <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
           IT &amp; CONTROL-ROOM HARDWARE
         </span>
-        <h1 style={{ margin: "10px 0 12px", fontSize: "clamp(32px, 4.4vw, 52px)", lineHeight: 1.06, color: "var(--color-text)" }}>
+        <h1
+          style={{
+            margin: "10px 0 12px",
+            fontSize: "clamp(32px, 4.4vw, 52px)",
+            lineHeight: 1.06,
+            color: "var(--color-text)",
+          }}
+        >
           Workstations, displays &amp; backup power on demand.
         </h1>
         <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-          Pre-tested laptops, control-room displays, printers, and UPS units rented alongside CCTV deployments or as standalone office infrastructure.
+          Pre-tested laptops, control-room displays, printers, and UPS units rented alongside CCTV deployments or as
+          standalone office infrastructure.
         </p>
       </div>
 

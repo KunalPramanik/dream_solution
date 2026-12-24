@@ -131,7 +131,10 @@ export default function RateMatrixManager() {
 
   if (loadError) {
     return (
-      <div className="p-6 bg-slate-900 rounded-xl" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+      <div
+        className="p-6 bg-slate-900 rounded-xl"
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}
+      >
         <span style={{ color: "var(--color-danger)", fontSize: 13 }}>{loadError}</span>
         <button type="button" onClick={reloadRates} className="px-4 py-2 bg-emerald-600 rounded-lg text-xs">
           Retry
@@ -160,7 +163,9 @@ export default function RateMatrixManager() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="text-right text-xs mr-1">
-            <div className="text-slate-400">Published Version: <span className="font-mono text-emerald-400 font-bold">v{publishedInfo?.version}</span></div>
+            <div className="text-slate-400">
+              Published Version: <span className="font-mono text-emerald-400 font-bold">v{publishedInfo?.version}</span>
+            </div>
             <div className="text-[10px] text-slate-500">Working Version: v{currentVersion.version}</div>
           </div>
           <button
@@ -190,7 +195,9 @@ export default function RateMatrixManager() {
       {syncStatus && (
         <div className="p-3 bg-emerald-950/60 border border-emerald-800 text-emerald-300 text-xs rounded-lg flex justify-between items-center">
           <span>✓ {syncStatus}</span>
-          <button onClick={() => setSyncStatus("")} className="text-emerald-400">✕</button>
+          <button onClick={() => setSyncStatus("")} className="text-emerald-400">
+            ✕
+          </button>
         </div>
       )}
 
@@ -243,9 +250,7 @@ export default function RateMatrixManager() {
                 <td className="px-4 py-3 font-mono font-bold text-emerald-400">
                   ₹{(item.dailyRentalPaise / 100).toFixed(2)} / day
                 </td>
-                <td className="px-4 py-3 font-mono text-slate-400">
-                  ₹{(item.purchasePaise / 100).toFixed(2)}
-                </td>
+                <td className="px-4 py-3 font-mono text-slate-400">₹{(item.purchasePaise / 100).toFixed(2)}</td>
                 <td className="px-4 py-3 text-right">
                   <button
                     onClick={() => {
@@ -270,7 +275,9 @@ export default function RateMatrixManager() {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-sm w-full shadow-2xl">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-sm font-bold text-white">Edit Rate: {editingItem}</h3>
-              <button onClick={() => setEditingItem(null)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setEditingItem(null)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             <form onSubmit={handleSaveItemRate} className="space-y-3 text-xs">
@@ -324,7 +331,13 @@ export default function RateMatrixManager() {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-md w-full shadow-2xl">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-sm font-bold text-white">Add Custom Rate Type / Equipment</h3>
-              <button type="button" onClick={() => setShowAddTypeModal(false)} className="text-slate-400 hover:text-white">✕</button>
+              <button
+                type="button"
+                onClick={() => setShowAddTypeModal(false)}
+                className="text-slate-400 hover:text-white"
+              >
+                ✕
+              </button>
             </div>
 
             <form onSubmit={handleAddCustomType} className="space-y-3 text-xs">

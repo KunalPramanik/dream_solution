@@ -1,16 +1,7 @@
 "use client";
 import React, { useId } from "react";
 
-export function Field({
-  label,
-  required = false,
-  hint,
-  error,
-  children,
-  className = "",
-  style = {},
-  id: customId,
-}) {
+export function Field({ label, required = false, hint, error, children, className = "", style = {}, id: customId }) {
   const autoId = useId();
   const id = customId || autoId;
   const hintId = hint ? `${id}-hint` : undefined;
