@@ -1,6 +1,6 @@
 # M/S Dream Solutions — Premium 3D CCTV & Infrastructure Management System
 
-A production-grade command center and management system built with **Next.js 14 (App Router)**, **React 18**, and **Three.js**. Designed specifically for **M/S Dream Solutions** (Proprietor: Gopal Chakraborty) to orchestrate large-scale **Election Webcasting**, **Board Examination Hall Surveillance**, **Durga Puja Mega Pandal Crowd Control**, **Highway Naka Checking**, and **Factory / Rice Mill Yard CCTV Deployments** across all 23 districts of West Bengal.
+A production-grade command center and management system built with **Next.js 16 (App Router)**, **React 19**, and **Three.js**. Designed specifically for **M/S Dream Solutions** (Proprietor: Gopal Chakraborty) to orchestrate large-scale **Election Webcasting**, **Board Examination Hall Surveillance**, **Durga Puja Mega Pandal Crowd Control**, **Highway Naka Checking**, and **Factory / Rice Mill Yard CCTV Deployments** across all 23 districts of West Bengal.
 
 ---
 
@@ -27,7 +27,7 @@ A production-grade command center and management system built with **Next.js 14 
      - `[F12]`: Immutable Security Audit Trail & Pass Logs
 
 3. **West Bengal 23-District Administrative Geo-Hierarchy (`lib/wbLocations.js`):**
-   - Covers all 23 districts (*Purba Bardhaman, Paschim Bardhaman, Nadia, Hooghly, Kolkata, North 24 Parganas, South 24 Parganas, Howrah, Murshidabad, Birbhum, Bankura, Purulia, Paschim Medinipur, Purba Medinipur, Jhargram, Malda, Uttar Dinajpur, Dakshin Dinajpur, Jalpaiguri, Alipurduar, Cooch Behar, Darjeeling, Kalimpong*).
+   - Covers all 23 districts (_Purba Bardhaman, Paschim Bardhaman, Nadia, Hooghly, Kolkata, North 24 Parganas, South 24 Parganas, Howrah, Murshidabad, Birbhum, Bankura, Purulia, Paschim Medinipur, Purba Medinipur, Jhargram, Malda, Uttar Dinajpur, Dakshin Dinajpur, Jalpaiguri, Alipurduar, Cooch Behar, Darjeeling, Kalimpong_).
    - Cascading dropdowns: District ➔ Sub-Division ➔ Block/Municipality ➔ Village/Ward ➔ Predefined Polling Booths, Exam Centers, and Mega Pandals.
    - Dynamic `+ Enter Custom Venue` mode with automatic Lat/Lng and PIN population.
 
@@ -46,8 +46,8 @@ A production-grade command center and management system built with **Next.js 14 
      - `+ Highway Naka Kit` (4 Bullets + 1 Solar 4G + 1 Router + 4 Adapters)
 
 5. **Two-Factor Employee OTP Verification (`EmpOtpVerification.js`):**
-   - 6-digit SMS/WhatsApp OTP dispatch via `/api/auth/otp/send`.
-   - HMAC-SHA256 salted verification via `/api/auth/otp/verify`.
+   - 6-digit email/SMS OTP dispatch via `/api/v1/auth/otp/request`.
+   - HMAC-SHA256 salted verification via `/api/v1/auth/otp/verify`, with purpose namespacing, attempt limits, and single-use enforcement.
    - Green Holographic Confirmation Badge `[IDENTITY CONFIRMED · EQUIPMENT HANDOVER AUTHORIZED]` with automatic audit trail logging.
 
 6. **Multi-Tier Role-Based Access Control (RBAC):**
@@ -63,6 +63,7 @@ A production-grade command center and management system built with **Next.js 14 
 Access to the M/S Dream Solutions management portal enforces strict Multi-Factor Authentication (PIN + OTP) with initial gate verification and zero hardcoded credentials.
 
 ### Owner Bootstrap Process
+
 For fresh environments, initialize the Owner account securely via the CLI:
 
 ```bash
@@ -73,6 +74,7 @@ npm run bootstrap:owner
 This interactive CLI command prompts for the Owner's registered email, phone number, and generates a one-time temporary initialization token. On first sign-in through the portal gate (`/portal/gate`), the user is forced to establish a secure custom PIN and verify email ownership before administrative dashboard access is granted.
 
 ### Role & Jurisdiction Hierarchy
+
 - **Super Admin (Owner):** Full visibility across all 23 districts of West Bengal and global inventory.
 - **District Nodal Officer (SDO/DEO):** Scoped access strictly restricted to their assigned district.
 - **Block Nodal Officer (BDO):** Scoped access strictly restricted to their assigned block.
@@ -83,20 +85,23 @@ This interactive CLI command prompts for the Owner's registered email, phone num
 ## 3. Installation & Local Development
 
 ### Prerequisites
-- Node.js 18.17+ or 20+
-- npm 9+ or 10+
+
+- Node.js 22.x (matches CI; Next.js 16 requires Node 20.9+)
+- npm 10+
 
 ### Setup Commands
+
 ```bash
 # 1. Clone repository
-git clone https://github.com/dreamsolutions/cctv-command-hub.git
+git clone https://github.com/KunalPramanik/dream_solution.git
 cd dream-solutions
 
-# 2. Install dependencies
-npm install
+# 2. Install dependencies (exact lockfile versions)
+npm ci
 
 # 3. Configure environment
 cp .env.example .env.local
+# Fill in every required server secret listed below; the app fails closed if any is missing.
 
 # 4. Start local development server (Port 3005)
 npm run dev
@@ -108,31 +113,38 @@ The portal will be live at `http://localhost:3005/portal`.
 
 ## 4. Environment Configuration (`.env.example`)
 
-Copy `.env.example` to `.env.local` and configure your deployment parameters:
+Copy `.env.example` to `.env.local` and configure deployment parameters. Server startup/build fails closed when required secrets are missing or too short (see `lib/config/env.server.js`).
 
 ```env
-# Server Port
-PORT=3005
-
-# Owner / Super Admin Identity (Configured during bootstrap)
 OWNER_PHONE=
 OWNER_EMAIL=
 
-# Session Security & Salts (Generate with: openssl rand -base64 32)
+# Required server secrets (generate with: openssl rand -hex 32)
 AUTH_SECRET=
 CRON_SECRET=
+STORAGE_ENCRYPTION_KEY=
+PASSWORD_PEPPER=
+PIN_PEPPER=
+FIELD_ENCRYPTION_KEY=
+BLIND_INDEX_KEY=
 
-# Storage Directory (default: ./data)
+# Storage
 DATA_DIR=./data
 STORAGE_DIR=./data/storage
 
-# Notification Hooks (Optional WhatsApp & SMS Gateways)
-WHATSAPP_API_KEY=
-WHATSAPP_PHONE_NUMBER_ID=
-TWILIO_ACCOUNT_SID=
-TWILIO_AUTH_TOKEN=
-TWILIO_PHONE_NUMBER=
+# Optional integrations
+DATABASE_URL=
+REDIS_URL=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+WA_TOKEN=
+WA_PHONE_ID=
+FAST2SMS_API_KEY=
+EMAIL_WEBHOOK_URL=
 ```
+
+`TENANT_TERMS_VERSION` (default `1.0`) controls the tenant onboarding terms version enforced server-side.
 
 ---
 
@@ -147,5 +159,25 @@ npm run start
 ```
 
 ### Deployment Recommendations
+
 - **Node.js Server with Persistent Volume:** Deploy on a VPS, Railway, Render, or AWS EC2 with a persistent disk attached to `./data` so `db.json` retains all state.
+- **Docker:** The `Dockerfile` uses build-time placeholder secrets only in the builder stage and requires `DOCKER_BUILD=1` for standalone output. Supply real `AUTH_SECRET`, `CRON_SECRET`, `STORAGE_ENCRYPTION_KEY`, `PASSWORD_PEPPER`, `PIN_PEPPER`, `FIELD_ENCRYPTION_KEY`, and `BLIND_INDEX_KEY` at runtime (see `docker-compose.yml`).
 - **HTTPS Enforcement:** Reverse proxy behind Nginx or Cloudflare SSL (browsers mandate HTTPS for HTML5 Geolocation and camera access).
+- **No production deployment is performed by the automated audit work; owner approval is required.**
+
+---
+
+## 6. Quality Gates
+
+| Command                                                         | Purpose                                                                                                                                                                                      |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`                                                      | Runs all node:test suites in `tests/` (GST, auth/JWT/OTP/gate/CSRF, RBAC/jurisdiction/audit chain, file encryption/upload/download IDOR, Stripe/Razorpay, tenant isolation, booking ledger). |
+| `npm run typecheck`                                             | `tsc --noEmit`                                                                                                                                                                               |
+| `npm run lint`                                                  | ESLint 9 with Next.js, React Hooks, and jsx-a11y rules (currently 0 errors; warnings tracked in `docs/INDEPENDENT_AUDIT_REPORT.md`).                                                         |
+| `npm run format:check`                                          | Prettier format verification.                                                                                                                                                                |
+| `npm run test:contrast`                                         | WCAG 2.1 AA token contrast checks (26/26).                                                                                                                                                   |
+| `npm run test:i18n`                                             | Translation key parity across `en`, `bn`, `hi` (83 keys).                                                                                                                                    |
+| `npm run check:hygiene` / `check:public-clean` / `scan:secrets` | Repo hygiene, public-site cleanliness, and secret scanning.                                                                                                                                  |
+| `npx prisma validate`                                           | Prisma schema validation.                                                                                                                                                                    |
+
+Latest verified results and known limitations are in `docs/FUNCTIONAL_REGRESSION_REPORT.md`, `docs/INDEPENDENT_AUDIT_REPORT.md`, and `docs/REMAINING_OWNER_ACTIONS.md`.

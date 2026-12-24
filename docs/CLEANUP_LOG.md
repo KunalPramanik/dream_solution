@@ -12,12 +12,12 @@ Only generated, regenerable files were removed. Tracked source, lockfiles, asset
 
 ## Deletions
 
-| Path | Kind | Size (bytes) | Files | Reason | Regeneration |
-| --- | --- | ---: | ---: | --- | --- |
-| `.next/` | Next.js build cache/output | 522,065,177 | 1,170 | Build artifact; recreated by `npm run dev` or `npm run build` | `npm ci && npm run build` |
-| `node_modules/` | Installed dependencies | 902,828,622 | 29,619 | Install output; restore exactly from `package-lock.json` | `npm ci` |
-| `tsconfig.tsbuildinfo` | TypeScript incremental cache | 361,092 | 1 | Local compiler cache; ignored by Git | `npm run typecheck` |
-| `data/db.json.tmp.15524.1797502629922.f913cfde` | Orphaned atomic-write temp file | 44,828 | 1 | Temporary write artifact, not an application data store | N/A |
+| Path                                            | Kind                            | Size (bytes) |  Files | Reason                                                        | Regeneration              |
+| ----------------------------------------------- | ------------------------------- | -----------: | -----: | ------------------------------------------------------------- | ------------------------- |
+| `.next/`                                        | Next.js build cache/output      |  522,065,177 |  1,170 | Build artifact; recreated by `npm run dev` or `npm run build` | `npm ci && npm run build` |
+| `node_modules/`                                 | Installed dependencies          |  902,828,622 | 29,619 | Install output; restore exactly from `package-lock.json`      | `npm ci`                  |
+| `tsconfig.tsbuildinfo`                          | TypeScript incremental cache    |      361,092 |      1 | Local compiler cache; ignored by Git                          | `npm run typecheck`       |
+| `data/db.json.tmp.15524.1797502629922.f913cfde` | Orphaned atomic-write temp file |       44,828 |      1 | Temporary write artifact, not an application data store       | N/A                       |
 
 Total removed: approximately 1.36 GB across 30,791 files/directories entries.
 
@@ -25,14 +25,14 @@ No `dist/`, `build/`, `coverage/`, `.vercel/`, or `.turbo/` directory was presen
 
 ## Explicitly Preserved
 
-| Path | Reason |
-| --- | --- |
-| `.env.local` | Local secrets/configuration; ignored by Git, not committed |
+| Path                                                                                                                | Reason                                                                    |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `.env.local`                                                                                                        | Local secrets/configuration; ignored by Git, not committed                |
 | `data/db.json`, `data/users-store.json`, `data/invoices-store.json`, `data/invoice-sequences.json`, `data/storage/` | Local application data; ignored by Git and not part of the cleanup commit |
-| `backups/` | Owner backups and pre-audit snapshots; ignored by Git |
-| `package.json`, `package-lock.json` | Dependency manifest and reproducible lockfile |
-| `app/`, `components/`, `lib/`, `prisma/`, `public/`, `scripts/`, `styles/`, `locales/` | Application source, schema, assets, and tooling |
-| `docs/` | Existing untracked reports preserved and completed during this pass |
+| `backups/`                                                                                                          | Owner backups and pre-audit snapshots; ignored by Git                     |
+| `package.json`, `package-lock.json`                                                                                 | Dependency manifest and reproducible lockfile                             |
+| `app/`, `components/`, `lib/`, `prisma/`, `public/`, `scripts/`, `styles/`, `locales/`                              | Application source, schema, assets, and tooling                           |
+| `docs/`                                                                                                             | Existing untracked reports preserved and completed during this pass       |
 
 ## `.gitignore` Changes
 
