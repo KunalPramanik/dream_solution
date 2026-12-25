@@ -185,7 +185,10 @@ export default function AuditAlertCenter() {
                             {entry.entityType}:{entry.entityId}
                           </span>
                         </td>
-                        <td className="px-4 py-3 font-mono text-[10px] text-slate-500 truncate max-w-[120px]">
+                        <td
+                          className="ds-hash-cell px-4 py-3 font-mono text-[10px] text-slate-500"
+                          title={entry.hash || entry.currentHash}
+                        >
                           {entry.hash || entry.currentHash}
                         </td>
                       </tr>

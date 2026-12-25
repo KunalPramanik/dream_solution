@@ -52,6 +52,24 @@ export const PORTAL_NAV_ITEMS = [
     roles: ["owner", "technical_admin", "stock_manager"],
   },
   {
+    id: "loss",
+    labelKey: "portal.loss",
+    fallback: "Loss & Fault",
+    href: "/portal/loss",
+    shortcut: "Alt+4",
+    icon: "18",
+    roles: ["owner", "technical_admin", "stock_manager"],
+  },
+  {
+    id: "config",
+    labelKey: "portal.config",
+    fallback: "Equipment Config",
+    href: "/portal/config",
+    shortcut: "Alt+5",
+    icon: "19",
+    roles: ["owner", "technical_admin", "stock_manager"],
+  },
+  {
     id: "roster",
     labelKey: "portal.roster",
     fallback: "Staff Roster",
@@ -168,6 +186,34 @@ export const PORTAL_NAV_ITEMS = [
     icon: "17",
     roles: ["owner", "technical_admin", "deo", "authority", "block_officer", "exam_superintendent", "puja_organizer"],
   },
+  {
+    id: "gate",
+    labelKey: "portal.gate",
+    fallback: "First-Login PIN Gate",
+    href: "/portal/gate",
+    shortcut: "Alt+G",
+    icon: "20",
+    roles: ["owner", "technical_admin"],
+  },
+  {
+    id: "profile",
+    labelKey: "portal.profile",
+    fallback: "My Profile & Password",
+    href: "/portal/profile",
+    shortcut: "Alt+P",
+    icon: "21",
+    roles: [
+      "owner",
+      "technical_admin",
+      "stock_manager",
+      "deo",
+      "authority",
+      "block_officer",
+      "exam_superintendent",
+      "puja_organizer",
+      "technician",
+    ],
+  },
 ];
 
 export function getVisibleNavItems(role, customPermissions = null) {
@@ -195,8 +241,8 @@ export function PortalSidebar({
     <aside
       className="ds-portal-sidebar"
       style={{
-        width: collapsed ? 64 : 248,
-        minWidth: collapsed ? 64 : 248,
+        width: collapsed ? 68 : 300,
+        minWidth: collapsed ? 68 : 300,
         height: "100dvh",
         background: "var(--color-surface)",
         borderRight: "1px solid var(--color-border-subtle)",
@@ -224,10 +270,18 @@ export function PortalSidebar({
               ◉
             </span>
             <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text)", letterSpacing: "0.04em" }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--color-text)", letterSpacing: "0.07em" }}>
                 DREAM SOLUTIONS
               </div>
-              <div style={{ fontSize: 10, color: "var(--color-primary)", fontWeight: 700, letterSpacing: "0.06em" }}>
+              <div
+                style={{
+                  fontSize: 9.5,
+                  color: "var(--color-primary)",
+                  fontWeight: 700,
+                  letterSpacing: "0.12em",
+                  marginTop: 2,
+                }}
+              >
                 OPERATIONS PORTAL
               </div>
             </div>
@@ -280,14 +334,14 @@ export function PortalSidebar({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: collapsed ? "center" : "space-between",
-                gap: 8,
-                padding: collapsed ? "10px 0" : "8px 12px",
-                borderRadius: "var(--radius-md)",
+                gap: 6,
+                padding: collapsed ? "10px 0" : "8px 10px",
+                borderRadius: 12,
                 background: isActive ? "var(--color-surface-2)" : "transparent",
                 color: isActive ? "var(--color-primary)" : "var(--color-text)",
                 border: isActive ? "1px solid var(--color-primary)" : "1px solid transparent",
-                fontWeight: isActive ? 600 : 500,
-                fontSize: 13,
+                fontWeight: isActive ? 700 : 500,
+                fontSize: 12.5,
                 cursor: "pointer",
                 textAlign: "left",
                 overflow: "hidden",

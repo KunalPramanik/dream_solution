@@ -1,7 +1,9 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import GateStepper from "../../components/vault-lens/GateStepper";
+import { ThemeSwitch } from "../../components/ThemeSwitch";
 import OtpBoxes from "../../components/vault-lens/OtpBoxes";
 import ScanningRingFrame from "../../components/vault-lens/ScanningRingFrame";
 import { PortalLayout } from "../../components/portal/PortalLayout";
@@ -109,7 +111,6 @@ export default function PortalPage() {
   const [otpCooldown, setOtpCooldown] = useState(0);
   const [challengeId, setChallengeId] = useState("");
   const [loginFocus, setLoginFocus] = useState("identifier"); // 'identifier' | 'password' | 'otp'
-  const [theme, setTheme] = useState("system");
 
   // Forced Password Change State (06 §5.6)
   const [changeToken, setChangeToken] = useState(null);
@@ -135,8 +136,6 @@ export default function PortalPage() {
           setSession({ user: parsed.user });
         }
       }
-      const savedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("ds_theme") || "system";
-      setTheme(savedTheme);
     } catch {}
 
     const onSessionExpired = () => {
@@ -159,17 +158,6 @@ export default function PortalPage() {
     }, 1000);
     return () => clearInterval(interval);
   }, [otpCooldown]);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    try {
-      window.localStorage.setItem("theme", next);
-      window.localStorage.setItem("ds_theme", next);
-      document.documentElement.dataset.theme = next;
-      document.documentElement.style.colorScheme = next;
-    } catch {}
-  };
 
   // Step 1: Identifier Submission
   const handleContinueIdentifier = (e) => {
@@ -528,6 +516,7 @@ export default function PortalPage() {
   if (!session) {
     return (
       <div
+        className="ds-login-shell"
         style={{
           minHeight: "100vh",
           background: "var(--color-bg)",
@@ -549,64 +538,42 @@ export default function PortalPage() {
             paddingBottom: 32,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 18, color: "var(--color-primary)" }} aria-hidden="true">
-              ◉
+          <div className="ds-login-brand">
+            <span className="ds-login-brand-mark" aria-hidden="true">
+              <Image src="/logo.png" alt="" width={22} height={30} />
             </span>
-            <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: "0.06em", color: "var(--color-text)" }}>
-              DREAM SOLUTIONS
-            </span>
-            <span
-              className="mono"
-              style={{
-                fontSize: 11,
-                color: "var(--color-text-muted)",
-                letterSpacing: "0.14em",
-                fontWeight: 700,
-              }}
-            >
-              PRIVATE OPERATIONS PORTAL
+            <span>
+              <span style={{ display: "block", fontSize: 15, fontWeight: 700, letterSpacing: "0.08em" }}>
+                DREAM SOLUTIONS
+              </span>
+              <span
+                style={{
+                  display: "block",
+                  fontSize: 10,
+                  color: "var(--color-text-muted)",
+                  letterSpacing: "0.12em",
+                  fontWeight: 600,
+                  marginTop: 2,
+                }}
+              >
+                PRIVATE OPERATIONS PORTAL
+              </span>
             </span>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              aria-label="Language"
-              style={{
-                background: "var(--color-surface)",
-                color: "var(--color-text)",
-                border: "1px solid var(--color-border)",
-                borderRadius: "var(--radius-sm)",
-                padding: "6px 10px",
-                fontSize: 12,
-                fontWeight: 600,
-              }}
-            >
-              {SUPPORTED_LANGUAGES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.nativeName}
-                </option>
-              ))}
-            </select>
+            <label className="ds-lang-field">
+              <span className="sr-only">Language</span>
+              <select value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language">
+                {SUPPORTED_LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.nativeName}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              style={{
-                background: "var(--color-surface)",
-                color: "var(--color-text)",
-                border: "1px solid var(--color-border)",
-                borderRadius: "var(--radius-sm)",
-                padding: "6px 10px",
-                fontSize: 12,
-                cursor: "pointer",
-              }}
-            >
-              {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
-            </button>
+            <ThemeSwitch variant="segmented" />
           </div>
         </header>
 

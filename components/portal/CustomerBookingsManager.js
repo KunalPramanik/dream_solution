@@ -273,34 +273,36 @@ export default function CustomerBookingsManager({ onNavigateToInvoice }) {
                         {b.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
-                      {b.customerPhone && (
-                        <a
-                          href={`tel:${b.customerPhone}`}
-                          className="inline-block px-2.5 py-1 bg-emerald-700 hover:bg-emerald-600 text-white rounded text-[11px] font-medium transition no-underline"
+                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                      <div className="ds-booking-actions">
+                        {b.customerPhone && (
+                          <a
+                            href={`tel:${b.customerPhone}`}
+                            className="inline-block px-2.5 py-1 bg-emerald-700 hover:bg-emerald-600 text-white rounded text-[11px] font-medium transition no-underline"
+                          >
+                            Call
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleViewBooking(b)}
+                          className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 rounded text-[11px] font-medium transition"
                         >
-                          Call
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleViewBooking(b)}
-                        className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 rounded text-[11px] font-medium transition"
-                      >
-                        View
-                      </button>
-                      <button
-                        type="button"
-                        disabled={creatingInvoiceId === b.id}
-                        onClick={() => handleCreateInvoice(b.id)}
-                        className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded text-[11px] font-medium transition"
-                      >
-                        {creatingInvoiceId === b.id ? "Creating..." : "Invoice"}
-                      </button>
+                          View
+                        </button>
+                        <button
+                          type="button"
+                          disabled={creatingInvoiceId === b.id}
+                          onClick={() => handleCreateInvoice(b.id)}
+                          className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded text-[11px] font-medium transition"
+                        >
+                          {creatingInvoiceId === b.id ? "Creating..." : "Invoice"}
+                        </button>
+                      </div>
                       <select
                         value={b.status}
                         onChange={(e) => handleStatusChange(b.id, e.target.value)}
-                        className="bg-slate-950 border border-slate-700 text-[10px] text-slate-300 rounded px-1.5 py-1"
+                        className="ds-booking-status ds-compact-select bg-slate-950 border border-slate-700 text-[10px] text-slate-300 rounded px-1.5 py-1"
                       >
                         <option value={BookingStatus.NEW}>NEW</option>
                         <option value={BookingStatus.CONFIRMED}>CONFIRMED</option>

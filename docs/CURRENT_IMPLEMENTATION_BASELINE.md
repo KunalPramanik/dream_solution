@@ -1,5 +1,7 @@
 # Current Implementation Baseline
 
+> **Historical baseline plus current verified status (updated 2026-12-25).** The visual redesign measurements and full current implementation are recorded in `docs/CURRENT_IMPLEMENTATION.md`. This file keeps the baseline environment/stack details and the latest gate results.
+
 **Date:** 2026-12-25
 **Repository:** `C:\Users\User\Desktop\dream-solutions`
 **Remote:** `https://github.com/KunalPramanik/dream_solution.git`
@@ -25,26 +27,29 @@
 - Light and dark themes are defined in `styles/tokens.css` and validated by `npm run test:contrast` (26/26 checks).
 - Hero 3D scene (`components/3d/HeroCameraScene.js`, `HeroSpatialCarousel3D.js`) presents PTZ/Bullet/Turret models with a circular switcher and a 4-item capability bar.
 
-## Verified Baseline (automated, this pass)
+## Verified Baseline (automated, latest pass)
 
-| Check                        | Result                                                           |
-| ---------------------------- | ---------------------------------------------------------------- |
-| `npm test`                   | 45 tests pass, 0 fail (8 test files)                             |
-| `npm run typecheck`          | Pass (exit 0)                                                    |
-| `npm run lint`               | 0 errors, 657 warnings (tracked backlog)                         |
-| `npm run format:check`       | Pass                                                             |
-| `npm run test:contrast`      | 26/26 checks pass                                                |
-| `npm run test:i18n`          | 83 keys match across `en`, `bn`, `hi`                            |
-| `npm run check:hygiene`      | Pass                                                             |
-| `npm run check:public-clean` | Pass (193 public files audited)                                  |
-| `npm run scan:secrets`       | Pass (365 source files scanned)                                  |
-| `npm run build`              | Pass (Next.js 16.4.6 production build, `.next/BUILD_ID` written) |
-| `npx prisma validate`        | Schema valid                                                     |
-| `npm run verify:ledger`      | Pass after `docs/analysis/FILE_LEDGER.md` generation             |
+| Check                        | Result                                                                                                                                                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`                   | 45 tests pass, 0 fail (8 test files)                                                                                                                                                                                             |
+| `npm run typecheck`          | Pass (exit 0)                                                                                                                                                                                                                    |
+| `npm run lint`               | 0 errors, 659 warnings (tracked backlog)                                                                                                                                                                                         |
+| `npm run format:check`       | Pass                                                                                                                                                                                                                             |
+| `npm run test:contrast`      | 26/26 checks pass                                                                                                                                                                                                                |
+| `npm run test:i18n`          | 83 keys match across `en`, `bn`, `hi`                                                                                                                                                                                            |
+| `npm run check:hygiene`      | Pass                                                                                                                                                                                                                             |
+| `npm run check:public-clean` | Pass (195 public files audited)                                                                                                                                                                                                  |
+| `npm run scan:secrets`       | Pass (371 source files scanned)                                                                                                                                                                                                  |
+| `npm run build`              | Pass (Next.js 16.4.6 production build, `.next/BUILD_ID` written)                                                                                                                                                                 |
+| `npx prisma validate`        | Schema valid                                                                                                                                                                                                                     |
+| `npm run verify:ledger`      | Pass after `docs/analysis/FILE_LEDGER.md` generation (445 matched, 0 missing)                                                                                                                                                    |
+| Playwright visual audit      | Pass with 0 issues; 28 public routes × light/dark (56 checks), 162 responsive checks, 42 portal module checks, 10 portal mobile module checks, 18 mobile device UA checks, 5 interactions. See `docs/CURRENT_IMPLEMENTATION.md`. |
 
 ## Known Blockers / Not Verified
 
-- Live browser E2E, multi-viewport screenshots, Lighthouse/Core Web Vitals, and screen-reader checks were **not** run: Playwright is not installed and no Chrome DevTools/browser automation tool is available in this environment.
-- `npx prisma migrate status` cannot reach PostgreSQL (`P1000` authentication failed against `localhost:5432`); migrations were not applied and no live DB exists in this environment.
+- Live PostgreSQL/Prisma migration verification remains blocked (`P1000` authentication failed against `localhost:5432`). Portal visual checks use mocked API fixtures (`scripts/portal-fixtures.mjs`), not live DB data.
+- Browser automation now runs locally via Playwright + system Chrome (`channel: "chrome"`, no bundled browser download). Lighthouse/Core Web Vitals, screen-reader walkthroughs, and motion recording were not run.
 - `npm audit` reports 4 high advisories in the Prisma toolchain (`@prisma/config`, `effect`, `prisma`) and `mysql2`; no critical advisories. See `docs/INDEPENDENT_AUDIT_REPORT.md` and `docs/REMAINING_OWNER_ACTIONS.md`.
-- Production secrets, real GSTIN/PAN/company profile, payment gateway live credentials, email/SMS providers, and production deployment approval remain owner actions (`docs/REMAINING_OWNER_ACTIONS.md`).
+- Production secrets, real GSTIN/PAN/company profile, payment gateway live credentials, email/SMS providers, owner visual sign-off, and production deployment approval remain owner actions (`docs/REMAINING_OWNER_ACTIONS.md`).
+- The brand reference image is not present in the repository; comparison against it is structural/screenshot-based only.
+- `/portal` intentionally returns 404 by middleware design; the portal is served at the secret `PORTAL_BASE_PATH` (default `/p-8f3k2x9q`).

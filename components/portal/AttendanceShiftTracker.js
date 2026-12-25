@@ -152,12 +152,12 @@ export default function AttendanceShiftTracker() {
       </div>
 
       {/* Check-In / Event Submission Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <div className="ds-attendance-layout">
+        <div className="ds-attendance-form bg-slate-900 border border-slate-800 rounded-xl p-5">
           <h3 className="text-sm font-bold text-white mb-3">Record Shift Event</h3>
 
-          <form onSubmit={handleRecordEvent} className="space-y-3 text-xs">
-            <div>
+          <form onSubmit={handleRecordEvent} className="ds-attendance-fields text-xs">
+            <div className="ds-att-field">
               <label className="block text-slate-400 mb-1">Assigned Venue</label>
               <select
                 value={selectedVenue}
@@ -173,7 +173,7 @@ export default function AttendanceShiftTracker() {
               </select>
             </div>
 
-            <div>
+            <div className="ds-att-field">
               <label className="block text-slate-400 mb-1">Staff ID</label>
               <input
                 type="text"
@@ -184,7 +184,7 @@ export default function AttendanceShiftTracker() {
               />
             </div>
 
-            <div>
+            <div className="ds-att-field">
               <label className="block text-slate-400 mb-1">Event Type</label>
               <select
                 value={eventType}
@@ -198,7 +198,7 @@ export default function AttendanceShiftTracker() {
               </select>
             </div>
 
-            <div>
+            <div className="ds-att-field">
               <label className="block text-slate-400 mb-1">GPS Accuracy (Meters)</label>
               <input
                 type="number"
@@ -211,7 +211,7 @@ export default function AttendanceShiftTracker() {
               <span className="text-[10px] text-slate-500">Bounds: ±{gpsAccuracy}m radius</span>
             </div>
 
-            <div>
+            <div className="ds-att-field ds-att-span-2">
               <label className="block text-slate-400 mb-1">Event Remarks (Optional)</label>
               <input
                 type="text"
@@ -223,8 +223,8 @@ export default function AttendanceShiftTracker() {
             </div>
 
             {/* Offline Simulation Toggle */}
-            <div className="p-3 bg-slate-950 border border-slate-800 rounded-lg space-y-2">
-              <label className="flex items-center gap-2 cursor-pointer">
+            <div className="ds-att-offline ds-att-span-2 p-3 bg-slate-950 border border-slate-800 rounded-lg space-y-2">
+              <label className="ds-check-label flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={isOfflineMode}
@@ -241,7 +241,7 @@ export default function AttendanceShiftTracker() {
 
             <button
               type="submit"
-              className={`w-full py-2.5 font-semibold rounded-lg shadow transition ${
+              className={`ds-att-submit w-full py-2.5 font-semibold rounded-lg shadow transition ${
                 isOfflineMode
                   ? "bg-amber-600 hover:bg-amber-500 text-slate-950"
                   : "bg-emerald-600 hover:bg-emerald-500 text-white"
@@ -269,14 +269,14 @@ export default function AttendanceShiftTracker() {
         </div>
 
         {/* Live Shift History Feed */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col">
+        <div className="ds-attendance-history bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col">
           <div className="flex justify-between items-center mb-3">
             <h3 className="text-sm font-bold text-white">Shift Audit Trail ({events.length} Records)</h3>
             <span className="text-[11px] font-mono text-slate-400">Timezone: Asia/Kolkata (IST)</span>
           </div>
 
           <div className="overflow-x-auto flex-1 border border-slate-800 rounded-lg">
-            <table className="w-full text-left text-xs text-slate-300">
+            <table className="ds-attendance-table w-full text-left text-xs text-slate-300">
               <thead className="bg-slate-950 text-slate-400 font-semibold uppercase border-b border-slate-800">
                 <tr>
                   <th className="px-3 py-2.5">IST Timestamp</th>

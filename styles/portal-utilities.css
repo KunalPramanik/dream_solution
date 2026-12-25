@@ -1,0 +1,1239 @@
+/* ============================================================================
+   PORTAL UTILITY COMPLETION & MODULE LAYOUTS (Crystal Optics layer, part 2)
+   Loaded after crystal-optics.css. Scoped to the operations portal so the
+   public site keeps its own Crystal Optics rules untouched.
+   ========================================================================== */
+
+/* Zero-specificity control reset: only replaces raw browser chrome, never an
+   authored component/utility style. */
+:where(.ds-portal-root) :where(button) {
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+}
+
+.ds-portal-root {
+  --co-info: #1d4ed8;
+  --co-info-solid: #1d4ed8;
+  --co-info-hover: #1e40af;
+  --co-info-bg: #e6efff;
+  --co-indigo: #4338ca;
+  --co-indigo-solid: #4338ca;
+  --co-indigo-hover: #3730a3;
+  --co-violet: #5b21b6;
+  --co-violet-solid: #6d28d9;
+  --co-violet-hover: #5b21b6;
+  --co-cyan: #0e6b82;
+  --co-cyan-solid: #0e7490;
+  --co-cyan-hover: #155e75;
+  --co-danger-solid: #b80b27;
+  --co-danger-solid-hover: #9a0920;
+  --co-amber-solid: #92400e;
+  --co-amber-solid-hover: #78350f;
+  --co-amber-bright: #f0b13a;
+  --co-amber-bright-hover: #f7c65a;
+  --co-row-hover: #dce8e0;
+}
+
+:root[data-theme="dark"] .ds-portal-root {
+  --co-info: #93c5fd;
+  --co-info-solid: #2563eb;
+  --co-info-hover: #1d4ed8;
+  --co-info-bg: #12233b;
+  --co-indigo: #a5b4fc;
+  --co-indigo-solid: #4f46e5;
+  --co-indigo-hover: #4338ca;
+  --co-violet: #c4b5fd;
+  --co-violet-solid: #7c3aed;
+  --co-violet-hover: #6d28d9;
+  --co-cyan: #67e8f9;
+  --co-cyan-solid: #0e7490;
+  --co-cyan-hover: #155e75;
+  --co-danger-solid: #be123c;
+  --co-danger-solid-hover: #9f1239;
+  --co-amber-solid: #92400e;
+  --co-amber-solid-hover: #78350f;
+  --co-amber-bright: #e5a93c;
+  --co-amber-bright-hover: #f0b954;
+  --co-row-hover: #143427;
+}
+
+/* ----------------------------------------------------------------------------
+   Shell fixes: global <nav> rules in globals.css must not leak into portal nav
+   -------------------------------------------------------------------------- */
+.ds-portal-root .ds-portal-sidebar nav {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+  padding: 8px 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  min-width: 0;
+  z-index: auto !important;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.ds-portal-root .ds-portal-sidebar nav button {
+  align-self: stretch !important;
+  flex-shrink: 0;
+  width: 100% !important;
+  min-height: 36px;
+}
+
+.ds-portal-root .ds-portal-sidebar nav button > kbd {
+  font-family: var(--font-mono);
+}
+
+.ds-portal-root .ds-portal-bottom-bar {
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--color-border-subtle) !important;
+  background: var(--color-surface) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+   Field labels: globals.css forces `label { flex-direction: column }`
+   -------------------------------------------------------------------------- */
+/* Checkbox / radio rows inside the portal (global `label` stacks children) */
+.ds-portal-root label.ds-check-label {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-warning);
+}
+.ds-portal-root input[type="checkbox"],
+.ds-portal-root input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--color-primary);
+  border-radius: 4px;
+}
+
+.ds-field > label.ds-field-label,
+.ds-login-shell .ds-field-label {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--color-text);
+}
+
+/* ----------------------------------------------------------------------------
+   Layout, sizing & spacing utilities used by portal modules
+   -------------------------------------------------------------------------- */
+.ds-portal-root .relative {
+  position: relative;
+}
+.ds-portal-root .absolute {
+  position: absolute;
+}
+.ds-portal-root .inset-0 {
+  inset: 0;
+}
+.ds-portal-root .top-2 {
+  top: 8px;
+}
+.ds-portal-root .top-3 {
+  top: 12px;
+}
+.ds-portal-root .bottom-2 {
+  bottom: 8px;
+}
+.ds-portal-root .bottom-3 {
+  bottom: 12px;
+}
+.ds-portal-root .left-2 {
+  left: 8px;
+}
+.ds-portal-root .left-3 {
+  left: 12px;
+}
+.ds-portal-root .right-2 {
+  right: 8px;
+}
+.ds-portal-root .right-3 {
+  right: 12px;
+}
+.ds-portal-root .z-10 {
+  z-index: 10;
+}
+.ds-portal-root .z-50 {
+  z-index: 50;
+}
+.ds-portal-root .flex-1 {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+.ds-portal-root .items-end {
+  align-items: flex-end;
+}
+.ds-portal-root .inline-block {
+  display: inline-block;
+}
+.ds-portal-root .overflow-hidden {
+  overflow: hidden;
+}
+.ds-portal-root .overflow-y-auto {
+  overflow-y: auto;
+}
+.ds-portal-root .pointer-events-none {
+  pointer-events: none;
+}
+.ds-portal-root .cursor-pointer {
+  cursor: pointer;
+}
+.ds-portal-root .object-cover {
+  object-fit: cover;
+}
+.ds-portal-root .aspect-video {
+  aspect-ratio: 16 / 9;
+}
+.ds-portal-root .h-full {
+  height: 100%;
+}
+.ds-portal-root .w-1\.5 {
+  width: 6px;
+}
+.ds-portal-root .w-2\.5 {
+  width: 10px;
+}
+.ds-portal-root .w-8 {
+  width: 32px;
+}
+.ds-portal-root .w-12 {
+  width: 48px;
+}
+.ds-portal-root .w-16 {
+  width: 64px;
+}
+.ds-portal-root .w-40 {
+  width: 160px;
+}
+.ds-portal-root .w-48 {
+  width: 192px;
+}
+.ds-portal-root .w-64 {
+  width: 256px;
+}
+.ds-portal-root .h-1\.5 {
+  height: 6px;
+}
+.ds-portal-root .h-2 {
+  height: 8px;
+}
+.ds-portal-root .h-2\.5 {
+  height: 10px;
+}
+.ds-portal-root .h-8 {
+  height: 32px;
+}
+.ds-portal-root .h-12 {
+  height: 48px;
+}
+.ds-portal-root .h-16 {
+  height: 64px;
+}
+.ds-portal-root .h-40 {
+  height: 160px;
+}
+.ds-portal-root .h-48 {
+  height: 192px;
+}
+.ds-portal-root .h-64 {
+  height: 256px;
+}
+.ds-portal-root .max-h-48 {
+  max-height: 192px;
+}
+.ds-portal-root .max-h-80 {
+  max-height: 320px;
+}
+.ds-portal-root .max-h-\[500px\] {
+  max-height: 500px;
+}
+.ds-portal-root .max-h-\[90vh\] {
+  max-height: 90vh;
+}
+.ds-portal-root .max-w-\[120px\] {
+  max-width: 120px;
+}
+.ds-portal-root .max-w-\[140px\] {
+  max-width: 140px;
+}
+.ds-portal-root .max-w-4xl {
+  max-width: 56rem;
+  width: 100%;
+}
+.ds-portal-root .min-w-\[220px\] {
+  min-width: 220px;
+}
+.ds-portal-root .col-span-4 {
+  grid-column: span 4 / span 4;
+}
+.ds-portal-root .m-6 {
+  margin: 24px;
+}
+.ds-portal-root .my-1 {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.ds-portal-root .my-8 {
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+.ds-portal-root .mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.ds-portal-root .mt-0\.5 {
+  margin-top: 2px;
+}
+.ds-portal-root .mt-1\.5 {
+  margin-top: 6px;
+}
+.ds-portal-root .mt-5 {
+  margin-top: 20px;
+}
+.ds-portal-root .mb-6 {
+  margin-bottom: 24px;
+}
+.ds-portal-root .ml-1\.5 {
+  margin-left: 6px;
+}
+.ds-portal-root .ml-2 {
+  margin-left: 8px;
+}
+.ds-portal-root .mr-1 {
+  margin-right: 4px;
+}
+.ds-portal-root .p-2 {
+  padding: 8px;
+}
+.ds-portal-root .p-8 {
+  padding: 32px;
+}
+.ds-portal-root .p-12 {
+  padding: 48px;
+}
+.ds-portal-root .px-1 {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.ds-portal-root .px-1\.5 {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.ds-portal-root .px-2\.5 {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.ds-portal-root .px-3\.5 {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.ds-portal-root .px-6 {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.ds-portal-root .py-2\.5 {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.ds-portal-root .py-3 {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.ds-portal-root .py-4 {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.ds-portal-root .py-6 {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.ds-portal-root .py-8 {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.ds-portal-root .pt-1 {
+  padding-top: 4px;
+}
+.ds-portal-root .pt-3 {
+  padding-top: 12px;
+}
+.ds-portal-root .pb-1\.5 {
+  padding-bottom: 6px;
+}
+.ds-portal-root .pb-2 {
+  padding-bottom: 8px;
+}
+.ds-portal-root .pb-3 {
+  padding-bottom: 12px;
+}
+.ds-portal-root .pb-4 {
+  padding-bottom: 16px;
+}
+.ds-portal-root .gap-1\.5 {
+  gap: 6px;
+}
+.ds-portal-root .gap-2\.5 {
+  gap: 10px;
+}
+
+/* Sibling spacing (space-x / space-y) */
+.ds-portal-root .space-y-0\.5 > * + * {
+  margin-top: 2px;
+}
+.ds-portal-root .space-y-1 > * + * {
+  margin-top: 4px;
+}
+.ds-portal-root .space-y-1\.5 > * + * {
+  margin-top: 6px;
+}
+.ds-portal-root .space-y-5 > * + * {
+  margin-top: 20px;
+}
+.ds-portal-root .space-x-1 > * + * {
+  margin-left: 4px;
+}
+.ds-portal-root .space-x-1\.5 > * + * {
+  margin-left: 6px;
+}
+
+/* Typography helpers */
+.ds-portal-root .font-sans {
+  font-family: var(--font-sans);
+}
+.ds-portal-root .text-\[9px\] {
+  font-size: 9px;
+  line-height: 1.35;
+}
+.ds-portal-root .text-\[10px\] {
+  font-size: 10px;
+  line-height: 1.35;
+}
+.ds-portal-root .text-\[11px\] {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ds-portal-root .uppercase {
+  text-transform: uppercase;
+}
+.ds-portal-root .capitalize {
+  text-transform: capitalize;
+}
+.ds-portal-root .text-left {
+  text-align: left;
+}
+.ds-portal-root .tracking-tight {
+  letter-spacing: -0.02em;
+}
+.ds-portal-root .tracking-wider {
+  letter-spacing: 0.06em;
+}
+.ds-portal-root .tracking-widest {
+  letter-spacing: 0.14em;
+}
+.ds-portal-root .underline {
+  text-decoration: underline;
+}
+.ds-portal-root .no-underline {
+  text-decoration: none;
+}
+.ds-portal-root .hover\:underline:hover {
+  text-decoration: underline;
+}
+.ds-portal-root .whitespace-nowrap {
+  white-space: nowrap;
+}
+.ds-portal-root .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-portal-root .drop-shadow {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+/* Rounding */
+.ds-portal-root .rounded {
+  border-radius: 8px;
+}
+.ds-portal-root .rounded-full {
+  border-radius: 999px;
+}
+
+/* Responsive grid helpers */
+@media (min-width: 768px) {
+  .ds-portal-root .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-portal-root .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .ds-portal-root .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-portal-root .lg\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .ds-portal-root .xl\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Effects, motion & transitions */
+.ds-portal-root .transition {
+  transition:
+    color 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard),
+    opacity 180ms var(--ease-standard),
+    transform 180ms var(--ease-standard);
+}
+.ds-portal-root .transition-all {
+  transition: all 180ms var(--ease-standard);
+}
+.ds-portal-root .duration-300 {
+  transition-duration: 300ms;
+}
+.ds-portal-root .ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.ds-portal-root .shadow {
+  box-shadow: var(--shadow-1);
+}
+.ds-portal-root .shadow-lg {
+  box-shadow: var(--shadow-2);
+}
+.ds-portal-root .shadow-2xl {
+  box-shadow: 0 28px 60px -22px rgba(0, 0, 0, 0.55);
+}
+.ds-portal-root .shadow-inner {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.ds-portal-root .opacity-10 {
+  opacity: 0.1;
+}
+.ds-portal-root .opacity-80 {
+  opacity: 0.8;
+}
+.ds-portal-root .backdrop-blur-sm {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ds-portal-root .backdrop-blur-md {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@keyframes dsUtilPing {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes dsUtilPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.ds-portal-root .animate-ping {
+  animation: dsUtilPing 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.ds-portal-root .animate-pulse {
+  animation: dsUtilPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Borders */
+.ds-portal-root .border-2 {
+  border-width: 2px;
+  border-style: solid;
+}
+.ds-portal-root .border-t {
+  border-top: 1px solid var(--color-border-subtle);
+}
+.ds-portal-root .border-dashed {
+  border-style: dashed;
+}
+.ds-portal-root .border-slate-600 {
+  border-color: var(--color-border) !important;
+}
+.ds-portal-root .border-slate-800\/80 {
+  border-color: var(--color-border-subtle) !important;
+}
+
+/* Hover / focus / disabled states */
+.ds-portal-root .hover\:bg-slate-700:hover {
+  background-color: var(--co-row-hover) !important;
+}
+.ds-portal-root .hover\:bg-slate-800\/40:hover {
+  background-color: color-mix(in srgb, var(--color-surface-2) 65%, transparent) !important;
+}
+.ds-portal-root .hover\:text-white:hover {
+  color: var(--color-text) !important;
+}
+.ds-portal-root .hover\:bg-emerald-500:hover,
+.ds-portal-root .hover\:bg-emerald-600:hover {
+  background-color: var(--color-primary-hover) !important;
+}
+.ds-portal-root .hover\:bg-emerald-900:hover {
+  background-color: color-mix(in srgb, var(--color-success-bg) 72%, var(--color-success)) !important;
+}
+.ds-portal-root .hover\:bg-teal-600:hover,
+.ds-portal-root .hover\:bg-blue-500:hover {
+  background-color: var(--color-primary-hover) !important;
+}
+.ds-portal-root .hover\:bg-indigo-500:hover {
+  background-color: var(--co-indigo-hover) !important;
+}
+.ds-portal-root .hover\:bg-violet-500:hover {
+  background-color: var(--co-violet-hover) !important;
+}
+.ds-portal-root .hover\:bg-rose-900:hover {
+  background-color: color-mix(in srgb, var(--color-danger-bg) 66%, var(--color-danger)) !important;
+}
+.ds-portal-root .hover\:bg-amber-500:hover {
+  background-color: var(--co-amber-solid-hover) !important;
+}
+.ds-portal-root .hover\:bg-amber-400:hover {
+  background-color: var(--co-amber-bright-hover) !important;
+}
+.ds-portal-root .hover\:bg-amber-600\/30:hover {
+  background-color: color-mix(in srgb, var(--color-warning) 26%, transparent) !important;
+}
+.ds-portal-root .hover\:border-cyan-500\/50:hover {
+  border-color: color-mix(in srgb, var(--co-cyan) 55%, transparent) !important;
+}
+.ds-portal-root .hover\:border-rose-500\/80:hover {
+  border-color: var(--color-danger) !important;
+}
+.ds-portal-root .disabled\:opacity-50:disabled,
+.ds-portal-root .disabled\:opacity-40:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ds-portal-root .focus\:outline-none:focus {
+  outline: none;
+}
+.ds-portal-root .focus\:border-emerald-500:focus {
+  border-color: var(--color-success) !important;
+}
+.ds-portal-root .focus\:border-indigo-500:focus {
+  border-color: var(--co-indigo) !important;
+}
+.ds-portal-root .focus\:border-violet-500:focus {
+  border-color: var(--co-violet) !important;
+}
+.ds-portal-root .focus\:ring-emerald-500:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 30%, transparent);
+}
+
+/* Table row dividers */
+.ds-portal-root .divide-y > * + * {
+  border-top: 1px solid var(--color-border-subtle);
+}
+.ds-portal-root .divide-slate-800\/60 > * + * {
+  border-color: color-mix(in srgb, var(--color-border) 55%, transparent);
+}
+
+/* File input buttons (expense receipts / onboarding) */
+.ds-portal-root input[type="file"] {
+  font-size: 12px;
+}
+.ds-portal-root input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ds-portal-root input[type="file"]::file-selector-button:hover {
+  background: var(--co-row-hover);
+}
+
+/* ----------------------------------------------------------------------------
+   Status surfaces (dark:*-palette utilities mapped onto semantic tokens)
+   -------------------------------------------------------------------------- */
+
+/* Green / success */
+.ds-portal-root .text-emerald-200,
+.ds-portal-root .text-emerald-300,
+.ds-portal-root .text-emerald-400,
+.ds-portal-root .text-emerald-600 {
+  color: var(--color-success) !important;
+}
+.ds-portal-root .bg-emerald-950,
+.ds-portal-root .bg-emerald-950\/60,
+.ds-portal-root .bg-emerald-950\/80 {
+  background-color: var(--color-success-bg) !important;
+}
+.ds-portal-root .border-emerald-800 {
+  border-color: color-mix(in srgb, var(--color-success) 45%, transparent) !important;
+}
+.ds-portal-root .border-emerald-500 {
+  border-color: var(--color-success) !important;
+}
+.ds-portal-root .border-emerald-400\/70 {
+  border-color: color-mix(in srgb, var(--color-success) 70%, transparent) !important;
+}
+.ds-portal-root .bg-emerald-500 {
+  background-color: var(--color-success) !important;
+}
+.ds-portal-root .bg-emerald-400 {
+  background-color: var(--color-success) !important;
+}
+
+/* Red / danger */
+.ds-portal-root .text-rose-200,
+.ds-portal-root .text-rose-300,
+.ds-portal-root .text-rose-400,
+.ds-portal-root .text-rose-500 {
+  color: var(--color-danger) !important;
+}
+.ds-portal-root .bg-rose-950,
+.ds-portal-root .bg-rose-950\/50,
+.ds-portal-root .bg-rose-950\/60 {
+  background-color: var(--color-danger-bg) !important;
+}
+.ds-portal-root .bg-rose-500 {
+  background-color: var(--color-danger) !important;
+}
+.ds-portal-root .bg-rose-500.text-white {
+  background-color: var(--co-danger-solid) !important;
+  color: #ffffff !important;
+}
+.ds-portal-root .border-rose-800 {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent) !important;
+}
+.ds-portal-root .border-rose-500\/50 {
+  border-color: color-mix(in srgb, var(--color-danger) 50%, transparent) !important;
+}
+
+/* Amber / warning */
+.ds-portal-root .text-amber-200,
+.ds-portal-root .text-amber-300,
+.ds-portal-root .text-amber-400,
+.ds-portal-root .text-amber-400\/90,
+.ds-portal-root .text-amber-500 {
+  color: var(--color-warning) !important;
+}
+.ds-portal-root .bg-amber-950,
+.ds-portal-root .bg-amber-950\/40,
+.ds-portal-root .bg-amber-950\/50,
+.ds-portal-root .bg-amber-950\/60 {
+  background-color: var(--color-warning-bg) !important;
+}
+.ds-portal-root .bg-amber-500 {
+  background-color: var(--color-warning) !important;
+}
+.ds-portal-root .border-amber-800 {
+  border-color: color-mix(in srgb, var(--color-warning) 48%, transparent) !important;
+}
+.ds-portal-root .border-amber-800\/80 {
+  border-color: color-mix(in srgb, var(--color-warning) 55%, transparent) !important;
+}
+.ds-portal-root .border-amber-500\/50 {
+  border-color: color-mix(in srgb, var(--color-warning) 55%, transparent) !important;
+}
+
+/* Blue / info */
+.ds-portal-root .text-blue-300,
+.ds-portal-root .text-blue-400 {
+  color: var(--co-info) !important;
+}
+.ds-portal-root .bg-blue-950 {
+  background-color: var(--co-info-bg) !important;
+}
+.ds-portal-root .bg-blue-600\/20 {
+  background-color: color-mix(in srgb, var(--co-info-solid) 20%, transparent) !important;
+}
+.ds-portal-root .bg-blue-500 {
+  background-color: var(--co-info-solid) !important;
+}
+.ds-portal-root .border-blue-800 {
+  border-color: color-mix(in srgb, var(--co-info) 42%, transparent) !important;
+}
+.ds-portal-root .border-blue-500 {
+  border-color: var(--co-info-solid) !important;
+}
+
+/* Indigo */
+.ds-portal-root .text-indigo-400 {
+  color: var(--co-indigo) !important;
+}
+.ds-portal-root .bg-indigo-500 {
+  background-color: var(--co-indigo-solid) !important;
+  color: #ffffff !important;
+}
+.ds-portal-root .bg-amber-600\/20 {
+  background-color: color-mix(in srgb, var(--color-warning) 18%, transparent) !important;
+}
+
+/* Violet */
+.ds-portal-root .text-violet-300,
+.ds-portal-root .text-violet-400 {
+  color: var(--co-violet) !important;
+}
+.ds-portal-root .bg-violet-500 {
+  background-color: var(--co-violet-solid) !important;
+}
+.ds-portal-root .border-violet-900\/40 {
+  border-color: color-mix(in srgb, var(--co-violet) 40%, transparent) !important;
+}
+
+/* Cyan */
+.ds-portal-root .text-cyan-400 {
+  color: var(--co-cyan) !important;
+}
+.ds-portal-root .bg-cyan-500 {
+  background-color: var(--co-cyan-solid) !important;
+}
+
+/* Solid action/status fills */
+.ds-portal-root .bg-emerald-600,
+.ds-portal-root .bg-emerald-700,
+.ds-portal-root .bg-teal-700,
+.ds-portal-root .bg-blue-600 {
+  background-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  border-color: transparent !important;
+  font-weight: 600;
+}
+.ds-portal-root .bg-emerald-600.text-white,
+.ds-portal-root .bg-emerald-700.text-white,
+.ds-portal-root .bg-teal-700.text-white,
+.ds-portal-root .bg-blue-600.text-white {
+  color: var(--color-on-primary) !important;
+}
+.ds-portal-root .bg-indigo-600 {
+  background-color: var(--co-indigo-solid) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.ds-portal-root .bg-violet-600 {
+  background-color: var(--co-violet-solid) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.ds-portal-root .bg-cyan-600 {
+  background-color: var(--co-cyan-solid) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+.ds-portal-root .bg-rose-600 {
+  background-color: var(--co-danger-solid) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  font-weight: 600;
+}
+.ds-portal-root .bg-rose-600.text-white {
+  color: #ffffff !important;
+}
+.ds-portal-root .bg-amber-600 {
+  background-color: var(--co-amber-solid) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  font-weight: 600;
+}
+.ds-portal-root .bg-amber-600.text-white {
+  color: #ffffff !important;
+}
+.ds-portal-root .bg-amber-600.text-slate-950,
+.ds-portal-root .bg-amber-500.text-slate-950 {
+  background-color: var(--co-amber-bright) !important;
+  color: #1a1200 !important;
+}
+.ds-portal-root .bg-amber-600.text-slate-950:hover,
+.ds-portal-root .bg-amber-500.text-slate-950:hover {
+  background-color: var(--co-amber-bright-hover) !important;
+}
+.ds-portal-root .text-slate-950 {
+  color: #07110d !important;
+}
+
+/* Neutral / slate surfaces with alpha */
+.ds-portal-root .bg-slate-900\/80 {
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent) !important;
+}
+.ds-portal-root .bg-slate-950\/80 {
+  background-color: color-mix(in srgb, var(--color-surface-2) 82%, transparent) !important;
+}
+.ds-portal-root .bg-slate-800\/40,
+.ds-portal-root .bg-slate-800\/60 {
+  background-color: color-mix(in srgb, var(--color-surface-2) 78%, transparent) !important;
+}
+.ds-portal-root .bg-white {
+  background-color: #ffffff !important;
+  color: #10251b !important;
+}
+.ds-portal-root .bg-black {
+  background-color: #000000 !important;
+}
+.ds-portal-root .bg-black\/70 {
+  background-color: rgba(0, 0, 0, 0.72) !important;
+}
+.ds-portal-root .bg-black\/80 {
+  background-color: rgba(4, 12, 9, 0.82) !important;
+}
+.ds-portal-root .bg-black\/90 {
+  background-color: rgba(2, 8, 6, 0.9) !important;
+}
+.ds-portal-root .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Gradients (used by ID pass and feed surfaces) */
+.ds-portal-root .from-slate-950 {
+  --co-grad-from: var(--color-surface-2);
+}
+.ds-portal-root .via-slate-900 {
+  --co-grad-via: var(--color-surface);
+}
+.ds-portal-root .to-slate-900,
+.ds-portal-root .to-slate-950 {
+  --co-grad-to: var(--color-surface);
+}
+.ds-portal-root .bg-gradient-to-b {
+  background-image: linear-gradient(
+    to bottom,
+    var(--co-grad-from, var(--color-surface-2)),
+    var(--co-grad-to, var(--color-surface))
+  ) !important;
+}
+.ds-portal-root .bg-gradient-to-br {
+  background-image: linear-gradient(
+    135deg,
+    var(--co-grad-from, var(--color-surface-2)),
+    var(--co-grad-via, var(--color-surface)) 50%,
+    var(--co-grad-to, var(--color-surface))
+  ) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   Module-specific layout repairs
+   -------------------------------------------------------------------------- */
+
+/* Attendance: stack the form above the audit table until there is room for a
+   full 6-column ledger beside it (prevents squeezed/clipped columns at 1440). */
+.ds-portal-root .ds-attendance-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.ds-portal-root .ds-attendance-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: start;
+}
+.ds-portal-root .ds-attendance-fields > * {
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .ds-portal-root .ds-attendance-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-portal-root .ds-attendance-fields > .ds-att-span-2 {
+    grid-column: span 2;
+  }
+  .ds-portal-root .ds-attendance-fields > .ds-att-submit {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1180px) {
+  .ds-portal-root .ds-attendance-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ds-portal-root .ds-attendance-fields > .ds-att-submit {
+    grid-column: auto;
+    align-self: end;
+  }
+}
+.ds-portal-root .ds-attendance-table th,
+.ds-portal-root .ds-attendance-table td {
+  padding-left: 10px;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+/* Audit chain hash column: full hash stays visible and wraps inside the cell */
+.ds-portal-root .ds-hash-cell {
+  max-width: 200px;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  line-height: 1.45;
+}
+
+/* Rate matrix header: keep version labels clear of the action buttons */
+.ds-portal-root .ds-rate-header-actions {
+  justify-content: flex-end;
+  row-gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.ds-portal-root .ds-rate-versions {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Row actions: wrap cleanly inside their cell */
+.ds-portal-root .ds-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.ds-portal-root .ds-row-actions > a,
+.ds-portal-root .ds-row-actions > button {
+  white-space: nowrap;
+}
+.ds-portal-root .ds-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.ds-portal-root .ds-booking-status {
+  display: block;
+  margin: 6px 0 0 auto;
+  min-width: 132px;
+}
+.ds-portal-root .ds-compact-select {
+  min-height: 30px !important;
+  height: 30px;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  border-radius: 8px !important;
+}
+
+/* Live stream feed surface: always a dark video-like viewport, with explicit
+   HUD contrast so it reads correctly in both Light and Dark themes. */
+.ds-portal-root .ds-feed-card {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard),
+    transform 180ms var(--ease-standard);
+}
+.ds-portal-root .ds-feed-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-2px);
+}
+.ds-portal-root .ds-feed-surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #1b4a37 0%, #0b1f17 55%, #050b08 100%) !important;
+  color: #f4f8f5 !important;
+}
+.ds-portal-root .ds-feed-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ds-portal-root .ds-feed-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), transparent 32%, transparent 58%, rgba(0, 0, 0, 0.64));
+  pointer-events: none;
+}
+.ds-portal-root .ds-feed-crosshair {
+  position: relative;
+  z-index: 1;
+}
+.ds-portal-root .ds-feed-surface .text-white {
+  color: #ffffff !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .text-white {
+  color: #ffffff !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .ds-feed-venue {
+  color: #ffffff !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .ds-feed-timecode {
+  color: #fbbf24 !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .ds-feed-meta {
+  color: rgba(244, 248, 245, 0.82) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .text-slate-100,
+html[data-theme] .ds-portal-root .ds-feed-surface .text-slate-200,
+html[data-theme] .ds-portal-root .ds-feed-surface .text-slate-300 {
+  color: rgba(244, 248, 245, 0.92) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .text-slate-400,
+html[data-theme] .ds-portal-root .ds-feed-surface .text-slate-500 {
+  color: rgba(244, 248, 245, 0.78) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .text-emerald-400 {
+  color: #4ade80 !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .text-amber-400 {
+  color: #fbbf24 !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .text-rose-300 {
+  color: #ffd0d6 !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .bg-emerald-950\/80 {
+  background-color: rgba(4, 32, 20, 0.84) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .border-emerald-800 {
+  border-color: rgba(74, 222, 128, 0.45) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .bg-black\/70 {
+  background-color: rgba(0, 0, 0, 0.72) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .bg-rose-600 {
+  background-color: #b80b27 !important;
+  color: #ffffff !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .bg-rose-500 {
+  background-color: #fb7185 !important;
+}
+html[data-theme] .ds-portal-root .ds-feed-surface .bg-emerald-400 {
+  background-color: #4ade80 !important;
+}
+.ds-portal-root .ds-feed-hud {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.35;
+  min-width: 0;
+}
+.ds-portal-root .ds-feed-hud-top {
+  top: 8px;
+}
+.ds-portal-root .ds-feed-hud-bottom {
+  bottom: 8px;
+  align-items: flex-end;
+}
+.ds-portal-root .ds-feed-hud > * {
+  min-width: 0;
+}
+.ds-portal-root .ds-feed-hud-text {
+  min-width: 0;
+}
+.ds-portal-root .ds-feed-chip {
+  white-space: nowrap;
+}
+.ds-portal-root .ds-feed-venue,
+.ds-portal-root .ds-feed-timecode {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 230px;
+}
+.ds-portal-root .ds-feed-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+.ds-portal-root .ds-feed-focus {
+  border-radius: 14px;
+  border: 1px solid rgba(109, 136, 121, 0.45);
+}
+
+/* ----------------------------------------------------------------------------
+   Light theme: globals.css remaps .text-white to dark ink. Restore white (or
+   dark, for amber) ink on solid action fills so every button stays legible.
+   -------------------------------------------------------------------------- */
+html[data-theme="light"] .ds-portal-root .bg-emerald-600,
+html[data-theme="light"] .ds-portal-root .bg-emerald-700,
+html[data-theme="light"] .ds-portal-root .bg-emerald-500,
+html[data-theme="light"] .ds-portal-root .bg-teal-700,
+html[data-theme="light"] .ds-portal-root .bg-blue-600,
+html[data-theme="light"] .ds-portal-root .bg-blue-500,
+html[data-theme="light"] .ds-portal-root .bg-indigo-600,
+html[data-theme="light"] .ds-portal-root .bg-indigo-500,
+html[data-theme="light"] .ds-portal-root .bg-violet-600,
+html[data-theme="light"] .ds-portal-root .bg-violet-500,
+html[data-theme="light"] .ds-portal-root .bg-cyan-600,
+html[data-theme="light"] .ds-portal-root .bg-cyan-500,
+html[data-theme="light"] .ds-portal-root .bg-rose-600,
+html[data-theme="light"] .ds-portal-root .bg-rose-500,
+html[data-theme="light"] .ds-portal-root .bg-amber-600 {
+  color: #ffffff !important;
+}
+html[data-theme="light"] .ds-portal-root .bg-amber-600.text-slate-950,
+html[data-theme="light"] .ds-portal-root .bg-amber-500.text-slate-950 {
+  background-color: var(--co-amber-bright) !important;
+  color: #1a1200 !important;
+}
+html[data-theme="dark"] .ds-portal-root .bg-amber-600.text-slate-950,
+html[data-theme="dark"] .ds-portal-root .bg-amber-500.text-slate-950 {
+  color: #1a1200 !important;
+}

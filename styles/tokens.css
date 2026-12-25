@@ -39,6 +39,7 @@
   --color-warning-bg: #fbf0d9;
   --color-danger: #b80b27;
   --color-danger-bg: #fbe6ea;
+  --color-danger-solid: #b80b27;
   --color-info: #103b2b;
 
   /* Focus Indicator (2px ring + 2px offset) */
@@ -99,6 +100,7 @@
   --color-warning-bg: #2e230b;
   --color-danger: #ff8a95;
   --color-danger-bg: #38131a;
+  --color-danger-solid: #be123c;
   --color-info: #93b5b3;
 
   /* Focus Indicator */

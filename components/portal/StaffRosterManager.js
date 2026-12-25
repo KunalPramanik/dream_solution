@@ -434,42 +434,44 @@ export default function StaffRosterManager({ onOpenScanner }) {
                   <td style={{ padding: "12px 14px", fontSize: 12, color: "var(--color-text)" }}>
                     <div>{staff.validUntil ? new Date(staff.validUntil).toLocaleDateString("en-IN") : "Permanent"}</div>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-1">
-                    <button
-                      onClick={() => setKitTargetStaff(staff)}
-                      title="Assign Cameras, Adapters, Bags, Powerbanks & Destination"
-                      className="px-2 py-1 bg-teal-700 hover:bg-teal-600 rounded text-white text-[11px] font-medium"
-                    >
-                      Assign Kit
-                    </button>
-                    <button
-                      onClick={() => handleShowIdCard(staff)}
-                      title="View ID Pass"
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]"
-                    >
-                      Pass
-                    </button>
-                    <button
-                      onClick={() => handleInspectKyc(staff)}
-                      title="Audit KYC"
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-blue-300 text-[11px]"
-                    >
-                      KYC
-                    </button>
-                    <button
-                      onClick={() => handleExtend(staff.id)}
-                      title="Extend 30 Days"
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-emerald-300 text-[11px]"
-                    >
-                      Extend
-                    </button>
-                    <button
-                      onClick={() => handleDeactivate(staff.id)}
-                      title="Deactivate"
-                      className="px-2 py-1 bg-rose-950 hover:bg-rose-900 border border-rose-800 rounded text-rose-300 text-[11px]"
-                    >
-                      Revoke
-                    </button>
+                  <td className="px-4 py-3 text-right">
+                    <div className="ds-row-actions">
+                      <button
+                        onClick={() => setKitTargetStaff(staff)}
+                        title="Assign Cameras, Adapters, Bags, Powerbanks & Destination"
+                        className="px-2 py-1 bg-teal-700 hover:bg-teal-600 rounded text-white text-[11px] font-medium"
+                      >
+                        Assign Kit
+                      </button>
+                      <button
+                        onClick={() => handleShowIdCard(staff)}
+                        title="View ID Pass"
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]"
+                      >
+                        Pass
+                      </button>
+                      <button
+                        onClick={() => handleInspectKyc(staff)}
+                        title="Audit KYC"
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-blue-300 text-[11px]"
+                      >
+                        KYC
+                      </button>
+                      <button
+                        onClick={() => handleExtend(staff.id)}
+                        title="Extend 30 Days"
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-emerald-300 text-[11px]"
+                      >
+                        Extend
+                      </button>
+                      <button
+                        onClick={() => handleDeactivate(staff.id)}
+                        title="Deactivate"
+                        className="px-2 py-1 bg-rose-950 hover:bg-rose-900 border border-rose-800 rounded text-rose-300 text-[11px]"
+                      >
+                        Revoke
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))

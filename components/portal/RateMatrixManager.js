@@ -161,8 +161,8 @@ export default function RateMatrixManager() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="text-right text-xs mr-1">
+        <div className="ds-rate-header-actions flex flex-wrap items-center gap-2.5">
+          <div className="ds-rate-versions text-right text-xs mr-1">
             <div className="text-slate-400">
               Published Version: <span className="font-mono text-emerald-400 font-bold">v{publishedInfo?.version}</span>
             </div>

@@ -40,7 +40,7 @@ export function Button({
       border: "1px solid transparent",
     },
     danger: {
-      background: "var(--color-danger)",
+      background: "var(--color-danger-solid, var(--color-danger))",
       color: "#FFFFFF",
       border: "1px solid transparent",
     },

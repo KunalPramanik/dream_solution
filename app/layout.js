@@ -9,12 +9,15 @@ import "@fontsource/noto-sans-bengali/600.css";
 import "@fontsource/noto-sans-devanagari/400.css";
 import "@fontsource/noto-sans-devanagari/600.css";
 import "./globals.css";
+import "../styles/crystal-optics.css";
+import "../styles/portal-utilities.css";
 import Script from "next/script";
 import { headers } from "next/headers";
 import ThemeScriptFilter from "../components/ThemeScriptFilter";
 import BackgroundMount from "../components/background/BackgroundMount";
 import CinematicIntro from "../components/motion/CinematicIntro";
 import PageTransitionShell from "../components/motion/PageTransitionShell";
+import ThemeManager from "../components/ThemeManager";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import FloatingCallbackButton from "../components/FloatingCallbackButton";
@@ -199,11 +202,12 @@ export default async function RootLayout({ children }) {
           nonce={nonce}
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('theme')||localStorage.getItem('ds_theme')||'dark';var d=s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`,
+            __html: `(function(){try{var keys=['theme','ds_theme'],mode=null,v;for(var i=0;i<keys.length;i++){v=localStorage.getItem(keys[i]);if(v==='light'||v==='dark'||v==='system'){mode=v;break;}}mode=mode||'system';var dark=mode==='dark'||(mode==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var theme=dark?'dark':'light';var root=document.documentElement;root.dataset.theme=theme;root.dataset.themeMode=mode;root.style.colorScheme=theme;}catch(e){}})();`,
           }}
         />
         <ThemeScriptFilter />
         <I18nProvider>
+          <ThemeManager />
           <BackgroundMount />
           <CinematicIntro />
           <div className="site-shell">

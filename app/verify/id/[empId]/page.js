@@ -8,7 +8,7 @@ import { generateQRCodeDataURL } from "../../../../lib/qrcode";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Official Staff Verification – M/S Dream Solutions",
+  title: "Official Staff Verification - M/S Dream Solutions",
   robots: { index: false, follow: false },
 };
 
@@ -25,59 +25,22 @@ export default async function VerifyIDPage({ params }) {
 
   if (!employee) {
     return (
-      <div
-        style={{
-          maxWidth: 480,
-          margin: "60px auto",
-          padding: 32,
-          textAlign: "center",
-          background: "var(--surface)",
-          border: "1px solid var(--border)",
-          borderRadius: 16,
-          boxShadow: "var(--shadow-md)",
-        }}
-      >
-        <div style={{ margin: "0 auto 12px" }}>
-          <p className="ds-eyebrow" style={{ margin: "0 0 8px" }}>
+      <section className="ds-verify-shell">
+        <div className="ds-verify-missing">
+          <p className="ds-kicker" style={{ margin: "0 0 10px" }}>
             DREAM SOLUTIONS / STAFF VERIFICATION RESULT
           </p>
-          <div
-            style={{
-              display: "inline-block",
-              padding: "4px 12px",
-              borderRadius: 6,
-              background: "rgba(255, 59, 78, 0.12)",
-              border: "1px solid var(--danger)",
-              color: "var(--danger)",
-              fontSize: 12,
-              fontWeight: 700,
-            }}
-          >
-            RECORD NOT RECOGNIZED
-          </div>
+          <span className="ds-verify-badge is-invalid">RECORD NOT RECOGNIZED</span>
+          <h1 style={{ margin: "16px 0 10px" }}>Invalid Duty Pass</h1>
+          <p style={{ margin: "0 0 24px", color: "var(--color-text-muted)", fontSize: 14.5, lineHeight: 1.65 }}>
+            No official field staff record was found for ID reference <b>{empId}</b>. If you suspect an unauthorized
+            person presenting this badge, please notify Dream Solutions management immediately.
+          </p>
+          <Link href="/" className="ds-btn-signal">
+            Back to Home
+          </Link>
         </div>
-        <h2 style={{ margin: "0 0 12px", fontSize: 22, color: "var(--text)" }}>Invalid Duty Pass</h2>
-        <p style={{ margin: "0 0 24px", color: "var(--text-muted)", fontSize: 14, lineHeight: 1.6 }}>
-          No official field staff record was found for ID reference <b>{empId}</b>. If you suspect an unauthorized
-          person presenting this badge, please notify Dream Solutions management immediately.
-        </p>
-        <Link
-          href="/"
-          style={{
-            display: "inline-block",
-            padding: "10px 20px",
-            borderRadius: 8,
-            border: "1px solid var(--border)",
-            background: "var(--surface-raised)",
-            color: "var(--text)",
-            textDecoration: "none",
-            fontWeight: 600,
-            fontSize: 14,
-          }}
-        >
-          Back to Home
-        </Link>
-      </div>
+      </section>
     );
   }
 
@@ -108,245 +71,101 @@ export default async function VerifyIDPage({ params }) {
     width: 200,
     margin: 1,
     errorCorrectionLevel: "M",
-    color: { dark: "#000000", light: "#ffffff" },
+    color: { dark: "#07110d", light: "#ffffff" },
   });
 
   // Mask PII (never display full Aadhaar or private identification)
-  const maskedAadhaar = employee.aadhaar ? `•••• •••• ${String(employee.aadhaar).slice(-4)}` : "•••• •••• 9412";
+  const maskedAadhaar = employee.aadhaar ? `XXXX XXXX ${String(employee.aadhaar).slice(-4)}` : "XXXX XXXX 9412";
 
   return (
-    <div style={{ padding: "40px 16px", minHeight: "80vh", display: "flex", justifyContent: "center" }}>
-      {/* Apple Wallet / DigiLocker Style Digital Pass Card */}
-      <div
-        className="digilocker-pass-card"
-        style={{
-          width: "100%",
-          maxWidth: 440,
-          background: "linear-gradient(180deg, var(--surface) 0%, var(--surface-raised) 100%)",
-          border: isAuthorized ? "2px solid rgba(37, 211, 102, 0.4)" : "2px solid rgba(255, 59, 78, 0.4)",
-          borderRadius: 20,
-          boxShadow: isAuthorized
-            ? "0 12px 32px rgba(37, 211, 102, 0.12), var(--shadow-lg)"
-            : "0 12px 32px rgba(255, 59, 78, 0.12), var(--shadow-lg)",
-          overflow: "hidden",
-          position: "relative",
-        }}
-      >
-        {/* Holographic Header Band */}
-        <div
-          style={{
-            background: "linear-gradient(90deg, #09131d 0%, #112233 50%, #09131d 100%)",
-            borderBottom: "1px solid var(--border)",
-            padding: "16px 20px",
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
-          <Image
-            src="/logo.png"
-            alt="M/S Dream Solutions Logo"
-            width={34}
-            height={44}
-            style={{ objectFit: "contain" }}
-          />
-          <div>
-            <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", color: "#ffffff" }}>
-              M/S DREAM SOLUTIONS
-            </div>
-            <div style={{ fontSize: 11, color: "var(--primary)" }}>
-              DigiPass™ Verified Identity • Govt &amp; Election Duty
-            </div>
+    <section className="ds-verify-shell">
+      <div className="ds-verify-heading">
+        <p className="ds-kicker" style={{ margin: "0 0 10px" }}>
+          STAFF VERIFICATION / DIGIPASS
+        </p>
+        <h1>Official duty pass</h1>
+        <p>Scan or review the live credential status issued under M/S Dream Solutions administration.</p>
+      </div>
+
+      <article className={`ds-verify-card${isAuthorized ? " is-authorized" : " is-revoked"}`}>
+        <header className="ds-verify-card-head">
+          <span className="ds-verify-card-logo" aria-hidden="true">
+            <Image src="/logo.png" alt="" width={30} height={38} />
+          </span>
+          <div className="ds-verify-card-brand">
+            <span className="ds-verify-card-org">M/S DREAM SOLUTIONS</span>
+            <span className="ds-verify-card-sub">DigiPass Verified Identity · Govt &amp; Election Duty</span>
           </div>
-          <div style={{ marginLeft: "auto", textAlign: "right" }}>
-            <span
-              style={{
-                fontSize: 10,
-                fontWeight: 700,
-                padding: "2px 6px",
-                borderRadius: 4,
-                background: "rgba(0, 229, 255, 0.15)",
-                color: "var(--primary)",
-                border: "1px solid var(--primary)",
-              }}
-            >
-              ISO 18004
+          <span className="ds-verify-iso">ISO 18004</span>
+        </header>
+
+        <div className="ds-verify-card-rule" aria-hidden="true" />
+
+        <div className="ds-verify-card-body">
+          <div className="ds-verify-status-row">
+            <span className={`ds-verify-badge${isAuthorized ? " is-valid" : " is-invalid"}`}>
+              <span className="ds-verify-dot" aria-hidden="true" />
+              {isAuthorized ? "AUTHORIZED & ACTIVE PASS" : "EXPIRED / INACTIVE BADGE"}
             </span>
           </div>
-        </div>
 
-        {/* Security Bar */}
-        <div
-          style={{
-            height: 4,
-            background: isAuthorized
-              ? "linear-gradient(90deg, #00e5ff 0%, #25d366 50%, #00e5ff 100%)"
-              : "linear-gradient(90deg, #ff3b4e 0%, #ff8800 100%)",
-          }}
-        />
-
-        {/* Card Body */}
-        <div style={{ padding: "24px 20px" }}>
-          {/* Authorization Status Pill */}
-          <div style={{ textAlign: "center", marginBottom: 20 }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "8px 18px",
-                borderRadius: 999,
-                background: isAuthorized ? "rgba(37, 211, 102, 0.15)" : "rgba(255, 59, 78, 0.15)",
-                border: `1.5px solid ${isAuthorized ? "var(--success)" : "var(--danger)"}`,
-                color: isAuthorized ? "var(--success)" : "var(--danger)",
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: "0.05em",
-              }}
-            >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  background: isAuthorized ? "var(--success)" : "var(--danger)",
-                  boxShadow: isAuthorized ? "0 0 8px var(--success)" : "none",
-                }}
-              />
-              {isAuthorized ? "AUTHORIZED & ACTIVE PASS" : "EXPIRED / INACTIVE BADGE"}
-            </div>
-          </div>
-
-          {/* Photo & Identity */}
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 20 }}>
+          <div className="ds-verify-identity">
             {employee.photoUrl ? (
-              <Image
-                src={employee.photoUrl}
-                alt={employee.name}
-                width={100}
-                height={100}
-                style={{
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  border: "3px solid var(--primary)",
-                  boxShadow: "var(--shadow-md)",
-                }}
-              />
+              <Image src={employee.photoUrl} alt={employee.name} width={96} height={96} className="ds-verify-photo" />
             ) : (
-              <div
-                style={{
-                  width: 90,
-                  height: 90,
-                  borderRadius: "50%",
-                  background: "var(--surface)",
-                  border: "2px solid var(--border)",
-                  color: "var(--primary)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 32,
-                  fontWeight: 700,
-                }}
-              >
+              <div className="ds-verify-photo ds-verify-photo--initials" aria-hidden="true">
                 DS
               </div>
             )}
-
-            <h2 style={{ margin: "12px 0 4px", fontSize: 20, color: "var(--text)" }}>{employee.name}</h2>
-            <div style={{ fontSize: 13, fontFamily: "var(--font-mono)", color: "var(--primary)", fontWeight: 600 }}>
-              ID: {employee.id}
-            </div>
-            <div style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 2 }}>{typeLabel}</div>
+            <h2>{employee.name}</h2>
+            <div className="ds-verify-id">ID: {employee.id}</div>
+            <div className="ds-verify-type">{typeLabel}</div>
           </div>
 
-          {/* Details Grid */}
-          <div
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border-subtle)",
-              borderRadius: 12,
-              padding: 16,
-              fontSize: 13,
-              lineHeight: 1.8,
-              marginBottom: 20,
-            }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "var(--text-muted)" }}>Duty Role</span>
-              <span style={{ fontWeight: 600, color: "var(--text)" }}>
-                {employee.role || "Surveillance Technician"}
-              </span>
+          <dl className="ds-verify-details">
+            <div>
+              <dt>Duty Role</dt>
+              <dd>{employee.role || "Surveillance Technician"}</dd>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "var(--text-muted)" }}>Assignment Purpose</span>
-              <span style={{ fontWeight: 600, color: "var(--text)" }}>{employee.purpose || "Field Operations"}</span>
+            <div>
+              <dt>Assignment Purpose</dt>
+              <dd>{employee.purpose || "Field Operations"}</dd>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "var(--text-muted)" }}>Pass Validity</span>
-              <span style={{ fontWeight: 600, color: isAuthorized ? "var(--success)" : "var(--danger)" }}>
+            <div>
+              <dt>Pass Validity</dt>
+              <dd className={isAuthorized ? "is-ok" : "is-bad"}>
                 {isPermanent ? "Permanent (Active)" : `${employee.from || "-"} to ${employee.to || "-"}`}
-              </span>
+              </dd>
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span style={{ color: "var(--text-muted)" }}>Masked Aadhaar Token</span>
-              <span style={{ fontFamily: "var(--font-mono)", color: "var(--text)" }}>{maskedAadhaar}</span>
+            <div>
+              <dt>Masked Aadhaar Token</dt>
+              <dd className="mono">{maskedAadhaar}</dd>
             </div>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                borderTop: "1px dashed var(--border-subtle)",
-                paddingTop: 6,
-                marginTop: 4,
-              }}
-            >
-              <span style={{ color: "var(--text-muted)" }}>Verified At (IST)</span>
-              <span style={{ fontSize: 12, color: "var(--text-muted)" }}>{verificationTimestamp}</span>
+            <div>
+              <dt>Verified At (IST)</dt>
+              <dd className="is-muted">{verificationTimestamp}</dd>
             </div>
-          </div>
+          </dl>
 
-          {/* ISO/IEC 18004 Standard QR Code Section */}
-          <div
-            style={{
-              textAlign: "center",
-              padding: 16,
-              background: "#ffffff",
-              borderRadius: 12,
-              border: "1px solid var(--border)",
-              boxShadow: "inset 0 1px 3px rgba(0,0,0,0.06)",
-            }}
-          >
+          <div className="ds-verify-qr">
             <Image
               src={qrDataUrl}
               alt={`QR Verification Token for ${employee.id}`}
-              width={160}
-              height={160}
-              style={{ display: "inline-block", borderRadius: 4 }}
+              width={150}
+              height={150}
+              className="ds-verify-qr-img"
             />
-            <div style={{ fontSize: 11, color: "#1e293b", marginTop: 8, fontWeight: 600 }}>
-              Scan with official reader or camera to authenticate credential
-            </div>
-            <div style={{ fontSize: 10, color: "#64748b", fontFamily: "var(--font-mono)" }}>
-              ISO/IEC 18004 Standard • Level-M ECC
-            </div>
+            <div className="ds-verify-qr-caption">Scan with official reader or camera to authenticate credential</div>
+            <div className="ds-verify-qr-meta">ISO/IEC 18004 Standard · Level-M ECC</div>
           </div>
 
-          {/* Issuer Signature / Footer */}
-          <div
-            style={{
-              marginTop: 18,
-              textAlign: "center",
-              fontSize: 11,
-              color: "var(--text-muted)",
-              lineHeight: 1.5,
-            }}
-          >
+          <footer className="ds-verify-card-foot">
             Issued under administrative authority of Gopal Chakraborty, Proprietor.
             <br />
             Kasthasali, Purbasthali, Purba Bardhaman, West Bengal – 713513
-          </div>
+          </footer>
         </div>
-      </div>
-    </div>
+      </article>
+    </section>
   );
 }

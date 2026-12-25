@@ -244,12 +244,12 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
     <div
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(145deg, #101C2C 0%, #0A1D24 55%, #07131A 100%)",
+        background: "var(--color-bg)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         padding: "32px 20px",
-        color: "#EEF2F5",
+        color: "var(--color-text)",
       }}
     >
       <div
@@ -267,11 +267,11 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", color: "var(--color-accent)" }}>
             OPERATIONS / IN FOCUS
           </div>
-          <h1 style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15, margin: 0, color: "#F4F8F5" }}>
+          <h1 style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.15, margin: 0, color: "var(--color-text)" }}>
             One workspace.
             <br />A clearer picture.
           </h1>
-          <p style={{ fontSize: 14, color: "rgba(214, 240, 237, 0.74)", lineHeight: 1.6, margin: 0 }}>
+          <p style={{ fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.6, margin: 0 }}>
             Complete your mandatory onboarding gate — PIN setup, biometric selfie, KYC verification, and disbursement
             details — before entering the live operations portal.
           </p>
@@ -279,13 +279,21 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
             style={{
               padding: "14px 16px",
               borderRadius: 12,
-              background: "rgba(10, 24, 32, 0.78)",
-              border: "1px solid rgba(126, 200, 192, 0.2)",
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border-subtle)",
               fontSize: 12,
-              color: "rgba(214, 240, 237, 0.85)",
+              color: "var(--color-text-muted)",
             }}
           >
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#7DA2FF", marginBottom: 4 }}>
+            <div
+              style={{
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                color: "var(--color-primary)",
+                marginBottom: 4,
+              }}
+            >
               SECURE ACCESS
             </div>
             Hardware-bound session &amp; audit-logged onboarding.
@@ -296,9 +304,9 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
         <div
           className="ds-figma-card p-6 rounded-2xl text-slate-100"
           style={{
-            background: "rgba(10, 24, 32, 0.92)",
-            border: "1px solid rgba(126, 200, 192, 0.24)",
-            boxShadow: "0 24px 60px rgba(0, 0, 0, 0.45)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border-subtle)",
+            boxShadow: "var(--co-elev-2)",
           }}
         >
           {/* Header & Stepper Progress */}
@@ -306,21 +314,27 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
             <div className="flex items-center justify-between mb-2">
               <div>
                 <div
-                  style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", color: "#7DA2FF", marginBottom: 2 }}
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 700,
+                    letterSpacing: "0.1em",
+                    color: "var(--color-primary)",
+                    marginBottom: 2,
+                  }}
                 >
                   FIRST-LOGIN GATE
                 </div>
                 <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#7DA2FF" }}></span>
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--color-primary)" }}></span>
                   Your first secure step.
                 </h2>
               </div>
               <span
                 className="text-xs font-mono px-2.5 py-1 rounded"
                 style={{
-                  background: "rgba(100, 234, 211, 0.12)",
-                  border: "1px solid rgba(100, 234, 211, 0.28)",
-                  color: "#7DA2FF",
+                  background: "var(--color-surface-2)",
+                  border: "1px solid var(--color-border-subtle)",
+                  color: "var(--color-primary)",
                 }}
               >
                 {progress}% Completed
@@ -334,7 +348,7 @@ export default function FirstLoginGate({ initialUser, onGateComplete, onCancel }
             <div className="w-full bg-slate-900 h-2 rounded-full mt-4 overflow-hidden border border-slate-700">
               <div
                 className="h-full transition-all duration-300 ease-out"
-                style={{ width: `${progress}%`, background: "#7DA2FF" }}
+                style={{ width: `${progress}%`, background: "var(--color-primary)" }}
               ></div>
             </div>
           </div>

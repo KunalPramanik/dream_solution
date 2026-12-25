@@ -89,45 +89,46 @@ export default function LiveStreamQuadViewer({ user }) {
             <div
               key={s.streamId}
               onClick={() => setFocusedStream(s)}
-              className="group relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl cursor-pointer hover:border-rose-500/80 transition"
+              className="ds-feed-card group relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl cursor-pointer hover:border-rose-500/80 transition"
             >
               {/* Video Surface Container */}
-              <div className="aspect-video bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center relative">
-                {/* Simulated CCTV Noise / Pattern */}
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-
+              <div className="ds-feed-surface aspect-video bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center relative">
                 {/* Center Crosshair Target */}
-                <div className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center">
+                <div className="ds-feed-crosshair w-8 h-8 border border-white/20 rounded-full flex items-center justify-center">
                   <div className="w-1.5 h-1.5 bg-rose-500 rounded-full"></div>
                 </div>
 
                 {/* Top Overlay HUD: [DEMO] tag + Channel + Connection */}
-                <div className="absolute top-2 left-2 right-2 flex justify-between items-center text-[10px] font-mono z-10 pointer-events-none">
+                <div className="ds-feed-hud ds-feed-hud-top font-mono">
                   <div className="flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold tracking-wider">
+                    <span className="ds-feed-tag px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold tracking-wider">
                       {s.tag || "[DEMO]"}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-black/70 text-slate-200">CH-0{s.channelNumber}</span>
+                    <span className="ds-feed-chip px-1.5 py-0.5 rounded bg-black/70 text-slate-200">
+                      CH-0{s.channelNumber}
+                    </span>
                   </div>
 
-                  <span className="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-bold flex items-center gap-1">
+                  <span className="ds-feed-chip ds-feed-chip-live px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-bold flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                     {s.connectionStatus}
                   </span>
                 </div>
 
                 {/* Bottom Overlay HUD: Venue, Timecode & Telemetry */}
-                <div className="absolute bottom-2 left-2 right-2 flex justify-between items-end text-[10px] font-mono z-10 pointer-events-none">
-                  <div>
-                    <div className="text-white font-bold drop-shadow">{s.venueName}</div>
-                    <div className="text-slate-400 text-[9px] drop-shadow">
+                <div className="ds-feed-hud ds-feed-hud-bottom font-mono">
+                  <div className="ds-feed-hud-text">
+                    <div className="ds-feed-venue text-white font-bold drop-shadow">{s.venueName}</div>
+                    <div className="ds-feed-meta text-slate-400 text-[9px] drop-shadow">
                       {s.district} • Cam: {s.cameraSerial}
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="text-amber-400 font-bold drop-shadow">{currentTime || "00:00:00.000"}</div>
-                    <div className="text-slate-400 text-[9px] drop-shadow">
+                  <div className="ds-feed-hud-text text-right">
+                    <div className="ds-feed-timecode text-amber-400 font-bold drop-shadow">
+                      {currentTime || "00:00:00.000"}
+                    </div>
+                    <div className="ds-feed-meta text-slate-400 text-[9px] drop-shadow">
                       {s.resolution} • {s.fps}fps • {s.bitrateKbps}kbps
                     </div>
                   </div>
@@ -157,7 +158,7 @@ export default function LiveStreamQuadViewer({ user }) {
             </div>
 
             {/* Large Stream View */}
-            <div className="aspect-video bg-black rounded-xl border border-slate-700 relative flex items-center justify-center overflow-hidden">
+            <div className="ds-feed-surface ds-feed-focus aspect-video bg-black rounded-xl border border-slate-700 relative flex items-center justify-center overflow-hidden">
               <div className="text-center space-y-2">
                 <div className="w-16 h-16 rounded-full border-2 border-rose-500/50 flex items-center justify-center mx-auto text-rose-500">
                   ▶
