@@ -6,6 +6,7 @@ import { Badge } from "../ui/Badge";
 import { KpiCard } from "../ui/AnalyticsCards";
 import { ScannerSheet } from "../scanner/ScannerSheet";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { Check, CheckCircle2, RefreshCw } from "lucide-react";
 
 export function ExecutiveCommandHub({ user, onNavigate }) {
   const [kpiData, setKpiData] = useState(null);
@@ -81,14 +82,35 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
           subtitle={`Live diagnostics computed at ${new Date(aiAnalysis.generatedAt).toLocaleTimeString("en-IN")} • Health Score: ${aiAnalysis.healthScore}/100`}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 12, color: "var(--color-text-muted)" }}>
-                <span>Utilization: <strong style={{ color: "var(--color-text)" }}>{aiAnalysis.metrics?.utilizationPct ?? 0}%</strong></span>
-                <span>Receivables: <strong style={{ color: "var(--color-text)" }}>₹{aiAnalysis.metrics?.totalReceivablesRupees ?? "0.00"}</strong></span>
-                <span>Unseen Alerts: <strong style={{ color: "var(--color-text)" }}>{aiAnalysis.metrics?.unseenAlerts ?? 0}</strong></span>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 10,
+              }}
+            >
+              <div
+                style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 12, color: "var(--color-text-muted)" }}
+              >
+                <span>
+                  Utilization:{" "}
+                  <strong style={{ color: "var(--color-text)" }}>{aiAnalysis.metrics?.utilizationPct ?? 0}%</strong>
+                </span>
+                <span>
+                  Receivables:{" "}
+                  <strong style={{ color: "var(--color-text)" }}>
+                    ₹{aiAnalysis.metrics?.totalReceivablesRupees ?? "0.00"}
+                  </strong>
+                </span>
+                <span>
+                  Unseen Alerts:{" "}
+                  <strong style={{ color: "var(--color-text)" }}>{aiAnalysis.metrics?.unseenAlerts ?? 0}</strong>
+                </span>
               </div>
               <Button type="button" size="sm" variant="outline" onClick={fetchHubData}>
-                ↻ Refresh AI Analysis
+                <RefreshCw size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Refresh AI Analysis
               </Button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
@@ -107,7 +129,18 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: "var(--color-text)" }}>{ins.title}</span>
-                    <Badge status={ins.severity === "danger" ? "danger" : ins.severity === "warning" ? "warning" : ins.severity === "success" ? "success" : "info"} label={ins.severity.toUpperCase()} />
+                    <Badge
+                      status={
+                        ins.severity === "danger"
+                          ? "danger"
+                          : ins.severity === "warning"
+                            ? "warning"
+                            : ins.severity === "success"
+                              ? "success"
+                              : "info"
+                      }
+                      label={ins.severity.toUpperCase()}
+                    />
                   </div>
                   <p style={{ margin: 0, fontSize: 12, color: "var(--color-text-muted)", lineHeight: 1.45 }}>
                     {ins.detail}
@@ -144,7 +177,9 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)" }}>
             OPERATIONS / REAL-TIME SECURITY INTELLIGENCE
           </div>
-          <h1 style={{ fontSize: 24, fontWeight: 700, color: "var(--color-text)", margin: 0, letterSpacing: "-0.02em" }}>
+          <h1
+            style={{ fontSize: 24, fontWeight: 700, color: "var(--color-text)", margin: 0, letterSpacing: "-0.02em" }}
+          >
             Operations Dashboard
           </h1>
           <p style={{ fontSize: 13, color: "var(--color-text-muted)", margin: 0 }}>
@@ -154,9 +189,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)" }}>
-              Operational Quick Actions
-            </div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)" }}>Operational Quick Actions</div>
             <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
               Continuous barcode scanning, manifest dispatch, and rapid ledger adjustments
             </div>
@@ -199,7 +232,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
             fontWeight: 600,
           }}
         >
-          ✓ {scannedFeedback}
+          <Check size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> {scannedFeedback}
         </div>
       )}
 
@@ -283,7 +316,9 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                 <div style={{ background: "var(--color-surface-2)", padding: 12, borderRadius: 8 }}>
                   <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Avg Fleet Uptime</div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-success)", marginTop: 2 }}>
-                    {telemetry.summary?.averageUptimePercent != null ? `${telemetry.summary.averageUptimePercent}%` : "—"}
+                    {telemetry.summary?.averageUptimePercent != null
+                      ? `${telemetry.summary.averageUptimePercent}%`
+                      : "—"}
                   </div>
                 </div>
                 <div style={{ background: "var(--color-surface-2)", padding: 12, borderRadius: 8 }}>
@@ -295,7 +330,9 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                 <div style={{ background: "var(--color-surface-2)", padding: 12, borderRadius: 8 }}>
                   <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>Avg Packet Loss</div>
                   <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-text)", marginTop: 2 }}>
-                    {telemetry.summary?.averagePacketLossPercent != null ? `${telemetry.summary.averagePacketLossPercent}%` : "—"}
+                    {telemetry.summary?.averagePacketLossPercent != null
+                      ? `${telemetry.summary.averagePacketLossPercent}%`
+                      : "—"}
                   </div>
                 </div>
               </div>
@@ -311,10 +348,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                       style={{
                         flex: 1,
                         height: `${heightPct}%`,
-                        background:
-                          h.uptime >= 99.5
-                            ? "var(--color-primary)"
-                            : "var(--color-warning)",
+                        background: h.uptime >= 99.5 ? "var(--color-primary)" : "var(--color-warning)",
                         borderRadius: "2px 2px 0 0",
                         opacity: 0.85,
                         transition: "height 0.3s ease",
@@ -323,7 +357,15 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                   );
                 })}
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontSize: 10, color: "var(--color-text-muted)" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginTop: 6,
+                  fontSize: 10,
+                  color: "var(--color-text-muted)",
+                }}
+              >
                 <span>00:00 IST</span>
                 <span>06:00 IST</span>
                 <span>12:00 IST</span>
@@ -339,10 +381,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
         </Card>
 
         {/* District Distribution List (live from telemetry/command API, zero hardcoded arrays) */}
-        <Card
-          title="District Deployment Fleet"
-          subtitle="West Bengal jurisdiction distribution"
-        >
+        <Card title="District Deployment Fleet" subtitle="West Bengal jurisdiction distribution">
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {(telemetry?.districtDistribution && telemetry.districtDistribution.length > 0
               ? telemetry.districtDistribution
@@ -390,7 +429,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
       >
         {alerts.length === 0 ? (
           <div style={{ padding: "20px 0", textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
-            ✓ Zero unresolved alerts. All operational parameters within normal thresholds.
+            <CheckCircle2 size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6, color: "var(--color-success)" }} /> Zero unresolved alerts. All operational parameters within normal thresholds.
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -413,9 +452,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                       status={alert.severity === "CRITICAL" ? "danger" : "warning"}
                       label={alert.type || "ALERT"}
                     />
-                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>
-                      {alert.message}
-                    </span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{alert.message}</span>
                   </div>
                   <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginTop: 4 }}>
                     {alert.venueId ? `Venue: ${alert.venueId} • ` : ""}
@@ -423,11 +460,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                   </div>
                 </div>
 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleDismissAlert(alert.id)}
-                >
+                <Button variant="outline" size="sm" onClick={() => handleDismissAlert(alert.id)}>
                   Dismiss
                 </Button>
               </div>
@@ -437,10 +470,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
       </Card>
 
       {/* 4x4 Module Directory (PDF 02 Operations Portal) */}
-      <Card
-        title="Module directory"
-        subtitle="Jump directly to any operational workspace"
-      >
+      <Card title="Module directory" subtitle="Jump directly to any operational workspace">
         <div
           style={{
             display: "grid",
@@ -487,7 +517,9 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
               }}
             >
               <span>{mod.label}</span>
-              <span aria-hidden="true" style={{ fontSize: 12, opacity: 0.75 }}>→</span>
+              <span aria-hidden="true" style={{ fontSize: 12, opacity: 0.75 }}>
+                →
+              </span>
             </button>
           ))}
         </div>

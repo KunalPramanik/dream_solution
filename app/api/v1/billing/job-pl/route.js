@@ -1,8 +1,4 @@
-import {
-  calculateJobPL,
-  recordJobExpense,
-  listJobExpenses,
-} from "../../../../../lib/billing/job-pl-payroll.js";
+import { calculateJobPL, recordJobExpense, listJobExpenses } from "../../../../../lib/billing/job-pl-payroll.js";
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
@@ -33,7 +29,7 @@ export async function GET(request) {
     const pl = calculateJobPL({ bookingId, jobVenueId });
     return Response.json({ success: true, ...pl });
   } catch (err) {
-    return Response.json({ error: err.message, code: "JOB_PL_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "JOB_PL_ERROR" }, { status: 500 });
   }
 }
 
@@ -59,6 +55,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, expense }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "EXPENSE_RECORD_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "EXPENSE_RECORD_FAILED" }, { status: 400 });
   }
 }

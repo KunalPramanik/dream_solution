@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 const STORAGE_KEY = "ds_intro_seen_v1";
 
 /**
- * Cinematic First-Visit 3D Welcome Intro
+ * Cinematic 3D Welcome Intro (opt-in replay only)
  * - Combines the liquid-chrome sculpture backdrop & photorealistic PTZ dome aperture.
- * - Appears on first visit only (persisted in localStorage).
- * - Supports Skip Intro, Explore Website, Escape key, Replay event, and prefers-reduced-motion.
+ * - No longer auto-opens on first visit so the reference-board hero is visible immediately.
+ * - Opens only when the footer "Replay 3D Intro" button dispatches the ds:replay-intro event.
+ * - Supports Skip Intro, Explore Website, Escape key, and prefers-reduced-motion.
  */
 export default function CinematicIntro() {
   const pathname = usePathname();
@@ -29,19 +30,9 @@ export default function CinematicIntro() {
   useEffect(() => {
     if (typeof window === "undefined" || pathname !== "/") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    let seen = false;
-    try {
-      seen = window.localStorage.getItem(STORAGE_KEY) === "1";
-    } catch {
-      seen = false;
-    }
-    if (!seen) {
-      setVisible(true);
-    }
 
     const onReplay = () => {
+      if (reduced) return;
       setClosing(false);
       setVisible(true);
     };

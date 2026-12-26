@@ -1,15 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import {
-  CAMERA_BRANDS,
-  IT_BRANDS,
-  FIRE_SAFETY_BRANDS,
-  CAMERA_RESOLUTIONS,
-  MEMORY_CARDS,
-  ITEMS,
-} from "../../lib/data";
+import { CAMERA_BRANDS, IT_BRANDS, FIRE_SAFETY_BRANDS, CAMERA_RESOLUTIONS, MEMORY_CARDS, ITEMS } from "../../lib/data";
 import { Field } from "../ui/Field";
 import { Select } from "../ui/Select";
+import { Calendar, Tag } from "lucide-react";
 
 export default function PackageEquipmentSelector({
   billingMode,
@@ -39,8 +33,7 @@ export default function PackageEquipmentSelector({
   const [customItBrand, setCustomItBrand] = useState("");
   const [customFireBrand, setCustomFireBrand] = useState("");
 
-  const availableCameraBrands =
-    Array.isArray(activeBrands) && activeBrands.length > 0 ? activeBrands : CAMERA_BRANDS;
+  const availableCameraBrands = Array.isArray(activeBrands) && activeBrands.length > 0 ? activeBrands : CAMERA_BRANDS;
 
   const cctvItems = ITEMS.filter((item) => ["cam", "rec", "hdd", "monitor"].includes(item.k));
   const itItems = ITEMS.filter((item) => ["laptop", "desktop", "printer"].includes(item.k));
@@ -182,7 +175,7 @@ export default function PackageEquipmentSelector({
                   transition: "all 0.15s ease",
                 }}
               >
-                {m === "Rent" ? "📅 Equipment Rental (Per Day)" : "🏷️ Permanent Purchase"}
+                {m === "Rent" ? (<><Calendar size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Equipment Rental (Per Day)</>) : (<><Tag size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Permanent Purchase</>)}
               </button>
             );
           })}
@@ -197,7 +190,9 @@ export default function PackageEquipmentSelector({
         </div>
 
         {/* Brand & Resolution Pickers (Same-line aligned with mandatory * on right side top) */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16, alignItems: "start" }}>
+        <div
+          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16, alignItems: "start" }}
+        >
           <Field label="Camera Brand" required style={{ marginBottom: 0 }}>
             <Select
               value={availableCameraBrands.includes(cameraBrand) ? cameraBrand : "__custom__"}
@@ -247,7 +242,17 @@ export default function PackageEquipmentSelector({
 
         {/* System Architecture */}
         <div style={{ marginBottom: 16 }}>
-          <label style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 600, color: "var(--color-text)", marginBottom: 8 }}>
+          <label
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+              fontSize: 13,
+              fontWeight: 600,
+              color: "var(--color-text)",
+              marginBottom: 8,
+            }}
+          >
             <span>Recording &amp; Storage Architecture</span>
             <span style={{ color: "var(--color-danger)" }}>*</span>
           </label>
@@ -312,7 +317,16 @@ export default function PackageEquipmentSelector({
 
         {/* Electrician Checkbox */}
         <div style={{ marginTop: 14 }}>
-          <label style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--color-text)", cursor: "pointer" }}>
+          <label
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              fontSize: 13,
+              color: "var(--color-text)",
+              cursor: "pointer",
+            }}
+          >
             <input
               type="checkbox"
               checked={electricianOption === "With electrician"}
@@ -326,7 +340,9 @@ export default function PackageEquipmentSelector({
       {/* 3. IT Hardware & Control Room */}
       <div style={cardStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <h3 style={{ margin: 0, fontSize: 16, color: "var(--color-text)" }}>3. IT Hardware &amp; Monitoring Workstations</h3>
+          <h3 style={{ margin: 0, fontSize: 16, color: "var(--color-text)" }}>
+            3. IT Hardware &amp; Monitoring Workstations
+          </h3>
           <span style={{ fontSize: 12, color: "var(--color-primary)", fontWeight: 700 }}>Webcasting &amp; Exams</span>
         </div>
 
@@ -357,14 +373,18 @@ export default function PackageEquipmentSelector({
 
       {/* 4. Power & Weatherproof Accessories */}
       <div style={cardStyle}>
-        <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "var(--color-text)" }}>4. Power Backup &amp; Weatherproof Enclosures</h3>
+        <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "var(--color-text)" }}>
+          4. Power Backup &amp; Weatherproof Enclosures
+        </h3>
         {powerItems.map(renderItemRow)}
       </div>
 
       {/* 5. Fire Safety Systems */}
       <div style={cardStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <h3 style={{ margin: 0, fontSize: 16, color: "var(--color-text)" }}>5. Fire Safety &amp; Emergency Systems</h3>
+          <h3 style={{ margin: 0, fontSize: 16, color: "var(--color-text)" }}>
+            5. Fire Safety &amp; Emergency Systems
+          </h3>
           <span style={{ fontSize: 12, color: "var(--color-danger)", fontWeight: 700 }}>WBFS Compliant</span>
         </div>
 

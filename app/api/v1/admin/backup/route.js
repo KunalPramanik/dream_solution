@@ -25,7 +25,7 @@ export async function GET(request) {
     const history = getBackupHistory();
     return Response.json({ success: true, count: history.length, history });
   } catch (err) {
-    return Response.json({ error: err.message, code: "BACKUP_HISTORY_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "BACKUP_HISTORY_ERROR" }, { status: 500 });
   }
 }
 
@@ -80,6 +80,6 @@ export async function POST(request) {
 
     return Response.json({ error: `Unknown action: ${action}`, code: "INVALID_ACTION" }, { status: 400 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "BACKUP_OPERATION_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "BACKUP_OPERATION_ERROR" }, { status: 500 });
   }
 }

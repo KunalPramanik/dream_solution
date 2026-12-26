@@ -12,8 +12,7 @@ export default function PWARegistration() {
   useEffect(() => {
     // Check if running as standalone PWA
     const isStandaloneMode =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true;
+      window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     setIsStandalone(isStandaloneMode);
 
     // Detect iOS Safari
@@ -159,8 +158,12 @@ export default function PWARegistration() {
               <li>
                 Tap the <b>Share</b> button (square with upward arrow) at the bottom toolbar of Safari.
               </li>
-              <li>Scroll down the share sheet and tap <b>&apos;Add to Home Screen&apos;</b>.</li>
-              <li>Tap <b>Add</b> at the top right to complete.</li>
+              <li>
+                Scroll down the share sheet and tap <b>&apos;Add to Home Screen&apos;</b>.
+              </li>
+              <li>
+                Tap <b>Add</b> at the top right to complete.
+              </li>
             </ol>
             <p style={{ fontSize: 12, color: "var(--mut)", borderTop: "1px solid var(--line)", paddingTop: 10 }}>
               <b>Notice:</b> On iOS 16.4 and newer, push alerts are only enabled when launched from the Home Screen.

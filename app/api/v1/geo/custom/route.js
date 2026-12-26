@@ -53,7 +53,7 @@ export async function POST(req) {
       location: record,
     });
   } catch (err) {
-    return json({ error: err.message || "Error submitting custom location." }, { status: 500 });
+    return json({ error: "Error submitting custom location." }, { status: 500 });
   }
 }
 
@@ -81,6 +81,6 @@ export async function PATCH(req) {
       location: updated,
     });
   } catch (err) {
-    return json({ error: err.message || "Error reviewing custom location." }, { status: 500 });
+    return json({ error: "Error reviewing custom location." }, { status: 500 });
   }
 }

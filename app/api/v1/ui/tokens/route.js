@@ -25,6 +25,6 @@ export async function GET() {
       contrastReport,
     });
   } catch (err) {
-    return Response.json({ error: err.message, code: "UI_TOKENS_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "UI_TOKENS_ERROR" }, { status: 500 });
   }
 }

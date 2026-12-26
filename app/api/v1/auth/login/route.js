@@ -1,5 +1,10 @@
 import crypto from "crypto";
-import { initializeUserStore, findUserByIdentifier, findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
+import {
+  initializeUserStore,
+  findUserByIdentifier,
+  findUserById,
+  updateUser,
+} from "../../../../../lib/auth/user-store.js";
 import { verifyPinHash } from "../../../../../lib/auth/pin-policy.js";
 import { verifyPassword } from "../../../../../lib/auth/password-policy.js";
 import { verifyOtpAsync, createOtp } from "../../../../../lib/auth/otp-service.js";
@@ -28,12 +33,7 @@ function buildSessionHeaders(accessToken, refreshToken, isHttps = false) {
   headers.append("Set-Cookie", sessionCookie.join("; "));
 
   const csrfToken = crypto.randomBytes(24).toString("hex");
-  const csrfCookie = [
-    `ds_csrf=${csrfToken}`,
-    "Path=/",
-    "SameSite=Lax",
-    "Max-Age=43200",
-  ];
+  const csrfCookie = [`ds_csrf=${csrfToken}`, "Path=/", "SameSite=Lax", "Max-Age=43200"];
   if (isHttps) csrfCookie.push("Secure");
   headers.append("Set-Cookie", csrfCookie.join("; "));
 
@@ -67,7 +67,7 @@ export async function POST(req) {
     // Handle 2-Step OTP completion with tempToken (06 §5.5)
     if (tempToken) {
       const decodedTemp = verifyToken(tempToken);
-      if (!decodedTemp || decodedTemp.step !== "OWNER_2STEP_OTP") {
+      if (!decodedTemp || decodedTemp.typ !== "2fa_challenge" || decodedTemp.step !== "OWNER_2STEP_OTP") {
         return json({ error: "Invalid or expired 2-step verification challenge." }, { status: 401 });
       }
       const ownerUser = findUserById(decodedTemp.sub);
@@ -78,14 +78,14 @@ export async function POST(req) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
       }
 
-      const otpRes = await verifyOtpAsync(ownerUser.email, otp);
+      const otpRes = await verifyOtpAsync(ownerUser.email, otp, "login_2fa");
       if (!otpRes.success) {
         return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
       }
 
       // Check if forced password change is required
       if (ownerUser.mustChangePassword) {
-        const changeToken = signToken({ sub: ownerUser.id, scope: "password-change" }, 600);
+        const changeToken = signToken({ sub: ownerUser.id, scope: "password-change" }, 600, "password_change");
         return json({
           status: "PASSWORD_CHANGE_REQUIRED",
           changeToken,
@@ -106,25 +106,28 @@ export async function POST(req) {
       });
 
       const isGateComplete = ownerUser.accountState === GateState.ACTIVE;
-      return json({
-        status: "OK",
-        success: true,
-        user: {
-          id: ownerUser.id,
-          name: ownerUser.name,
-          role: ownerUser.role,
-          accountState: ownerUser.accountState,
-          progress: computeGateProgress(ownerUser.accountState),
+      return json(
+        {
+          status: "OK",
+          success: true,
+          user: {
+            id: ownerUser.id,
+            name: ownerUser.name,
+            role: ownerUser.role,
+            accountState: ownerUser.accountState,
+            progress: computeGateProgress(ownerUser.accountState),
+          },
+          tokens: {
+            accessToken: session.accessToken,
+            refreshToken: session.refreshToken,
+          },
+          gateRequired: !isGateComplete,
+          redirect: isGateComplete
+            ? process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q"
+            : `${process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q"}?section=gate`,
         },
-        tokens: {
-          accessToken: session.accessToken,
-          refreshToken: session.refreshToken,
-        },
-        gateRequired: !isGateComplete,
-        redirect: isGateComplete
-          ? (process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q")
-          : `${process.env.PORTAL_BASE_PATH || "/p-8f3k2x9q"}?section=gate`,
-      }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken, isHttpsRequest(req)) });
+        { headers: buildSessionHeaders(session.accessToken, session.refreshToken, isHttpsRequest(req)) }
+      );
     }
 
     if (!identifier) {
@@ -172,11 +175,18 @@ export async function POST(req) {
     }
 
     // Verify authentication mode
+    const isPrivilegedRole = user.role === "owner" || user.role === "technical_admin";
     if (mode === "otp") {
+      if (isPrivilegedRole) {
+        return json(
+          { error: "Privileged accounts must sign in with password and two-step verification." },
+          { status: 403 }
+        );
+      }
       if (!otp) {
         return json({ error: "6-digit OTP code is required." }, { status: 400 });
       }
-      const otpRes = await verifyOtpAsync(user.mobile || user.email, otp);
+      const otpRes = await verifyOtpAsync(user.mobile || user.email, otp, "login_otp");
       if (!otpRes.success) {
         return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
       }
@@ -223,10 +233,7 @@ export async function POST(req) {
             entityId: user.id,
             payload: { reason: "5 consecutive failed authentication attempts" },
           });
-          return json(
-            { error: "Account locked for 15 minutes due to consecutive failed attempts." },
-            { status: 423 }
-          );
+          return json({ error: "Account locked for 15 minutes due to consecutive failed attempts." }, { status: 423 });
         } else {
           updateUser(user.id, { failedLoginAttempts: attempts });
           return json(
@@ -236,29 +243,35 @@ export async function POST(req) {
         }
       }
 
-      // Step-up 2-Factor OTP for Owner when email delivery is configured or in test suite (06 §5.5)
-      const shouldRequireOwnerOtp =
-        user.role === "owner" &&
-        (Boolean(process.env.EMAIL_WEBHOOK_URL) ||
-          process.env.NODE_ENV === "test" ||
-          process.env.IS_TEST_SUITE === "true");
-
-      if (shouldRequireOwnerOtp) {
+      // Step-up 2-Factor OTP for privileged roles (Owner / Technical Admin).
+      // Fails closed in production when no OTP delivery channel is configured.
+      const shouldRequirePrivilegedOtp = isPrivilegedRole;
+      if (shouldRequirePrivilegedOtp) {
+        if (process.env.NODE_ENV === "production" && !process.env.EMAIL_WEBHOOK_URL) {
+          return json(
+            {
+              error: "Two-factor verification is not configured. Contact the system administrator.",
+              code: "OTP_NOT_CONFIGURED",
+            },
+            { status: 503 }
+          );
+        }
         if (otp) {
-          const otpRes = await verifyOtpAsync(user.email, otp);
+          const otpRes = await verifyOtpAsync(user.email, otp, "login_2fa");
           if (!otpRes.success) {
             return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
           }
         } else {
-          await createOtp(user.email, "email");
+          await createOtp(user.email, "email", "login_2fa");
+          const challengeToken = signToken({ sub: user.id, step: "OWNER_2STEP_OTP", deviceId }, 300, "2fa_challenge");
           return json({
             status: "OTP_REQUIRED",
             requiresOtp: true,
             twoFactorRequired: true,
             email: user.email.replace(/(.{2})(.*)(@.*)/, "$1***$3"),
-            message: "Two-step verification code sent to registered owner email.",
-            challengeId: signToken({ sub: user.id, step: "OWNER_2STEP_OTP", deviceId }, 300),
-            tempToken: signToken({ sub: user.id, step: "OWNER_2STEP_OTP", deviceId }, 300),
+            message: "Two-step verification code sent to registered email.",
+            challengeId: challengeToken,
+            tempToken: challengeToken,
           });
         }
       }
@@ -273,7 +286,7 @@ export async function POST(req) {
 
     // 06 §5.6: Check forced password change
     if (user.mustChangePassword) {
-      const changeToken = signToken({ sub: user.id, scope: "password-change" }, 600);
+      const changeToken = signToken({ sub: user.id, scope: "password-change" }, 600, "password_change");
       return json({
         status: "PASSWORD_CHANGE_REQUIRED",
         changeToken,
@@ -296,23 +309,26 @@ export async function POST(req) {
 
     const isGateComplete = user.accountState === GateState.ACTIVE;
 
-    return json({
-      status: "OK",
-      success: true,
-      user: {
-        id: user.id,
-        name: user.name,
-        role: user.role,
-        accountState: user.accountState,
-        progress: computeGateProgress(user.accountState),
+    return json(
+      {
+        status: "OK",
+        success: true,
+        user: {
+          id: user.id,
+          name: user.name,
+          role: user.role,
+          accountState: user.accountState,
+          progress: computeGateProgress(user.accountState),
+        },
+        tokens: {
+          accessToken: session.accessToken,
+          refreshToken: session.refreshToken,
+        },
+        gateRequired: !isGateComplete,
+        redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
       },
-      tokens: {
-        accessToken: session.accessToken,
-        refreshToken: session.refreshToken,
-      },
-      gateRequired: !isGateComplete,
-      redirect: isGateComplete ? "/portal/dashboard" : "/portal/gate",
-    }, { headers: buildSessionHeaders(session.accessToken, session.refreshToken, isHttpsRequest(req)) });
+      { headers: buildSessionHeaders(session.accessToken, session.refreshToken, isHttpsRequest(req)) }
+    );
   } catch (err) {
     console.error("Login route error:", err);
     return json({ error: "Internal authentication error." }, { status: 500 });

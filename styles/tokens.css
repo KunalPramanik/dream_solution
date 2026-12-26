@@ -2,59 +2,63 @@
 
 :root,
 :root[data-theme="light"] {
-  /* Surface & Background — Approved Crystal Optics Light (Mist Sage & Optical White) */
-  --color-bg: #F4F7F4;
-  --color-surface: #FFFFFF;
-  --color-surface-2: #E8F0EA;
-  --color-surface-raised: #FFFFFF;
-  --color-glass: rgba(255, 255, 255, 0.78);
-  --color-glass-highlight: rgba(255, 255, 255, 0.92);
+  /* Surface & Background — Optical Daylight (Mist Sage & Optical White) */
+  --color-bg: #edf3ee;
+  --color-surface: #ffffff;
+  --color-surface-2: #e3ece6;
+  --color-surface-raised: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.88);
+  --color-glass-highlight: rgba(255, 255, 255, 0.96);
   --glass-blur: 22px;
 
   /* Borders (>=3:1 vs background & surface) */
-  --color-border: #5E786B;
-  --color-border-strong: #2E483B;
-  --color-border-subtle: #D0DDD4;
+  --color-border: #657f71;
+  --color-border-strong: #2e483b;
+  --color-border-subtle: #c3d3c9;
 
   /* Text & Typography (>=4.5:1 vs background & surface) */
-  --color-text: #10251B;
-  --color-text-muted: #425E50;
-  --color-text-disabled: #657F72;
+  --color-text: #0c2419;
+  --color-text-muted: #3c594a;
+  --color-text-disabled: #5d7869;
 
   /* Primary Brand Action — Deep Emerald + Signal Lime Cue */
-  --color-primary: #103B2B;
-  --color-primary-hover: #0B2A1E;
-  --color-on-primary: #FFFFFF;
-  --color-secondary: #F18A65;
-  --color-signal: #C7FF45;
-  --color-brand-crimson: #B80B27;
+  --color-primary: #0f3a2a;
+  --color-primary-hover: #0a2a1e;
+  --color-on-primary: #ffffff;
+  --color-secondary: #f18a65;
+  --color-signal: #c7ff45;
+  --color-brand-crimson: #b80b27;
 
   /* Accent Highlight */
-  --color-accent: #103B2B;
+  --color-accent: #103b2b;
 
   /* Semantic Feedback Statuses */
-  --color-success: #0F6B3A;
-  --color-success-bg: #E1F3E8;
-  --color-warning: #7A4B00;
-  --color-warning-bg: #FBF0D9;
-  --color-danger: #B80B27;
-  --color-danger-bg: #FBE6EA;
-  --color-info: #103B2B;
+  --color-success: #0f6b3a;
+  --color-success-bg: #e1f3e8;
+  --color-warning: #7a4b00;
+  --color-warning-bg: #fbf0d9;
+  --color-danger: #b80b27;
+  --color-danger-bg: #fbe6ea;
+  --color-danger-solid: #b80b27;
+  --color-info: #103b2b;
 
   /* Focus Indicator (2px ring + 2px offset) */
-  --color-focus-ring: #103B2B;
+  --color-focus-ring: #0f3a2a;
 
   /* Chart Series (Color-Blind Safe) */
-  --color-chart-1: #103B2B;
-  --color-chart-2: #0F6B3A;
-  --color-chart-3: #F18A65;
-  --color-chart-4: #5C4B8A;
-  --color-chart-5: #B80B27;
-  --color-chart-6: #425E50;
+  --color-chart-1: #103b2b;
+  --color-chart-2: #0f6b3a;
+  --color-chart-3: #f18a65;
+  --color-chart-4: #5c4b8a;
+  --color-chart-5: #b80b27;
+  --color-chart-6: #425e50;
 
   /* Elevation Shadows (Two levels only) */
-  --shadow-1: 0 1px 3px rgba(7, 17, 13, 0.07), 0 1px 2px rgba(7, 17, 13, 0.04);
-  --shadow-2: 0 14px 36px -8px rgba(7, 17, 13, 0.14), 0 4px 10px -2px rgba(7, 17, 13, 0.05);
+  --shadow-1:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 3px rgba(8, 38, 26, 0.08), 0 6px 16px -10px rgba(8, 38, 26, 0.18);
+  --shadow-2:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 22px 48px -14px rgba(8, 38, 26, 0.22),
+    0 4px 12px -2px rgba(8, 38, 26, 0.08);
   --shadow-3: var(--shadow-2);
 
   color-scheme: light;
@@ -62,55 +66,56 @@
 
 :root[data-theme="dark"] {
   /* Surface & Background — Approved Crystal Optics Dark (Obsidian Forest & Deep Emerald) */
-  --color-bg: #07110D;
-  --color-surface: #0D1E17;
-  --color-surface-2: #103B2B;
-  --color-surface-raised: #142B22;
+  --color-bg: #07110d;
+  --color-surface: #0d1e17;
+  --color-surface-2: #103b2b;
+  --color-surface-raised: #142b22;
   --color-surface-warm: #131209;
-  --color-glass: rgba(13, 30, 23, 0.80);
-  --color-glass-highlight: rgba(199, 255, 69, 0.10);
+  --color-glass: rgba(13, 30, 23, 0.8);
+  --color-glass-highlight: rgba(199, 255, 69, 0.1);
   --glass-blur: 22px;
 
   /* Borders (>=3:1 vs background & surface) */
-  --color-border: #6D8879;
-  --color-border-strong: #9CB6A7;
-  --color-border-subtle: #1D3B2E;
+  --color-border: #6d8879;
+  --color-border-strong: #9cb6a7;
+  --color-border-subtle: #1d3b2e;
 
   /* Text & Typography (>=4.5:1 vs background & surface) */
-  --color-text: #F4F8F5;
-  --color-text-muted: #A6BEB0;
-  --color-text-disabled: #6B8275;
+  --color-text: #f4f8f5;
+  --color-text-muted: #a6beb0;
+  --color-text-disabled: #6b8275;
 
   /* Primary Brand Action — Signal Lime on Obsidian Forest + Warm Coral Accent */
-  --color-primary: #C7FF45;
-  --color-primary-hover: #D4FF6E;
-  --color-on-primary: #07110D;
-  --color-secondary: #F18A65;
-  --color-signal: #C7FF45;
-  --color-brand-crimson: #FF8A95;
+  --color-primary: #c7ff45;
+  --color-primary-hover: #d4ff6e;
+  --color-on-primary: #07110d;
+  --color-secondary: #f18a65;
+  --color-signal: #c7ff45;
+  --color-brand-crimson: #ff8a95;
 
   /* Accent Highlight */
-  --color-accent: #C7FF45;
+  --color-accent: #c7ff45;
 
   /* Semantic Feedback Statuses */
-  --color-success: #4ADE80;
-  --color-success-bg: #0E291B;
-  --color-warning: #E5A93C;
-  --color-warning-bg: #2E230B;
-  --color-danger: #FF8A95;
-  --color-danger-bg: #38131A;
-  --color-info: #93B5B3;
+  --color-success: #4ade80;
+  --color-success-bg: #0e291b;
+  --color-warning: #e5a93c;
+  --color-warning-bg: #2e230b;
+  --color-danger: #ff8a95;
+  --color-danger-bg: #38131a;
+  --color-danger-solid: #be123c;
+  --color-info: #93b5b3;
 
   /* Focus Indicator */
-  --color-focus-ring: #F4F6F8;
+  --color-focus-ring: #f4f6f8;
 
   /* Chart Series */
-  --color-chart-1: #F4F6F8;
-  --color-chart-2: #E2C185;
-  --color-chart-3: #4ADE80;
-  --color-chart-4: #B794F6;
-  --color-chart-5: #FF8A95;
-  --color-chart-6: #9AA4B2;
+  --color-chart-1: #f4f6f8;
+  --color-chart-2: #e2c185;
+  --color-chart-3: #4ade80;
+  --color-chart-4: #b794f6;
+  --color-chart-5: #ff8a95;
+  --color-chart-6: #9aa4b2;
 
   /* Elevation Shadows (Two levels only) */
   --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.45);

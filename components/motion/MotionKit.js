@@ -120,11 +120,7 @@ export function DepthTilt({ children, maxTilt = 8, style = {}, className = "" })
 
 export function FocusMarks({ active = false, children, className = "", style = {} }) {
   return (
-    <div
-      className={`vf-focus ${className}`}
-      data-selected={active ? "true" : "false"}
-      style={style}
-    >
+    <div className={`vf-focus ${className}`} data-selected={active ? "true" : "false"} style={style}>
       {children}
     </div>
   );
@@ -216,7 +212,8 @@ export function ViewConeSweep({ angle = 35, size = 140, active = true }) {
         width: size,
         height: size,
         borderRadius: "50%",
-        background: "conic-gradient(from 0deg, rgba(163, 138, 98, 0.34) 0deg, rgba(163, 138, 98, 0.05) 68deg, transparent 72deg)",
+        background:
+          "conic-gradient(from 0deg, rgba(163, 138, 98, 0.34) 0deg, rgba(163, 138, 98, 0.05) 68deg, transparent 72deg)",
         transform: `rotate(${angle}deg)`,
         transition: reduced ? "none" : "transform 650ms var(--ease-standard)",
         opacity: active ? 1 : 0.4,

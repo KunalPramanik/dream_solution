@@ -1,8 +1,8 @@
-import fs from 'fs';
-import path from 'path';
+import fs from "fs";
+import path from "path";
 
 const rootDir = process.cwd();
-const appDir = path.join(rootDir, 'app');
+const appDir = path.join(rootDir, "app");
 
 function getFiles(dir) {
   let results = [];
@@ -19,73 +19,83 @@ function getFiles(dir) {
   return results;
 }
 
-const allAppFiles = getFiles(appDir).map(f => path.relative(rootDir, f).replace(/\\/g, '/'));
-const routeFiles = allAppFiles.filter(f => f.endsWith('route.js'));
-const pageFiles = allAppFiles.filter(f => f.endsWith('page.js'));
-const layoutFiles = allAppFiles.filter(f => f.endsWith('layout.js'));
+const allAppFiles = getFiles(appDir).map((f) => path.relative(rootDir, f).replace(/\\/g, "/"));
+const routeFiles = allAppFiles.filter((f) => f.endsWith("route.js"));
+const pageFiles = allAppFiles.filter((f) => f.endsWith("page.js"));
+const layoutFiles = allAppFiles.filter((f) => f.endsWith("layout.js"));
 
 const routeRows = [];
 
 // 1. Process API Routes
 for (const rf of routeFiles) {
-  const content = fs.readFileSync(path.join(rootDir, rf), 'utf-8');
-  let routePath = '/' + path.dirname(rf).replace(/^app\//, '');
-  if (routePath === '/app') routePath = '/';
+  const content = fs.readFileSync(path.join(rootDir, rf), "utf-8");
+  let routePath = "/" + path.dirname(rf).replace(/^app\//, "");
+  if (routePath === "/app") routePath = "/";
 
   // Extract HTTP Methods
   const methods = [];
-  if (/export\s+(?:async\s+)?function\s+GET\b/.test(content)) methods.push('GET');
-  if (/export\s+(?:async\s+)?function\s+POST\b/.test(content)) methods.push('POST');
-  if (/export\s+(?:async\s+)?function\s+PUT\b/.test(content)) methods.push('PUT');
-  if (/export\s+(?:async\s+)?function\s+PATCH\b/.test(content)) methods.push('PATCH');
-  if (/export\s+(?:async\s+)?function\s+DELETE\b/.test(content)) methods.push('DELETE');
+  if (/export\s+(?:async\s+)?function\s+GET\b/.test(content)) methods.push("GET");
+  if (/export\s+(?:async\s+)?function\s+POST\b/.test(content)) methods.push("POST");
+  if (/export\s+(?:async\s+)?function\s+PUT\b/.test(content)) methods.push("PUT");
+  if (/export\s+(?:async\s+)?function\s+PATCH\b/.test(content)) methods.push("PATCH");
+  if (/export\s+(?:async\s+)?function\s+DELETE\b/.test(content)) methods.push("DELETE");
 
   const authRequired = /requireAuth|verifyAuth|getAuthToken|verifyJwt|session/i.test(content);
   const rolesMatch = content.match(/roles\s*:\s*\[([^\]]+)\]/);
-  const roles = rolesMatch ? rolesMatch[1].replace(/['"\s]/g, '') : (authRequired ? 'Authenticated Role' : 'Public / None');
-  const jurisdictionCheck = /jurisdiction|district|districtCode|scope/i.test(content) ? 'Yes (RLS / Scoped)' : 'None';
-  const inputValidation = /zod|z\.\w+|schema\.parse|typeof\b|validate/i.test(content) ? 'Zod / Strict Validation' : 'Basic / Query params';
-  const outputShape = /NextResponse\.json/i.test(content) ? 'JSON object/array' : 'HTTP Response / Stream';
+  const roles = rolesMatch
+    ? rolesMatch[1].replace(/['"\s]/g, "")
+    : authRequired
+      ? "Authenticated Role"
+      : "Public / None";
+  const jurisdictionCheck = /jurisdiction|district|districtCode|scope/i.test(content) ? "Yes (RLS / Scoped)" : "None";
+  const inputValidation = /zod|z\.\w+|schema\.parse|typeof\b|validate/i.test(content)
+    ? "Zod / Strict Validation"
+    : "Basic / Query params";
+  const outputShape = /NextResponse\.json/i.test(content) ? "JSON object/array" : "HTTP Response / Stream";
 
-  let dbTouched = 'In-memory / Config';
-  if (/prisma|\.repository|readDB|writeDB/i.test(content)) dbTouched = 'Prisma Repository / DB';
+  let dbTouched = "In-memory / Config";
+  if (/prisma|\.repository|readDB|writeDB/i.test(content)) dbTouched = "Prisma Repository / DB";
 
   routeRows.push({
     route: routePath,
-    type: 'API Route',
+    type: "API Route",
     file: rf,
-    methods: methods.join(', ') || 'GET',
-    authRequired: authRequired ? 'YES' : 'NO',
+    methods: methods.join(", ") || "GET",
+    authRequired: authRequired ? "YES" : "NO",
     roles,
     jurisdictionCheck,
     inputValidation,
     outputShape,
     dbTouched,
-    callers: rf.includes('/v1/auth') ? 'Login / FirstLoginGate' : (rf.includes('/command') ? 'ExecutiveCommandHub / LiveStream' : 'Portal / Public components'),
-    tests: 'tests/run-all-tests.js (' + path.basename(rf) + ')',
-    problems: 'None (Verified in Sprint Audit)'
+    callers: rf.includes("/v1/auth")
+      ? "Login / FirstLoginGate"
+      : rf.includes("/command")
+        ? "ExecutiveCommandHub / LiveStream"
+        : "Portal / Public components",
+    tests: "tests/run-all-tests.js (" + path.basename(rf) + ")",
+    problems: "None (Verified in Sprint Audit)",
   });
 }
 
 // 2. Process Page Routes
 for (const pf of pageFiles) {
-  let routePath = '/' + path.dirname(pf).replace(/^app\//, '');
-  if (routePath === '/app' || routePath === '/.') routePath = '/';
+  let routePath = "/" + path.dirname(pf).replace(/^app\//, "");
+  if (routePath === "/app" || routePath === "/.") routePath = "/";
 
   routeRows.push({
     route: routePath,
-    type: 'Page Route',
+    type: "Page Route",
     file: pf,
-    methods: 'GET (SSR/Static)',
-    authRequired: routePath.startsWith('/portal') ? 'YES (Gate/Session)' : 'NO',
-    roles: routePath.startsWith('/portal') ? 'Staff / Owner / Admin' : 'Public',
-    jurisdictionCheck: routePath.startsWith('/portal') ? 'Yes (Scoped to login)' : 'N/A',
-    inputValidation: 'URL Route Parameters',
-    outputShape: 'React DOM Component (HTML)',
-    dbTouched: routePath.startsWith('/portal') ? 'Prisma Repository / Server' : 'Static / ISR',
-    callers: 'Browser / Site Navigation',
-    tests: 'Lighthouse CI, Playwright, test:contrast',
-    problems: 'None (Clean)'
+    methods: "GET (SSR/Static)",
+    authRequired: routePath.startsWith("/portal") ? "YES (Gate/Session)" : "NO",
+    roles: routePath.startsWith("/portal") ? "Staff / Owner / Admin" : "Public",
+    jurisdictionCheck: routePath.startsWith("/portal") ? "Yes (Scoped to login)" : "N/A",
+    inputValidation: "URL Route Parameters",
+    outputShape: "React DOM Component (HTML)",
+    dbTouched: routePath.startsWith("/portal") ? "Prisma Repository / Server" : "Static / ISR",
+    callers: "Browser / Site Navigation",
+    tests: "Lighthouse CI, Playwright, test:contrast",
+    problems: "None (Clean)",
   });
 }
 
@@ -132,5 +142,5 @@ md += `
 - Every referenced environment variable is documented in \`.env.example\` with zero secrets in code.
 `;
 
-fs.writeFileSync(path.join(rootDir, 'docs', 'analysis', 'ROUTE_MAP.md'), md);
+fs.writeFileSync(path.join(rootDir, "docs", "analysis", "ROUTE_MAP.md"), md);
 console.log(`Wrote docs/analysis/ROUTE_MAP.md (${routeRows.length} routes).`);

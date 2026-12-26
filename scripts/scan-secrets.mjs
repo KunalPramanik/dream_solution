@@ -5,7 +5,6 @@
 
 import fs from "fs";
 import path from "path";
-import assert from "assert";
 
 console.log("==================================================");
 console.log(" RUNNING SCAN: SECRETS & CREDENTIALS (06 §5.1)");

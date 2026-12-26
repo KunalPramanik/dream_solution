@@ -66,8 +66,12 @@ export default function PackageEstimatorSplitView() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch("/api/public").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch("/api/public/rates").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("/api/public")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch("/api/public/rates")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
     ]).then(([pubData, ratesData]) => {
       if (!active) return;
       if (pubData) {
@@ -86,7 +90,9 @@ export default function PackageEstimatorSplitView() {
         setCustomRates(nextCustom);
       }
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [setCustomRates]);
 
   // Read URL params on mount to prefill state
@@ -122,7 +128,9 @@ export default function PackageEstimatorSplitView() {
     }
 
     if (serviceParam) {
-      const foundService = SERVICES.find((s) => s.id === serviceParam || s.t.toLowerCase().includes(serviceParam.toLowerCase()));
+      const foundService = SERVICES.find(
+        (s) => s.id === serviceParam || s.t.toLowerCase().includes(serviceParam.toLowerCase())
+      );
       if (foundService) {
         if (foundService.defaultMode) setBillingMode(foundService.defaultMode);
         if (foundService.defaultScale) setProjectScale(foundService.defaultScale);
@@ -189,8 +197,9 @@ export default function PackageEstimatorSplitView() {
           </span>
         </div>
         <p style={{ margin: "0 0 20px", fontSize: 14, color: "var(--mut)", maxWidth: 760, lineHeight: 1.6 }}>
-          Choose a pre-engineered bundle designed for retail shops, factories, government elections, or university examinations.
-          Click <b>Customize in Estimator</b> on any card to load its exact hardware specifications into the live pricing calculator below.
+          Choose a pre-engineered bundle designed for retail shops, factories, government elections, or university
+          examinations. Click <b>Customize in Estimator</b> on any card to load its exact hardware specifications into
+          the live pricing calculator below.
         </p>
 
         <PopularPackagesShowcase onSelectPackage={handleSelectPresetPackage} />
@@ -206,13 +215,12 @@ export default function PackageEstimatorSplitView() {
             Custom Equipment Configurator &amp; Price Breakdown
           </h2>
           <p style={{ margin: "6px 0 0", fontSize: 13.5, color: "var(--mut)" }}>
-            Fine-tune camera quantities, hard disks, NVRs, laptops, and electrical support. Real-time GST and deposit calculation updates automatically.
+            Fine-tune camera quantities, hard disks, NVRs, laptops, and electrical support. Real-time GST and deposit
+            calculation updates automatically.
           </p>
         </div>
 
-        <div
-          className="package-estimator-split-view ds-estimator-split"
-        >
+        <div className="package-estimator-split-view ds-estimator-split">
           {/* Left Column: Configurator & Calendar */}
           <div>
             {billingMode === "Rent" && (
@@ -229,10 +237,13 @@ export default function PackageEstimatorSplitView() {
                   Select Rental Schedule <span style={{ color: "var(--color-danger)" }}>*</span>
                 </h3>
                 <p style={{ margin: "0 0 16px", fontSize: 13, color: "var(--color-text-muted)" }}>
-                  Pick start and end dates or enter the number of rental days. Rental rates and live stock availability update automatically.
+                  Pick start and end dates or enter the number of rental days. Rental rates and live stock availability
+                  update automatically.
                 </p>
                 <div style={{ marginBottom: 16 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                  <div
+                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}
+                  >
                     <label
                       htmlFor="packages-rental-days"
                       style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}
@@ -271,7 +282,8 @@ export default function PackageEstimatorSplitView() {
                 />
                 {startDate && (
                   <div style={{ marginTop: 12, fontSize: 13, color: "var(--color-primary)", fontWeight: 600 }}>
-                    Selected: {startDate} {endDate ? `to ${endDate}` : "(1 day)"} — {estimate.rentalDays} day{estimate.rentalDays > 1 ? "s" : ""}
+                    Selected: {startDate} {endDate ? `to ${endDate}` : "(1 day)"} — {estimate.rentalDays} day
+                    {estimate.rentalDays > 1 ? "s" : ""}
                   </div>
                 )}
               </div>
@@ -340,7 +352,8 @@ export default function PackageEstimatorSplitView() {
           </h3>
           <p style={{ margin: 0, fontSize: 13.5, color: "var(--mut)", lineHeight: 1.6, maxWidth: 650 }}>
             We provide official tender bids, on-site technical inspection, government billing with TDS/GST compliance,
-            and dedicated standby engineers. Contact Proprietor Gopal Chakraborty directly for custom enterprise arrangements.
+            and dedicated standby engineers. Contact Proprietor Gopal Chakraborty directly for custom enterprise
+            arrangements.
           </p>
         </div>
 

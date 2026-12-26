@@ -48,11 +48,7 @@ export function HomeServiceSearchFilter() {
 
   const q = searchQuery.trim().toLowerCase();
   const filteredServices = q
-    ? SERVICES.filter(
-        (service) =>
-          service.t.toLowerCase().includes(q) ||
-          service.d.toLowerCase().includes(q)
-      )
+    ? SERVICES.filter((service) => service.t.toLowerCase().includes(q) || service.d.toLowerCase().includes(q))
     : [];
 
   return (
@@ -92,10 +88,10 @@ export function HomeServiceSearchFilter() {
           {filteredServices.length > 0 ? (
             filteredServices.map((service) => (
               <div key={service.id} className="ds-figma-card">
-                <span className="ds-kicker">{service.defaultMode} · {service.defaultMp}</span>
-                <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--color-text)" }}>
-                  {service.t}
-                </h3>
+                <span className="ds-kicker">
+                  {service.defaultMode} · {service.defaultMp}
+                </span>
+                <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--color-text)" }}>{service.t}</h3>
                 <p style={{ margin: 0, fontSize: 14, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
                   {service.d.slice(0, 110)}...
                 </p>
@@ -111,7 +107,8 @@ export function HomeServiceSearchFilter() {
           ) : (
             <div className="ds-figma-card">
               <p style={{ margin: 0, color: "var(--color-text-muted)", fontSize: 14 }}>
-                No matching packages for &ldquo;{searchQuery}&rdquo;. Try &ldquo;Election&rdquo;, &ldquo;Factory&rdquo;, or &ldquo;4K&rdquo;.
+                No matching packages for &ldquo;{searchQuery}&rdquo;. Try &ldquo;Election&rdquo;, &ldquo;Factory&rdquo;,
+                or &ldquo;4K&rdquo;.
               </p>
             </div>
           )}
@@ -132,9 +129,7 @@ export function HomeServiceSearchFilter() {
             <h3 style={{ margin: 0, fontSize: 24, fontWeight: 600, color: "var(--color-text)", lineHeight: 1.3 }}>
               {card.title}
             </h3>
-            <p style={{ margin: 0, fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.45 }}>
-              {card.desc}
-            </p>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.45 }}>{card.desc}</p>
             <div style={{ marginTop: "auto", paddingTop: 4 }}>
               <Link href={card.href} className="ds-btn-glass">
                 Configure package ↗

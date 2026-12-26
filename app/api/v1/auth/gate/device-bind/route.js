@@ -1,31 +1,26 @@
-import { verifyToken, signToken } from "../../../../../../lib/auth/jwt-session.js";
+import { signToken } from "../../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
 import { findUserById, updateUser } from "../../../../../../lib/auth/user-store.js";
-import { GateState, computeGateProgress } from "../../../../../../lib/auth/gate-state-machine.js";
+import { GateState, canTransition } from "../../../../../../lib/auth/gate-state-machine.js";
 import { appendAuditLog } from "../../../../../../lib/audit/hash-chain.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    let token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
-    if (!token) {
-      const cookieHeader = req.headers.get("cookie") || "";
-      const m = cookieHeader.match(/(?:^|;\s*)(?:__Host-)?ds_session=([^;]+)/);
-      if (m) token = decodeURIComponent(m[1]);
-    }
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Invalid or expired session token." }, { status: 401 });
-    }
-
-    const user = findUserById(decoded.sub);
+    const user = findUserById(auth.user.id);
     if (!user) {
       return json({ error: "User not found." }, { status: 404 });
     }
 
     // Must have verified email first!
-    if (user.accountState !== GateState.EMAIL_VERIFIED && user.accountState !== GateState.PROFILE_COMPLETE) {
+    if (
+      (user.accountState !== GateState.EMAIL_VERIFIED && user.accountState !== GateState.PROFILE_COMPLETE) ||
+      !canTransition(user.accountState, GateState.ACTIVE)
+    ) {
       return json(
         { error: "Must verify email OTP before device activation.", requiredStep: GateState.EMAIL_VERIFIED },
         { status: 403 }
@@ -54,10 +49,14 @@ export async function POST(req) {
       payload: { deviceId, biometricsEnabled, activatedAt: now },
     });
 
-    const activeToken = signToken({
-      ...decoded,
-      accountState: targetState,
-    });
+    const activeToken = signToken(
+      {
+        ...auth.decoded,
+        accountState: targetState,
+      },
+      undefined,
+      "access"
+    );
 
     return json({
       success: true,

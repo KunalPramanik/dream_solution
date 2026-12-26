@@ -14,11 +14,7 @@ async function run(db, only) {
       const due = v.total - paid;
       if (due <= 0 || !v.mobile) continue;
 
-      if (
-        only
-          ? v.id !== only
-          : v.lastRemind && Date.now() - new Date(v.lastRemind).getTime() < days * 864e5
-      ) {
+      if (only ? v.id !== only : v.lastRemind && Date.now() - new Date(v.lastRemind).getTime() < days * 864e5) {
         continue;
       }
 
@@ -66,8 +62,7 @@ export async function GET(req) {
   const k = url.searchParams.get("key") || "";
   const authHeader = req.headers.get("authorization") || "";
   const cronSecret = process.env.CRON_SECRET || "";
-  const allowQueryKey =
-    process.env.NODE_ENV !== "production" && process.env.ALLOW_CRON_QUERY_KEY === "true";
+  const allowQueryKey = process.env.NODE_ENV !== "production" && process.env.ALLOW_CRON_QUERY_KEY === "true";
 
   const safeEqual = (a, b) => {
     if (!a || !b) return false;
@@ -78,8 +73,7 @@ export async function GET(req) {
 
   const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
   const isAuthorized =
-    (cronSecret && safeEqual(bearerToken, cronSecret)) ||
-    (allowQueryKey && cronSecret && safeEqual(k, cronSecret));
+    (cronSecret && safeEqual(bearerToken, cronSecret)) || (allowQueryKey && cronSecret && safeEqual(k, cronSecret));
 
   if (!isAuthorized) {
     return Response.json({ error: "Forbidden: valid cron key required." }, { status: 403 });

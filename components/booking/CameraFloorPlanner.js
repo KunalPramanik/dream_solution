@@ -93,9 +93,7 @@ export default function CameraFloorPlanner({ value, onChange }) {
 
   const rotateSelected = (angleVal) => {
     if (!selectedCam) return;
-    const nextCams = cameras.map((c) =>
-      c.id === selectedCam.id ? { ...c, angle: Number(angleVal) } : c
-    );
+    const nextCams = cameras.map((c) => (c.id === selectedCam.id ? { ...c, angle: Number(angleVal) } : c));
     updatePlan({ cameras: nextCams });
   };
 
@@ -114,11 +112,18 @@ export default function CameraFloorPlanner({ value, onChange }) {
         borderRadius: 16,
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 10,
+          marginBottom: 12,
+        }}
+      >
         <div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>
-            PLAN MY CAMERAS (OPTIONAL)
-          </div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>PLAN MY CAMERAS (OPTIONAL)</div>
           <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
             Tap the floor to place cameras and turn their amber view cones.
           </div>
@@ -161,9 +166,7 @@ export default function CameraFloorPlanner({ value, onChange }) {
 
       {/* Camera Type Selector */}
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-text-muted)" }}>
-          Camera type:
-        </span>
+        <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-text-muted)" }}>Camera type:</span>
         {CAMERA_TYPES.map((t) => (
           <button
             key={t.id}
@@ -178,7 +181,15 @@ export default function CameraFloorPlanner({ value, onChange }) {
       </div>
 
       {/* Interactive 3D / 2D Floor Canvas */}
-      <div style={{ perspective: 900, overflow: "hidden", borderRadius: 12, border: "1px solid var(--color-border-subtle)", background: "var(--color-surface)" }}>
+      <div
+        style={{
+          perspective: 900,
+          overflow: "hidden",
+          borderRadius: 12,
+          border: "1px solid var(--color-border-subtle)",
+          background: "var(--color-surface)",
+        }}
+      >
         <div
           role="application"
           aria-label={`${space.label} camera floor planner. Click or tap to place cameras.`}
@@ -265,7 +276,8 @@ export default function CameraFloorPlanner({ value, onChange }) {
                     transformOrigin: "0 0",
                     transform: `rotate(${isSweeping ? cam.angle - 30 : cam.angle - 35}deg)`,
                     transition: "transform 420ms var(--ease-standard)",
-                    background: "conic-gradient(from 0deg, rgba(255, 176, 32, 0.42) 0deg, rgba(255, 176, 32, 0.08) 70deg, transparent 72deg)",
+                    background:
+                      "conic-gradient(from 0deg, rgba(255, 176, 32, 0.42) 0deg, rgba(255, 176, 32, 0.08) 70deg, transparent 72deg)",
                     borderRadius: "50%",
                     pointerEvents: "none",
                   }}
@@ -277,7 +289,16 @@ export default function CameraFloorPlanner({ value, onChange }) {
       </div>
 
       {/* Selected Camera Controls */}
-      <div style={{ marginTop: 12, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+      <div
+        style={{
+          marginTop: 12,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 10,
+        }}
+      >
         {selectedCam ? (
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", flex: 1 }}>
             <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>

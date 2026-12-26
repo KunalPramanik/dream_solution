@@ -10,9 +10,25 @@ export default function TenantsManager() {
   const [errorMsg, setErrorMsg] = useState("");
   const [oneTimeCreds, setOneTimeCreds] = useState(null);
 
-  const [planForm, setPlanForm] = useState({ name: "", period: "MONTHLY", priceRupees: "", userLimit: "3", cameraLimit: "16", storageMbLimit: "2048" });
+  const [planForm, setPlanForm] = useState({
+    name: "",
+    period: "MONTHLY",
+    priceRupees: "",
+    userLimit: "3",
+    cameraLimit: "16",
+    storageMbLimit: "2048",
+  });
   const [tenantForm, setTenantForm] = useState({
-    personName: "", organisation: "", businessType: "", gstin: "", billingAddress: "", billingState: "West Bengal", phone: "", email: "", authorisedPerson: "", planId: "",
+    personName: "",
+    organisation: "",
+    businessType: "",
+    gstin: "",
+    billingAddress: "",
+    billingState: "West Bengal",
+    phone: "",
+    email: "",
+    authorisedPerson: "",
+    planId: "",
   });
 
   const loadData = async () => {
@@ -61,7 +77,14 @@ export default function TenantsManager() {
       const data = await res.json();
       if (!res.ok) return setErrorMsg(data.error || "Failed to create plan.");
       setStatusMsg(`Plan "${data.plan.name}" created.`);
-      setPlanForm({ name: "", period: "MONTHLY", priceRupees: "", userLimit: "3", cameraLimit: "16", storageMbLimit: "2048" });
+      setPlanForm({
+        name: "",
+        period: "MONTHLY",
+        priceRupees: "",
+        userLimit: "3",
+        cameraLimit: "16",
+        storageMbLimit: "2048",
+      });
       loadData();
     } catch {
       setErrorMsg("Network error creating plan.");
@@ -101,38 +124,146 @@ export default function TenantsManager() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      <Card title="Owner View — Rental Plans & Tenants" subtitle="Platform-owner module. Tenants never see other tenants or owner finances.">
-        {errorMsg && <div role="alert" style={{ color: "var(--color-danger)", marginBottom: 12 }}>{errorMsg}</div>}
+      <Card
+        title="Owner View — Rental Plans & Tenants"
+        subtitle="Platform-owner module. Tenants never see other tenants or owner finances."
+      >
+        {errorMsg && (
+          <div role="alert" style={{ color: "var(--color-danger)", marginBottom: 12 }}>
+            {errorMsg}
+          </div>
+        )}
         {statusMsg && <div style={{ color: "var(--color-success)", marginBottom: 12 }}>{statusMsg}</div>}
 
         {oneTimeCreds && (
-          <div style={{ padding: 16, borderRadius: 12, background: "var(--color-warning-bg)", border: "1px solid var(--color-signal)", marginBottom: 16 }}>
+          <div
+            style={{
+              padding: 16,
+              borderRadius: 12,
+              background: "var(--color-warning-bg)",
+              border: "1px solid var(--color-signal)",
+              marginBottom: 16,
+            }}
+          >
             <strong>One-Time Tenant Credentials (Shown Once):</strong>
-            <div className="mono" style={{ marginTop: 6 }}>Account ID: {oneTimeCreds.accountId}</div>
+            <div className="mono" style={{ marginTop: 6 }}>
+              Account ID: {oneTimeCreds.accountId}
+            </div>
             <div className="mono">Temporary Password: {oneTimeCreds.temporaryPassword}</div>
           </div>
         )}
 
-        <form onSubmit={handleCreatePlan} className="ds-equal-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", marginBottom: 24 }}>
-          <Input placeholder="Plan name" value={planForm.name} onChange={(e) => setPlanForm((p) => ({ ...p, name: e.target.value }))} required />
-          <Select value={planForm.period} onChange={(val) => setPlanForm((p) => ({ ...p, period: val }))} options={[{ value: "MONTHLY", label: "Monthly" }, { value: "QUARTERLY", label: "Quarterly" }, { value: "YEARLY", label: "Yearly" }]} />
-          <Input type="number" placeholder="Price (INR)" value={planForm.priceRupees} onChange={(e) => setPlanForm((p) => ({ ...p, priceRupees: e.target.value }))} required />
-          <Input type="number" placeholder="User limit" value={planForm.userLimit} onChange={(e) => setPlanForm((p) => ({ ...p, userLimit: e.target.value }))} required />
-          <Input type="number" placeholder="Camera limit" value={planForm.cameraLimit} onChange={(e) => setPlanForm((p) => ({ ...p, cameraLimit: e.target.value }))} required />
+        <form
+          onSubmit={handleCreatePlan}
+          className="ds-equal-grid"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", marginBottom: 24 }}
+        >
+          <Input
+            placeholder="Plan name"
+            value={planForm.name}
+            onChange={(e) => setPlanForm((p) => ({ ...p, name: e.target.value }))}
+            required
+          />
+          <Select
+            value={planForm.period}
+            onChange={(val) => setPlanForm((p) => ({ ...p, period: val }))}
+            options={[
+              { value: "MONTHLY", label: "Monthly" },
+              { value: "QUARTERLY", label: "Quarterly" },
+              { value: "YEARLY", label: "Yearly" },
+            ]}
+          />
+          <Input
+            type="number"
+            placeholder="Price (INR)"
+            value={planForm.priceRupees}
+            onChange={(e) => setPlanForm((p) => ({ ...p, priceRupees: e.target.value }))}
+            required
+          />
+          <Input
+            type="number"
+            placeholder="User limit"
+            value={planForm.userLimit}
+            onChange={(e) => setPlanForm((p) => ({ ...p, userLimit: e.target.value }))}
+            required
+          />
+          <Input
+            type="number"
+            placeholder="Camera limit"
+            value={planForm.cameraLimit}
+            onChange={(e) => setPlanForm((p) => ({ ...p, cameraLimit: e.target.value }))}
+            required
+          />
           <Button type="submit">Add Rental Plan</Button>
         </form>
 
-        <form onSubmit={handleCreateTenant} className="ds-equal-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", marginBottom: 24 }}>
-          <Input placeholder="Person name" value={tenantForm.personName} onChange={(e) => setTenantForm((p) => ({ ...p, personName: e.target.value }))} required />
-          <Input placeholder="Organisation" value={tenantForm.organisation} onChange={(e) => setTenantForm((p) => ({ ...p, organisation: e.target.value }))} required />
-          <Input placeholder="Business type" value={tenantForm.businessType} onChange={(e) => setTenantForm((p) => ({ ...p, businessType: e.target.value }))} required />
-          <Input placeholder="GSTIN (optional)" value={tenantForm.gstin} onChange={(e) => setTenantForm((p) => ({ ...p, gstin: e.target.value }))} />
-          <Input placeholder="Billing address" value={tenantForm.billingAddress} onChange={(e) => setTenantForm((p) => ({ ...p, billingAddress: e.target.value }))} required />
-          <Input placeholder="Billing state" value={tenantForm.billingState} onChange={(e) => setTenantForm((p) => ({ ...p, billingState: e.target.value }))} required />
-          <Input type="tel" inputMode="numeric" placeholder="Phone" value={tenantForm.phone} onChange={(e) => setTenantForm((p) => ({ ...p, phone: e.target.value }))} required />
-          <Input type="email" placeholder="Email" value={tenantForm.email} onChange={(e) => setTenantForm((p) => ({ ...p, email: e.target.value }))} required />
-          <Input placeholder="Authorised person" value={tenantForm.authorisedPerson} onChange={(e) => setTenantForm((p) => ({ ...p, authorisedPerson: e.target.value }))} required />
-          <Select value={tenantForm.planId} onChange={(val) => setTenantForm((p) => ({ ...p, planId: val }))} options={plans.map((pl) => ({ value: pl.id, label: `${pl.name} (${pl.period})` }))} placeholder="Select plan..." />
+        <form
+          onSubmit={handleCreateTenant}
+          className="ds-equal-grid"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", marginBottom: 24 }}
+        >
+          <Input
+            placeholder="Person name"
+            value={tenantForm.personName}
+            onChange={(e) => setTenantForm((p) => ({ ...p, personName: e.target.value }))}
+            required
+          />
+          <Input
+            placeholder="Organisation"
+            value={tenantForm.organisation}
+            onChange={(e) => setTenantForm((p) => ({ ...p, organisation: e.target.value }))}
+            required
+          />
+          <Input
+            placeholder="Business type"
+            value={tenantForm.businessType}
+            onChange={(e) => setTenantForm((p) => ({ ...p, businessType: e.target.value }))}
+            required
+          />
+          <Input
+            placeholder="GSTIN (optional)"
+            value={tenantForm.gstin}
+            onChange={(e) => setTenantForm((p) => ({ ...p, gstin: e.target.value }))}
+          />
+          <Input
+            placeholder="Billing address"
+            value={tenantForm.billingAddress}
+            onChange={(e) => setTenantForm((p) => ({ ...p, billingAddress: e.target.value }))}
+            required
+          />
+          <Input
+            placeholder="Billing state"
+            value={tenantForm.billingState}
+            onChange={(e) => setTenantForm((p) => ({ ...p, billingState: e.target.value }))}
+            required
+          />
+          <Input
+            type="tel"
+            inputMode="numeric"
+            placeholder="Phone"
+            value={tenantForm.phone}
+            onChange={(e) => setTenantForm((p) => ({ ...p, phone: e.target.value }))}
+            required
+          />
+          <Input
+            type="email"
+            placeholder="Email"
+            value={tenantForm.email}
+            onChange={(e) => setTenantForm((p) => ({ ...p, email: e.target.value }))}
+            required
+          />
+          <Input
+            placeholder="Authorised person"
+            value={tenantForm.authorisedPerson}
+            onChange={(e) => setTenantForm((p) => ({ ...p, authorisedPerson: e.target.value }))}
+            required
+          />
+          <Select
+            value={tenantForm.planId}
+            onChange={(val) => setTenantForm((p) => ({ ...p, planId: val }))}
+            options={plans.map((pl) => ({ value: pl.id, label: `${pl.name} (${pl.period})` }))}
+            placeholder="Select plan..."
+          />
           <Button type="submit">Create Tenant Account</Button>
         </form>
 
@@ -158,8 +289,12 @@ export default function TenantsManager() {
                     <td>{t.organisation}</td>
                     <td>{t.accountState}</td>
                     <td style={{ display: "flex", gap: 8 }}>
-                      <Button size="sm" variant="secondary" onClick={() => handleStateChange(t.id, "SUSPENDED")}>Suspend</Button>
-                      <Button size="sm" variant="danger" onClick={() => handleStateChange(t.id, "TERMINATED")}>Terminate</Button>
+                      <Button size="sm" variant="secondary" onClick={() => handleStateChange(t.id, "SUSPENDED")}>
+                        Suspend
+                      </Button>
+                      <Button size="sm" variant="danger" onClick={() => handleStateChange(t.id, "TERMINATED")}>
+                        Terminate
+                      </Button>
                     </td>
                   </tr>
                 ))}

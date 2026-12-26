@@ -1,4 +1,4 @@
-import { findUserByIdentifier } from "../../../../../../lib/auth/user-store.js";
+﻿import { findUserByIdentifier } from "../../../../../../lib/auth/user-store.js";
 import { createOtp } from "../../../../../../lib/auth/otp-service.js";
 
 const json = (data, init) => Response.json(data, init);
@@ -14,10 +14,10 @@ export async function POST(req) {
 
     const user = findUserByIdentifier(identifier);
     if (user && user.email) {
-      await createOtp(user.email, "email");
+      await createOtp(user.email, "email", "password_reset");
     }
 
-    // Generic response to prevent enumeration per 06 §5.4
+    // Generic response to prevent enumeration per 06 section 5.4
     return json({
       status: "OK",
       message: "If an account matches, a recovery code has been sent to the registered email.",

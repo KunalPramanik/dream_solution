@@ -1,0 +1,73 @@
+[
+  {
+    "id": "CAM-SEED-001",
+    "slug": "cp-plus-4mp-ptz-dome",
+    "name": "CP Plus 4MP Smart PTZ Dome",
+    "cameraType": "PTZ",
+    "type": "PTZ Dome",
+    "brand": "CP Plus",
+    "resolution": "4MP / 2560×1440",
+    "nightVision": "30m Smart IR",
+    "weatherproof": "IP66 Outdoor",
+    "description": "Motorised 360° PTZ dome with auto-tracking, 30m smart IR and dual-stream H.265 recording for commercial perimeters and election control rooms.",
+    "photos": ["/assets/cameras/cp-plus-4mp-ptz-dome.jpg"],
+    "glbPath": null,
+    "datasheetCallouts": [
+      { "label": "Motorised Gimbal", "spec": "355° pan / 90° tilt with preset patrol routes", "x": 45, "y": 38 },
+      { "label": "IR Array", "spec": "Smart IR up to 30m with auto exposure", "x": 52, "y": 62 },
+      { "label": "IP66 Housing", "spec": "Sealed optical dome for monsoon exposure", "x": 34, "y": 74 }
+    ],
+    "dailyRentalPaise": 45000,
+    "purchasePaise": 1499900,
+    "active": true,
+    "createdAt": "2026-01-12T09:00:00.000Z",
+    "updatedAt": "2026-01-12T09:00:00.000Z"
+  },
+  {
+    "id": "CAM-SEED-002",
+    "slug": "trueview-2mp-hd-bullet",
+    "name": "TrueView 2MP HD Bullet Camera",
+    "cameraType": "BULLET",
+    "type": "Bullet",
+    "brand": "TrueView",
+    "resolution": "2MP / 1920×1080",
+    "nightVision": "25m IR",
+    "weatherproof": "IP67 Outdoor",
+    "description": "Weather-sealed 2MP bullet camera with adjustable bracket and 25m IR for gates, boundary walls and long-term construction site deployments.",
+    "photos": ["/assets/cameras/trueview-2mp-hd-bullet.jpg"],
+    "glbPath": null,
+    "datasheetCallouts": [
+      { "label": "Anodised Barrel", "spec": "IP67 sealed body with sun-shield hood", "x": 42, "y": 36 },
+      { "label": "Lens Assembly", "spec": "Fixed 3.6mm HD lens with IR cut filter", "x": 66, "y": 54 },
+      { "label": "Mounting Bracket", "spec": "3-axis adjustable wall/ceiling arm", "x": 28, "y": 68 }
+    ],
+    "dailyRentalPaise": 22000,
+    "purchasePaise": 459900,
+    "active": true,
+    "createdAt": "2026-01-12T09:00:00.000Z",
+    "updatedAt": "2026-01-12T09:00:00.000Z"
+  },
+  {
+    "id": "CAM-SEED-003",
+    "slug": "cp-plus-2mp-indoor-dome",
+    "name": "CP Plus 2MP Indoor Dome",
+    "cameraType": "DOME",
+    "type": "Indoor Dome",
+    "brand": "CP Plus",
+    "resolution": "2MP / 1920×1080",
+    "nightVision": "15m IR",
+    "weatherproof": "Indoor",
+    "description": "Discreet ceiling-mount dome for shops, billing counters and office corridors with IR night vision and PoE power.",
+    "photos": ["/assets/cameras/cp-plus-2mp-indoor-dome.jpg"],
+    "glbPath": null,
+    "datasheetCallouts": [
+      { "label": "Smoked Dome", "spec": "Low-profile 3.6mm lens inside smoked cover", "x": 50, "y": 46 },
+      { "label": "PoE Power", "spec": "Single cable power and data over Ethernet", "x": 36, "y": 64 }
+    ],
+    "dailyRentalPaise": 15000,
+    "purchasePaise": 289900,
+    "active": true,
+    "createdAt": "2026-01-12T09:00:00.000Z",
+    "updatedAt": "2026-01-12T09:00:00.000Z"
+  }
+]

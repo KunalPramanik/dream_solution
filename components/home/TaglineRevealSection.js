@@ -87,9 +87,7 @@ export default function TaglineRevealSection() {
                   style={{
                     display: "inline-block",
                     opacity: active ? 1 : 0.28,
-                    transition: reduced
-                      ? "none"
-                      : "opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)",
+                    transition: reduced ? "none" : "opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
                   {item.word}

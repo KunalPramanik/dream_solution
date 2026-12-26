@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from "fs";
+import path from "path";
 
 const rootDir = process.cwd();
 
@@ -60,5 +60,5 @@ const bugLedgerContent = `# Phase A — Complete Bug and Risk Ledger (BUG_LEDGER
 | **NEW-010** | High | Information Architecture | \`app/contact/page.js\` | Contact page rendered duplicate booking form | Navigate to \`/contact\` | Page was an unintended copy of \`app/booking/page.js\` | Rebuilt into dedicated 2-column consultation desk with official SLA | \`app/contact/page.js\` | 4 |
 `;
 
-fs.writeFileSync(path.join(rootDir, 'docs', 'analysis', 'BUG_LEDGER.md'), bugLedgerContent);
-console.log('Wrote docs/analysis/BUG_LEDGER.md (Consolidated 47 findings).');
+fs.writeFileSync(path.join(rootDir, "docs", "analysis", "BUG_LEDGER.md"), bugLedgerContent);
+console.log("Wrote docs/analysis/BUG_LEDGER.md (Consolidated 47 findings).");

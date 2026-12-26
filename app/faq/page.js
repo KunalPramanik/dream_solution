@@ -12,34 +12,35 @@ export const metadata = {
 
 export default function FaqPage() {
   return (
-    <section>
-      <Head
-        k="FAQ"
-        t="Clear answers before you book."
-        p="Everything you need to know about site surveys, camera rentals, permanent installations, NVR storage, and pan-India event deployments."
-        sceneVariant="about"
-      />
-      <Reveal>
-        <div style={{ marginBottom: 24 }}>
-          <Route3DBanner
-            variant="about"
-            kicker="FREQUENTLY ASKED"
-            caption="Site surveys, NVR storage & pan-India event rentals"
-            height={170}
-          />
-        </div>
-      </Reveal>
-      <Reveal delay={60}>
-        <HomeFaqAccordion />
-      </Reveal>
-      <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Link href="/booking" className="ds-btn-signal">
-          Book a Site Visit ↗
-        </Link>
-        <Link href="/contact" className="ds-btn-glass">
-          Contact Support
-        </Link>
+    <main className="art-page">
+      <div className="art-page-inner art-page--narrow">
+        <header className="art-page-hero art-page-hero--centered art-page-hero--document">
+          <div className="art-page-hero-inner">
+            <div className="art-page-hero-copy">
+              <div className="art-page-hero-kicker">
+                <span className="art-index">15</span>FREQUENTLY ASKED
+              </div>
+              <h1>Clear answers before you book.</h1>
+              <p className="art-page-hero-lede">
+                Site surveys, camera rentals, permanent installations, NVR storage and pan-India deployments.
+              </p>
+              <div className="art-page-hero-actions">
+                <Link href="/booking" className="ds-btn-signal art-btn-lg">
+                  Book a site visit
+                </Link>
+                <Link href="/contact" className="ds-btn-glass art-btn-lg">
+                  Contact support
+                </Link>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section className="art-section" aria-label="Frequently asked questions">
+          <div className="art-panel--soft art-panel">
+            <HomeFaqAccordion />
+          </div>
+        </section>
       </div>
-    </section>
+    </main>
   );
 }

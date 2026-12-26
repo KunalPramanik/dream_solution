@@ -66,9 +66,7 @@ export default function PinRuleChecklist({ pin = "", tempPin = "" }) {
               transition: "all 0.2s ease",
             }}
           >
-            <span style={{ fontSize: 13, fontWeight: 900 }}>
-              {r.pass ? "[✓]" : "[•]"}
-            </span>
+            <span style={{ fontSize: 13, fontWeight: 900 }}>{r.pass ? "[✓]" : "[•]"}</span>
             <span>{r.label}</span>
           </div>
         ))}

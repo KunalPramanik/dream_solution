@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { MessageCircle } from "lucide-react";
 
 const InquiryStatus = {
   NEW: "NEW",
@@ -75,7 +76,8 @@ export default function InquiryPipelineManager({ onConvertLead }) {
             Inquiry Pipeline & Lead Conversion
           </h2>
           <p className="text-xs text-slate-400">
-            Real-time website inquiry lead tracking, 24h duplicate prevention, WhatsApp quick reply, and one-click booking conversion.
+            Real-time website inquiry lead tracking, 24h duplicate prevention, WhatsApp quick reply, and one-click
+            booking conversion.
           </p>
         </div>
 
@@ -105,7 +107,10 @@ export default function InquiryPipelineManager({ onConvertLead }) {
           {PIPELINE_COLUMNS.map((col) => {
             const colItems = inquiries.filter((i) => i.status === col.id);
             return (
-              <div key={col.id} className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col min-w-[220px]">
+              <div
+                key={col.id}
+                className="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col min-w-[220px]"
+              >
                 <div className="flex justify-between items-center mb-3 pb-2 border-b border-slate-800">
                   <span className="text-xs font-bold text-white">{col.label}</span>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
@@ -133,7 +138,9 @@ export default function InquiryPipelineManager({ onConvertLead }) {
                         </div>
                         <div className="text-[10px] text-cyan-400">{item.service}</div>
                         <div className="text-[10px] text-slate-400 font-mono">{item.phone}</div>
-                        <div className="text-[9px] text-slate-500">{new Date(item.createdAt).toLocaleDateString("en-IN")}</div>
+                        <div className="text-[9px] text-slate-500">
+                          {new Date(item.createdAt).toLocaleDateString("en-IN")}
+                        </div>
 
                         {/* Status transition quick action */}
                         <div className="pt-2 flex justify-between items-center border-t border-slate-800/80">
@@ -144,7 +151,7 @@ export default function InquiryPipelineManager({ onConvertLead }) {
                             }}
                             className="text-[10px] text-emerald-400 hover:underline"
                           >
-                            💬 WhatsApp
+                            <MessageCircle size={13} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> WhatsApp
                           </button>
                           <select
                             value={item.status}
@@ -155,7 +162,9 @@ export default function InquiryPipelineManager({ onConvertLead }) {
                             className="bg-slate-900 border border-slate-700 text-[10px] text-slate-300 rounded px-1 py-0.5"
                           >
                             {PIPELINE_COLUMNS.map((c) => (
-                              <option key={c.id} value={c.id}>{c.label}</option>
+                              <option key={c.id} value={c.id}>
+                                {c.label}
+                              </option>
                             ))}
                           </select>
                         </div>
@@ -237,22 +246,28 @@ export default function InquiryPipelineManager({ onConvertLead }) {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-lg w-full shadow-2xl text-xs space-y-4">
             <div className="flex justify-between items-center">
               <h3 className="text-sm font-bold text-white">Lead Details: {selectedInquiry.id}</h3>
-              <button onClick={() => setSelectedInquiry(null)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setSelectedInquiry(null)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             <div className="space-y-2 text-slate-300">
               <div className="grid grid-cols-2 gap-3 p-3 bg-slate-950 border border-slate-800 rounded">
                 <div>
-                  <span className="text-slate-500">Customer:</span> <strong className="text-white">{selectedInquiry.name}</strong>
+                  <span className="text-slate-500">Customer:</span>{" "}
+                  <strong className="text-white">{selectedInquiry.name}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-500">Phone:</span> <span className="font-mono text-cyan-400">{selectedInquiry.phone}</span>
+                  <span className="text-slate-500">Phone:</span>{" "}
+                  <span className="font-mono text-cyan-400">{selectedInquiry.phone}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500">Service:</span> <span className="text-slate-200">{selectedInquiry.service}</span>
+                  <span className="text-slate-500">Service:</span>{" "}
+                  <span className="text-slate-200">{selectedInquiry.service}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500">Status:</span> <span className="font-mono text-amber-400">{selectedInquiry.status}</span>
+                  <span className="text-slate-500">Status:</span>{" "}
+                  <span className="font-mono text-amber-400">{selectedInquiry.status}</span>
                 </div>
               </div>
 
@@ -269,7 +284,9 @@ export default function InquiryPipelineManager({ onConvertLead }) {
                   <div className="space-y-1">
                     {selectedInquiry.history.map((h, i) => (
                       <div key={i} className="text-[10px] text-slate-400 flex justify-between">
-                        <span>{h.status} by {h.actor}</span>
+                        <span>
+                          {h.status} by {h.actor}
+                        </span>
                         <span>{new Date(h.changedAt).toLocaleString("en-IN")}</span>
                       </div>
                     ))}

@@ -27,6 +27,6 @@ export async function POST(req) {
       data: result,
     });
   } catch (err) {
-    return json({ error: err.message || "Error extending staff validity." }, { status: 500 });
+    return json({ error: "Error extending staff validity." }, { status: 500 });
   }
 }

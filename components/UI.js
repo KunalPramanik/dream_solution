@@ -3,9 +3,11 @@ import Route3DBanner from "./3d/Route3DBanner.js";
 
 function inferSceneVariant(categoryText) {
   const s = String(categoryText || "").toUpperCase();
-  if (s.includes("PACKAGE") || s.includes("ESTIMATOR")) return { variant: "packages", caption: "3D Configuration Prisms" };
+  if (s.includes("PACKAGE") || s.includes("ESTIMATOR"))
+    return { variant: "packages", caption: "3D Configuration Prisms" };
   if (s.includes("BOOK") || s.includes("REQUEST")) return { variant: "booking", caption: "3D Viewfinder Gimbal" };
-  if (s.includes("SERVICE") || s.includes("CAMERA") || s.includes("FEED")) return { variant: "services", caption: "3D Surveillance Node" };
+  if (s.includes("SERVICE") || s.includes("CAMERA") || s.includes("FEED"))
+    return { variant: "services", caption: "3D Surveillance Node" };
   return { variant: "about", caption: "3D Architectural Optics" };
 }
 
@@ -25,83 +27,39 @@ export const Head = ({
     sceneVariant === false
       ? null
       : typeof sceneVariant === "string"
-      ? { variant: sceneVariant, caption: "Interactive 3D Optical Stage" }
-      : inferSceneVariant(displayCategory);
-
-  const children = [];
-  if (displayCategory) {
-    children.push(
-      React.createElement(
-        "p",
-        { key: "cat", className: "ds-kicker", style: { marginBottom: 14 } },
-        `DREAM SOLUTIONS / ${displayCategory}`
-      )
-    );
-  }
-  children.push(
-    React.createElement(
-      "h1",
-      {
-        key: "title",
-        style: {
-          margin: "0 0 16px",
-          fontSize: "clamp(32px, 4.4vw, 56px)",
-          fontWeight: 600,
-          lineHeight: 1.15,
-          textTransform: "none",
-          color: "var(--color-text)",
-          letterSpacing: "-0.02em",
-        },
-      },
-      displayTitle
-    )
-  );
-  if (displaySubtitle) {
-    children.push(
-      React.createElement(
-        "p",
-        {
-          key: "sub",
-          className: "l",
-          style: {
-            margin: 0,
-            maxWidth: 780,
-            fontSize: "clamp(15px, 1.3vw, 18px)",
-            lineHeight: 1.5,
-            color: "var(--color-text-muted)",
-          },
-        },
-        displaySubtitle
-      )
-    );
-  }
+        ? { variant: sceneVariant, caption: "Interactive 3D Optical Stage" }
+        : inferSceneVariant(displayCategory);
 
   return React.createElement(
     "header",
     {
-      className: "ph",
-      style: {
-        paddingBottom: 28,
-        marginBottom: 32,
-        borderBottom: "1px solid var(--color-border-subtle)",
-        display: "grid",
-        gridTemplateColumns: resolvedScene ? "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" : "1fr",
-        gap: "clamp(20px, 3vw, 36px)",
-        alignItems: "center",
-      },
+      className: `ds-page-head${resolvedScene ? "" : " ds-page-head--solo"}`,
     },
     [
-      React.createElement("div", { key: "copy" }, children),
+      React.createElement(
+        "div",
+        { key: "copy", className: "ds-page-head-copy" },
+        [
+          displayCategory ? React.createElement("p", { key: "cat", className: "ds-kicker" }, displayCategory) : null,
+          React.createElement("h1", { key: "title" }, displayTitle),
+          displaySubtitle
+            ? React.createElement("p", { key: "sub", className: "ds-page-head-sub" }, displaySubtitle)
+            : null,
+        ].filter(Boolean)
+      ),
       resolvedScene
-        ? React.createElement(Route3DBanner, {
-            key: "scene",
-            variant: resolvedScene.variant,
-            kicker: `OPTICAL STAGE / ${displayCategory || "SYSTEM"}`,
-            caption: resolvedScene.caption,
-            height: 170,
-          })
+        ? React.createElement(
+            "div",
+            { key: "scene", className: "ds-page-head-stage" },
+            React.createElement(Route3DBanner, {
+              variant: resolvedScene.variant,
+              kicker: `OPTICAL STAGE / ${displayCategory || "SYSTEM"}`,
+              caption: resolvedScene.caption,
+              height: 170,
+            })
+          )
         : null,
-    ]
+    ].filter(Boolean)
   );
 };
 
@@ -201,9 +159,7 @@ export const F = ({
         onChange: (e) => handleChange && handleChange(e.target.value),
         disabled,
       },
-      displayOptions.map((x) =>
-        React.createElement("option", { key: x, value: x }, x)
-      )
+      displayOptions.map((x) => React.createElement("option", { key: x, value: x }, x))
     );
   } else if (displayType === "area") {
     inputEl = React.createElement("textarea", {
@@ -227,12 +183,7 @@ export const F = ({
     });
   }
 
-  return React.createElement(
-    "label",
-    { className: isFull ? "full" : "" },
-    displayLabel,
-    inputEl
-  );
+  return React.createElement("label", { className: isFull ? "full" : "" }, displayLabel, inputEl);
 };
 
 // Consistent clean SVG Line Icons

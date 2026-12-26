@@ -1,7 +1,4 @@
-import {
-  getReceivablesAgeingReport,
-  generatePaymentReminder,
-} from "../../../../../lib/billing/invoice-service.js";
+import { getReceivablesAgeingReport, generatePaymentReminder } from "../../../../../lib/billing/invoice-service.js";
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
@@ -23,6 +20,6 @@ export async function GET(request) {
     const report = getReceivablesAgeingReport();
     return Response.json({ success: true, report });
   } catch (err) {
-    return Response.json({ error: err.message, code: "AGEING_REPORT_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "AGEING_REPORT_ERROR" }, { status: 500 });
   }
 }

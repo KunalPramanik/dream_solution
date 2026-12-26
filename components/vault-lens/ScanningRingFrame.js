@@ -8,21 +8,16 @@ import { useMotionQuality } from "../motion/MotionKit";
  * - Subtle field focus glow.
  * - Zero fake camera drawings; respects prefers-reduced-motion.
  */
-export default function ScanningRingFrame({
-  active = true,
-  turnedAway = false,
-  focusedField = "idle",
-  children,
-}) {
+export default function ScanningRingFrame({ active = true, turnedAway = false, focusedField = "idle", children }) {
   const { reduced, lowPower } = useMotionQuality();
 
   const glowColor = turnedAway
     ? "rgba(81, 101, 122, 0.14)"
     : focusedField === "otp"
-    ? "rgba(255, 176, 32, 0.22)"
-    : focusedField !== "idle"
-    ? "rgba(31, 94, 255, 0.2)"
-    : "rgba(31, 94, 255, 0.08)";
+      ? "rgba(255, 176, 32, 0.22)"
+      : focusedField !== "idle"
+        ? "rgba(31, 94, 255, 0.2)"
+        : "rgba(31, 94, 255, 0.08)";
 
   return (
     <div

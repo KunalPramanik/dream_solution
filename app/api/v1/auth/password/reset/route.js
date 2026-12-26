@@ -1,7 +1,12 @@
-import { findUserByIdentifier, updateUser, getPasswordHistory, addPasswordToHistory } from "../../../../../../lib/auth/user-store.js";
+﻿import {
+  findUserByIdentifier,
+  updateUser,
+  getPasswordHistory,
+  addPasswordToHistory,
+} from "../../../../../../lib/auth/user-store.js";
 import { verifyOtp } from "../../../../../../lib/auth/otp-service.js";
 import { validatePassword, hashPassword } from "../../../../../../lib/auth/password-policy.js";
-import { createSession } from "../../../../../../lib/auth/jwt-session.js";
+import { createSession, revokeAllUserSessions } from "../../../../../../lib/auth/jwt-session.js";
 import { appendAuditLog } from "../../../../../../lib/audit/hash-chain.js";
 
 const json = (data, init) => Response.json(data, init);
@@ -20,7 +25,7 @@ export async function POST(req) {
       return json({ error: "Code is incorrect or expired." }, { status: 401 });
     }
 
-    const otpRes = verifyOtp(user.email, code);
+    const otpRes = verifyOtp(user.email, code, "password_reset");
     if (!otpRes.success) {
       return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
     }
@@ -33,10 +38,13 @@ export async function POST(req) {
     });
 
     if (!policyResult.valid) {
-      return json({
-        error: policyResult.errors[0] || "Password does not meet security requirements.",
-        errors: policyResult.errors,
-      }, { status: 400 });
+      return json(
+        {
+          error: policyResult.errors[0] || "Password does not meet security requirements.",
+          errors: policyResult.errors,
+        },
+        { status: 400 }
+      );
     }
 
     const { salt, hash } = hashPassword(newPassword);
@@ -52,6 +60,7 @@ export async function POST(req) {
       updatedAt: new Date().toISOString(),
     });
 
+    revokeAllUserSessions(updatedUser.id);
     const newSession = createSession(updatedUser, "recovery_reset", req.headers.get("user-agent") || "");
 
     appendAuditLog({

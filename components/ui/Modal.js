@@ -2,15 +2,7 @@
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-export function Modal({
-  isOpen = false,
-  onClose,
-  title,
-  children,
-  maxWidth = 540,
-  className = "",
-  style = {},
-}) {
+export function Modal({ isOpen = false, onClose, title, children, maxWidth = 540, className = "", style = {} }) {
   const modalRef = useRef(null);
 
   // Close on Escape key press & handle scroll lock
@@ -116,9 +108,7 @@ export function Modal({
           )}
         </div>
 
-        <div style={{ padding: "20px", maxHeight: "80vh", overflowY: "auto" }}>
-          {children}
-        </div>
+        <div style={{ padding: "20px", maxHeight: "80vh", overflowY: "auto" }}>{children}</div>
       </div>
     </div>
   );
@@ -126,15 +116,7 @@ export function Modal({
   return typeof document !== "undefined" ? createPortal(modalContent, document.body) : modalContent;
 }
 
-export function Drawer({
-  isOpen = false,
-  onClose,
-  title,
-  children,
-  width = 440,
-  className = "",
-  style = {},
-}) {
+export function Drawer({ isOpen = false, onClose, title, children, width = 440, className = "", style = {} }) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -195,11 +177,7 @@ export function Drawer({
             justifyContent: "space-between",
           }}
         >
-          {title && (
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "var(--color-text)" }}>
-              {title}
-            </h3>
-          )}
+          {title && <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "var(--color-text)" }}>{title}</h3>}
           {onClose && (
             <button
               type="button"
@@ -219,9 +197,7 @@ export function Drawer({
           )}
         </div>
 
-        <div style={{ flex: 1, padding: "20px", overflowY: "auto" }}>
-          {children}
-        </div>
+        <div style={{ flex: 1, padding: "20px", overflowY: "auto" }}>{children}</div>
       </div>
     </div>
   );

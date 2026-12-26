@@ -53,6 +53,6 @@ export async function POST(req) {
 
     return json({ error: "Invalid action. Supported: 'send' | 'verify'." }, { status: 400 });
   } catch (err) {
-    return json({ error: err.message || "Error processing handover OTP." }, { status: 500 });
+    return json({ error: "Error processing handover OTP." }, { status: 500 });
   }
 }

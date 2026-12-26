@@ -48,7 +48,10 @@ export async function POST(req) {
     const created = createTenantAccount({ actorUser: auth.user, profile: body });
     return Response.json({ success: true, ...created }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message || "Tenant creation failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Tenant creation failed." },
+      { status: err.status || 500 }
+    );
   }
 }
 
@@ -65,6 +68,9 @@ export async function PATCH(req) {
     });
     return Response.json({ success: true, tenantId: updated.id, accountState: updated.accountState });
   } catch (err) {
-    return Response.json({ error: err.message || "Tenant update failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Tenant update failed." },
+      { status: err.status || 500 }
+    );
   }
 }

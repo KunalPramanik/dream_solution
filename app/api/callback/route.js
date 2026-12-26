@@ -34,10 +34,18 @@ export async function POST(req) {
     cbRateLimits[ip] = rl;
 
     // 3. Validation
-    const cleanName = String(name || "").trim().slice(0, 80);
-    const cleanMobile = String(mobile || "").replace(/\D/g, "").slice(-10);
-    const cleanTime = String(time || "Any time").trim().slice(0, 50);
-    const cleanNote = String(note || "").trim().slice(0, 400);
+    const cleanName = String(name || "")
+      .trim()
+      .slice(0, 80);
+    const cleanMobile = String(mobile || "")
+      .replace(/\D/g, "")
+      .slice(-10);
+    const cleanTime = String(time || "Any time")
+      .trim()
+      .slice(0, 50);
+    const cleanNote = String(note || "")
+      .trim()
+      .slice(0, 400);
 
     if (cleanName.length < 2) {
       return Response.json({ error: "Please enter your name." }, { status: 400 });

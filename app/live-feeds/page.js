@@ -30,60 +30,71 @@ const MONITORING_SCENARIOS = [
 
 export default function LiveFeedsPage() {
   return (
-    <section>
-      <Head
-        k="MONITORING ARCHITECTURE"
-        t="One view. Every angle."
-        p="Real surveillance architecture for election booths, examination centres, commercial premises, and festival venues — configured around your site survey."
-      />
-
-      <Reveal>
-        <div style={{ marginBottom: 24 }}>
-          <Route3DBanner
-            variant="services"
-            kicker="TELEMETRY & NVR ARCHITECTURE"
-            caption="Multi-zone optical coverage & failover routing"
-            height={180}
-          />
-        </div>
-      </Reveal>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: 20,
-          marginBottom: 32,
-        }}
-      >
-        {MONITORING_SCENARIOS.map((item, idx) => (
-          <Reveal key={item.code} delay={idx * 70}>
-            <GlassPanel data-scene-avoid style={{ padding: 24, height: "100%", display: "flex", flexDirection: "column", gap: 10 }}>
-              <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
-                {item.code}
-              </span>
-              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
-                {item.title}
-              </h2>
-              <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
-                {item.desc}
+    <main className="art-page">
+      <div className="art-page-inner">
+        <header className="art-page-hero art-page-hero--video">
+          <div className="art-page-hero-inner">
+            <div className="art-page-hero-copy">
+              <div className="art-page-hero-kicker">
+                <span className="art-index">16</span>MONITORING ARCHITECTURE
+              </div>
+              <h1>One view. Every angle.</h1>
+              <p className="art-page-hero-lede">
+                Public architecture only: understand how NVR, 4G failover and UPS-backed monitoring are organized.
+                Private camera feeds are never exposed here.
               </p>
-            </GlassPanel>
-          </Reveal>
-        ))}
+              <div className="art-page-hero-actions">
+                <Link href="/booking" className="ds-btn-signal art-btn-lg">
+                  Book a site visit
+                </Link>
+                <Link href="/packages" className="ds-btn-glass art-btn-lg">
+                  Plan cameras
+                </Link>
+              </div>
+            </div>
+            <div className="art-page-hero-visual">
+              <div className="art-hero-visual--video">
+                <div className="art-video-tile">
+                  <b>
+                    <i />
+                    CAM 01
+                  </b>
+                </div>
+                <div className="art-video-tile">
+                  <b>
+                    <i />
+                    CAM 02
+                  </b>
+                </div>
+                <div className="art-video-tile">
+                  <b>
+                    <i />
+                    CAM 03
+                  </b>
+                </div>
+                <div className="art-video-tile">
+                  <b>
+                    <i />
+                    CAM 04
+                  </b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section className="art-section">
+          <div className="art-ledger">
+            {MONITORING_SCENARIOS.map((item, i) => (
+              <article className="art-ledger-row" key={item.code}>
+                <div className="art-ledger-num">{String(i + 1).padStart(2, "0")}</div>
+                <h2>{item.title}</h2>
+                <p>{item.desc}</p>
+                <span className="art-ledger-tag">{item.code}</span>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
-
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
-        <Link className="ds-btn-signal" href="/booking" style={{ minHeight: 44 }}>
-          Book a site visit
-        </Link>
-        <Link className="ds-btn-glass" href="/packages" style={{ minHeight: 44 }}>
-          Plan my cameras
-        </Link>
-        <Link className="ds-btn-glass" href="/services" style={{ minHeight: 44 }}>
-          Explore all services
-        </Link>
-      </div>
-    </section>
+    </main>
   );
 }

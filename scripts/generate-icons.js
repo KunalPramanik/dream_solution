@@ -1,6 +1,6 @@
-const fs = require('fs');
-const path = require('path');
-const zlib = require('zlib');
+const fs = require("fs");
+const path = require("path");
+const zlib = require("zlib");
 
 function decodePNG(buffer) {
   let offset = 8;
@@ -9,25 +9,25 @@ function decodePNG(buffer) {
 
   while (offset < buffer.length) {
     const length = buffer.readUInt32BE(offset);
-    const type = buffer.toString('ascii', offset + 4, offset + 8);
+    const type = buffer.toString("ascii", offset + 4, offset + 8);
     const data = buffer.slice(offset + 8, offset + 8 + length);
     offset += 12 + length;
 
-    if (type === 'IHDR') {
+    if (type === "IHDR") {
       width = data.readUInt32BE(0);
       height = data.readUInt32BE(4);
       bitDepth = data[8];
       colorType = data[9];
-    } else if (type === 'IDAT') {
+    } else if (type === "IDAT") {
       idatChunks.push(data);
-    } else if (type === 'IEND') {
+    } else if (type === "IEND") {
       break;
     }
   }
 
   const decompressed = zlib.inflateSync(Buffer.concat(idatChunks));
   // Standard RGBA format is 4 bytes per pixel, 1 byte filter per row
-  const bpp = colorType === 6 ? 4 : (colorType === 2 ? 3 : 4);
+  const bpp = colorType === 6 ? 4 : colorType === 2 ? 3 : 4;
   const stride = 1 + width * bpp;
   const pixels = Buffer.alloc(width * height * 4);
 
@@ -50,7 +50,7 @@ function decodePNG(buffer) {
         const pa = Math.abs(p - left);
         const pb = Math.abs(p - above);
         const pc = Math.abs(p - upperLeft);
-        const pr = (pa <= pb && pa <= pc) ? left : ((pb <= pc) ? above : upperLeft);
+        const pr = pa <= pb && pa <= pc ? left : pb <= pc ? above : upperLeft;
         val = (raw + pr) & 0xff;
       }
       row[x] = val;
@@ -90,7 +90,7 @@ function encodePNG(width, height, rgba) {
   for (let n = 0; n < 256; n++) {
     let c = n;
     for (let k = 0; k < 8; k++) {
-      c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
     }
     crcTable[n] = c;
   }
@@ -107,9 +107,9 @@ function encodePNG(width, height, rgba) {
     const len = data.length;
     const chunk = Buffer.alloc(12 + len);
     chunk.writeUInt32BE(len, 0);
-    chunk.write(type, 4, 4, 'ascii');
+    chunk.write(type, 4, 4, "ascii");
     data.copy(chunk, 8);
-    const typeAndData = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+    const typeAndData = Buffer.concat([Buffer.from(type, "ascii"), data]);
     chunk.writeUInt32BE(crc32(typeAndData), 8 + len);
     return chunk;
   }
@@ -124,9 +124,9 @@ function encodePNG(width, height, rgba) {
   ihdr[12] = 0; // Non-interlaced
 
   const header = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  const ihdrChunk = makeChunk('IHDR', ihdr);
-  const idatChunk = makeChunk('IDAT', idat);
-  const iendChunk = makeChunk('IEND', Buffer.alloc(0));
+  const ihdrChunk = makeChunk("IHDR", ihdr);
+  const idatChunk = makeChunk("IDAT", idat);
+  const iendChunk = makeChunk("IEND", Buffer.alloc(0));
 
   return Buffer.concat([header, ihdrChunk, idatChunk, iendChunk]);
 }
@@ -179,32 +179,32 @@ function resizeAndCenter(src, targetSize, paddingPct = 0.15, bgColor = null) {
   return target;
 }
 
-const logoBuf = fs.readFileSync(path.join(__dirname, '../public/logo.png'));
+const logoBuf = fs.readFileSync(path.join(__dirname, "../public/logo.png"));
 const decoded = decodePNG(logoBuf);
-console.log('Decoded logo:', decoded.width, 'x', decoded.height);
+console.log("Decoded logo:", decoded.width, "x", decoded.height);
 
-fs.mkdirSync(path.join(__dirname, '../public/icons'), { recursive: true });
+fs.mkdirSync(path.join(__dirname, "../public/icons"), { recursive: true });
 
 // 1. icon-192.png
 const p192 = resizeAndCenter(decoded, 192, 0.1, [4, 8, 12, 255]); // theme dark bg #04080c
-fs.writeFileSync(path.join(__dirname, '../public/icons/icon-192.png'), encodePNG(192, 192, p192));
+fs.writeFileSync(path.join(__dirname, "../public/icons/icon-192.png"), encodePNG(192, 192, p192));
 
 // 2. icon-512.png
 const p512 = resizeAndCenter(decoded, 512, 0.1, [4, 8, 12, 255]);
-fs.writeFileSync(path.join(__dirname, '../public/icons/icon-512.png'), encodePNG(512, 512, p512));
+fs.writeFileSync(path.join(__dirname, "../public/icons/icon-512.png"), encodePNG(512, 512, p512));
 
 // 3. icon-maskable-512.png (more padding for safe circle area)
 const pMask = resizeAndCenter(decoded, 512, 0.22, [4, 8, 12, 255]);
-fs.writeFileSync(path.join(__dirname, '../public/icons/icon-maskable-512.png'), encodePNG(512, 512, pMask));
+fs.writeFileSync(path.join(__dirname, "../public/icons/icon-maskable-512.png"), encodePNG(512, 512, pMask));
 
 // 4. apple-touch-icon.png (180x180)
 const pApple = resizeAndCenter(decoded, 180, 0.12, [4, 8, 12, 255]);
-fs.writeFileSync(path.join(__dirname, '../public/icons/apple-touch-icon.png'), encodePNG(180, 180, pApple));
-fs.writeFileSync(path.join(__dirname, '../public/apple-touch-icon.png'), encodePNG(180, 180, pApple));
+fs.writeFileSync(path.join(__dirname, "../public/icons/apple-touch-icon.png"), encodePNG(180, 180, pApple));
+fs.writeFileSync(path.join(__dirname, "../public/apple-touch-icon.png"), encodePNG(180, 180, pApple));
 
 // 5. favicon / icon.png (transparent)
 const pIcon = resizeAndCenter(decoded, 64, 0.05, null);
-fs.writeFileSync(path.join(__dirname, '../public/icon.png'), encodePNG(64, 64, pIcon));
-fs.writeFileSync(path.join(__dirname, '../public/favicon.ico'), encodePNG(64, 64, pIcon));
+fs.writeFileSync(path.join(__dirname, "../public/icon.png"), encodePNG(64, 64, pIcon));
+fs.writeFileSync(path.join(__dirname, "../public/favicon.ico"), encodePNG(64, 64, pIcon));
 
-console.log('All icons generated successfully!');
+console.log("All icons generated successfully!");

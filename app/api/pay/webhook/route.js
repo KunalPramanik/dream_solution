@@ -52,6 +52,17 @@ export async function POST(req) {
       if (!Number.isFinite(amountPaise) || amountPaise <= 0 || currency !== "INR") {
         return Response.json({ error: "Invalid payment amount or currency." }, { status: 400 });
       }
+
+      // When the order was created by our server, enforce the stored reference and amount.
+      const storedOrder = payment?.order_id ? db.paymentOrders?.[payment.order_id] : null;
+      if (storedOrder) {
+        if (receipt && storedOrder.ref !== receipt) {
+          return Response.json({ error: "Payment reference does not match the order." }, { status: 400 });
+        }
+        if (amountPaise < Number(storedOrder.amountPaise || 0)) {
+          return Response.json({ error: "Payment amount is below the order amount." }, { status: 400 });
+        }
+      }
       const amountRupees = amountPaise / 100;
 
       if (receipt && receipt.startsWith("BK")) {
@@ -93,9 +104,7 @@ export async function POST(req) {
         // Also update invoice repository if available (with idempotency guard)
         const repoInv = getInvoiceByNumber(receipt);
         if (repoInv) {
-          const processedIds = Array.isArray(repoInv.processedPaymentIds)
-            ? repoInv.processedPaymentIds
-            : [];
+          const processedIds = Array.isArray(repoInv.processedPaymentIds) ? repoInv.processedPaymentIds : [];
           const paymentId = payment?.id;
           if (!paymentId || !processedIds.includes(paymentId)) {
             repoInv.paidAmountPaise = (repoInv.paidAmountPaise || 0) + amountPaise;

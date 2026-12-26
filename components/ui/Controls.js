@@ -1,16 +1,7 @@
 "use client";
 import React from "react";
 
-export function Checkbox({
-  checked,
-  onChange,
-  label,
-  disabled = false,
-  id,
-  className = "",
-  style = {},
-  ...rest
-}) {
+export function Checkbox({ checked, onChange, label, disabled = false, id, className = "", style = {}, ...rest }) {
   return (
     <label
       htmlFor={id}
@@ -96,15 +87,7 @@ export function Radio({
   );
 }
 
-export function Switch({
-  checked,
-  onChange,
-  label,
-  disabled = false,
-  id,
-  className = "",
-  style = {},
-}) {
+export function Switch({ checked, onChange, label, disabled = false, id, className = "", style = {} }) {
   return (
     <label
       htmlFor={id}

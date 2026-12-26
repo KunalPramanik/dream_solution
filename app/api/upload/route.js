@@ -1,10 +1,14 @@
-import { uid, logAudit, readDB, writeDB } from "../../../lib/server";
+import crypto from "crypto";
+import { logAudit, readDB, writeDB } from "../../../lib/server.js";
 import { requireAuth } from "../../../lib/auth/require-auth.js";
+import { findUserById } from "../../../lib/auth/user-store.js";
 import { Roles } from "../../../lib/auth/rbac-rls.js";
-import { validateFileContent, stripExif, savePrivateFile, generateSignedDocUrl } from "../../../lib/storage";
+import { validateFileContent, stripExif, savePrivateFile, generateSignedDocUrl } from "../../../lib/storage.js";
 import { scanBufferSafety } from "../../../lib/security/file-validator.js";
 
 export const dynamic = "force-dynamic";
+
+const ALLOWED_CATEGORIES = new Set(["doc", "profile_photo", "doc_proof"]);
 
 export async function POST(req) {
   try {
@@ -14,12 +18,18 @@ export async function POST(req) {
 
     const formData = await req.formData();
     const file = formData.get("file");
-    const targetUserId = formData.get("userId") || s.id;
-    const category = formData.get("category") || "doc"; // "profile_photo" | "doc_proof"
+    const targetUserId = String(formData.get("userId") || s.id);
+    const rawCategory = String(formData.get("category") || "doc");
+    const category = ALLOWED_CATEGORIES.has(rawCategory) ? rawCategory : "doc";
 
     // Only owner or technical_admin can upload for other users
     if (s.role !== Roles.OWNER && s.role !== Roles.TECHNICAL_ADMIN && targetUserId !== s.id) {
       return Response.json({ error: "Access denied" }, { status: 403 });
+    }
+
+    // Ensure the target account exists before persisting ownership metadata
+    if (targetUserId !== s.id && !findUserById(targetUserId)) {
+      return Response.json({ error: "Target user not found." }, { status: 404 });
     }
 
     if (!file || typeof file === "string") {
@@ -43,23 +53,32 @@ export async function POST(req) {
     // Strip EXIF metadata
     const cleanBuffer = stripExif(buffer, check.mime);
 
-    // Safety scan for malware / embedded executables
+    // Safety scan for embedded executables. NOTE: this is a lightweight signature check,
+    // not a replacement for antivirus/EDR scanning of uploaded content.
     const scan = scanBufferSafety(cleanBuffer);
     if (!scan.clean) {
       return Response.json({ error: "Malware signature detected in uploaded file." }, { status: 400 });
     }
 
-    // Save to private storage (automatically AES-256-GCM envelope encrypted)
-    const fileId = uid("DOC");
-    await savePrivateFile(fileId, cleanBuffer, check.mime, check.ext);
-
-    // Signed URL for temporary viewing
-    const signedUrl = generateSignedDocUrl(fileId, s.name);
-
     // Log to audit trail with sanitized filename
     const safeOriginalName = String(file.name || "file")
       .replace(/[\r\n\t"\\]/g, "_")
       .slice(0, 120);
+
+    // CSPRNG file ID (128 bits of entropy)
+    const fileId = `DOC-${crypto.randomBytes(16).toString("hex")}`;
+
+    // Save to private storage (AES-256-GCM envelope encrypted) with ownership metadata
+    await savePrivateFile(fileId, cleanBuffer, check.mime, check.ext, {
+      ownerId: targetUserId,
+      uploaderId: s.id,
+      category,
+      originalName: safeOriginalName,
+    });
+
+    // Signed URL for temporary viewing, bound to uploader identity/role
+    const signedUrl = generateSignedDocUrl(fileId, s.name, 300, s.id, s.role);
+
     const db = readDB();
     logAudit(db, {
       userId: s.id,

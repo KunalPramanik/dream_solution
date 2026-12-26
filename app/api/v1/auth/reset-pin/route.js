@@ -1,4 +1,5 @@
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../lib/auth/require-auth.js";
+import { revokeAllUserSessions } from "../../../../../lib/auth/jwt-session.js";
 import { findUserById, updateUser } from "../../../../../lib/auth/user-store.js";
 import { GateState } from "../../../../../lib/auth/gate-state-machine.js";
 import { createStaffInvite } from "../../../../../lib/auth/invite-service.js";
@@ -9,18 +10,12 @@ const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication session required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
-    if (!caller || (caller.role !== Roles.OWNER && caller.role !== Roles.TECHNICAL_ADMIN)) {
-      return json({ error: "Only Owner or Technical Admin can issue a PIN reset." }, { status: 403 });
-    }
+    const caller = auth.user;
 
     const body = await req.json();
     const { targetUserId } = body;
@@ -43,7 +38,8 @@ export async function POST(req) {
       purpose: "PIN Reset & Verification Re-authorization",
     });
 
-    // Reset target user state back to TEMP_PIN
+    // Reset target user state back to TEMP_PIN and revoke all existing target sessions
+    revokeAllUserSessions(targetUser.id);
     updateUser(targetUser.id, {
       accountState: GateState.TEMP_PIN,
       tempPin: invitePackage.tempPin,

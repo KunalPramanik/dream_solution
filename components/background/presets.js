@@ -105,9 +105,7 @@ export const PRESETS = {
   quiet: {
     id: "quiet",
     cameraCount: 1,
-    layout: [
-      { model: "dome", depth: "far", x: 5.2, y: 1.8, z: -6.8, scale: 0.45, beam: false },
-    ],
+    layout: [{ model: "dome", depth: "far", x: 5.2, y: 1.8, z: -6.8, scale: 0.45, beam: false }],
     particleCount: 5,
     opacity: 0.25,
     parallaxStrength: 0.2,
@@ -116,9 +114,7 @@ export const PRESETS = {
   notFound: {
     id: "notFound",
     cameraCount: 1,
-    layout: [
-      { model: "ptz", depth: "mid", x: 0, y: 0.5, z: -3.5, scale: 0.85, beam: true, pointedAway: true },
-    ],
+    layout: [{ model: "ptz", depth: "mid", x: 0, y: 0.5, z: -3.5, scale: 0.85, beam: true, pointedAway: true }],
     particleCount: 10,
     opacity: 0.6,
     parallaxStrength: 0.4,

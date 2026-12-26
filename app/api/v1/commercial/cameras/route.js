@@ -58,10 +58,9 @@ export async function POST(req) {
       if (!name) return json({ error: "Camera name is required." }, { status: 400 });
 
       const slug = slugifyCamera(String(formData.get("slug") || name));
-      const rawFiles = [
-        ...formData.getAll("photos"),
-        ...(formData.get("photo") ? [formData.get("photo")] : []),
-      ].filter((f) => f && typeof f !== "string" && f.size > 0);
+      const rawFiles = [...formData.getAll("photos"), ...(formData.get("photo") ? [formData.get("photo")] : [])].filter(
+        (f) => f && typeof f !== "string" && f.size > 0
+      );
       const uploadedPhotos = [];
 
       for (let i = 0; i < rawFiles.length; i++) {
@@ -115,13 +114,13 @@ export async function POST(req) {
           dailyRentalPaise: rentPaiseRaw
             ? Math.round(Number(rentPaiseRaw))
             : rentRupeesRaw
-            ? Math.round(Number(rentRupeesRaw) * 100)
-            : null,
+              ? Math.round(Number(rentRupeesRaw) * 100)
+              : null,
           purchasePaise: buyPaiseRaw
             ? Math.round(Number(buyPaiseRaw))
             : buyRupeesRaw
-            ? Math.round(Number(buyRupeesRaw) * 100)
-            : null,
+              ? Math.round(Number(buyRupeesRaw) * 100)
+              : null,
           active: formData.get("active") === "false" ? false : true,
         },
         auth.user.id
@@ -134,7 +133,7 @@ export async function POST(req) {
     const camera = upsertCamera(body, auth.user.id);
     return json({ success: true, camera }, { status: 201 });
   } catch (err) {
-    return json({ error: err.message || "Error saving camera product." }, { status: 400 });
+    return json({ error: "Error saving camera product." }, { status: 400 });
   }
 }
 

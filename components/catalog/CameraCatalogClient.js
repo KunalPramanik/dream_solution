@@ -37,10 +37,18 @@ export default function CameraCatalogClient({ cameras = [] }) {
       if (selectedType !== "All" && cam.type !== selectedType) return false;
       if (!q) return true;
       return (
-        String(cam.name || "").toLowerCase().includes(q) ||
-        String(cam.brand || "").toLowerCase().includes(q) ||
-        String(cam.type || "").toLowerCase().includes(q) ||
-        String(cam.resolution || "").toLowerCase().includes(q)
+        String(cam.name || "")
+          .toLowerCase()
+          .includes(q) ||
+        String(cam.brand || "")
+          .toLowerCase()
+          .includes(q) ||
+        String(cam.type || "")
+          .toLowerCase()
+          .includes(q) ||
+        String(cam.resolution || "")
+          .toLowerCase()
+          .includes(q)
       );
     });
   }, [cameras, query, selectedBrand, selectedType]);
@@ -62,7 +70,8 @@ export default function CameraCatalogClient({ cameras = [] }) {
               color: "var(--color-text-muted)",
             }}
           >
-            We only display genuine product photography and supplier datasheet specifications. While our catalogue images are being uploaded, you can plan your camera layout or book an on-site survey directly.
+            We only display genuine product photography and supplier datasheet specifications. While our catalogue
+            images are being uploaded, you can plan your camera layout or book an on-site survey directly.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
             <Link href="/booking" className="ds-btn-signal" style={{ minHeight: 44 }}>
@@ -198,10 +207,7 @@ export default function CameraCatalogClient({ cameras = [] }) {
                     }}
                   >
                     <div className="ds-media-frame">
-                      <CameraImage
-                        src={cam.photos?.[0]}
-                        alt={`${cam.brand || ""} ${cam.name}`.trim()}
-                      />
+                      <CameraImage src={cam.photos?.[0]} alt={`${cam.brand || ""} ${cam.name}`.trim()} />
                     </div>
 
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
@@ -211,11 +217,17 @@ export default function CameraCatalogClient({ cameras = [] }) {
                       {cam.resolution && <span className="tag">{cam.resolution}</span>}
                     </div>
 
-                    <h2 className="ds-clamp-2" style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}>
+                    <h2
+                      className="ds-clamp-2"
+                      style={{ margin: 0, fontSize: 20, fontWeight: 600, color: "var(--color-text)" }}
+                    >
                       {cam.name}
                     </h2>
 
-                    <div className="ds-clamp-3" style={{ fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}>
+                    <div
+                      className="ds-clamp-3"
+                      style={{ fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.5 }}
+                    >
                       {[cam.type, cam.nightVision, cam.weatherproof].filter(Boolean).join(" · ")}
                     </div>
 

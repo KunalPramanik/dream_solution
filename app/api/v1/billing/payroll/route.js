@@ -1,7 +1,4 @@
-import {
-  runPayroll,
-  listPayrollRuns,
-} from "../../../../../lib/billing/job-pl-payroll.js";
+import { runPayroll, listPayrollRuns } from "../../../../../lib/billing/job-pl-payroll.js";
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 
@@ -18,7 +15,7 @@ export async function GET(request) {
     const runs = listPayrollRuns({ staffId });
     return Response.json({ success: true, count: runs.length, payrollRuns: runs });
   } catch (err) {
-    return Response.json({ error: err.message, code: "PAYROLL_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "PAYROLL_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -46,6 +43,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, payroll }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "PAYROLL_PROCESSING_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "PAYROLL_PROCESSING_FAILED" }, { status: 400 });
   }
 }

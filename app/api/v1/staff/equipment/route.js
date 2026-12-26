@@ -96,6 +96,6 @@ export async function POST(request) {
     saveStore(next);
     return Response.json({ success: true, assignment }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message || "Failed to save kit assignment." }, { status: 500 });
+    return Response.json({ error: "Failed to save kit assignment." }, { status: 500 });
   }
 }

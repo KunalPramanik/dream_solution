@@ -23,6 +23,7 @@ export function ServiceCardShell({ kind = "cabling", children }) {
       onMouseLeave={() => setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- informational card is focusable so keyboard users can trigger its focus motion state
       tabIndex={0}
       style={{
         padding: "var(--card-padding, 24px)",
@@ -51,7 +52,16 @@ export function ServiceCardShell({ kind = "cabling", children }) {
           }}
         >
           {kind === "cabling" && (
-            <div style={{ width: "100%", maxWidth: "100%", overflow: "hidden", display: "flex", alignItems: "center", gap: 8 }}>
+            <div
+              style={{
+                width: "100%",
+                maxWidth: "100%",
+                overflow: "hidden",
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
               <span
                 style={{
                   width: 10,
@@ -111,12 +121,32 @@ export function ServiceCardShell({ kind = "cabling", children }) {
           )}
 
           {kind === "floorplan" && (
-            <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px" }}>
-              <div style={{ position: "absolute", left: "34%", top: "50%", transform: "translate(-50%, -50%)", opacity: reduced ? 0.45 : 0.75 }}>
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "0 14px",
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  left: "34%",
+                  top: "50%",
+                  transform: "translate(-50%, -50%)",
+                  opacity: reduced ? 0.45 : 0.75,
+                }}
+              >
                 <ViewConeSweep angle={52} size={86} active={!reduced} />
               </div>
               <span style={{ fontSize: 11, fontWeight: 700, color: "var(--color-text-muted)", zIndex: 1 }}>ENTRY</span>
-              <span style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--color-signal)", zIndex: 1 }} />
+              <span
+                style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--color-signal)", zIndex: 1 }}
+              />
               <span style={{ fontSize: 11, fontWeight: 700, color: "var(--color-primary)", zIndex: 1 }}>ZONE MAP</span>
             </div>
           )}

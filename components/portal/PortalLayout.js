@@ -16,13 +16,7 @@ const RouteSceneCanvas = dynamic(() => import("../3d/RouteSceneCanvas"), {
   loading: () => null,
 });
 
-export function PortalLayout({
-  user,
-  onLogout,
-  children,
-  activeSection = "hub",
-  onSelectSection,
-}) {
+export function PortalLayout({ user, onLogout, children, activeSection = "hub", onSelectSection }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [customPermissions, setCustomPermissions] = useState(null);
@@ -43,7 +37,9 @@ export function PortalLayout({
         }
       })
       .catch(() => {});
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [user?.role]);
 
   const toggleRoleSection = (roleKey, sectionId) => {
@@ -90,11 +86,7 @@ export function PortalLayout({
 
   const activeItem = PORTAL_NAV_ITEMS.find((it) => it.id === activeSection);
   const currentTitle =
-    activeSection === "profile"
-      ? "My Profile & Password"
-      : activeItem
-        ? activeItem.fallback
-        : "Command Hub";
+    activeSection === "profile" ? "My Profile & Password" : activeItem ? activeItem.fallback : "Command Hub";
 
   const commandItems = PORTAL_NAV_ITEMS.map((item) => ({
     id: item.id,
@@ -131,7 +123,16 @@ export function PortalLayout({
         </div>
 
         {/* Main Work Area */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden", minWidth: 0 }}>
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            height: "100vh",
+            overflow: "hidden",
+            minWidth: 0,
+          }}
+        >
           {/* Top Bar */}
           <PortalTopBar
             user={user}
@@ -140,9 +141,9 @@ export function PortalLayout({
             onLogout={onLogout}
           />
 
-          {/* Quick Action Ribbon */}
-          <div style={{ display: "flex", alignItems: "center", background: "var(--color-surface-2)", borderBottom: "1px solid var(--color-border-subtle)" }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
+          {/* Quick Action Ribbon — ribbon wraps inside its own column so Role Permissions never overlaps chips */}
+          <div className="ds-portal-ribbon-row">
+            <div className="ds-portal-ribbon-col">
               <PortalNavRibbon
                 activeSection={activeSection}
                 onSelectSection={onSelectSection}
@@ -151,7 +152,7 @@ export function PortalLayout({
               />
             </div>
             {isAdmin && (
-              <div style={{ padding: "0 14px", flexShrink: 0 }}>
+              <div className="ds-portal-ribbon-admin">
                 <Button type="button" size="sm" variant="outline" onClick={() => setPermModalOpen(true)}>
                   Role Permissions
                 </Button>
@@ -187,17 +188,30 @@ export function PortalLayout({
                   }}
                 >
                   <div>
-                    <div className="ds-kicker" style={{ margin: "0 0 4px", fontSize: 11, color: "var(--color-accent)" }}>
+                    <div
+                      className="ds-kicker"
+                      style={{ margin: "0 0 4px", fontSize: 11, color: "var(--color-accent)" }}
+                    >
                       OPERATIONS TELEMETRY
                     </div>
                     <div style={{ fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-                      {user?.name || "Authorized Operator"} · {String(user?.role || "staff").replace(/_/g, " ").toUpperCase()}
+                      {user?.name || "Authorized Operator"} ·{" "}
+                      {String(user?.role || "staff")
+                        .replace(/_/g, " ")
+                        .toUpperCase()}
                     </div>
                     <div style={{ fontSize: 12, color: "var(--color-text-muted)", marginTop: 2 }}>
                       Live role-scoped workspace connected to encrypted session &amp; audit trail.
                     </div>
                   </div>
-                  <div style={{ borderRadius: 6, background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", overflow: "hidden" }}>
+                  <div
+                    style={{
+                      borderRadius: 6,
+                      background: "var(--color-bg)",
+                      border: "1px solid var(--color-border-subtle)",
+                      overflow: "hidden",
+                    }}
+                  >
                     <RouteSceneCanvas variant="portal" height={84} />
                   </div>
                 </div>
@@ -241,11 +255,7 @@ export function PortalLayout({
         </div>
 
         {/* Command Palette Modal */}
-        <CommandPalette
-          isOpen={commandPaletteOpen}
-          onClose={() => setCommandPaletteOpen(false)}
-          items={commandItems}
-        />
+        <CommandPalette isOpen={commandPaletteOpen} onClose={() => setCommandPaletteOpen(false)} items={commandItems} />
 
         {/* Role-Based Dashboard Permissions Modal */}
         <Modal
@@ -257,7 +267,8 @@ export function PortalLayout({
           {permDraft && (
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <p style={{ margin: 0, fontSize: 12, color: "var(--color-text-muted)" }}>
-                Configure which portal dashboard modules each role can view and access. Owner always retains full access.
+                Configure which portal dashboard modules each role can view and access. Owner always retains full
+                access.
               </p>
               {permError && (
                 <div
@@ -280,7 +291,15 @@ export function PortalLayout({
                     <tr style={{ background: "var(--color-surface-2)", borderBottom: "1px solid var(--color-border)" }}>
                       <th style={{ padding: "8px 10px", color: "var(--color-text-muted)" }}>Module</th>
                       {Object.keys(permDraft).map((r) => (
-                        <th key={r} style={{ padding: "8px 8px", textAlign: "center", color: "var(--color-text)", textTransform: "capitalize" }}>
+                        <th
+                          key={r}
+                          style={{
+                            padding: "8px 8px",
+                            textAlign: "center",
+                            color: "var(--color-text)",
+                            textTransform: "capitalize",
+                          }}
+                        >
                           {r.replace(/_/g, " ")}
                         </th>
                       ))}
@@ -301,7 +320,11 @@ export function PortalLayout({
                                 checked={checked}
                                 disabled={roleKey === "owner"}
                                 onChange={() => toggleRoleSection(roleKey, nav.id)}
-                                style={{ width: 16, height: 16, cursor: roleKey === "owner" ? "not-allowed" : "pointer" }}
+                                style={{
+                                  width: 16,
+                                  height: 16,
+                                  cursor: roleKey === "owner" ? "not-allowed" : "pointer",
+                                }}
                               />
                             </td>
                           );

@@ -1,4 +1,5 @@
-import { verifyToken, signToken } from "../../../../../../../lib/auth/jwt-session.js";
+﻿import { signToken } from "../../../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../../../lib/auth/require-auth.js";
 import { findUserById, updateUser } from "../../../../../../../lib/auth/user-store.js";
 import { verifyOtp } from "../../../../../../../lib/auth/otp-service.js";
 import { GateState, canTransition, computeGateProgress } from "../../../../../../../lib/auth/gate-state-machine.js";
@@ -8,17 +9,22 @@ const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Invalid or expired session token." }, { status: 401 });
-    }
-
-    const user = findUserById(decoded.sub);
+    const user = findUserById(auth.user.id);
     if (!user || !user.email) {
       return json({ error: "User email not found." }, { status: 400 });
+    }
+
+    if (user.accountState !== GateState.PROFILE_DRAFT || !canTransition(user.accountState, GateState.EMAIL_VERIFIED)) {
+      return json(
+        {
+          error: "Email verification is not available in the current account state.",
+          requiredStep: GateState.PROFILE_DRAFT,
+        },
+        { status: 403 }
+      );
     }
 
     const body = await req.json();
@@ -28,12 +34,9 @@ export async function POST(req) {
       return json({ error: "Enter the complete 6-digit OTP code." }, { status: 400 });
     }
 
-    const verifyRes = verifyOtp(user.email, code);
+    const verifyRes = verifyOtp(user.email, code, "email_verify");
     if (!verifyRes.success) {
-      return json(
-        { error: verifyRes.error, attemptsRemaining: verifyRes.attemptsRemaining },
-        { status: 422 }
-      );
+      return json({ error: verifyRes.error, attemptsRemaining: verifyRes.attemptsRemaining }, { status: 422 });
     }
 
     const nextState = GateState.EMAIL_VERIFIED;
@@ -51,10 +54,14 @@ export async function POST(req) {
       payload: { email: user.email, verifiedAt: verifyRes.verifiedAt },
     });
 
-    const updatedToken = signToken({
-      ...decoded,
-      accountState: nextState,
-    });
+    const updatedToken = signToken(
+      {
+        ...auth.decoded,
+        accountState: nextState,
+      },
+      undefined,
+      "access"
+    );
 
     return json({
       success: true,

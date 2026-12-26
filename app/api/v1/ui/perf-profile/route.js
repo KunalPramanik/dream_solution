@@ -9,6 +9,6 @@ export async function GET(request) {
     const profile = profileRenderPerformance({ tier, sampleFrames });
     return Response.json({ success: true, ...profile });
   } catch (err) {
-    return Response.json({ error: err.message, code: "PERF_PROFILE_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "PERF_PROFILE_ERROR" }, { status: 500 });
   }
 }

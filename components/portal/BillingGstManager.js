@@ -210,10 +210,18 @@ export default function BillingGstManager() {
     signatoryName: "Gopal Chakraborty",
     signatoryTitle: "Proprietor, M/S Dream Solutions",
     notes: "",
-    terms: "1. Goods/equipment remain property of M/S Dream Solutions during rental period.\n2. Payment due within 15 days from date of bill/invoice.",
+    terms:
+      "1. Goods/equipment remain property of M/S Dream Solutions during rental period.\n2. Payment due within 15 days from date of bill/invoice.",
   });
   const [lineItems, setLineItems] = useState([
-    { description: "4MP IR IP Camera Rental & Webcasting", hsnSac: "998525", unit: "Nos", quantity: 10, rateRupees: 450, gstPercent: 18 },
+    {
+      description: "4MP IR IP Camera Rental & Webcasting",
+      hsnSac: "998525",
+      unit: "Nos",
+      quantity: 10,
+      rateRupees: 450,
+      gstPercent: 18,
+    },
   ]);
   const [customFields, setCustomFields] = useState([{ label: "", value: "" }]);
   const [customSignatureDataUrl, setCustomSignatureDataUrl] = useState("");
@@ -243,10 +251,14 @@ export default function BillingGstManager() {
   const saveAssetDataUrl = (kind, dataUrl) => {
     if (kind === "signature") {
       setCustomSignatureDataUrl(dataUrl);
-      try { window.localStorage.setItem("ds_custom_signature", dataUrl); } catch {}
+      try {
+        window.localStorage.setItem("ds_custom_signature", dataUrl);
+      } catch {}
     } else {
       setCustomStampDataUrl(dataUrl);
-      try { window.localStorage.setItem("ds_custom_stamp", dataUrl); } catch {}
+      try {
+        window.localStorage.setItem("ds_custom_stamp", dataUrl);
+      } catch {}
     }
   };
 
@@ -352,7 +364,7 @@ export default function BillingGstManager() {
   const handleCreateDocument = async (e) => {
     e.preventDefault();
     try {
-      const resolvedType = docType === "__custom__" ? (customDocType.trim() || "CUSTOM_BILL") : docType;
+      const resolvedType = docType === "__custom__" ? customDocType.trim() || "CUSTOM_BILL" : docType;
       const res = await portalFetch("/api/v1/billing/documents", {
         method: "POST",
         body: JSON.stringify({
@@ -419,7 +431,10 @@ export default function BillingGstManager() {
   const previewGst =
     docType === "DELIVERY_CHALLAN"
       ? 0
-      : lineItems.reduce((s, it) => s + (Number(it.quantity || 0) * Number(it.rateRupees || 0) * Number(it.gstPercent || 0)) / 100, 0);
+      : lineItems.reduce(
+          (s, it) => s + (Number(it.quantity || 0) * Number(it.rateRupees || 0) * Number(it.gstPercent || 0)) / 100,
+          0
+        );
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -443,14 +458,25 @@ export default function BillingGstManager() {
             🧾 Billing, Challan, Quotations &amp; Tender Studio
           </h2>
           <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
-            Create GST Tax Invoices, Delivery Challans, Quotations &amp; Tender BOQs with digital signature, stamp, PDF download &amp; WhatsApp share.
+            Create GST Tax Invoices, Delivery Challans, Quotations &amp; Tender BOQs with digital signature, stamp, PDF
+            download &amp; WhatsApp share.
           </p>
         </div>
         <div style={{ display: "flex", gap: 10, marginLeft: "auto", flexWrap: "wrap" }}>
-          <Button type="button" variant={activeTab === "documents" ? "secondary" : "outline"} size="sm" onClick={() => setActiveTab("documents")}>
+          <Button
+            type="button"
+            variant={activeTab === "documents" ? "secondary" : "outline"}
+            size="sm"
+            onClick={() => setActiveTab("documents")}
+          >
             All Documents ({documents.length})
           </Button>
-          <Button type="button" variant={activeTab === "ledger" ? "secondary" : "outline"} size="sm" onClick={() => setActiveTab("ledger")}>
+          <Button
+            type="button"
+            variant={activeTab === "ledger" ? "secondary" : "outline"}
+            size="sm"
+            onClick={() => setActiveTab("ledger")}
+          >
             GST Ledger &amp; Ageing ({invoices.length})
           </Button>
           <Button type="button" variant="primary" size="md" onClick={() => setShowCreateModal(true)}>
@@ -462,27 +488,87 @@ export default function BillingGstManager() {
       {/* Receivables Ageing Strip */}
       {ageingReport && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
-          <div style={{ padding: 14, background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 12 }}>
+          <div
+            style={{
+              padding: 14,
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: 12,
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-text-muted)", fontWeight: 600 }}>TOTAL RECEIVABLES</div>
-            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--color-text)", marginTop: 4 }}>
+            <div
+              style={{
+                fontSize: 18,
+                fontWeight: 700,
+                fontFamily: "var(--font-mono)",
+                color: "var(--color-text)",
+                marginTop: 4,
+              }}
+            >
               ₹{((ageingReport.totalOutstandingPaise || 0) / 100).toFixed(2)}
             </div>
           </div>
-          <div style={{ padding: 14, background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 12 }}>
+          <div
+            style={{
+              padding: 14,
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: 12,
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-success)", fontWeight: 600 }}>CURRENT (0-30 DAYS)</div>
-            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--color-success)", marginTop: 4 }}>
+            <div
+              style={{
+                fontSize: 18,
+                fontWeight: 700,
+                fontFamily: "var(--font-mono)",
+                color: "var(--color-success)",
+                marginTop: 4,
+              }}
+            >
               ₹{((ageingReport.buckets?.days_0_30_paise || 0) / 100).toFixed(2)}
             </div>
           </div>
-          <div style={{ padding: 14, background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 12 }}>
+          <div
+            style={{
+              padding: 14,
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: 12,
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-warning)", fontWeight: 600 }}>31-60 DAYS OVERDUE</div>
-            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--color-warning)", marginTop: 4 }}>
+            <div
+              style={{
+                fontSize: 18,
+                fontWeight: 700,
+                fontFamily: "var(--font-mono)",
+                color: "var(--color-warning)",
+                marginTop: 4,
+              }}
+            >
               ₹{((ageingReport.buckets?.days_31_60_paise || 0) / 100).toFixed(2)}
             </div>
           </div>
-          <div style={{ padding: 14, background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 12 }}>
+          <div
+            style={{
+              padding: 14,
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: 12,
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--color-danger)", fontWeight: 600 }}>90+ DAYS CRITICAL</div>
-            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--color-danger)", marginTop: 4 }}>
+            <div
+              style={{
+                fontSize: 18,
+                fontWeight: 700,
+                fontFamily: "var(--font-mono)",
+                color: "var(--color-danger)",
+                marginTop: 4,
+              }}
+            >
               ₹{((ageingReport.buckets?.days_90_plus_paise || 0) / 100).toFixed(2)}
             </div>
           </div>
@@ -491,7 +577,14 @@ export default function BillingGstManager() {
 
       {/* Documents Studio Table */}
       {activeTab === "documents" && (
-        <div style={{ background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 14, overflowX: "auto" }}>
+        <div
+          style={{
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
+            borderRadius: 14,
+            overflowX: "auto",
+          }}
+        >
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, textAlign: "left" }}>
             <thead>
               <tr style={{ background: "var(--color-surface-2)", borderBottom: "1px solid var(--color-border)" }}>
@@ -500,29 +593,47 @@ export default function BillingGstManager() {
                 <th style={{ padding: "10px 14px", color: "var(--color-text-muted)" }}>Items</th>
                 <th style={{ padding: "10px 14px", color: "var(--color-text-muted)" }}>Total Amount</th>
                 <th style={{ padding: "10px 14px", color: "var(--color-text-muted)" }}>Sign &amp; Stamp</th>
-                <th style={{ padding: "10px 14px", color: "var(--color-text-muted)", textAlign: "right" }}>PDF &amp; Share</th>
+                <th style={{ padding: "10px 14px", color: "var(--color-text-muted)", textAlign: "right" }}>
+                  PDF &amp; Share
+                </th>
               </tr>
             </thead>
             <tbody>
               {documents.length === 0 ? (
                 <tr>
                   <td colSpan={6} style={{ padding: 28, textAlign: "center", color: "var(--color-text-muted)" }}>
-                    No bills, challans, or quotations created yet. Click <strong>+ Create Bill / Challan / Quotation</strong> above.
+                    No bills, challans, or quotations created yet. Click{" "}
+                    <strong>+ Create Bill / Challan / Quotation</strong> above.
                   </td>
                 </tr>
               ) : (
                 documents.map((doc) => (
                   <tr key={doc.id} style={{ borderBottom: "1px solid var(--color-border-subtle)" }}>
                     <td style={{ padding: "10px 14px" }}>
-                      <div style={{ fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--color-primary)" }}>{doc.documentNumber}</div>
-                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{DOC_TITLE_MAP[doc.documentType] || doc.documentType} • {doc.documentDate}</div>
+                      <div style={{ fontWeight: 700, fontFamily: "var(--font-mono)", color: "var(--color-primary)" }}>
+                        {doc.documentNumber}
+                      </div>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                        {DOC_TITLE_MAP[doc.documentType] || doc.documentType} • {doc.documentDate}
+                      </div>
                     </td>
                     <td style={{ padding: "10px 14px" }}>
                       <div style={{ fontWeight: 600, color: "var(--color-text)" }}>{doc.clientName}</div>
-                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{doc.tenderRef || doc.clientGstin || doc.billingAddress || "—"}</div>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                        {doc.tenderRef || doc.clientGstin || doc.billingAddress || "—"}
+                      </div>
                     </td>
-                    <td style={{ padding: "10px 14px", color: "var(--color-text)" }}>{(doc.items || []).length} line(s)</td>
-                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--color-text)" }}>
+                    <td style={{ padding: "10px 14px", color: "var(--color-text)" }}>
+                      {(doc.items || []).length} line(s)
+                    </td>
+                    <td
+                      style={{
+                        padding: "10px 14px",
+                        fontFamily: "var(--font-mono)",
+                        fontWeight: 700,
+                        color: "var(--color-text)",
+                      }}
+                    >
                       ₹{Number(doc.grandTotalRupees || 0).toFixed(2)}
                     </td>
                     <td style={{ padding: "10px 14px", fontSize: 11, color: "var(--color-text-muted)" }}>
@@ -548,7 +659,14 @@ export default function BillingGstManager() {
 
       {/* GST Invoice Ledger Table */}
       {activeTab === "ledger" && (
-        <div style={{ background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 14, overflowX: "auto" }}>
+        <div
+          style={{
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
+            borderRadius: 14,
+            overflowX: "auto",
+          }}
+        >
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, textAlign: "left" }}>
             <thead>
               <tr style={{ background: "var(--color-surface-2)", borderBottom: "1px solid var(--color-border)" }}>
@@ -572,18 +690,42 @@ export default function BillingGstManager() {
               ) : (
                 invoices.map((inv) => (
                   <tr key={inv.id} style={{ borderBottom: "1px solid var(--color-border-subtle)" }}>
-                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--color-primary)" }}>
+                    <td
+                      style={{
+                        padding: "10px 14px",
+                        fontFamily: "var(--font-mono)",
+                        fontWeight: 700,
+                        color: "var(--color-primary)",
+                      }}
+                    >
                       <div>{inv.invoiceNumber}</div>
-                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{new Date(inv.invoiceDate).toLocaleDateString("en-IN")}</div>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                        {new Date(inv.invoiceDate).toLocaleDateString("en-IN")}
+                      </div>
                     </td>
                     <td style={{ padding: "10px 14px" }}>
                       <div style={{ fontWeight: 600, color: "var(--color-text)" }}>{inv.customerName}</div>
-                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{inv.customerGstin || "UNREGISTERED"}</div>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                        {inv.customerGstin || "UNREGISTERED"}
+                      </div>
                     </td>
-                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)" }}>₹{((inv.taxableAmountPaise || 0) / 100).toFixed(2)}</td>
-                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)" }}>₹{((inv.taxAmountPaise || 0) / 100).toFixed(2)}</td>
-                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)", fontWeight: 700 }}>₹{((inv.grandTotalPaise || 0) / 100).toFixed(2)}</td>
-                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)", fontWeight: 700, color: "var(--color-danger)" }}>
+                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)" }}>
+                      ₹{((inv.taxableAmountPaise || 0) / 100).toFixed(2)}
+                    </td>
+                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)" }}>
+                      ₹{((inv.taxAmountPaise || 0) / 100).toFixed(2)}
+                    </td>
+                    <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)", fontWeight: 700 }}>
+                      ₹{((inv.grandTotalPaise || 0) / 100).toFixed(2)}
+                    </td>
+                    <td
+                      style={{
+                        padding: "10px 14px",
+                        fontFamily: "var(--font-mono)",
+                        fontWeight: 700,
+                        color: "var(--color-danger)",
+                      }}
+                    >
                       ₹{((inv.balanceAmountPaise || 0) / 100).toFixed(2)}
                     </td>
                     <td style={{ padding: "10px 14px" }}>{inv.status}</td>
@@ -644,49 +786,104 @@ export default function BillingGstManager() {
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, alignItems: "start" }}>
             <Field label="Document Date" required style={{ marginBottom: 0 }}>
-              <Input type="date" required value={docForm.documentDate} onChange={(e) => setDocForm({ ...docForm, documentDate: e.target.value })} />
+              <Input
+                type="date"
+                required
+                value={docForm.documentDate}
+                onChange={(e) => setDocForm({ ...docForm, documentDate: e.target.value })}
+              />
             </Field>
             <Field label="Valid Until / Due Date" style={{ marginBottom: 0 }}>
-              <Input type="date" value={docForm.dueDate} onChange={(e) => setDocForm({ ...docForm, dueDate: e.target.value })} />
+              <Input
+                type="date"
+                value={docForm.dueDate}
+                onChange={(e) => setDocForm({ ...docForm, dueDate: e.target.value })}
+              />
             </Field>
             <Field label="Tender / Memo / PO Ref" style={{ marginBottom: 0 }}>
-              <Input placeholder="e.g. ECI/WB/2026/T-12" value={docForm.tenderRef} onChange={(e) => setDocForm({ ...docForm, tenderRef: e.target.value })} />
+              <Input
+                placeholder="e.g. ECI/WB/2026/T-12"
+                value={docForm.tenderRef}
+                onChange={(e) => setDocForm({ ...docForm, tenderRef: e.target.value })}
+              />
             </Field>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, alignItems: "start" }}>
             <Field label="Client / Department Name" required style={{ marginBottom: 0 }}>
-              <Input required placeholder="e.g. Office of the District Magistrate, Purba Bardhaman" value={docForm.clientName} onChange={(e) => setDocForm({ ...docForm, clientName: e.target.value })} />
+              <Input
+                required
+                placeholder="e.g. Office of the District Magistrate, Purba Bardhaman"
+                value={docForm.clientName}
+                onChange={(e) => setDocForm({ ...docForm, clientName: e.target.value })}
+              />
             </Field>
             <Field label="Client GSTIN (Optional)" style={{ marginBottom: 0 }}>
-              <Input placeholder="e.g. 19AABCU9603R1ZM" value={docForm.clientGstin} onChange={(e) => setDocForm({ ...docForm, clientGstin: e.target.value })} />
+              <Input
+                placeholder="e.g. 19AABCU9603R1ZM"
+                value={docForm.clientGstin}
+                onChange={(e) => setDocForm({ ...docForm, clientGstin: e.target.value })}
+              />
             </Field>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 12, alignItems: "start" }}>
             <Field label="Billing / Site Address" style={{ marginBottom: 0 }}>
-              <Input placeholder="Full address, PS, District, PIN" value={docForm.billingAddress} onChange={(e) => setDocForm({ ...docForm, billingAddress: e.target.value })} />
+              <Input
+                placeholder="Full address, PS, District, PIN"
+                value={docForm.billingAddress}
+                onChange={(e) => setDocForm({ ...docForm, billingAddress: e.target.value })}
+              />
             </Field>
             <Field label="Client Phone" style={{ marginBottom: 0 }}>
-              <Input placeholder="10-digit phone" value={docForm.clientPhone} onChange={(e) => setDocForm({ ...docForm, clientPhone: e.target.value })} />
+              <Input
+                placeholder="10-digit phone"
+                value={docForm.clientPhone}
+                onChange={(e) => setDocForm({ ...docForm, clientPhone: e.target.value })}
+              />
             </Field>
           </div>
 
           {/* Line Items */}
-          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)", display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>LINE ITEMS / BOQ SCHEDULE</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>
+                LINE ITEMS / BOQ SCHEDULE
+              </span>
               <Button
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => setLineItems([...lineItems, { description: "", hsnSac: "998525", unit: "Nos", quantity: 1, rateRupees: 0, gstPercent: 18 }])}
+                onClick={() =>
+                  setLineItems([
+                    ...lineItems,
+                    { description: "", hsnSac: "998525", unit: "Nos", quantity: 1, rateRupees: 0, gstPercent: 18 },
+                  ])
+                }
               >
                 + Add Line Item
               </Button>
             </div>
             {lineItems.map((it, idx) => (
-              <div key={idx} style={{ display: "grid", gridTemplateColumns: "2.4fr 0.9fr 0.7fr 0.9fr 0.7fr auto", gap: 6, alignItems: "center" }}>
+              <div
+                key={idx}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "2.4fr 0.9fr 0.7fr 0.9fr 0.7fr auto",
+                  gap: 6,
+                  alignItems: "center",
+                }}
+              >
                 <Input
                   required
                   placeholder="Description"
@@ -741,28 +938,68 @@ export default function BillingGstManager() {
                     setLineItems(next);
                   }}
                 />
-                <Button type="button" size="sm" variant="ghost" onClick={() => lineItems.length > 1 && setLineItems(lineItems.filter((_, i) => i !== idx))}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => lineItems.length > 1 && setLineItems(lineItems.filter((_, i) => i !== idx))}
+                >
                   ✕
                 </Button>
               </div>
             ))}
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 16, fontSize: 12, paddingTop: 4, color: "var(--color-text)" }}>
-              <span>Subtotal: <strong>₹{previewSubtotal.toFixed(2)}</strong></span>
-              <span>GST: <strong>₹{previewGst.toFixed(2)}</strong></span>
-              <span style={{ color: "var(--color-primary)" }}>Grand Total: <strong>₹{(previewSubtotal + previewGst).toFixed(2)}</strong></span>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: 16,
+                fontSize: 12,
+                paddingTop: 4,
+                color: "var(--color-text)",
+              }}
+            >
+              <span>
+                Subtotal: <strong>₹{previewSubtotal.toFixed(2)}</strong>
+              </span>
+              <span>
+                GST: <strong>₹{previewGst.toFixed(2)}</strong>
+              </span>
+              <span style={{ color: "var(--color-primary)" }}>
+                Grand Total: <strong>₹{(previewSubtotal + previewGst).toFixed(2)}</strong>
+              </span>
             </div>
           </div>
 
           {/* Custom Fields */}
-          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)", display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>CUSTOM DOCUMENT FIELDS (VEHICLE NO / SITE / BOOTH / OFFICER)</span>
-              <Button type="button" size="sm" variant="outline" onClick={() => setCustomFields([...customFields, { label: "", value: "" }])}>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>
+                CUSTOM DOCUMENT FIELDS (VEHICLE NO / SITE / BOOTH / OFFICER)
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setCustomFields([...customFields, { label: "", value: "" }])}
+              >
                 + Add Custom Field
               </Button>
             </div>
             {customFields.map((cf, idx) => (
-              <div key={idx} style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr auto", gap: 8, alignItems: "center" }}>
+              <div
+                key={idx}
+                style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr auto", gap: 8, alignItems: "center" }}
+              >
                 <Input
                   placeholder="Field Label (e.g. Vehicle No.)"
                   value={cf.label}
@@ -781,7 +1018,12 @@ export default function BillingGstManager() {
                     setCustomFields(next);
                   }}
                 />
-                <Button type="button" size="sm" variant="ghost" onClick={() => setCustomFields(customFields.filter((_, i) => i !== idx))}>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setCustomFields(customFields.filter((_, i) => i !== idx))}
+                >
                   ✕
                 </Button>
               </div>
@@ -789,15 +1031,51 @@ export default function BillingGstManager() {
           </div>
 
           {/* Signature & Company Stamp (System Upload, Camera, Manual Draw) */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 10,
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+            }}
+          >
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, alignItems: "center" }}>
               <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--color-text)", cursor: "pointer" }}>
-                  <input type="checkbox" checked={docForm.includeSignature} onChange={(e) => setDocForm({ ...docForm, includeSignature: e.target.checked })} />
+                <label
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    fontSize: 13,
+                    color: "var(--color-text)",
+                    cursor: "pointer",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={docForm.includeSignature}
+                    onChange={(e) => setDocForm({ ...docForm, includeSignature: e.target.checked })}
+                  />
                   Include Signature
                 </label>
-                <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--color-text)", cursor: "pointer" }}>
-                  <input type="checkbox" checked={docForm.includeStamp} onChange={(e) => setDocForm({ ...docForm, includeStamp: e.target.checked })} />
+                <label
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    fontSize: 13,
+                    color: "var(--color-text)",
+                    cursor: "pointer",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={docForm.includeStamp}
+                    onChange={(e) => setDocForm({ ...docForm, includeStamp: e.target.checked })}
+                  />
                   Include Company Stamp
                 </label>
               </div>
@@ -810,47 +1088,142 @@ export default function BillingGstManager() {
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               {/* Own Signature Controls */}
-              <div style={{ padding: 10, borderRadius: 8, background: "var(--color-surface)", border: "1px solid var(--color-border-subtle)", display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-text-muted)" }}>OWN SIGNATURE (SYSTEM / CAMERA / MANUAL)</div>
+              <div
+                style={{
+                  padding: 10,
+                  borderRadius: 8,
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-border-subtle)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-text-muted)" }}>
+                  OWN SIGNATURE (SYSTEM / CAMERA / MANUAL)
+                </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <label style={{ fontSize: 11, padding: "4px 8px", borderRadius: 6, border: "1px solid var(--color-border)", cursor: "pointer", color: "var(--color-text)" }}>
+                  <label
+                    style={{
+                      fontSize: 11,
+                      padding: "4px 8px",
+                      borderRadius: 6,
+                      border: "1px solid var(--color-border)",
+                      cursor: "pointer",
+                      color: "var(--color-text)",
+                    }}
+                  >
                     📁 Upload
-                    <input type="file" accept="image/*" hidden onChange={(e) => handleUploadAsset("signature", e.target.files?.[0])} />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => handleUploadAsset("signature", e.target.files?.[0])}
+                    />
                   </label>
-                  <Button type="button" size="sm" variant="outline" onClick={() => startCameraCapture("signature")}>📷 Camera</Button>
-                  <Button type="button" size="sm" variant="outline" onClick={() => { stopCameraStream(); setCaptureTarget({ kind: "signature", mode: "draw" }); }}>✍️ Draw</Button>
+                  <Button type="button" size="sm" variant="outline" onClick={() => startCameraCapture("signature")}>
+                    📷 Camera
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      stopCameraStream();
+                      setCaptureTarget({ kind: "signature", mode: "draw" });
+                    }}
+                  >
+                    ✍️ Draw
+                  </Button>
                   {customSignatureDataUrl && (
-                    <Button type="button" size="sm" variant="ghost" onClick={() => saveAssetDataUrl("signature", "")}>Clear</Button>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => saveAssetDataUrl("signature", "")}>
+                      Clear
+                    </Button>
                   )}
                 </div>
                 {customSignatureDataUrl && (
-                  <img src={customSignatureDataUrl} alt="Saved signature" style={{ maxHeight: 44, objectFit: "contain", background: "#fff", padding: 4, borderRadius: 4 }} />
+                  <img
+                    src={customSignatureDataUrl}
+                    alt="Saved signature"
+                    style={{ maxHeight: 44, objectFit: "contain", background: "#fff", padding: 4, borderRadius: 4 }}
+                  />
                 )}
               </div>
 
               {/* Own Stamp Controls */}
-              <div style={{ padding: 10, borderRadius: 8, background: "var(--color-surface)", border: "1px solid var(--color-border-subtle)", display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-text-muted)" }}>OWN STAMP (SYSTEM / CAMERA / MANUAL)</div>
+              <div
+                style={{
+                  padding: 10,
+                  borderRadius: 8,
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-border-subtle)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-text-muted)" }}>
+                  OWN STAMP (SYSTEM / CAMERA / MANUAL)
+                </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <label style={{ fontSize: 11, padding: "4px 8px", borderRadius: 6, border: "1px solid var(--color-border)", cursor: "pointer", color: "var(--color-text)" }}>
+                  <label
+                    style={{
+                      fontSize: 11,
+                      padding: "4px 8px",
+                      borderRadius: 6,
+                      border: "1px solid var(--color-border)",
+                      cursor: "pointer",
+                      color: "var(--color-text)",
+                    }}
+                  >
                     📁 Upload
-                    <input type="file" accept="image/*" hidden onChange={(e) => handleUploadAsset("stamp", e.target.files?.[0])} />
+                    <input
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => handleUploadAsset("stamp", e.target.files?.[0])}
+                    />
                   </label>
-                  <Button type="button" size="sm" variant="outline" onClick={() => startCameraCapture("stamp")}>📷 Camera</Button>
-                  <Button type="button" size="sm" variant="outline" onClick={() => { stopCameraStream(); setCaptureTarget({ kind: "stamp", mode: "draw" }); }}>✍️ Draw</Button>
+                  <Button type="button" size="sm" variant="outline" onClick={() => startCameraCapture("stamp")}>
+                    📷 Camera
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      stopCameraStream();
+                      setCaptureTarget({ kind: "stamp", mode: "draw" });
+                    }}
+                  >
+                    ✍️ Draw
+                  </Button>
                   {customStampDataUrl && (
-                    <Button type="button" size="sm" variant="ghost" onClick={() => saveAssetDataUrl("stamp", "")}>Clear</Button>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => saveAssetDataUrl("stamp", "")}>
+                      Clear
+                    </Button>
                   )}
                 </div>
                 {customStampDataUrl && (
-                  <img src={customStampDataUrl} alt="Saved stamp" style={{ maxHeight: 48, objectFit: "contain", background: "#fff", padding: 4, borderRadius: 4 }} />
+                  <img
+                    src={customStampDataUrl}
+                    alt="Saved stamp"
+                    style={{ maxHeight: 48, objectFit: "contain", background: "#fff", padding: 4, borderRadius: 4 }}
+                  />
                 )}
               </div>
             </div>
 
             {/* Inline Draw Pad or Camera Capture */}
             {captureTarget && captureTarget.mode === "draw" && (
-              <div style={{ padding: 10, borderRadius: 8, background: "var(--color-surface)", border: "1px solid var(--color-primary)" }}>
+              <div
+                style={{
+                  padding: 10,
+                  borderRadius: 8,
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-primary)",
+                }}
+              >
                 <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6, color: "var(--color-text)" }}>
                   Draw {captureTarget.kind === "signature" ? "Signature" : "Stamp"} Below:
                 </div>
@@ -865,10 +1238,20 @@ export default function BillingGstManager() {
                   onTouchStart={startDraw}
                   onTouchMove={moveDraw}
                   onTouchEnd={endDraw}
-                  style={{ width: "100%", height: 130, background: "#fff", borderRadius: 6, border: "1px solid var(--color-border)", touchAction: "none", cursor: "crosshair" }}
+                  style={{
+                    width: "100%",
+                    height: 130,
+                    background: "#fff",
+                    borderRadius: 6,
+                    border: "1px solid var(--color-border)",
+                    touchAction: "none",
+                    cursor: "crosshair",
+                  }}
                 />
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 8 }}>
-                  <Button type="button" size="sm" variant="outline" onClick={() => setCaptureTarget(null)}>Cancel</Button>
+                  <Button type="button" size="sm" variant="outline" onClick={() => setCaptureTarget(null)}>
+                    Cancel
+                  </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -880,20 +1263,46 @@ export default function BillingGstManager() {
                   >
                     Clear Pad
                   </Button>
-                  <Button type="button" size="sm" variant="primary" onClick={saveCanvasDrawing}>Save Drawing</Button>
+                  <Button type="button" size="sm" variant="primary" onClick={saveCanvasDrawing}>
+                    Save Drawing
+                  </Button>
                 </div>
               </div>
             )}
 
             {captureTarget && captureTarget.mode === "camera" && (
-              <div style={{ padding: 10, borderRadius: 8, background: "var(--color-surface)", border: "1px solid var(--color-primary)" }}>
+              <div
+                style={{
+                  padding: 10,
+                  borderRadius: 8,
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-primary)",
+                }}
+              >
                 <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 6, color: "var(--color-text)" }}>
                   Camera Capture ({captureTarget.kind === "signature" ? "Signature" : "Stamp"}):
                 </div>
-                <video ref={videoRef} playsInline muted style={{ width: "100%", maxHeight: 200, borderRadius: 6, background: "#000" }} />
+                <video
+                  ref={videoRef}
+                  playsInline
+                  muted
+                  style={{ width: "100%", maxHeight: 200, borderRadius: 6, background: "#000" }}
+                />
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginTop: 8 }}>
-                  <Button type="button" size="sm" variant="outline" onClick={() => { stopCameraStream(); setCaptureTarget(null); }}>Cancel</Button>
-                  <Button type="button" size="sm" variant="primary" onClick={snapCameraPhoto}>Snap &amp; Save</Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      stopCameraStream();
+                      setCaptureTarget(null);
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button type="button" size="sm" variant="primary" onClick={snapCameraPhoto}>
+                    Snap &amp; Save
+                  </Button>
                 </div>
               </div>
             )}
@@ -920,11 +1329,24 @@ export default function BillingGstManager() {
         {selectedInvoice && (
           <form onSubmit={handleRecordPayment} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div style={{ padding: 12, background: "var(--color-surface-2)", borderRadius: 8, fontSize: 12 }}>
-              <div>Invoice: <strong style={{ color: "var(--color-primary)" }}>{selectedInvoice.invoiceNumber}</strong></div>
-              <div>Balance Due: <strong style={{ color: "var(--color-danger)" }}>₹{(selectedInvoice.balanceAmountPaise / 100).toFixed(2)}</strong></div>
+              <div>
+                Invoice: <strong style={{ color: "var(--color-primary)" }}>{selectedInvoice.invoiceNumber}</strong>
+              </div>
+              <div>
+                Balance Due:{" "}
+                <strong style={{ color: "var(--color-danger)" }}>
+                  ₹{(selectedInvoice.balanceAmountPaise / 100).toFixed(2)}
+                </strong>
+              </div>
             </div>
             <Field label="Payment Amount (₹ INR)" required style={{ marginBottom: 0 }}>
-              <Input type="number" step="0.01" value={paymentAmountRupees} onChange={(e) => setPaymentAmountRupees(e.target.value)} required />
+              <Input
+                type="number"
+                step="0.01"
+                value={paymentAmountRupees}
+                onChange={(e) => setPaymentAmountRupees(e.target.value)}
+                required
+              />
             </Field>
             <Field label="Payment Method" required style={{ marginBottom: 0 }}>
               <Select
@@ -940,7 +1362,12 @@ export default function BillingGstManager() {
               />
             </Field>
             <Field label="Transaction Reference / UTR" required style={{ marginBottom: 0 }}>
-              <Input value={transactionRef} onChange={(e) => setTransactionRef(e.target.value)} placeholder="e.g. UTR-982104928" required />
+              <Input
+                value={transactionRef}
+                onChange={(e) => setTransactionRef(e.target.value)}
+                placeholder="e.g. UTR-982104928"
+                required
+              />
             </Field>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, paddingTop: 6 }}>
               <Button type="button" variant="outline" onClick={() => setShowPaymentModal(false)}>

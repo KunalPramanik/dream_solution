@@ -26,7 +26,7 @@ export async function GET(request) {
     const items = listManifestItems({ venueId, district, status });
     return Response.json({ success: true, count: items.length, manifest: items });
   } catch (err) {
-    return Response.json({ error: err.message, code: "MANIFEST_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "MANIFEST_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -73,7 +73,7 @@ export async function POST(request) {
 
     return Response.json({ success: true, manifestItem: allocated }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "MANIFEST_OPERATION_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "MANIFEST_OPERATION_FAILED" }, { status: 400 });
   }
 }
 
@@ -98,6 +98,6 @@ export async function PATCH(request) {
 
     return Response.json({ success: true, item: updated });
   } catch (err) {
-    return Response.json({ error: err.message, code: "TRANSITION_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "TRANSITION_FAILED" }, { status: 400 });
   }
 }

@@ -288,9 +288,7 @@ export default function WelcomeIntro3D() {
             >
               Skip intro
             </button>
-            <span style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
-              Press Esc or tap anywhere
-            </span>
+            <span style={{ fontSize: 13, color: "var(--color-text-muted)" }}>Press Esc or tap anywhere</span>
           </div>
         </div>
       </div>

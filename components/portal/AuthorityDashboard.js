@@ -73,7 +73,8 @@ export default function AuthorityDashboard({ user }) {
             </span>
           </div>
           <p className="text-xs text-slate-400">
-            Read-only live operational surveillance metrics, technician duty status, and official compliance certification.
+            Read-only live operational surveillance metrics, technician duty status, and official compliance
+            certification.
           </p>
         </div>
 
@@ -89,9 +90,7 @@ export default function AuthorityDashboard({ user }) {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl">
           <span className="text-xs text-slate-400">Monitored Venues / Booths</span>
-          <div className="text-2xl font-bold font-mono text-white mt-1">
-            {dashboard.totalVenues || 0}
-          </div>
+          <div className="text-2xl font-bold font-mono text-white mt-1">{dashboard.totalVenues || 0}</div>
           <span className="text-[10px] text-emerald-400">100% Geofence Locked</span>
         </div>
 
@@ -105,17 +104,13 @@ export default function AuthorityDashboard({ user }) {
 
         <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl">
           <span className="text-xs text-slate-400">Technicians On Duty</span>
-          <div className="text-2xl font-bold font-mono text-blue-400 mt-1">
-            {dashboard.activeTechniciansCount || 0}
-          </div>
+          <div className="text-2xl font-bold font-mono text-blue-400 mt-1">{dashboard.activeTechniciansCount || 0}</div>
           <span className="text-[10px] text-slate-500">GPS presence confirmed</span>
         </div>
 
         <div className="p-4 bg-slate-900 border border-slate-800 rounded-xl">
           <span className="text-xs text-slate-400">Active Faults / Tampering</span>
-          <div className="text-2xl font-bold font-mono text-amber-400 mt-1">
-            {dashboard.openFaultsCount || 0}
-          </div>
+          <div className="text-2xl font-bold font-mono text-amber-400 mt-1">{dashboard.openFaultsCount || 0}</div>
           <span className="text-[10px] text-slate-500">Auto-dispatched to depot</span>
         </div>
       </div>
@@ -160,9 +155,7 @@ export default function AuthorityDashboard({ user }) {
                   <td className="px-4 py-3 font-mono text-[11px] text-slate-300">
                     {v.latitude?.toFixed(4)}, {v.longitude?.toFixed(4)}
                   </td>
-                  <td className="px-4 py-3 font-mono text-slate-400">
-                    ±{v.geofenceRadiusMeters || 100}m
-                  </td>
+                  <td className="px-4 py-3 font-mono text-slate-400">±{v.geofenceRadiusMeters || 100}m</td>
                   <td className="px-4 py-3">
                     <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px]">
                       100% OPERATIONAL
@@ -180,10 +173,10 @@ export default function AuthorityDashboard({ user }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-2xl w-full shadow-2xl text-xs space-y-4 my-8">
             <div className="flex justify-between items-center pb-3 border-b border-slate-800">
-              <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
-                Official Compliance Pass
-              </span>
-              <button onClick={() => setShowCertModal(false)} className="text-slate-400 hover:text-white">✕</button>
+              <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">Official Compliance Pass</span>
+              <button onClick={() => setShowCertModal(false)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             {/* Certificate Canvas */}
@@ -193,7 +186,9 @@ export default function AuthorityDashboard({ user }) {
                   Installation and Monitoring Certificate
                 </h3>
                 <p className="text-[11px] text-slate-400">Issued by {company.legalName || "M/S Dream Solutions"}</p>
-                <div className="text-[10px] font-mono text-blue-400 mt-1">Certificate Ref: {selectedCert.certificateId}</div>
+                <div className="text-[10px] font-mono text-blue-400 mt-1">
+                  Certificate Ref: {selectedCert.certificateId}
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4 text-[11px]">
@@ -205,13 +200,17 @@ export default function AuthorityDashboard({ user }) {
                 <div>
                   <span className="text-slate-500">Official Authorization Ref:</span>
                   <div className="font-mono text-white">{selectedCert.officialAuthRef || "N/A"}</div>
-                  <div className="text-slate-400">Issued Date: {new Date(selectedCert.issuedAt).toLocaleDateString("en-IN")}</div>
+                  <div className="text-slate-400">
+                    Issued Date: {new Date(selectedCert.issuedAt).toLocaleDateString("en-IN")}
+                  </div>
                 </div>
               </div>
 
               <div className="p-3 bg-slate-900/80 rounded border border-slate-800 text-[11px] space-y-1">
                 <div className="text-slate-300">
-                  This certifies that all listed surveillance hardware and network webcasting endpoints have been physically installed, tested for continuous RTSP feed uptime, and verified via optical barcode inspection in accordance with Election Commission and District Administration guidelines.
+                  This certifies that all listed surveillance hardware and network webcasting endpoints have been
+                  physically installed, tested for continuous RTSP feed uptime, and verified via optical barcode
+                  inspection in accordance with Election Commission and District Administration guidelines.
                 </div>
                 <div className="pt-2 font-mono text-emerald-400 text-[10px]">
                   Total Premises Certified: {selectedCert.venueCount} • Surveillance Status: VERIFIED COMPLIANT
@@ -222,15 +221,19 @@ export default function AuthorityDashboard({ user }) {
               <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-800 text-[10px]">
                 <div>
                   <span className="text-slate-500">Corporate Credentials:</span>
-                  <div>GSTIN: <span className="font-mono text-white">{company.gstin}</span></div>
-                  <div>PAN: <span className="font-mono text-white">{company.pan}</span></div>
-                  <div>MSME: <span className="font-mono text-white">{company.msmeRegNo}</span></div>
+                  <div>
+                    GSTIN: <span className="font-mono text-white">{company.gstin}</span>
+                  </div>
+                  <div>
+                    PAN: <span className="font-mono text-white">{company.pan}</span>
+                  </div>
+                  <div>
+                    MSME: <span className="font-mono text-white">{company.msmeRegNo}</span>
+                  </div>
                 </div>
                 <div className="text-right">
                   <span className="text-slate-500">Cryptographic SHA-256 Stamp:</span>
-                  <div className="font-mono text-[9px] text-blue-400 truncate mt-1">
-                    {selectedCert.signatureHash}
-                  </div>
+                  <div className="font-mono text-[9px] text-blue-400 truncate mt-1">{selectedCert.signatureHash}</div>
                   <div className="text-emerald-400 font-semibold mt-1">✓ Tamper-Proof Digital Seal</div>
                 </div>
               </div>

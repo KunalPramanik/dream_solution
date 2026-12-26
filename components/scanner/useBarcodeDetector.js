@@ -129,54 +129,57 @@ export function useBarcodeDetector({
   }, [isStreaming, decodeFrame]);
 
   // Static Image File Scan Helper
-  const scanImageFile = useCallback(async (file) => {
-    return new Promise((resolve, reject) => {
-      if (!file) return reject(new Error("No file provided"));
-      const img = new Image();
-      const objectUrl = URL.createObjectURL(file);
+  const scanImageFile = useCallback(
+    async (file) => {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error("No file provided"));
+        const img = new Image();
+        const objectUrl = URL.createObjectURL(file);
 
-      img.onload = async () => {
-        URL.revokeObjectURL(objectUrl);
-        // 1. Try native BarcodeDetector on image
-        if (detectorRef.current) {
+        img.onload = async () => {
+          URL.revokeObjectURL(objectUrl);
+          // 1. Try native BarcodeDetector on image
+          if (detectorRef.current) {
+            try {
+              const barcodes = await detectorRef.current.detect(img);
+              if (barcodes && barcodes.length > 0) {
+                const res = { data: barcodes[0].rawValue, format: barcodes[0].format };
+                if (onScan) onScan(res.data, res.format);
+                return resolve(res);
+              }
+            } catch {}
+          }
+
+          // 2. Fallback to jsQR
           try {
-            const barcodes = await detectorRef.current.detect(img);
-            if (barcodes && barcodes.length > 0) {
-              const res = { data: barcodes[0].rawValue, format: barcodes[0].format };
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            const imgData = ctx.getImageData(0, 0, img.width, img.height);
+            const code = jsQR(imgData.data, img.width, img.height);
+            if (code && code.data) {
+              const res = { data: code.data, format: "qr_code" };
               if (onScan) onScan(res.data, res.format);
               return resolve(res);
             }
-          } catch {}
-        }
-
-        // 2. Fallback to jsQR
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0);
-          const imgData = ctx.getImageData(0, 0, img.width, img.height);
-          const code = jsQR(imgData.data, img.width, img.height);
-          if (code && code.data) {
-            const res = { data: code.data, format: "qr_code" };
-            if (onScan) onScan(res.data, res.format);
-            return resolve(res);
+            resolve(null);
+          } catch (e) {
+            reject(e);
           }
-          resolve(null);
-        } catch (e) {
-          reject(e);
-        }
-      };
+        };
 
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error("Failed to load image file"));
-      };
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("Failed to load image file"));
+        };
 
-      img.src = objectUrl;
-    });
-  }, [onScan]);
+        img.src = objectUrl;
+      });
+    },
+    [onScan]
+  );
 
   return {
     nativeSupported,

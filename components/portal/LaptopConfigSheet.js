@@ -167,7 +167,8 @@ export function LaptopConfigSheet() {
                 </div>
               ) : (
                 <div style={{ color: "var(--color-success)", fontWeight: 600, marginBottom: 12 }}>
-                  ✓ Hardware satisfies all minimum and recommended throughput specs for high-bitrate multi-channel encoding.
+                  ✓ Hardware satisfies all minimum and recommended throughput specs for high-bitrate multi-channel
+                  encoding.
                 </div>
               )}
 
@@ -183,7 +184,17 @@ export function LaptopConfigSheet() {
               </div>
             </div>
           ) : (
-            <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
+            <div
+              style={{
+                flex: 1,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                color: "var(--color-text-muted)",
+                fontSize: 13,
+              }}
+            >
               Enter hardware specifications and click Evaluate to verify deployment suitability.
             </div>
           )}

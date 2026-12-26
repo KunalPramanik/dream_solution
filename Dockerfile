@@ -16,7 +16,16 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
-ENV AUTH_SECRET=docker-build-auth-secret-key-32-chars-minimum!
+ENV DOCKER_BUILD=1
+# Build-time only placeholders so env validation passes during `next build`.
+# These are NOT runtime secrets and are not present in the final runner stage.
+ENV AUTH_SECRET="docker-build-only-auth-secret-placeholder-32-chars"
+ENV CRON_SECRET="docker-build-only-cron-secret-16"
+ENV STORAGE_ENCRYPTION_KEY="docker-build-only-storage-encryption-key-32-chars"
+ENV PASSWORD_PEPPER="docker-build-only-password-pepper-16"
+ENV PIN_PEPPER="docker-build-only-pin-pepper-16-chars"
+ENV FIELD_ENCRYPTION_KEY="docker-build-only-field-encryption-key-32-chars"
+ENV BLIND_INDEX_KEY="docker-build-only-blind-index-key-16"
 
 RUN npm run build
 

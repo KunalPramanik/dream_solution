@@ -2,6 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { ShieldAlert, ShieldCheck } from "lucide-react";
+
+// Mirrors lib/alerts/alert-center.js AlertSeverity (kept local so server code is not bundled).
+const AlertSeverity = {
+  INFO: "INFO",
+  WARNING: "WARNING",
+  HIGH: "HIGH",
+  CRITICAL: "CRITICAL",
+};
 
 export default function AuditAlertCenter() {
   const [activeTab, setActiveTab] = useState("audit"); // "audit" | "alerts"
@@ -54,9 +63,7 @@ export default function AuditAlertCenter() {
     }
   };
 
-  const filteredAlerts = alerts.filter(
-    (a) => selectedSeverity === "ALL" || a.severity === selectedSeverity
-  );
+  const filteredAlerts = alerts.filter((a) => selectedSeverity === "ALL" || a.severity === selectedSeverity);
 
   return (
     <div className="space-y-6">
@@ -105,7 +112,8 @@ export default function AuditAlertCenter() {
             <div>
               <h3 className="text-sm font-bold text-white mb-1">Cryptographic Blockchain Integrity Verifier</h3>
               <p className="text-xs text-slate-400">
-                Traverses every audit row from Genesis block #0 to head block to confirm zero tampering, SQL mutation, or record injection.
+                Traverses every audit row from Genesis block #0 to head block to confirm zero tampering, SQL mutation,
+                or record injection.
               </p>
             </div>
 
@@ -127,7 +135,7 @@ export default function AuditAlertCenter() {
               }`}
             >
               <div className="flex items-center gap-2 font-bold text-sm">
-                <span>{chainAudit.valid ? "✅ CHAIN INTEGRITY INTACT" : "❌ INTEGRITY VIOLATION DETECTED"}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>{chainAudit.valid ? <ShieldCheck size={16} aria-hidden="true" /> : <ShieldAlert size={16} aria-hidden="true" />}{chainAudit.valid ? "CHAIN INTEGRITY INTACT" : "INTEGRITY VIOLATION DETECTED"}</span>
                 <span>({chainAudit.chainLength || logs.length} Blocks Verified)</span>
               </div>
               <div className="text-[11px] opacity-80">
@@ -157,31 +165,35 @@ export default function AuditAlertCenter() {
                     </td>
                   </tr>
                 ) : (
-                  logs.slice(-25).reverse().map((entry, idx) => (
-                    <tr key={idx} className="hover:bg-slate-800/40 transition">
-                      <td className="px-4 py-3 font-mono text-[11px] text-amber-400">
-                        #{entry.index !== undefined ? entry.index : idx}
-                      </td>
-                      <td className="px-4 py-3 font-mono text-[11px] text-slate-400">
-                        {new Date(entry.timestamp).toLocaleString("en-IN")}
-                      </td>
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-white">{entry.actorId}</div>
-                        <div className="text-[10px] text-slate-500 uppercase">{entry.actorRole}</div>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-cyan-400 font-medium">
-                        {entry.action}
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px]">
-                          {entry.entityType}:{entry.entityId}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-[10px] text-slate-500 truncate max-w-[120px]">
-                        {entry.hash || entry.currentHash}
-                      </td>
-                    </tr>
-                  ))
+                  logs
+                    .slice(-25)
+                    .reverse()
+                    .map((entry, idx) => (
+                      <tr key={idx} className="hover:bg-slate-800/40 transition">
+                        <td className="px-4 py-3 font-mono text-[11px] text-amber-400">
+                          #{entry.index !== undefined ? entry.index : idx}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-[11px] text-slate-400">
+                          {new Date(entry.timestamp).toLocaleString("en-IN")}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="font-semibold text-white">{entry.actorId}</div>
+                          <div className="text-[10px] text-slate-500 uppercase">{entry.actorRole}</div>
+                        </td>
+                        <td className="px-4 py-3 font-mono text-cyan-400 font-medium">{entry.action}</td>
+                        <td className="px-4 py-3">
+                          <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px]">
+                            {entry.entityType}:{entry.entityId}
+                          </span>
+                        </td>
+                        <td
+                          className="ds-hash-cell px-4 py-3 font-mono text-[10px] text-slate-500"
+                          title={entry.hash || entry.currentHash}
+                        >
+                          {entry.hash || entry.currentHash}
+                        </td>
+                      </tr>
+                    ))
                 )}
               </tbody>
             </table>
@@ -193,17 +205,21 @@ export default function AuditAlertCenter() {
       {activeTab === "alerts" && (
         <div className="space-y-4">
           <div className="flex gap-2">
-            {["ALL", AlertSeverity.CRITICAL, AlertSeverity.HIGH, AlertSeverity.WARNING, AlertSeverity.INFO].map((sev) => (
-              <button
-                key={sev}
-                onClick={() => setSelectedSeverity(sev)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-                  selectedSeverity === sev ? "bg-slate-700 text-white" : "bg-slate-900 border border-slate-800 text-slate-400"
-                }`}
-              >
-                {sev}
-              </button>
-            ))}
+            {["ALL", AlertSeverity.CRITICAL, AlertSeverity.HIGH, AlertSeverity.WARNING, AlertSeverity.INFO].map(
+              (sev) => (
+                <button
+                  key={sev}
+                  onClick={() => setSelectedSeverity(sev)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
+                    selectedSeverity === sev
+                      ? "bg-slate-700 text-white"
+                      : "bg-slate-900 border border-slate-800 text-slate-400"
+                  }`}
+                >
+                  {sev}
+                </button>
+              )
+            )}
           </div>
 
           <div className="space-y-3">
@@ -219,8 +235,8 @@ export default function AuditAlertCenter() {
                     alt.severity === AlertSeverity.CRITICAL
                       ? "bg-rose-950/50 border-rose-800 text-rose-200"
                       : alt.severity === AlertSeverity.HIGH
-                      ? "bg-amber-950/50 border-amber-800 text-amber-200"
-                      : "bg-slate-900 border-slate-800 text-slate-200"
+                        ? "bg-amber-950/50 border-amber-800 text-amber-200"
+                        : "bg-slate-900 border-slate-800 text-slate-200"
                   }`}
                 >
                   <div>
@@ -235,7 +251,8 @@ export default function AuditAlertCenter() {
                     </div>
                     <p className="text-xs text-slate-300">{alt.message}</p>
                     <div className="text-[10px] text-slate-400 mt-1">
-                      District: <span className="text-slate-200">{alt.district}</span> • Entity: <span className="font-mono">{alt.entityId}</span>
+                      District: <span className="text-slate-200">{alt.district}</span> • Entity:{" "}
+                      <span className="font-mono">{alt.entityId}</span>
                     </div>
                   </div>
 

@@ -25,6 +25,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, syncResults });
   } catch (err) {
-    return Response.json({ error: err.message, code: "OFFLINE_SYNC_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "OFFLINE_SYNC_FAILED" }, { status: 400 });
   }
 }

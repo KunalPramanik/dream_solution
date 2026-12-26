@@ -31,13 +31,7 @@ export function StaticBackdrop() {
       >
         <defs>
           <pattern id="ds-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-            <path
-              d="M 60 0 L 0 0 0 60"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.8"
-              opacity="0.35"
-            />
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.35" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#ds-grid)" />

@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - main
-      - 'sprint*'
+      - "sprint*"
+      - "redesign/**"
   pull_request:
     branches:
       - main
@@ -20,6 +21,12 @@ jobs:
     env:
       NODE_ENV: test
       AUTH_SECRET: ci-workflow-test-auth-secret-key-32-chars-minimum!
+      CRON_SECRET: ci-workflow-test-cron-secret-16-chars
+      STORAGE_ENCRYPTION_KEY: ci-workflow-test-storage-encryption-key-32-chars!
+      PASSWORD_PEPPER: ci-workflow-test-password-pepper-16
+      PIN_PEPPER: ci-workflow-test-pin-pepper-16-chars
+      FIELD_ENCRYPTION_KEY: ci-workflow-test-field-encryption-key-32-chars!
+      BLIND_INDEX_KEY: ci-workflow-test-blind-index-key-16-chars
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/dream_solutions
       OWNER_EMAIL: owner@dreamsolutions.in
       OWNER_PHONE: "919832000000"
@@ -78,16 +85,14 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Run Master Sequential Test Suite (when tests/ present)
-        run: |
-          if [ -f tests/run-all-tests.js ]; then
-            npm test
-            npm run test:payments
-            npm run test:tenants
-            node tests/field-crypto.test.js
-          else
-            echo "Skipping dev tests/ suite on production-only branch."
-          fi
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier Format Check
+        run: npm run format:check
+
+      - name: Test Suite
+        run: npm test
 
       - name: Production Build
         run: npm run build

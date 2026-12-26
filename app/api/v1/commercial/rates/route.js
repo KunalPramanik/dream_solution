@@ -76,7 +76,10 @@ export async function POST(req) {
         success: true,
         syncedCount,
         data: getCurrentRates(),
-        message: syncedCount > 0 ? `Synced ${syncedCount} stock item(s) into Rate Matrix.` : "All inventory items already exist in Rate Matrix.",
+        message:
+          syncedCount > 0
+            ? `Synced ${syncedCount} stock item(s) into Rate Matrix.`
+            : "All inventory items already exist in Rate Matrix.",
       });
     }
 
@@ -94,6 +97,6 @@ export async function POST(req) {
       version: updatedVersion,
     });
   } catch (err) {
-    return json({ error: err.message || "Error modifying rate matrix." }, { status: 500 });
+    return json({ error: "Error modifying rate matrix." }, { status: 500 });
   }
 }

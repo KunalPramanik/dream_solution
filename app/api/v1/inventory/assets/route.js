@@ -92,6 +92,6 @@ export async function POST(req) {
       rateSync,
     });
   } catch (err) {
-    return json({ error: err.message || "Error registering asset." }, { status: 500 });
+    return json({ error: "Error registering asset." }, { status: 500 });
   }
 }

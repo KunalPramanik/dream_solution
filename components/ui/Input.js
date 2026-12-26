@@ -53,8 +53,18 @@ export const Input = React.forwardRef(function Input(
       className={`ds-input ${className}`}
       style={{
         width: "100%",
-        height: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
-        minHeight: size === "compact" ? "var(--control-compact, 40px)" : size === "large" ? "var(--control-large, 56px)" : "var(--control-default, 48px)",
+        height:
+          size === "compact"
+            ? "var(--control-compact, 40px)"
+            : size === "large"
+              ? "var(--control-large, 56px)"
+              : "var(--control-default, 48px)",
+        minHeight:
+          size === "compact"
+            ? "var(--control-compact, 40px)"
+            : size === "large"
+              ? "var(--control-large, 56px)"
+              : "var(--control-default, 48px)",
         boxSizing: "border-box",
         padding: "8px 12px",
         borderRadius: "var(--radius-md)",
@@ -65,7 +75,8 @@ export const Input = React.forwardRef(function Input(
         lineHeight: "20px",
         fontFamily: "inherit",
         outline: "none",
-        transition: "border-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",
+        transition:
+          "border-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",
         ...style,
       }}
       {...rest}
@@ -134,7 +145,8 @@ export const Textarea = React.forwardRef(function Textarea(
         fontFamily: "inherit",
         outline: "none",
         resize: "vertical",
-        transition: "border-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",
+        transition:
+          "border-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",
         ...style,
       }}
       {...rest}

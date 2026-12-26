@@ -17,7 +17,15 @@ const CameraGlbViewer = dynamic(() => import("./CameraGlbViewer"), {
 const CameraModel3D = dynamic(() => import("../3d/CameraModel3D"), {
   ssr: false,
   loading: () => (
-    <div style={{ height: 320, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-text-muted)" }}>
+    <div
+      style={{
+        height: 320,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "var(--color-text-muted)",
+      }}
+    >
       Initializing 3D hardware view...
     </div>
   ),
@@ -145,10 +153,7 @@ export default function CameraDetailClient({ camera }) {
                         maxHeight: 300,
                         objectFit: "contain",
                         display: "block",
-                        filter:
-                          viewMode === "night"
-                            ? "brightness(0.75) contrast(1.18) saturate(0.2)"
-                            : "none",
+                        filter: viewMode === "night" ? "brightness(0.75) contrast(1.18) saturate(0.2)" : "none",
                         transition: "filter 260ms ease",
                       }}
                     />
@@ -218,9 +223,7 @@ export default function CameraDetailClient({ camera }) {
                     height={14}
                     stroke="var(--color-signal)"
                   />
-                  <strong style={{ fontSize: 15, color: "var(--color-text)" }}>
-                    {callouts[activeCallout]?.label}
-                  </strong>
+                  <strong style={{ fontSize: 15, color: "var(--color-text)" }}>{callouts[activeCallout]?.label}</strong>
                 </div>
                 <p style={{ margin: 0, fontSize: 15, color: "var(--color-text-muted)" }}>
                   {callouts[activeCallout]?.spec}
@@ -245,9 +248,7 @@ export default function CameraDetailClient({ camera }) {
                       padding: 4,
                       borderRadius: 10,
                       border:
-                        photoIdx === idx
-                          ? "2px solid var(--color-primary)"
-                          : "1px solid var(--color-border-subtle)",
+                        photoIdx === idx ? "2px solid var(--color-primary)" : "1px solid var(--color-border-subtle)",
                       background: "var(--color-surface)",
                       cursor: "pointer",
                     }}
@@ -267,7 +268,10 @@ export default function CameraDetailClient({ camera }) {
 
         {/* Right: Datasheet Specifications & Booking CTA */}
         <Reveal delay={80}>
-          <GlassPanel data-scene-avoid style={{ padding: "clamp(20px, 3vw, 32px)", display: "flex", flexDirection: "column", gap: 18 }}>
+          <GlassPanel
+            data-scene-avoid
+            style={{ padding: "clamp(20px, 3vw, 32px)", display: "flex", flexDirection: "column", gap: 18 }}
+          >
             <span className="ds-kicker" style={{ color: "var(--color-primary)" }}>
               SUPPLIER DATASHEET
             </span>
@@ -286,10 +290,15 @@ export default function CameraDetailClient({ camera }) {
                 <tbody>
                   {specRows.map(([label, val]) => (
                     <tr key={label}>
-                      <th className="mono" style={{ textAlign: "left", fontWeight: 600, color: "var(--color-text-muted)", fontSize: 13 }}>
+                      <th
+                        className="mono"
+                        style={{ textAlign: "left", fontWeight: 600, color: "var(--color-text-muted)", fontSize: 13 }}
+                      >
                         {label}
                       </th>
-                      <td className="mono" style={{ fontWeight: 600, color: "var(--color-text)", fontSize: 14 }}>{val}</td>
+                      <td className="mono" style={{ fontWeight: 600, color: "var(--color-text)", fontSize: 14 }}>
+                        {val}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -324,11 +333,7 @@ export default function CameraDetailClient({ camera }) {
           {camera.glbPath ? (
             <CameraGlbViewer glbPath={camera.glbPath} modelName={camera.name} />
           ) : (
-            <CameraModel3D
-              model={inferModelVariant(camera.type)}
-              nightMode={viewMode === "night"}
-              height={320}
-            />
+            <CameraModel3D model={inferModelVariant(camera.type)} nightMode={viewMode === "night"} height={320} />
           )}
         </GlassPanel>
       </Reveal>

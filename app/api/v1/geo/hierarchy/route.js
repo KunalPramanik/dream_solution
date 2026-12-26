@@ -23,37 +23,42 @@ export async function GET(req) {
       case "states":
         return json({ success: true, count: 36, states: getStates() });
 
-      case "districts":
+      case "districts": {
         const districts = getDistricts(stateId);
         return json({ success: true, stateId, count: districts.length, districts });
+      }
 
-      case "subdivisions":
+      case "subdivisions": {
         if (!districtId) {
           return json({ error: "districtId is required for subdivisions" }, { status: 400 });
         }
         const subdivisions = getSubDivisions(districtId);
         return json({ success: true, districtId, count: subdivisions.length, subdivisions });
+      }
 
-      case "blocks":
+      case "blocks": {
         if (!districtId) {
           return json({ error: "districtId is required for blocks" }, { status: 400 });
         }
         const blocks = getBlocksAndMunicipalities(districtId, subDivId);
         return json({ success: true, districtId, count: blocks.length, blocks });
+      }
 
-      case "villages":
+      case "villages": {
         if (!blockId) {
           return json({ error: "blockId is required for villages" }, { status: 400 });
         }
         const villages = getVillagesAndLocalities(blockId);
         return json({ success: true, blockId, count: villages.length, villages });
+      }
 
-      case "venues":
+      case "venues": {
         if (!villageId) {
           return json({ error: "villageId is required for venues" }, { status: 400 });
         }
         const venues = getVenues(villageId);
         return json({ success: true, villageId, count: venues.length, venues });
+      }
 
       default:
         return json({ error: `Unknown hierarchy level: ${level}` }, { status: 400 });

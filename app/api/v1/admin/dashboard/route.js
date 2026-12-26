@@ -34,8 +34,8 @@ export async function GET(req) {
               unitsDeployed: items.reduce((sum, it) => sum + Number(it.qty || 0), 0),
             }
           : {
-              assignedDeployments: deployments.filter((d) =>
-                Array.isArray(d.assignedWorkerIds) && d.assignedWorkerIds.includes(user.id)
+              assignedDeployments: deployments.filter(
+                (d) => Array.isArray(d.assignedWorkerIds) && d.assignedWorkerIds.includes(user.id)
               ).length,
             },
       },

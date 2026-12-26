@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CO, SERVICES } from "../../lib/data";
 import { Icons } from "../UI";
 import { CallbackModal } from "../CallbackModal";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 
 const WB_DISTRICTS = [
   "Purba Bardhaman (Headquarters)",
@@ -160,7 +161,9 @@ export default function ContactPageContent() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-            <span className="tag" style={{ margin: 0 }}>OFFICIAL INQUIRY FORM</span>
+            <span className="tag" style={{ margin: 0 }}>
+              OFFICIAL INQUIRY FORM
+            </span>
             <span style={{ fontSize: 12, color: "var(--color-primary, #0b5fd1)", fontWeight: 700 }}>
               SLA: 30-Min Response
             </span>
@@ -179,14 +182,21 @@ export default function ContactPageContent() {
               style={{
                 padding: "16px 20px",
                 borderRadius: "var(--radius-md, 8px)",
-                background: submitResult.ok ? "var(--color-success-bg, rgba(37, 211, 102, 0.12))" : "var(--color-danger-bg, rgba(255, 123, 123, 0.12))",
+                background: submitResult.ok
+                  ? "var(--color-success-bg, rgba(37, 211, 102, 0.12))"
+                  : "var(--color-danger-bg, rgba(255, 123, 123, 0.12))",
                 border: `1px solid ${submitResult.ok ? "var(--color-success, #0f7b3f)" : "var(--color-danger, #c0262d)"}`,
                 marginBottom: 24,
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                <span style={{ fontSize: 18, color: submitResult.ok ? "var(--color-success, #0f7b3f)" : "var(--color-danger, #c0262d)" }}>
-                  {submitResult.ok ? "✓" : "⚠"}
+                <span
+                  style={{
+                    fontSize: 18,
+                    color: submitResult.ok ? "var(--color-success, #0f7b3f)" : "var(--color-danger, #c0262d)",
+                  }}
+                >
+                  {submitResult.ok ? <CheckCircle2 size={20} aria-hidden="true" /> : <AlertTriangle size={20} aria-hidden="true" />}
                 </span>
                 <span style={{ fontWeight: 700, fontSize: 15, color: "var(--fg)" }}>
                   {submitResult.ok ? "Inquiry Registered Successfully" : "Submission Notice"}
@@ -196,7 +206,17 @@ export default function ContactPageContent() {
                 {submitResult.msg}
               </p>
               {submitResult.ok && (
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginTop: 12, paddingTop: 10, borderTop: "1px dashed var(--line)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    gap: 12,
+                    marginTop: 12,
+                    paddingTop: 10,
+                    borderTop: "1px dashed var(--line)",
+                  }}
+                >
                   <span className="mono" style={{ fontSize: 12, color: "var(--a)" }}>
                     Reference: <b>{submitResult.id}</b>
                   </span>
@@ -402,18 +422,8 @@ export default function ContactPageContent() {
                 ].map((type) => (
                   <label
                     key={type.id}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 8,
-                      fontSize: 13,
-                      color: "var(--fg)",
-                      cursor: "pointer",
-                      padding: "8px 12px",
-                      borderRadius: "var(--radius-md, 8px)",
-                      border: "1px solid var(--line)",
-                      background: formData.scale === type.id ? "rgba(0, 229, 255, 0.08)" : "transparent",
-                    }}
+                    className={`contact-radio-chip${formData.scale === type.id ? " is-selected" : ""}`}
+                    style={{ flexDirection: "row" }}
                   >
                     <input
                       type="radio"
@@ -529,7 +539,15 @@ export default function ContactPageContent() {
 
           {/* Card 2: Registered Headquarters & Key Contacts */}
           <div className="hud" style={{ padding: 24, borderRadius: "var(--radius-lg, 12px)" }}>
-            <h4 style={{ margin: "0 0 14px", fontSize: 16, color: "var(--a)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+            <h4
+              style={{
+                margin: "0 0 14px",
+                fontSize: 16,
+                color: "var(--a)",
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+              }}
+            >
               Corporate Administration
             </h4>
 
@@ -537,10 +555,10 @@ export default function ContactPageContent() {
               <div style={{ fontSize: 11, color: "var(--mut)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
                 Managing Proprietor
               </div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--fg)", marginTop: 2 }}>
-                {CO.owner}
+              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--fg)", marginTop: 2 }}>{CO.owner}</div>
+              <div style={{ fontSize: 12, color: "var(--a)" }}>
+                {CO.title} · {CO.name}
               </div>
-              <div style={{ fontSize: 12, color: "var(--a)" }}>{CO.title} · {CO.name}</div>
             </div>
 
             <div style={{ marginBottom: 14 }}>
@@ -575,7 +593,14 @@ export default function ContactPageContent() {
                     }}
                   />
                 </span>
-                <div style={{ fontSize: 11, color: "var(--color-text-muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div
+                  style={{
+                    fontSize: 11,
+                    color: "var(--color-text-muted)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                  }}
+                >
                   Headquarters Address
                 </div>
               </div>
@@ -604,7 +629,9 @@ export default function ContactPageContent() {
               </div>
             </div>
 
-            <div style={{ paddingTop: 14, borderTop: "1px solid var(--line)", display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <div
+              style={{ paddingTop: 14, borderTop: "1px solid var(--line)", display: "flex", gap: 10, flexWrap: "wrap" }}
+            >
               <a
                 className="btn wa"
                 href="/go/whatsapp?topic=general"

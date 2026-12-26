@@ -1,16 +1,7 @@
 "use client";
 import React, { useId } from "react";
 
-export function Field({
-  label,
-  required = false,
-  hint,
-  error,
-  children,
-  className = "",
-  style = {},
-  id: customId,
-}) {
+export function Field({ label, required = false, hint, error, children, className = "", style = {}, id: customId }) {
   const autoId = useId();
   const id = customId || autoId;
   const hintId = hint ? `${id}-hint` : undefined;
@@ -32,6 +23,7 @@ export function Field({
       {label && (
         <label
           htmlFor={id}
+          className="ds-field-label"
           style={{
             fontSize: 13,
             fontWeight: 600,
@@ -39,6 +31,8 @@ export function Field({
             minHeight: 20,
             color: "var(--color-text)",
             display: "inline-flex",
+            flexDirection: "row",
+            flexWrap: "wrap",
             alignItems: "center",
             gap: "var(--space-1)",
           }}

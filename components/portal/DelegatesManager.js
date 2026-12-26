@@ -42,18 +42,57 @@ export default function DelegatesManager() {
   };
 
   return (
-    <Card title="Owner View — Delegated Access" subtitle="Create scoped event managers or delegates with instant revocation.">
-      {errorMsg && <div role="alert" style={{ color: "var(--color-danger)", marginBottom: 12 }}>{errorMsg}</div>}
+    <Card
+      title="Owner View — Delegated Access"
+      subtitle="Create scoped event managers or delegates with instant revocation."
+    >
+      {errorMsg && (
+        <div role="alert" style={{ color: "var(--color-danger)", marginBottom: 12 }}>
+          {errorMsg}
+        </div>
+      )}
       {oneTimePin && (
-        <div className="mono" style={{ padding: 12, borderRadius: 10, background: "var(--color-warning-bg)", marginBottom: 12 }}>
+        <div
+          className="mono"
+          style={{ padding: 12, borderRadius: 10, background: "var(--color-warning-bg)", marginBottom: 12 }}
+        >
           {oneTimePin}
         </div>
       )}
-      <form onSubmit={handleCreate} className="ds-equal-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", marginBottom: 20 }}>
-        <Input placeholder="Delegate name" value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} required />
-        <Input type="tel" inputMode="numeric" placeholder="Phone" value={form.phone} onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))} required />
-        <Input type="email" placeholder="Email" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
-        <Select value={form.template} onChange={(val) => setForm((p) => ({ ...p, template: val }))} options={[{ value: "EVENT_MANAGER", label: "Event Manager" }, { value: "DISPATCH_COORDINATOR", label: "Dispatch Coordinator" }]} />
+      <form
+        onSubmit={handleCreate}
+        className="ds-equal-grid"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", marginBottom: 20 }}
+      >
+        <Input
+          placeholder="Delegate name"
+          value={form.name}
+          onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
+          required
+        />
+        <Input
+          type="tel"
+          inputMode="numeric"
+          placeholder="Phone"
+          value={form.phone}
+          onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
+          required
+        />
+        <Input
+          type="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+          required
+        />
+        <Select
+          value={form.template}
+          onChange={(val) => setForm((p) => ({ ...p, template: val }))}
+          options={[
+            { value: "EVENT_MANAGER", label: "Event Manager" },
+            { value: "DISPATCH_COORDINATOR", label: "Dispatch Coordinator" },
+          ]}
+        />
         <Button type="submit">Create Delegate</Button>
       </form>
       <div className="tw">
@@ -76,7 +115,9 @@ export default function DelegatesManager() {
                 <td>{d.revoked ? "Revoked" : "Active"}</td>
                 <td>
                   {!d.revoked && (
-                    <Button size="sm" variant="danger" onClick={() => handleRevoke(d.id)}>Revoke</Button>
+                    <Button size="sm" variant="danger" onClick={() => handleRevoke(d.id)}>
+                      Revoke
+                    </Button>
                   )}
                 </td>
               </tr>

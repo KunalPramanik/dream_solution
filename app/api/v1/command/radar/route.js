@@ -27,9 +27,7 @@ export async function POST(request) {
 
     const body = await request.json();
     const { action, staffId, venueId, latitude, longitude, message } = body;
-    const targetStaffId = SOS_CLEAR_ROLES.includes(auth.user.role)
-      ? (staffId || auth.user.id)
-      : auth.user.id;
+    const targetStaffId = SOS_CLEAR_ROLES.includes(auth.user.role) ? staffId || auth.user.id : auth.user.id;
 
     if (!targetStaffId) {
       return Response.json({ error: "staffId is required.", code: "MISSING_STAFF_ID" }, { status: 400 });
@@ -37,7 +35,10 @@ export async function POST(request) {
 
     if (action === "CLEAR") {
       if (!SOS_CLEAR_ROLES.includes(auth.user.role)) {
-        return Response.json({ error: "Forbidden: only administrators can clear SOS alerts.", code: "FORBIDDEN" }, { status: 403 });
+        return Response.json(
+          { error: "Forbidden: only administrators can clear SOS alerts.", code: "FORBIDDEN" },
+          { status: 403 }
+        );
       }
       const cleared = clearEmergencySos(targetStaffId);
       return Response.json({ success: cleared, cleared });

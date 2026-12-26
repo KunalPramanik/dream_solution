@@ -30,7 +30,10 @@ export async function POST(req) {
     const created = createDelegate({ actorUser: auth.user, ...body });
     return Response.json({ success: true, ...created }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message || "Delegate creation failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Delegate creation failed." },
+      { status: err.status || 500 }
+    );
   }
 }
 
@@ -43,6 +46,9 @@ export async function DELETE(req) {
     const revoked = revokeDelegate({ actorUser: auth.user, delegateId });
     return Response.json({ success: true, delegateId: revoked.id, revoked: true });
   } catch (err) {
-    return Response.json({ error: err.message || "Delegate revoke failed." }, { status: err.status || 500 });
+    return Response.json(
+      { error: Number.isInteger(err?.status) && err.status < 500 ? err.message : "Delegate revoke failed." },
+      { status: err.status || 500 }
+    );
   }
 }

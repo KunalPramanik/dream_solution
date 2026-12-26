@@ -1,6 +1,6 @@
-import { findUserByIdentifier, findUserById, updateUser } from "../../../../../../lib/auth/user-store.js";
-import { verifyOtp } from "../../../../../../lib/auth/otp-service.js";
-import { createSession, signToken, verifyToken } from "../../../../../../lib/auth/jwt-session.js";
+import { findUserByIdentifier, updateUser } from "../../../../../../lib/auth/user-store.js";
+import { verifyOtpAsync } from "../../../../../../lib/auth/otp-service.js";
+import { createSession, signToken } from "../../../../../../lib/auth/jwt-session.js";
 import { appendAuditLog } from "../../../../../../lib/audit/hash-chain.js";
 import { computeGateProgress, GateState } from "../../../../../../lib/auth/gate-state-machine.js";
 
@@ -9,23 +9,23 @@ const json = (data, init) => Response.json(data, init);
 export async function POST(req) {
   try {
     const body = await req.json();
-    const { challengeId, code, identifier, deviceId = "default_device", trustDevice } = body;
+    const { code, identifier, deviceId = "default_device", trustDevice } = body;
 
-    let targetUser = null;
-
-    if (challengeId) {
-      const decoded = verifyToken(challengeId);
-      if (decoded && decoded.sub) {
-        targetUser = findUserById(decoded.sub);
-      }
+    if (!identifier) {
+      return json({ error: "Identifier is required." }, { status: 400 });
     }
 
-    if (!targetUser && identifier) {
-      targetUser = findUserByIdentifier(identifier);
-    }
-
+    const targetUser = findUserByIdentifier(identifier);
     if (!targetUser) {
       return json({ error: "Code is incorrect or expired." }, { status: 401 });
+    }
+
+    // Privileged roles must use password + dedicated 2FA challenge, never OTP-only login.
+    if (targetUser.role === "owner" || targetUser.role === "technical_admin") {
+      return json(
+        { error: "Privileged accounts must sign in with password and two-step verification." },
+        { status: 403 }
+      );
     }
 
     if (!code) {
@@ -33,7 +33,7 @@ export async function POST(req) {
     }
 
     const destination = targetUser.email || targetUser.mobile;
-    const otpRes = verifyOtp(destination, code);
+    const otpRes = await verifyOtpAsync(destination, code, "login_otp");
     if (!otpRes.success) {
       return json({ error: otpRes.error || "Code is incorrect or expired." }, { status: 401 });
     }
@@ -47,7 +47,7 @@ export async function POST(req) {
 
     // Forced password change check per 06 §5.6
     if (targetUser.mustChangePassword) {
-      const changeToken = signToken({ sub: targetUser.id, scope: "password-change" }, 600);
+      const changeToken = signToken({ sub: targetUser.id, scope: "password-change" }, 600, "password_change");
       return json({
         status: "PASSWORD_CHANGE_REQUIRED",
         changeToken,
@@ -91,23 +91,26 @@ export async function POST(req) {
     if (isProd) refreshCookie.push("Secure");
     headers.append("Set-Cookie", refreshCookie.join("; "));
 
-    return json({
-      status: "OK",
-      success: true,
-      user: {
-        id: targetUser.id,
-        name: targetUser.name,
-        role: targetUser.role,
-        accountState: targetUser.accountState,
-        progress: computeGateProgress(targetUser.accountState),
+    return json(
+      {
+        status: "OK",
+        success: true,
+        user: {
+          id: targetUser.id,
+          name: targetUser.name,
+          role: targetUser.role,
+          accountState: targetUser.accountState,
+          progress: computeGateProgress(targetUser.accountState),
+        },
+        tokens: {
+          accessToken: session.accessToken,
+          refreshToken: session.refreshToken,
+        },
+        gateRequired: !isGateComplete,
+        redirect: isGateComplete ? "/p-8f3k2x9q" : "/p-8f3k2x9q?section=gate",
       },
-      tokens: {
-        accessToken: session.accessToken,
-        refreshToken: session.refreshToken,
-      },
-      gateRequired: !isGateComplete,
-      redirect: isGateComplete ? "/p-8f3k2x9q" : "/p-8f3k2x9q?section=gate",
-    }, { headers });
+      { headers }
+    );
   } catch (err) {
     return json({ error: "Internal error during code verification." }, { status: 500 });
   }

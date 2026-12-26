@@ -9,6 +9,7 @@ import { Select } from "../ui/Select";
 import { Button } from "../ui/Button";
 import CascadingGeoDropdown from "../vault-lens/CascadingGeoDropdown";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { BarChart3, Camera, Package } from "lucide-react";
 
 export const StaffType = {
   PERMANENT: "PERMANENT",
@@ -146,8 +147,8 @@ export default function StaffRosterManager({ onOpenScanner }) {
           name,
           mobile,
           email,
-          role: role === "__custom__" ? (customRole.trim() || "technician") : role,
-          staffType: staffType === "__custom__" ? (customStaffType.trim() || StaffType.TEMPORARY) : staffType,
+          role: role === "__custom__" ? customRole.trim() || "technician" : role,
+          staffType: staffType === "__custom__" ? customStaffType.trim() || StaffType.TEMPORARY : staffType,
           projectCategory,
           jurisdiction: {
             state: geoJurisdiction?.stateName || "West Bengal",
@@ -172,10 +173,10 @@ export default function StaffRosterManager({ onOpenScanner }) {
       if (data.initialCredentials?.tempPassword) {
         alert(
           `Profile Created (${data.initialCredentials.id})!\n\n` +
-          `Email: ${data.initialCredentials.email || data.initialCredentials.mobile}\n` +
-          `Auto-Generated PIN: ${data.initialCredentials.pin || "Generated"}\n` +
-          `Auto-Generated Temp Password: ${data.initialCredentials.tempPassword}\n\n` +
-          `They can sign in with PIN or Password and update credentials on 1st login.`
+            `Email: ${data.initialCredentials.email || data.initialCredentials.mobile}\n` +
+            `Auto-Generated PIN: ${data.initialCredentials.pin || "Generated"}\n` +
+            `Auto-Generated Temp Password: ${data.initialCredentials.tempPassword}\n\n` +
+            `They can sign in with PIN or Password and update credentials on 1st login.`
         );
       }
       setName("");
@@ -194,7 +195,9 @@ export default function StaffRosterManager({ onOpenScanner }) {
     const reason = prompt("Enter official reason for KYC inspection (Audit Logged):", "Compliance Audit");
     if (!reason) return;
     try {
-      const data = await portalFetch(`/api/v1/staff/kyc?staffId=${encodeURIComponent(staff.id)}&reason=${encodeURIComponent(reason)}`);
+      const data = await portalFetch(
+        `/api/v1/staff/kyc?staffId=${encodeURIComponent(staff.id)}&reason=${encodeURIComponent(reason)}`
+      );
       setSelectedStaffKyc(data.data || { staffId: staff.id, documents: [], selfie: null });
       setShowKycModal(true);
     } catch (err) {
@@ -266,12 +269,31 @@ export default function StaffRosterManager({ onOpenScanner }) {
         }}
       >
         <div style={{ flex: "1 1 280px" }}>
-          <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "var(--color-text)", display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--color-primary)", display: "inline-block" }}></span>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: 18,
+              fontWeight: 700,
+              color: "var(--color-text)",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <span
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: "50%",
+                background: "var(--color-primary)",
+                display: "inline-block",
+              }}
+            ></span>
             Staff Roster, KYC &amp; ID Pass Management
           </h2>
           <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
-            Manage technicians, supervisors, authority passes, equipment kit dispatches, and inspect encrypted KYC records.
+            Manage technicians, supervisors, authority passes, equipment kit dispatches, and inspect encrypted KYC
+            records.
           </p>
         </div>
 
@@ -283,15 +305,10 @@ export default function StaffRosterManager({ onOpenScanner }) {
               size="md"
               onClick={() => onOpenScanner((val) => setSearchQuery(val))}
             >
-              📷 Scan Staff ID
+              <Camera size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> Scan Staff ID
             </Button>
           )}
-          <Button
-            type="button"
-            variant="primary"
-            size="md"
-            onClick={() => setShowAddModal(true)}
-          >
+          <Button type="button" variant="primary" size="md" onClick={() => setShowAddModal(true)}>
             + Register Staff
           </Button>
         </div>
@@ -323,10 +340,33 @@ export default function StaffRosterManager({ onOpenScanner }) {
       </div>
 
       {/* Roster Table */}
-      <div style={{ overflowX: "auto", background: "var(--color-surface)", border: "1px solid var(--color-border)", borderRadius: 14 }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: 12, color: "var(--color-text)" }}>
+      <div
+        style={{
+          overflowX: "auto",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
+          borderRadius: 14,
+        }}
+      >
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+            textAlign: "left",
+            fontSize: 12,
+            color: "var(--color-text)",
+          }}
+        >
           <thead>
-            <tr style={{ background: "var(--color-surface-2)", color: "var(--color-text-muted)", fontWeight: 700, textTransform: "uppercase", borderBottom: "1px solid var(--color-border)" }}>
+            <tr
+              style={{
+                background: "var(--color-surface-2)",
+                color: "var(--color-text-muted)",
+                fontWeight: 700,
+                textTransform: "uppercase",
+                borderBottom: "1px solid var(--color-border)",
+              }}
+            >
               <th style={{ padding: "12px 14px" }}>Staff ID &amp; Name</th>
               <th style={{ padding: "12px 14px" }}>Contact</th>
               <th style={{ padding: "12px 14px" }}>Role &amp; Type</th>
@@ -348,17 +388,30 @@ export default function StaffRosterManager({ onOpenScanner }) {
                 <tr key={staff.id} style={{ borderBottom: "1px solid var(--color-border-subtle)" }}>
                   <td style={{ padding: "12px 14px", fontWeight: 600, color: "var(--color-text)" }}>
                     <div>{staff.name}</div>
-                    <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-primary)" }}>{staff.id}</div>
+                    <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--color-primary)" }}>
+                      {staff.id}
+                    </div>
                   </td>
                   <td style={{ padding: "12px 14px" }}>
                     <div>{staff.mobile}</div>
                     {staff.email && <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{staff.email}</div>}
                   </td>
                   <td style={{ padding: "12px 14px" }}>
-                    <span style={{ textTransform: "capitalize", padding: "2px 8px", borderRadius: 6, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)", color: "var(--color-text)" }}>
+                    <span
+                      style={{
+                        textTransform: "capitalize",
+                        padding: "2px 8px",
+                        borderRadius: 6,
+                        background: "var(--color-surface-2)",
+                        border: "1px solid var(--color-border-subtle)",
+                        color: "var(--color-text)",
+                      }}
+                    >
                       {staff.role}
                     </span>
-                    <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginTop: 2 }}>{staff.staffType}</div>
+                    <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginTop: 2 }}>
+                      {staff.staffType}
+                    </div>
                   </td>
                   <td style={{ padding: "12px 14px", color: "var(--color-text)" }}>
                     {staff.jurisdiction?.district || "Purba Bardhaman"}
@@ -371,7 +424,8 @@ export default function StaffRosterManager({ onOpenScanner }) {
                         fontSize: 11,
                         fontFamily: "var(--font-mono)",
                         fontWeight: 600,
-                        background: staff.accountState === "ACTIVE" ? "var(--color-success-bg)" : "var(--color-warning-bg)",
+                        background:
+                          staff.accountState === "ACTIVE" ? "var(--color-success-bg)" : "var(--color-warning-bg)",
                         color: staff.accountState === "ACTIVE" ? "var(--color-success)" : "var(--color-warning)",
                       }}
                     >
@@ -381,42 +435,44 @@ export default function StaffRosterManager({ onOpenScanner }) {
                   <td style={{ padding: "12px 14px", fontSize: 12, color: "var(--color-text)" }}>
                     <div>{staff.validUntil ? new Date(staff.validUntil).toLocaleDateString("en-IN") : "Permanent"}</div>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-1">
-                    <button
-                      onClick={() => setKitTargetStaff(staff)}
-                      title="Assign Cameras, Adapters, Bags, Powerbanks & Destination"
-                      className="px-2 py-1 bg-teal-700 hover:bg-teal-600 rounded text-white text-[11px] font-medium"
-                    >
-                      Assign Kit
-                    </button>
-                    <button
-                      onClick={() => handleShowIdCard(staff)}
-                      title="View ID Pass"
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]"
-                    >
-                      Pass
-                    </button>
-                    <button
-                      onClick={() => handleInspectKyc(staff)}
-                      title="Audit KYC"
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-blue-300 text-[11px]"
-                    >
-                      KYC
-                    </button>
-                    <button
-                      onClick={() => handleExtend(staff.id)}
-                      title="Extend 30 Days"
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-emerald-300 text-[11px]"
-                    >
-                      Extend
-                    </button>
-                    <button
-                      onClick={() => handleDeactivate(staff.id)}
-                      title="Deactivate"
-                      className="px-2 py-1 bg-rose-950 hover:bg-rose-900 border border-rose-800 rounded text-rose-300 text-[11px]"
-                    >
-                      Revoke
-                    </button>
+                  <td className="px-4 py-3 text-right">
+                    <div className="ds-row-actions">
+                      <button
+                        onClick={() => setKitTargetStaff(staff)}
+                        title="Assign Cameras, Adapters, Bags, Powerbanks & Destination"
+                        className="px-2 py-1 bg-teal-700 hover:bg-teal-600 rounded text-white text-[11px] font-medium"
+                      >
+                        Assign Kit
+                      </button>
+                      <button
+                        onClick={() => handleShowIdCard(staff)}
+                        title="View ID Pass"
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]"
+                      >
+                        Pass
+                      </button>
+                      <button
+                        onClick={() => handleInspectKyc(staff)}
+                        title="Audit KYC"
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-blue-300 text-[11px]"
+                      >
+                        KYC
+                      </button>
+                      <button
+                        onClick={() => handleExtend(staff.id)}
+                        title="Extend 30 Days"
+                        className="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-emerald-300 text-[11px]"
+                      >
+                        Extend
+                      </button>
+                      <button
+                        onClick={() => handleDeactivate(staff.id)}
+                        title="Deactivate"
+                        className="px-2 py-1 bg-rose-950 hover:bg-rose-900 border border-rose-800 rounded text-rose-300 text-[11px]"
+                      >
+                        Revoke
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))
@@ -431,10 +487,7 @@ export default function StaffRosterManager({ onOpenScanner }) {
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 max-w-lg w-full shadow-2xl">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-base font-bold text-white">Encrypted KYC Audit Record</h3>
-              <button
-                onClick={() => setShowKycModal(false)}
-                className="text-slate-400 hover:text-white"
-              >
+              <button onClick={() => setShowKycModal(false)} className="text-slate-400 hover:text-white">
                 ✕
               </button>
             </div>
@@ -450,7 +503,10 @@ export default function StaffRosterManager({ onOpenScanner }) {
                 {selectedStaffKyc.documents && selectedStaffKyc.documents.length > 0 ? (
                   <div className="space-y-2">
                     {selectedStaffKyc.documents.map((doc, idx) => (
-                      <div key={idx} className="p-3 bg-slate-950 border border-slate-800 rounded flex justify-between items-center">
+                      <div
+                        key={idx}
+                        className="p-3 bg-slate-950 border border-slate-800 rounded flex justify-between items-center"
+                      >
                         <div>
                           <div className="font-medium text-white">{doc.type}</div>
                           <div className="font-mono text-emerald-400">{doc.maskedNumber}</div>
@@ -497,7 +553,9 @@ export default function StaffRosterManager({ onOpenScanner }) {
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center">
             <div className="flex justify-between items-center mb-4">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-400">Official Pass</span>
-              <button onClick={() => setSelectedStaffCard(null)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setSelectedStaffCard(null)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             <div className="bg-gradient-to-b from-slate-950 to-slate-900 p-6 rounded-xl border border-slate-700 shadow-inner">
@@ -507,7 +565,9 @@ export default function StaffRosterManager({ onOpenScanner }) {
 
               <h4 className="text-base font-bold text-white">{selectedStaffCard.name}</h4>
               <p className="text-xs font-mono text-blue-400 mb-1">{selectedStaffCard.id}</p>
-              <p className="text-[11px] text-slate-400 capitalize mb-4">{selectedStaffCard.role} • {selectedStaffCard.staffType}</p>
+              <p className="text-[11px] text-slate-400 capitalize mb-4">
+                {selectedStaffCard.role} • {selectedStaffCard.staffType}
+              </p>
 
               {/* QR Code Container */}
               <div
@@ -598,7 +658,14 @@ export default function StaffRosterManager({ onOpenScanner }) {
             </Field>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: isPermanent ? "1fr" : "1fr 1fr", gap: 12, alignItems: "start" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: isPermanent ? "1fr" : "1fr 1fr",
+              gap: 12,
+              alignItems: "start",
+            }}
+          >
             <Field label="Staff Type" required style={{ marginBottom: 0 }}>
               <Select
                 value={staffType}
@@ -632,8 +699,23 @@ export default function StaffRosterManager({ onOpenScanner }) {
           </div>
 
           {/* Full Pan-India Cascading Geo Jurisdiction (State -> District -> Block/Municipality -> Village -> PIN) */}
-          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", color: "var(--color-primary)", marginBottom: 8 }}>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                color: "var(--color-primary)",
+                marginBottom: 8,
+              }}
+            >
               JURISDICTION (ALL STATES, DISTRICTS, BLOCKS, MUNICIPALITIES, VILLAGES &amp; PIN)
             </div>
             <CascadingGeoDropdown
@@ -647,7 +729,18 @@ export default function StaffRosterManager({ onOpenScanner }) {
 
           {/* Authority-specific Position & Department Fields */}
           {isAuthority && (
-            <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, alignItems: "start" }}>
+            <div
+              style={{
+                padding: 12,
+                borderRadius: 10,
+                background: "var(--color-surface-2)",
+                border: "1px solid var(--color-border-subtle)",
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 12,
+                alignItems: "start",
+              }}
+            >
               <Field label="Authority Position / Designation" required style={{ marginBottom: 0 }}>
                 <Input
                   type="text"
@@ -690,8 +783,17 @@ export default function StaffRosterManager({ onOpenScanner }) {
             </span>
           </Field>
 
-          <div style={{ fontSize: 12, color: "var(--color-text-muted)", background: "var(--color-surface-2)", padding: "10px 12px", borderRadius: 8 }}>
-            A secure temporary password is auto-generated and emailed to the staff member. On first login, they must change it to their own password before accessing the portal.
+          <div
+            style={{
+              fontSize: 12,
+              color: "var(--color-text-muted)",
+              background: "var(--color-surface-2)",
+              padding: "10px 12px",
+              borderRadius: 8,
+            }}
+          >
+            A secure temporary password is auto-generated and emailed to the staff member. On first login, they must
+            change it to their own password before accessing the portal.
           </div>
 
           <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, paddingTop: 6 }}>
@@ -719,7 +821,7 @@ export default function StaffRosterManager({ onOpenScanner }) {
       >
         <div>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-            📊 Staff Product Load &amp; Busy Rate
+            <BarChart3 size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Product Load &amp; Busy Rate
           </h3>
           <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
             Live count of active products assigned per person and current field busy rate.
@@ -764,10 +866,26 @@ export default function StaffRosterManager({ onOpenScanner }) {
                   <span style={{ fontSize: 11, fontWeight: 700, color: barColor }}>{busyRate}% Busy</span>
                 </div>
                 <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
-                  {activeKits.length} active dispatch(es) • <strong style={{ color: "var(--color-text)" }}>{totalProducts}</strong> products held
+                  {activeKits.length} active dispatch(es) •{" "}
+                  <strong style={{ color: "var(--color-text)" }}>{totalProducts}</strong> products held
                 </div>
-                <div style={{ width: "100%", height: 6, borderRadius: 999, background: "var(--color-border-subtle)", overflow: "hidden" }}>
-                  <div style={{ width: `${busyRate}%`, height: "100%", background: barColor, transition: "width 0.2s ease" }} />
+                <div
+                  style={{
+                    width: "100%",
+                    height: 6,
+                    borderRadius: 999,
+                    background: "var(--color-border-subtle)",
+                    overflow: "hidden",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: `${busyRate}%`,
+                      height: "100%",
+                      background: barColor,
+                      transition: "width 0.2s ease",
+                    }}
+                  />
                 </div>
               </div>
             );
@@ -787,13 +905,16 @@ export default function StaffRosterManager({ onOpenScanner }) {
           gap: 12,
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+        <div
+          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}
+        >
           <div>
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-              📦 Staff Equipment &amp; Kit Dispatch Ledger
+              <Package size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Equipment &amp; Kit Dispatch Ledger
             </h3>
             <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
-              Track which person was assigned how many cameras, adapters, bags, powerbanks, custom items, and destination location.
+              Track which person was assigned how many cameras, adapters, bags, powerbanks, custom items, and
+              destination location.
             </p>
           </div>
           <span style={{ fontSize: 12, fontWeight: 600, color: "var(--color-primary)" }}>
@@ -802,7 +923,16 @@ export default function StaffRosterManager({ onOpenScanner }) {
         </div>
 
         {kitAssignments.length === 0 ? (
-          <div style={{ padding: 20, textAlign: "center", fontSize: 13, color: "var(--color-text-muted)", background: "var(--color-surface-2)", borderRadius: 10 }}>
+          <div
+            style={{
+              padding: 20,
+              textAlign: "center",
+              fontSize: 13,
+              color: "var(--color-text-muted)",
+              background: "var(--color-surface-2)",
+              borderRadius: 10,
+            }}
+          >
             No equipment kits dispatched yet. Click <strong>Assign Kit</strong> on any staff row above.
           </div>
         ) : (
@@ -812,7 +942,9 @@ export default function StaffRosterManager({ onOpenScanner }) {
                 <tr style={{ background: "var(--color-surface-2)", borderBottom: "1px solid var(--color-border)" }}>
                   <th style={{ padding: "10px 12px", color: "var(--color-text-muted)" }}>Assigned Person</th>
                   <th style={{ padding: "10px 12px", color: "var(--color-text-muted)" }}>Destination Location</th>
-                  <th style={{ padding: "10px 12px", color: "var(--color-text-muted)" }}>Equipment &amp; Custom Items</th>
+                  <th style={{ padding: "10px 12px", color: "var(--color-text-muted)" }}>
+                    Equipment &amp; Custom Items
+                  </th>
                   <th style={{ padding: "10px 12px", color: "var(--color-text-muted)" }}>Status</th>
                   <th style={{ padding: "10px 12px", color: "var(--color-text-muted)", textAlign: "right" }}>Action</th>
                 </tr>
@@ -822,11 +954,18 @@ export default function StaffRosterManager({ onOpenScanner }) {
                   <tr key={kit.id} style={{ borderBottom: "1px solid var(--color-border-subtle)" }}>
                     <td style={{ padding: "10px 12px" }}>
                       <div style={{ fontWeight: 700, color: "var(--color-text)" }}>{kit.staffName}</div>
-                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{kit.staffId} • {kit.id}</div>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                        {kit.staffId} • {kit.id}
+                      </div>
                     </td>
                     <td style={{ padding: "10px 12px", color: "var(--color-text)" }}>
                       <div>
-                        {[kit.destination?.villageName, kit.destination?.blockName, kit.destination?.districtName, kit.destination?.stateName]
+                        {[
+                          kit.destination?.villageName,
+                          kit.destination?.blockName,
+                          kit.destination?.districtName,
+                          kit.destination?.stateName,
+                        ]
                           .filter(Boolean)
                           .join(", ") || "Purba Bardhaman"}
                       </div>
@@ -837,15 +976,48 @@ export default function StaffRosterManager({ onOpenScanner }) {
                     </td>
                     <td style={{ padding: "10px 12px", color: "var(--color-text)" }}>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                        {kit.quantities?.cameras > 0 && <span>Cameras: <strong>{kit.quantities.cameras}</strong></span>}
-                        {kit.quantities?.adapters > 0 && <span>• Adapters: <strong>{kit.quantities.adapters}</strong></span>}
-                        {kit.quantities?.bags > 0 && <span>• Bags: <strong>{kit.quantities.bags}</strong></span>}
-                        {kit.quantities?.powerbanks > 0 && <span>• Powerbanks: <strong>{kit.quantities.powerbanks}</strong></span>}
-                        {kit.quantities?.nvrs > 0 && <span>• NVRs: <strong>{kit.quantities.nvrs}</strong></span>}
-                        {kit.quantities?.routers > 0 && <span>• 4G Routers: <strong>{kit.quantities.routers}</strong></span>}
-                        {kit.quantities?.cables > 0 && <span>• Cables: <strong>{kit.quantities.cables}</strong></span>}
+                        {kit.quantities?.cameras > 0 && (
+                          <span>
+                            Cameras: <strong>{kit.quantities.cameras}</strong>
+                          </span>
+                        )}
+                        {kit.quantities?.adapters > 0 && (
+                          <span>
+                            • Adapters: <strong>{kit.quantities.adapters}</strong>
+                          </span>
+                        )}
+                        {kit.quantities?.bags > 0 && (
+                          <span>
+                            • Bags: <strong>{kit.quantities.bags}</strong>
+                          </span>
+                        )}
+                        {kit.quantities?.powerbanks > 0 && (
+                          <span>
+                            • Powerbanks: <strong>{kit.quantities.powerbanks}</strong>
+                          </span>
+                        )}
+                        {kit.quantities?.nvrs > 0 && (
+                          <span>
+                            • NVRs: <strong>{kit.quantities.nvrs}</strong>
+                          </span>
+                        )}
+                        {kit.quantities?.routers > 0 && (
+                          <span>
+                            • 4G Routers: <strong>{kit.quantities.routers}</strong>
+                          </span>
+                        )}
+                        {kit.quantities?.cables > 0 && (
+                          <span>
+                            • Cables: <strong>{kit.quantities.cables}</strong>
+                          </span>
+                        )}
                         {(kit.customFields || []).map((cf, i) => (
-                          <span key={i}>• {cf.label}: <strong>{cf.qty} {cf.unit || ""}</strong></span>
+                          <span key={i}>
+                            • {cf.label}:{" "}
+                            <strong>
+                              {cf.qty} {cf.unit || ""}
+                            </strong>
+                          </span>
                         ))}
                       </div>
                     </td>
@@ -882,39 +1054,88 @@ export default function StaffRosterManager({ onOpenScanner }) {
       <Modal
         isOpen={Boolean(kitTargetStaff)}
         onClose={() => setKitTargetStaff(null)}
-        title={kitTargetStaff ? `Assign Equipment Kit — ${kitTargetStaff.name} (${kitTargetStaff.id})` : "Assign Equipment Kit"}
+        title={
+          kitTargetStaff
+            ? `Assign Equipment Kit — ${kitTargetStaff.name} (${kitTargetStaff.id})`
+            : "Assign Equipment Kit"
+        }
         maxWidth={680}
       >
         <form onSubmit={handleAssignKit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10, alignItems: "start" }}>
             <Field label="Cameras" required style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.cameras} onChange={(e) => setKitQuantities({ ...kitQuantities, cameras: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.cameras}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, cameras: Number(e.target.value) })}
+              />
             </Field>
             <Field label="Adapters" required style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.adapters} onChange={(e) => setKitQuantities({ ...kitQuantities, adapters: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.adapters}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, adapters: Number(e.target.value) })}
+              />
             </Field>
             <Field label="Camera Bags" required style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.bags} onChange={(e) => setKitQuantities({ ...kitQuantities, bags: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.bags}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, bags: Number(e.target.value) })}
+              />
             </Field>
             <Field label="Powerbanks" required style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.powerbanks} onChange={(e) => setKitQuantities({ ...kitQuantities, powerbanks: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.powerbanks}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, powerbanks: Number(e.target.value) })}
+              />
             </Field>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, alignItems: "start" }}>
             <Field label="NVRs / DVRs" style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.nvrs} onChange={(e) => setKitQuantities({ ...kitQuantities, nvrs: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.nvrs}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, nvrs: Number(e.target.value) })}
+              />
             </Field>
             <Field label="4G Routers / SIM" style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.routers} onChange={(e) => setKitQuantities({ ...kitQuantities, routers: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.routers}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, routers: Number(e.target.value) })}
+              />
             </Field>
             <Field label="Cables / BNC" style={{ marginBottom: 0 }}>
-              <Input type="number" min={0} value={kitQuantities.cables} onChange={(e) => setKitQuantities({ ...kitQuantities, cables: Number(e.target.value) })} />
+              <Input
+                type="number"
+                min={0}
+                value={kitQuantities.cables}
+                onChange={(e) => setKitQuantities({ ...kitQuantities, cables: Number(e.target.value) })}
+              />
             </Field>
           </div>
 
           {/* Custom Equipment Fields */}
-          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)", display: "flex", flexDirection: "column", gap: 8 }}>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-primary)" }}>
                 CUSTOM EQUIPMENT / ACCESSORY FIELDS
@@ -929,7 +1150,10 @@ export default function StaffRosterManager({ onOpenScanner }) {
               </Button>
             </div>
             {kitCustomFields.map((cf, idx) => (
-              <div key={idx} style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr auto", gap: 8, alignItems: "center" }}>
+              <div
+                key={idx}
+                style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr auto", gap: 8, alignItems: "center" }}
+              >
                 <Input
                   placeholder="Item name (e.g. Extension Cord / Tripod)"
                   value={cf.label}
@@ -972,8 +1196,23 @@ export default function StaffRosterManager({ onOpenScanner }) {
           </div>
 
           {/* Destination Location */}
-          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", color: "var(--color-primary)", marginBottom: 8 }}>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                color: "var(--color-primary)",
+                marginBottom: 8,
+              }}
+            >
               DESTINATION LOCATION (WHERE SENT — STATE, DISTRICT, BLOCK, VILLAGE, PS, PIN)
             </div>
             <CascadingGeoDropdown value={kitDestination} onChange={setKitDestination} />

@@ -254,7 +254,9 @@ export default function GateStepper({ user, token, onGateCompleted }) {
             Account Onboarding Verification
           </h2>
         </div>
-        <ProfileRing percent={currentStep === 4 ? 100 : (currentStep - 1) * 33 + Math.floor(calculateProfileProgress() / 3)} />
+        <ProfileRing
+          percent={currentStep === 4 ? 100 : (currentStep - 1) * 33 + Math.floor(calculateProfileProgress() / 3)}
+        />
       </div>
 
       {/* 4-Plate Stepper Bar */}
@@ -268,15 +270,27 @@ export default function GateStepper({ user, token, onGateCompleted }) {
               style={{
                 padding: "8px 10px",
                 borderRadius: 8,
-                background: isCurrent ? "rgba(46, 230, 214, 0.15)" : isDone ? "rgba(61, 220, 132, 0.1)" : "rgba(255, 255, 255, 0.03)",
-                border: isCurrent ? "1px solid #2ee6d6" : isDone ? "1px solid #3ddc84" : "1px solid rgba(255, 255, 255, 0.08)",
+                background: isCurrent
+                  ? "rgba(46, 230, 214, 0.15)"
+                  : isDone
+                    ? "rgba(61, 220, 132, 0.1)"
+                    : "rgba(255, 255, 255, 0.03)",
+                border: isCurrent
+                  ? "1px solid #2ee6d6"
+                  : isDone
+                    ? "1px solid #3ddc84"
+                    : "1px solid rgba(255, 255, 255, 0.08)",
                 transition: "all 0.25s ease",
               }}
             >
-              <div style={{ fontSize: 10, fontWeight: 800, color: isCurrent ? "#2ee6d6" : isDone ? "#3ddc84" : "#8a98ad" }}>
+              <div
+                style={{ fontSize: 10, fontWeight: 800, color: isCurrent ? "#2ee6d6" : isDone ? "#3ddc84" : "#8a98ad" }}
+              >
                 {isDone ? "[✓ DONE]" : `STEP 0${s.num}`}
               </div>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-primary, #e8eef7)", marginTop: 2 }}>{s.label}</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text-primary, #e8eef7)", marginTop: 2 }}>
+                {s.label}
+              </div>
             </div>
           );
         })}
@@ -284,12 +298,32 @@ export default function GateStepper({ user, token, onGateCompleted }) {
 
       {/* Notifications */}
       {errorMsg && (
-        <div style={{ background: "rgba(255, 77, 94, 0.15)", border: "1px solid var(--color-danger, #ff4d5e)", color: "var(--color-danger, #ff4d5e)", padding: "10px 14px", borderRadius: 6, fontSize: 12, marginBottom: 16 }}>
+        <div
+          style={{
+            background: "rgba(255, 77, 94, 0.15)",
+            border: "1px solid var(--color-danger, #ff4d5e)",
+            color: "var(--color-danger, #ff4d5e)",
+            padding: "10px 14px",
+            borderRadius: 6,
+            fontSize: 12,
+            marginBottom: 16,
+          }}
+        >
           [ERROR] {errorMsg}
         </div>
       )}
       {successMsg && (
-        <div style={{ background: "rgba(61, 220, 132, 0.15)", border: "1px solid var(--color-success, #3ddc84)", color: "var(--color-success, #3ddc84)", padding: "10px 14px", borderRadius: 6, fontSize: 12, marginBottom: 16 }}>
+        <div
+          style={{
+            background: "rgba(61, 220, 132, 0.15)",
+            border: "1px solid var(--color-success, #3ddc84)",
+            color: "var(--color-success, #3ddc84)",
+            padding: "10px 14px",
+            borderRadius: 6,
+            fontSize: 12,
+            marginBottom: 16,
+          }}
+        >
           [SUCCESS] {successMsg}
         </div>
       )}
@@ -301,7 +335,15 @@ export default function GateStepper({ user, token, onGateCompleted }) {
             To activate your operator ID, you must replace your temporary PIN with a personal 4-6 digit secret PIN.
           </p>
 
-          <label style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 6 }}>
+          <label
+            style={{
+              fontSize: 12,
+              color: "var(--text-muted, #8a98ad)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+            }}
+          >
             Enter New Confidential PIN (4-6 digits)
             <input
               type="password"
@@ -324,7 +366,15 @@ export default function GateStepper({ user, token, onGateCompleted }) {
             />
           </label>
 
-          <label style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 6 }}>
+          <label
+            style={{
+              fontSize: 12,
+              color: "var(--text-muted, #8a98ad)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+            }}
+          >
             Confirm New Confidential PIN
             <input
               type="password"
@@ -373,18 +423,41 @@ export default function GateStepper({ user, token, onGateCompleted }) {
       {currentStep === 2 && (
         <form onSubmit={handleProfileSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 4 }}>
+            <label
+              style={{
+                fontSize: 11,
+                color: "var(--text-muted, #8a98ad)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+              }}
+            >
               Full Name *
               <input
                 type="text"
                 required
                 value={profile.name}
                 onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                style={{ padding: "8px 12px", borderRadius: 6, background: "rgba(10, 14, 20, 0.8)", border: "1px solid rgba(255,255,255,0.15)", color: "var(--text-primary, #e8eef7)", fontSize: 13 }}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: 6,
+                  background: "rgba(10, 14, 20, 0.8)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  color: "var(--text-primary, #e8eef7)",
+                  fontSize: 13,
+                }}
               />
             </label>
 
-            <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 4 }}>
+            <label
+              style={{
+                fontSize: 11,
+                color: "var(--text-muted, #8a98ad)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+              }}
+            >
               Father's / Guardian Name *
               <input
                 type="text"
@@ -392,24 +465,54 @@ export default function GateStepper({ user, token, onGateCompleted }) {
                 value={profile.guardianName}
                 onChange={(e) => setProfile({ ...profile, guardianName: e.target.value })}
                 placeholder="Father's full name"
-                style={{ padding: "8px 12px", borderRadius: 6, background: "rgba(10, 14, 20, 0.8)", border: "1px solid rgba(255,255,255,0.15)", color: "var(--text-primary, #e8eef7)", fontSize: 13 }}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: 6,
+                  background: "rgba(10, 14, 20, 0.8)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  color: "var(--text-primary, #e8eef7)",
+                  fontSize: 13,
+                }}
               />
             </label>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 4 }}>
+            <label
+              style={{
+                fontSize: 11,
+                color: "var(--text-muted, #8a98ad)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+              }}
+            >
               Date of Birth *
               <input
                 type="date"
                 required
                 value={profile.dob}
                 onChange={(e) => setProfile({ ...profile, dob: e.target.value })}
-                style={{ padding: "8px 12px", borderRadius: 6, background: "rgba(10, 14, 20, 0.8)", border: "1px solid rgba(255,255,255,0.15)", color: "var(--text-primary, #e8eef7)", fontSize: 13 }}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: 6,
+                  background: "rgba(10, 14, 20, 0.8)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  color: "var(--text-primary, #e8eef7)",
+                  fontSize: 13,
+                }}
               />
             </label>
 
-            <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 4 }}>
+            <label
+              style={{
+                fontSize: 11,
+                color: "var(--text-muted, #8a98ad)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 4,
+              }}
+            >
               Official Email Address *
               <input
                 type="email"
@@ -417,24 +520,54 @@ export default function GateStepper({ user, token, onGateCompleted }) {
                 value={profile.email}
                 onChange={(e) => setProfile({ ...profile, email: e.target.value })}
                 placeholder="staff@dreamsolutions.in"
-                style={{ padding: "8px 12px", borderRadius: 6, background: "rgba(10, 14, 20, 0.8)", border: "1px solid rgba(255,255,255,0.15)", color: "var(--text-primary, #e8eef7)", fontSize: 13 }}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: 6,
+                  background: "rgba(10, 14, 20, 0.8)",
+                  border: "1px solid rgba(255,255,255,0.15)",
+                  color: "var(--text-primary, #e8eef7)",
+                  fontSize: 13,
+                }}
               />
             </label>
           </div>
 
-          <label style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", display: "flex", flexDirection: "column", gap: 4 }}>
+          <label
+            style={{
+              fontSize: 11,
+              color: "var(--text-muted, #8a98ad)",
+              display: "flex",
+              flexDirection: "column",
+              gap: 4,
+            }}
+          >
             Emergency Contact Mobile
             <input
               type="tel"
               value={profile.emergencyContact}
               onChange={(e) => setProfile({ ...profile, emergencyContact: e.target.value })}
               placeholder="e.g. 9832000000 (Spouse / Parent)"
-              style={{ padding: "8px 12px", borderRadius: 6, background: "rgba(10, 14, 20, 0.8)", border: "1px solid rgba(255,255,255,0.15)", color: "var(--text-primary, #e8eef7)", fontSize: 13 }}
+              style={{
+                padding: "8px 12px",
+                borderRadius: 6,
+                background: "rgba(10, 14, 20, 0.8)",
+                border: "1px solid rgba(255,255,255,0.15)",
+                color: "var(--text-primary, #e8eef7)",
+                fontSize: 13,
+              }}
             />
           </label>
 
           <div style={{ marginTop: 4, marginBottom: 4 }}>
-            <label style={{ fontSize: 11, color: "var(--color-primary, #2ee6d6)", display: "block", marginBottom: 6, fontFamily: "monospace" }}>
+            <label
+              style={{
+                fontSize: 11,
+                color: "var(--color-primary, #2ee6d6)",
+                display: "block",
+                marginBottom: 6,
+                fontFamily: "monospace",
+              }}
+            >
               [GEO-DEPLOYMENT] OPERATIONAL JURISDICTION &amp; ADDRESS *
             </label>
             <CascadingGeoDropdown
@@ -450,7 +583,17 @@ export default function GateStepper({ user, token, onGateCompleted }) {
             />
           </div>
 
-          <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: 11, color: "var(--text-muted, #8a98ad)", cursor: "pointer", marginTop: 4 }}>
+          <label
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 10,
+              fontSize: 11,
+              color: "var(--text-muted, #8a98ad)",
+              cursor: "pointer",
+              marginTop: 4,
+            }}
+          >
             <input
               type="checkbox"
               required
@@ -459,7 +602,8 @@ export default function GateStepper({ user, token, onGateCompleted }) {
               style={{ width: 16, height: 16, marginTop: 2 }}
             />
             <span>
-              I solemnly declare that the provided information is true, and I accept full responsibility for all surveillance equipment and assigned government duty passes.
+              I solemnly declare that the provided information is true, and I accept full responsibility for all
+              surveillance equipment and assigned government duty passes.
             </span>
           </label>
 
@@ -485,7 +629,10 @@ export default function GateStepper({ user, token, onGateCompleted }) {
 
       {/* STEP 3: EMAIL OTP */}
       {currentStep === 3 && (
-        <form onSubmit={handleVerifyEmailOtp} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+        <form
+          onSubmit={handleVerifyEmailOtp}
+          style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}
+        >
           <p style={{ fontSize: 13, textAlign: "center", color: "var(--text-muted, #8a98ad)", margin: 0 }}>
             A 6-digit confirmation code has been dispatched to:
             <br />
@@ -534,16 +681,37 @@ export default function GateStepper({ user, token, onGateCompleted }) {
       {currentStep === 4 && (
         <form onSubmit={handleDeviceBind} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <p style={{ fontSize: 12, color: "var(--text-muted, #8a98ad)", margin: 0, lineHeight: 1.5 }}>
-            To safeguard election and examination surveillance access, your account must be bound to this workstation/mobile device.
+            To safeguard election and examination surveillance access, your account must be bound to this
+            workstation/mobile device.
           </p>
 
-          <div style={{ padding: "12px", borderRadius: 8, background: "rgba(10, 14, 20, 0.8)", border: "1px solid rgba(255,255,255,0.1)" }}>
+          <div
+            style={{
+              padding: "12px",
+              borderRadius: 8,
+              background: "rgba(10, 14, 20, 0.8)",
+              border: "1px solid rgba(255,255,255,0.1)",
+            }}
+          >
             <div style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)" }}>Registered Terminal:</div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-success, #3ddc84)", marginTop: 2 }}>{deviceModel}</div>
-            <div style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", marginTop: 4 }}>Status: Verified Browser Fingerprint &amp; Geolocation Engine Ready</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-success, #3ddc84)", marginTop: 2 }}>
+              {deviceModel}
+            </div>
+            <div style={{ fontSize: 11, color: "var(--text-muted, #8a98ad)", marginTop: 4 }}>
+              Status: Verified Browser Fingerprint &amp; Geolocation Engine Ready
+            </div>
           </div>
 
-          <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--text-primary, #e8eef7)", cursor: "pointer" }}>
+          <label
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontSize: 12,
+              color: "var(--text-primary, #e8eef7)",
+              cursor: "pointer",
+            }}
+          >
             <input
               type="checkbox"
               checked={biometrics}

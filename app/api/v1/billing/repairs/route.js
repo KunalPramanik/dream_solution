@@ -34,7 +34,7 @@ export async function GET(request) {
     const tickets = listRepairTickets({ assetSerial, status });
     return Response.json({ success: true, count: tickets.length, tickets });
   } catch (err) {
-    return Response.json({ error: err.message, code: "REPAIRS_FETCH_ERROR" }, { status: 500 });
+    return Response.json({ error: "Internal server error.", code: "REPAIRS_FETCH_ERROR" }, { status: 500 });
   }
 }
 
@@ -78,6 +78,6 @@ export async function POST(request) {
 
     return Response.json({ success: true, ticket }, { status: 201 });
   } catch (err) {
-    return Response.json({ error: err.message, code: "REPAIR_OPERATION_FAILED" }, { status: 400 });
+    return Response.json({ error: "Request failed.", code: "REPAIR_OPERATION_FAILED" }, { status: 400 });
   }
 }

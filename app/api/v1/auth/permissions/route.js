@@ -6,8 +6,38 @@ import { Roles } from "../../../../../lib/auth/rbac-rls.js";
 const DATA_FILE = path.join(process.cwd(), "data", "role-permissions.json");
 
 const DEFAULT_DASHBOARD_PERMISSIONS = {
-  owner: ["hub", "deployments", "manifest", "stock", "roster", "inquiries", "bookings", "rates", "billing", "attendance", "expenses", "audit", "authority", "feeds"],
-  technical_admin: ["hub", "deployments", "manifest", "stock", "roster", "inquiries", "bookings", "rates", "billing", "attendance", "expenses", "audit", "authority", "feeds"],
+  owner: [
+    "hub",
+    "deployments",
+    "manifest",
+    "stock",
+    "roster",
+    "inquiries",
+    "bookings",
+    "rates",
+    "billing",
+    "attendance",
+    "expenses",
+    "audit",
+    "authority",
+    "feeds",
+  ],
+  technical_admin: [
+    "hub",
+    "deployments",
+    "manifest",
+    "stock",
+    "roster",
+    "inquiries",
+    "bookings",
+    "rates",
+    "billing",
+    "attendance",
+    "expenses",
+    "audit",
+    "authority",
+    "feeds",
+  ],
   stock_manager: ["hub", "manifest", "stock", "inquiries", "bookings"],
   technician: ["hub", "deployments", "manifest", "attendance", "expenses"],
   deo: ["hub", "deployments", "authority", "feeds"],
@@ -75,6 +105,6 @@ export async function POST(request) {
     savePerms(merged);
     return Response.json({ success: true, permissions: merged });
   } catch (err) {
-    return Response.json({ error: err.message || "Failed to update permissions." }, { status: 500 });
+    return Response.json({ error: "Failed to update permissions." }, { status: 500 });
   }
 }

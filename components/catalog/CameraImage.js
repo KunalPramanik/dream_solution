@@ -5,13 +5,7 @@ import React, { useState } from "react";
  * Real Camera Photo Component (Hide-when-missing per AGENTS.md & INSTRUCTIONS.md §5).
  * Never renders a stand-in image or drawn placeholder if the asset is missing or fails to load.
  */
-export function CameraImage({
-  src,
-  alt,
-  priority = false,
-  className = "",
-  style = {},
-}) {
+export function CameraImage({ src, alt, priority = false, className = "", style = {} }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || typeof src !== "string" || !src.startsWith("/assets/cameras/") || failed) {

@@ -42,14 +42,20 @@ export async function GET(req) {
         return Response.json({ error: "Expense not found", code: "NOT_FOUND" }, { status: 404 });
       }
       if (!isAdmin && expense.employeeId !== auth.user.id) {
-        return Response.json({ error: "Forbidden: cannot view another employee's expense.", code: "FORBIDDEN" }, { status: 403 });
+        return Response.json(
+          { error: "Forbidden: cannot view another employee's expense.", code: "FORBIDDEN" },
+          { status: 403 }
+        );
       }
       return Response.json({ success: true, expense });
     }
 
     if (advanceBalance) {
       if (!isAdmin && advanceBalance !== auth.user.id) {
-        return Response.json({ error: "Forbidden: cannot view another employee's balance.", code: "FORBIDDEN" }, { status: 403 });
+        return Response.json(
+          { error: "Forbidden: cannot view another employee's balance.", code: "FORBIDDEN" },
+          { status: 403 }
+        );
       }
       const balance = getStaffAdvanceBalance(advanceBalance);
       return Response.json({ success: true, balance });
@@ -65,7 +71,10 @@ export async function GET(req) {
 
     if (exportCsv) {
       if (!isAdmin) {
-        return Response.json({ error: "Forbidden: CSV export requires admin role.", code: "FORBIDDEN" }, { status: 403 });
+        return Response.json(
+          { error: "Forbidden: CSV export requires admin role.", code: "FORBIDDEN" },
+          { status: 403 }
+        );
       }
       const csv = exportExpensesCSV({ employeeId, jobId, venueId, category, status, month });
       return new Response(csv, {
@@ -94,8 +103,8 @@ export async function POST(req) {
     const action = body.action || "create";
 
     if (action === "create" || action === "submit") {
-      const targetEmployeeId = isAdmin ? (body.employeeId || auth.user.id) : auth.user.id;
-      const targetEmployeeName = isAdmin ? (body.employeeName || auth.user.name) : auth.user.name;
+      const targetEmployeeId = isAdmin ? body.employeeId || auth.user.id : auth.user.id;
+      const targetEmployeeName = isAdmin ? body.employeeName || auth.user.name : auth.user.name;
       const expense = recordEmployeeExpense({
         employeeId: targetEmployeeId,
         employeeName: targetEmployeeName,
@@ -118,7 +127,10 @@ export async function POST(req) {
     }
 
     if (!isAdmin) {
-      return Response.json({ error: "Forbidden: administrative privileges required.", code: "FORBIDDEN" }, { status: 403 });
+      return Response.json(
+        { error: "Forbidden: administrative privileges required.", code: "FORBIDDEN" },
+        { status: 403 }
+      );
     }
 
     if (action === "approve") {
@@ -162,6 +174,6 @@ export async function POST(req) {
 
     return Response.json({ error: `Unknown action: ${action}`, code: "INVALID_ACTION" }, { status: 400 });
   } catch (err) {
-    return Response.json({ error: err.message || "Expense action failed.", code: "EXPENSE_ACTION_FAILED" }, { status: 400 });
+    return Response.json({ error: "Expense action failed.", code: "EXPENSE_ACTION_FAILED" }, { status: 400 });
   }
 }

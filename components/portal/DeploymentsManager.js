@@ -101,9 +101,7 @@ export function DeploymentsManager({ user }) {
     e.preventDefault();
     try {
       const resolvedScenario =
-        newVenue.scenario === "__custom__"
-          ? newVenue.customScenario.trim() || "CUSTOM"
-          : newVenue.scenario;
+        newVenue.scenario === "__custom__" ? newVenue.customScenario.trim() || "CUSTOM" : newVenue.scenario;
 
       const data = await portalFetch("/api/v1/deployments/venues", {
         method: "POST",
@@ -156,7 +154,9 @@ export function DeploymentsManager({ user }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+      <div
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}
+      >
         <div>
           <h2 style={{ margin: 0, fontSize: 20, color: "var(--color-text)" }}>
             Field Deployments &amp; Venue Manifests
@@ -218,9 +218,7 @@ export function DeploymentsManager({ user }) {
                 transition: "all 0.15s ease",
               }}
             >
-              <div style={{ fontWeight: 700, fontSize: 14, color: "var(--color-text)" }}>
-                {venue.venueName}
-              </div>
+              <div style={{ fontWeight: 700, fontSize: 14, color: "var(--color-text)" }}>{venue.venueName}</div>
               <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginTop: 2 }}>
                 {venue.district} • Radius {venue.radiusMeters || 200}m
               </div>
@@ -284,7 +282,9 @@ export function DeploymentsManager({ user }) {
                       </td>
                       <td style={{ padding: "10px 14px", fontFamily: "var(--font-mono)" }}>
                         {item.assignedSerialNumber || (
-                          <span style={{ color: "var(--color-text-muted)", fontStyle: "italic" }}>Pending checkout</span>
+                          <span style={{ color: "var(--color-text-muted)", fontStyle: "italic" }}>
+                            Pending checkout
+                          </span>
                         )}
                       </td>
                       <td style={{ padding: "10px 14px" }}>
@@ -354,8 +354,23 @@ export function DeploymentsManager({ user }) {
             </Field>
           </div>
 
-          <div style={{ padding: 12, borderRadius: 10, background: "var(--color-surface-2)", border: "1px solid var(--color-border-subtle)" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", color: "var(--color-primary)", marginBottom: 8 }}>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 10,
+              background: "var(--color-surface-2)",
+              border: "1px solid var(--color-border-subtle)",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                color: "var(--color-primary)",
+                marginBottom: 8,
+              }}
+            >
               JURISDICTION (ALL STATES, DISTRICTS, BLOCKS, MUNICIPALITIES, VILLAGES &amp; PIN)
             </div>
             <CascadingGeoDropdown

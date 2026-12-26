@@ -40,10 +40,9 @@ export function CameraExplodedStory({ camera = null }) {
   const [resetCount, setResetCount] = useState(0);
   const [activePart, setActivePart] = useState("lens");
 
-  const resolvedModel =
-    camera?.type?.toLowerCase().includes("bullet")
-      ? "bullet"
-      : camera?.type?.toLowerCase().includes("dome") || camera?.type?.toLowerCase().includes("turret")
+  const resolvedModel = camera?.type?.toLowerCase().includes("bullet")
+    ? "bullet"
+    : camera?.type?.toLowerCase().includes("dome") || camera?.type?.toLowerCase().includes("turret")
       ? "turret"
       : modelType;
 
@@ -57,7 +56,16 @@ export function CameraExplodedStory({ camera = null }) {
         background: "var(--color-surface)",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 12,
+          marginBottom: 20,
+        }}
+      >
         <div>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
             INSIDE THE CAMERA · ILLUSTRATIVE 3D MODEL
@@ -113,7 +121,14 @@ export function CameraExplodedStory({ camera = null }) {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 24, alignItems: "center" }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+          gap: 24,
+          alignItems: "center",
+        }}
+      >
         {/* Mesh-based 3D Exploded Camera Assembly */}
         <div
           aria-label="Interactive 3D exploded camera assembly"
@@ -200,7 +215,16 @@ export function DayNightIllustration() {
         background: "var(--color-surface)",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 12,
+          marginBottom: 16,
+        }}
+      >
         <div>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
             DAY &amp; NIGHT COMPARISON
@@ -266,7 +290,15 @@ export function DayNightIllustration() {
           }}
         />
 
-        <div style={{ position: "relative", zIndex: 1, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div
+          style={{
+            position: "relative",
+            zIndex: 1,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <span
             style={{
               padding: "4px 10px",
@@ -279,22 +311,45 @@ export function DayNightIllustration() {
           >
             {isNight ? "Night Vision (IR + Amber Cone)" : "Daylight Mode"}
           </span>
-          <span style={{ fontSize: 12, color: isNight ? "#A9B8C8" : "#51657A" }}>
-            Illustration — not real footage
-          </span>
+          <span style={{ fontSize: 12, color: isNight ? "#A9B8C8" : "#51657A" }}>Illustration — not real footage</span>
         </div>
 
         {/* Simple architectural blocks representing gate & entrance */}
-        <div style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "flex-end", gap: 16, marginTop: 40 }}>
-          <div style={{ width: 64, height: 76, borderRadius: 6, background: isNight ? "#1E3048" : "#CBD5E1", border: "1px solid rgba(128,128,128,0.25)" }} />
-          <div style={{ flex: 1, height: 48, borderRadius: 6, background: isNight ? "#162436" : "#FFFFFF", border: "1px solid rgba(128,128,128,0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, color: isNight ? "#EEF2F5" : "#101C2C", fontWeight: 600 }}>
+        <div
+          style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "flex-end", gap: 16, marginTop: 40 }}
+        >
+          <div
+            style={{
+              width: 64,
+              height: 76,
+              borderRadius: 6,
+              background: isNight ? "#1E3048" : "#CBD5E1",
+              border: "1px solid rgba(128,128,128,0.25)",
+            }}
+          />
+          <div
+            style={{
+              flex: 1,
+              height: 48,
+              borderRadius: 6,
+              background: isNight ? "#162436" : "#FFFFFF",
+              border: "1px solid rgba(128,128,128,0.25)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 13,
+              color: isNight ? "#EEF2F5" : "#101C2C",
+              fontWeight: 600,
+            }}
+          >
             {isNight ? "Entrance gate & driveway clearly illuminated" : "Natural colour detail across courtyard & gate"}
           </div>
         </div>
       </div>
 
       <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--color-text-muted)" }}>
-        Illustration: simulated daylight vs. night-vision comparison to show camera coverage, not live or recorded footage.
+        Illustration: simulated daylight vs. night-vision comparison to show camera coverage, not live or recorded
+        footage.
       </p>
     </div>
   );
@@ -349,7 +404,16 @@ export function CameraTypeViewer({ cameras = [] }) {
         background: "var(--color-surface)",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 18 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 12,
+          marginBottom: 18,
+        }}
+      >
         <div>
           <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-primary)" }}>
             CAMERA TYPE VIEWER · ILLUSTRATIVE 3D MODEL
@@ -398,7 +462,14 @@ export function CameraTypeViewer({ cameras = [] }) {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 24, alignItems: "center" }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+          gap: 24,
+          alignItems: "center",
+        }}
+      >
         {/* Native Three.js 3D Stage */}
         <div
           style={{
@@ -418,7 +489,16 @@ export function CameraTypeViewer({ cameras = [] }) {
             height={260}
             resetViewToken={resetCount}
           />
-          <span style={{ position: "absolute", bottom: 8, left: 12, fontSize: 11, color: "var(--color-text-muted)", pointerEvents: "none" }}>
+          <span
+            style={{
+              position: "absolute",
+              bottom: 8,
+              left: 12,
+              fontSize: 11,
+              color: "var(--color-text-muted)",
+              pointerEvents: "none",
+            }}
+          >
             Illustrative 3D model · Drag or use ← / → keys to orbit
           </span>
         </div>
@@ -428,7 +508,16 @@ export function CameraTypeViewer({ cameras = [] }) {
           <p style={{ margin: "0 0 12px", fontSize: 15, color: "var(--color-text-muted)", lineHeight: 1.55 }}>
             {current.summary}
           </p>
-          <div style={{ padding: "10px 14px", borderRadius: 10, background: "var(--color-bg)", border: "1px solid var(--color-border-subtle)", fontSize: 14, color: "var(--color-text)" }}>
+          <div
+            style={{
+              padding: "10px 14px",
+              borderRadius: 10,
+              background: "var(--color-bg)",
+              border: "1px solid var(--color-border-subtle)",
+              fontSize: 14,
+              color: "var(--color-text)",
+            }}
+          >
             <strong>Best suited for:</strong> {current.bestFor}
           </div>
         </div>

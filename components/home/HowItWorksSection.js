@@ -8,7 +8,7 @@ const STEPS = [
   {
     step: "01",
     title: "Choose place & cameras",
-    desc: "Select rental or permanent setup, camera count (or \"Not sure\"), and optional camera placement.",
+    desc: 'Select rental or permanent setup, camera count (or "Not sure"), and optional camera placement.',
   },
   {
     step: "02",

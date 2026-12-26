@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { Play, Video } from "lucide-react";
 
 export default function LiveStreamQuadViewer({ user }) {
   const [streams, setStreams] = useState([]);
@@ -24,7 +25,9 @@ export default function LiveStreamQuadViewer({ user }) {
     reloadStreams();
     const timer = setInterval(() => {
       const now = new Date();
-      setCurrentTime(now.toLocaleTimeString("en-IN", { hour12: false }) + "." + String(now.getMilliseconds()).padStart(3, "0"));
+      setCurrentTime(
+        now.toLocaleTimeString("en-IN", { hour12: false }) + "." + String(now.getMilliseconds()).padStart(3, "0")
+      );
     }, 100);
     return () => clearInterval(timer);
   }, [user]);
@@ -33,8 +36,8 @@ export default function LiveStreamQuadViewer({ user }) {
     gridMode === "1x1"
       ? "grid-cols-1"
       : gridMode === "2x2"
-      ? "grid-cols-1 sm:grid-cols-2"
-      : "grid-cols-2 sm:grid-cols-4";
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-2 sm:grid-cols-4";
 
   return (
     <div className="space-y-6">
@@ -73,11 +76,12 @@ export default function LiveStreamQuadViewer({ user }) {
       {streams.length === 0 ? (
         <div className="p-12 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-400 text-xl">
-            📹
+            <Video size={20} aria-hidden="true" />
           </div>
           <h3 className="text-sm font-bold text-white">No Active Camera Streams Registered</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
-            No live camera feeds have been installed or verified for this jurisdiction. Install and scan cameras in the Deployments Manifest to register live feeds.
+            No live camera feeds have been installed or verified for this jurisdiction. Install and scan cameras in the
+            Deployments Manifest to register live feeds.
           </p>
         </div>
       ) : (
@@ -86,45 +90,49 @@ export default function LiveStreamQuadViewer({ user }) {
             <div
               key={s.streamId}
               onClick={() => setFocusedStream(s)}
-              className="group relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl cursor-pointer hover:border-rose-500/80 transition"
+              className="ds-feed-card group relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl cursor-pointer hover:border-rose-500/80 transition"
             >
               {/* Video Surface Container */}
-              <div className="aspect-video bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center relative">
-                {/* Simulated CCTV Noise / Pattern */}
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-
+              <div
+                className="ds-feed-surface bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center relative"
+                style={{ width: "100%", aspectRatio: "16 / 9", height: "auto", minHeight: 0, maxHeight: "none" }}
+              >
                 {/* Center Crosshair Target */}
-                <div className="w-8 h-8 border border-white/20 rounded-full flex items-center justify-center">
+                <div className="ds-feed-crosshair w-8 h-8 border border-white/20 rounded-full flex items-center justify-center">
                   <div className="w-1.5 h-1.5 bg-rose-500 rounded-full"></div>
                 </div>
 
                 {/* Top Overlay HUD: [DEMO] tag + Channel + Connection */}
-                <div className="absolute top-2 left-2 right-2 flex justify-between items-center text-[10px] font-mono z-10 pointer-events-none">
+                <div className="ds-feed-hud ds-feed-hud-top font-mono">
                   <div className="flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold tracking-wider">
+                    <span className="ds-feed-tag px-1.5 py-0.5 rounded bg-rose-600 text-white font-bold tracking-wider">
                       {s.tag || "[DEMO]"}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded bg-black/70 text-slate-200">
+                    <span className="ds-feed-chip px-1.5 py-0.5 rounded bg-black/70 text-slate-200">
                       CH-0{s.channelNumber}
                     </span>
                   </div>
 
-                  <span className="px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-bold flex items-center gap-1">
+                  <span className="ds-feed-chip ds-feed-chip-live px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-bold flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                     {s.connectionStatus}
                   </span>
                 </div>
 
                 {/* Bottom Overlay HUD: Venue, Timecode & Telemetry */}
-                <div className="absolute bottom-2 left-2 right-2 flex justify-between items-end text-[10px] font-mono z-10 pointer-events-none">
-                  <div>
-                    <div className="text-white font-bold drop-shadow">{s.venueName}</div>
-                    <div className="text-slate-400 text-[9px] drop-shadow">{s.district} • Cam: {s.cameraSerial}</div>
+                <div className="ds-feed-hud ds-feed-hud-bottom font-mono">
+                  <div className="ds-feed-hud-text">
+                    <div className="ds-feed-venue text-white font-bold drop-shadow">{s.venueName}</div>
+                    <div className="ds-feed-meta text-slate-400 text-[9px] drop-shadow">
+                      {s.district} • Cam: {s.cameraSerial}
+                    </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="text-amber-400 font-bold drop-shadow">{currentTime || "00:00:00.000"}</div>
-                    <div className="text-slate-400 text-[9px] drop-shadow">
+                  <div className="ds-feed-hud-text text-right">
+                    <div className="ds-feed-timecode text-amber-400 font-bold drop-shadow">
+                      {currentTime || "00:00:00.000"}
+                    </div>
+                    <div className="ds-feed-meta text-slate-400 text-[9px] drop-shadow">
                       {s.resolution} • {s.fps}fps • {s.bitrateKbps}kbps
                     </div>
                   </div>
@@ -148,14 +156,19 @@ export default function LiveStreamQuadViewer({ user }) {
                   {focusedStream.venueName} (Channel 0{focusedStream.channelNumber})
                 </h3>
               </div>
-              <button onClick={() => setFocusedStream(null)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setFocusedStream(null)} className="text-slate-400 hover:text-white">
+                ✕
+              </button>
             </div>
 
             {/* Large Stream View */}
-            <div className="aspect-video bg-black rounded-xl border border-slate-700 relative flex items-center justify-center overflow-hidden">
+            <div
+              className="ds-feed-surface ds-feed-focus bg-black rounded-xl border border-slate-700 relative flex items-center justify-center overflow-hidden"
+              style={{ width: "100%", aspectRatio: "16 / 9", height: "auto", minHeight: 0, maxHeight: "none" }}
+            >
               <div className="text-center space-y-2">
                 <div className="w-16 h-16 rounded-full border-2 border-rose-500/50 flex items-center justify-center mx-auto text-rose-500">
-                  ▶
+                  <Play size={16} fill="currentColor" aria-hidden="true" />
                 </div>
                 <div className="text-slate-300 font-mono text-xs">{focusedStream.streamUrl}</div>
                 <div className="text-[10px] text-slate-500">Live HLS/WebRTC RTSP Proxy Engine Active</div>
@@ -169,7 +182,9 @@ export default function LiveStreamQuadViewer({ user }) {
                 </div>
                 <div className="text-right">
                   <div className="text-amber-400 font-bold">{currentTime}</div>
-                  <div className="text-[10px] text-emerald-400">FPS: {focusedStream.fps} • Bitrate: {focusedStream.bitrateKbps} Kbps</div>
+                  <div className="text-[10px] text-emerald-400">
+                    FPS: {focusedStream.fps} • Bitrate: {focusedStream.bitrateKbps} Kbps
+                  </div>
                 </div>
               </div>
             </div>

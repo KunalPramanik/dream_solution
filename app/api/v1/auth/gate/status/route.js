@@ -1,4 +1,4 @@
-import { verifyToken } from "../../../../../../lib/auth/jwt-session.js";
+import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
 import { findUserById } from "../../../../../../lib/auth/user-store.js";
 import { computeGateProgress, GateState } from "../../../../../../lib/auth/gate-state-machine.js";
 
@@ -6,15 +6,10 @@ const json = (data, init) => Response.json(data, init);
 
 export async function GET(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, { allowIncompleteGate: true });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Invalid or expired session token." }, { status: 401 });
-    }
-
-    const user = findUserById(decoded.sub);
+    const user = findUserById(auth.user.id);
     if (!user) {
       return json({ error: "User not found." }, { status: 404 });
     }

@@ -1,7 +1,6 @@
 import { requireAuth } from "../../../../../lib/auth/require-auth.js";
-import { verifyToken } from "../../../../../lib/auth/jwt-session.js";
-import { findUserById } from "../../../../../lib/auth/user-store.js";
 import { Roles } from "../../../../../lib/auth/rbac-rls.js";
+import { resolveDistrictScope } from "../../../../../lib/auth/jurisdiction.js";
 import { createStaffMember, getStaffList } from "../../../../../lib/staff/staff-store.js";
 import { exportStaffRosterToCSV } from "../../../../../lib/staff/csv-exporter.js";
 
@@ -22,7 +21,12 @@ export async function GET(req) {
     const district = searchParams.get("district");
     const format = searchParams.get("format");
 
-    const list = getStaffList({ staffType, role, projectCategory, status, district });
+    const scope = resolveDistrictScope(auth.user, district);
+    if (!scope.ok) {
+      return json({ error: "District jurisdiction access denied." }, { status: 403 });
+    }
+
+    const list = getStaffList({ staffType, role, projectCategory, status, district: scope.district });
 
     if (format === "csv") {
       const csv = exportStaffRosterToCSV(list);
@@ -47,18 +51,12 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const token = authHeader.replace(/^Bearer\s+/i, "");
-    const decoded = verifyToken(token);
+    const auth = await requireAuth(req, {
+      roles: [Roles.OWNER, Roles.TECHNICAL_ADMIN],
+    });
+    if (!auth.ok) return auth.response;
 
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Authentication required." }, { status: 401 });
-    }
-
-    const caller = findUserById(decoded.sub);
-    if (!caller || (caller.role !== Roles.OWNER && caller.role !== Roles.TECHNICAL_ADMIN)) {
-      return json({ error: "Only Owner or Technical Admin can onboard staff." }, { status: 403 });
-    }
+    const caller = auth.user;
 
     const body = await req.json();
     const {
@@ -103,6 +101,7 @@ export async function POST(req) {
       },
     });
   } catch (err) {
-    return json({ error: err.message || "Error creating staff record." }, { status: 500 });
+    console.error("Staff roster POST error:", err);
+    return json({ error: "Error creating staff record." }, { status: 500 });
   }
 }

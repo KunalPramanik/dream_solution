@@ -154,8 +154,8 @@ export function Stepper({
                 background: isCompleted
                   ? "var(--color-success)"
                   : isCurrent
-                  ? "var(--color-primary)"
-                  : "var(--color-surface-2)",
+                    ? "var(--color-primary)"
+                    : "var(--color-surface-2)",
                 color: isCompleted || isCurrent ? "var(--color-text-on-accent, #FFFFFF)" : "var(--color-text-muted)",
                 display: "flex",
                 alignItems: "center",
@@ -179,9 +179,7 @@ export function Stepper({
                 {step.title}
               </div>
               {step.description && (
-                <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
-                  {step.description}
-                </div>
+                <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{step.description}</div>
               )}
             </div>
           </div>
@@ -191,13 +189,7 @@ export function Stepper({
   );
 }
 
-export function Avatar({
-  name = "User",
-  src,
-  size = 36,
-  className = "",
-  style = {},
-}) {
+export function Avatar({ name = "User", src, size = 36, className = "", style = {} }) {
   const initials = name
     .split(" ")
     .map((p) => p[0])
@@ -228,8 +220,8 @@ export function Avatar({
         <Image
           src={src}
           alt={name}
-          width={dimension}
-          height={dimension}
+          width={size}
+          height={size}
           unoptimized
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />

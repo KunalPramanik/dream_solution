@@ -35,7 +35,7 @@ export async function GET(req) {
   }
 
   const waUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message.trim())}`;
-  
+
   // Create 307 Temporary Redirect response with custom cache control headers
   return new Response(null, {
     status: 307,

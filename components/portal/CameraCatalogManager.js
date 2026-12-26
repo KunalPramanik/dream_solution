@@ -199,10 +199,20 @@ export default function CameraCatalogManager() {
         <form onSubmit={handleSave} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 12 }}>
             <Field label="Model Name" required>
-              <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. CP-UNC-DA41PL3" required />
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. CP-UNC-DA41PL3"
+                required
+              />
             </Field>
             <Field label="Brand" required>
-              <Input value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="CP Plus / Hikvision / TrueView" required />
+              <Input
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+                placeholder="CP Plus / Hikvision / TrueView"
+                required
+              />
             </Field>
             <Field label="Camera Type">
               <select
@@ -236,22 +246,46 @@ export default function CameraCatalogManager() {
               <Input value={weatherproof} onChange={(e) => setWeatherproof(e.target.value)} placeholder="e.g. IP67" />
             </Field>
             <Field label="Daily Rent Rate (INR)">
-              <Input type="number" min="0" value={rentRupees} onChange={(e) => setRentRupees(e.target.value)} placeholder="Optional" />
+              <Input
+                type="number"
+                min="0"
+                value={rentRupees}
+                onChange={(e) => setRentRupees(e.target.value)}
+                placeholder="Optional"
+              />
             </Field>
             <Field label="Install / Purchase Price (INR)">
-              <Input type="number" min="0" value={buyRupees} onChange={(e) => setBuyRupees(e.target.value)} placeholder="Optional" />
+              <Input
+                type="number"
+                min="0"
+                value={buyRupees}
+                onChange={(e) => setBuyRupees(e.target.value)}
+                placeholder="Optional"
+              />
             </Field>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
             <Field label="Primary Datasheet Callout Label">
-              <Input value={calloutLabel} onChange={(e) => setCalloutLabel(e.target.value)} placeholder="e.g. 3.6mm Fixed Lens" />
+              <Input
+                value={calloutLabel}
+                onChange={(e) => setCalloutLabel(e.target.value)}
+                placeholder="e.g. 3.6mm Fixed Lens"
+              />
             </Field>
             <Field label="Primary Callout Specification">
-              <Input value={calloutSpec} onChange={(e) => setCalloutSpec(e.target.value)} placeholder="e.g. 104° horizontal FOV, F2.0 aperture" />
+              <Input
+                value={calloutSpec}
+                onChange={(e) => setCalloutSpec(e.target.value)}
+                placeholder="e.g. 104° horizontal FOV, F2.0 aperture"
+              />
             </Field>
             <Field label="Optional 3D .glb Asset Path">
-              <Input value={glbPath} onChange={(e) => setGlbPath(e.target.value)} placeholder="/assets/cameras/model/camera.glb" />
+              <Input
+                value={glbPath}
+                onChange={(e) => setGlbPath(e.target.value)}
+                placeholder="/assets/cameras/model/camera.glb"
+              />
             </Field>
             <Field label="Real Product Photos (WebP/PNG/JPG, Multi-Upload)">
               <input
@@ -265,7 +299,11 @@ export default function CameraCatalogManager() {
           </div>
 
           <Field label="Datasheet Summary">
-            <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Short factual summary from supplier datasheet" />
+            <Input
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Short factual summary from supplier datasheet"
+            />
           </Field>
 
           <div>
@@ -276,7 +314,10 @@ export default function CameraCatalogManager() {
         </form>
       </Card>
 
-      <Card title={`Catalogue Records (${cameras.length})`} subtitle="Hidden items have no verified product photo on disk yet.">
+      <Card
+        title={`Catalogue Records (${cameras.length})`}
+        subtitle="Hidden items have no verified product photo on disk yet."
+      >
         {loading ? (
           <div style={{ padding: 20, color: "var(--color-text-muted)" }}>Loading camera catalogue...</div>
         ) : cameras.length === 0 ? (
@@ -315,9 +356,13 @@ export default function CameraCatalogManager() {
                   />
                 </div>
                 <div style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
-                  {[cam.type || cam.cameraType, cam.resolution, cam.nightVision, cam.weatherproof].filter(Boolean).join(" · ")}
+                  {[cam.type || cam.cameraType, cam.resolution, cam.nightVision, cam.weatherproof]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </div>
-                <div style={{ marginTop: "auto", display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "wrap" }}>
+                <div
+                  style={{ marginTop: "auto", display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "wrap" }}
+                >
                   <Button type="button" variant="secondary" size="sm" onClick={() => handleEdit(cam)}>
                     Edit
                   </Button>

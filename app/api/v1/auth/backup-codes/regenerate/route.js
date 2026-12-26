@@ -1,27 +1,16 @@
 import crypto from "crypto";
-import { verifyToken } from "../../../../../../lib/auth/jwt-session.js";
-import { findUserById, updateUser } from "../../../../../../lib/auth/user-store.js";
+import { requireAuth } from "../../../../../../lib/auth/require-auth.js";
+import { updateUser } from "../../../../../../lib/auth/user-store.js";
 import { appendAuditLog } from "../../../../../../lib/audit/hash-chain.js";
 
 const json = (data, init) => Response.json(data, init);
 
 export async function POST(req) {
   try {
-    const authHeader = req.headers.get("authorization") || "";
-    const match = authHeader.match(/^Bearer\s+(.*)$/i);
-    if (!match) {
-      return json({ error: "Unauthorized." }, { status: 401 });
-    }
+    const auth = await requireAuth(req, { roles: ["owner"] });
+    if (!auth.ok) return auth.response;
 
-    const decoded = verifyToken(match[1]);
-    if (!decoded || !decoded.sub) {
-      return json({ error: "Invalid token." }, { status: 401 });
-    }
-
-    const user = findUserById(decoded.sub);
-    if (!user || user.role !== "owner") {
-      return json({ error: "Forbidden: Recovery codes are restricted to Owner role." }, { status: 403 });
-    }
+    const user = auth.user;
 
     // Generate 10 random 8-character codes
     const plainCodes = [];

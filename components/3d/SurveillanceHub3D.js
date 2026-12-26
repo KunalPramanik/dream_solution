@@ -11,8 +11,7 @@ export default function SurveillanceHub3D({ className = "", style = {} }) {
     if (!container) return;
 
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();

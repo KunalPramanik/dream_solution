@@ -15,7 +15,7 @@ export async function POST(req) {
     if (token) {
       const decoded = verifyToken(token);
       const sid = decoded?.sessionId || decoded?.sid;
-      if (sid) {
+      if (sid && decoded?.typ === "access") {
         revokeSession(sid);
       }
     }

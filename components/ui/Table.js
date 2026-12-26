@@ -22,8 +22,7 @@ export function Table({
 
   const handleHeaderClick = (col) => {
     if (!col.sortable) return;
-    const nextDir =
-      internalSortCol === col.key && internalSortDir === "asc" ? "desc" : "asc";
+    const nextDir = internalSortCol === col.key && internalSortDir === "asc" ? "desc" : "asc";
     setInternalSortCol(col.key);
     setInternalSortDir(nextDir);
     if (onSort) onSort(col.key, nextDir);

@@ -54,6 +54,11 @@ services:
       - PORT=3005
       - AUTH_SECRET=${AUTH_SECRET}
       - CRON_SECRET=${CRON_SECRET}
+      - STORAGE_ENCRYPTION_KEY=${STORAGE_ENCRYPTION_KEY}
+      - PASSWORD_PEPPER=${PASSWORD_PEPPER}
+      - PIN_PEPPER=${PIN_PEPPER}
+      - FIELD_ENCRYPTION_KEY=${FIELD_ENCRYPTION_KEY}
+      - BLIND_INDEX_KEY=${BLIND_INDEX_KEY}
       - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres_secure_pass_97}@db:5432/${POSTGRES_DB:-dreamsolutions}?schema=public
       - REDIS_URL=redis://:${REDIS_PASSWORD:-redis_secure_pass_97}@redis:6379
       - OWNER_EMAIL=${OWNER_EMAIL:-owner@dreamsolutions.in}

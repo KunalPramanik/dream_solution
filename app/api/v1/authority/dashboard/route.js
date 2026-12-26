@@ -10,6 +10,6 @@ export async function GET(request) {
     return Response.json({ success: true, dashboard });
   } catch (err) {
     const status = err.statusCode || 500;
-    return Response.json({ error: err.message, code: err.code || "AUTHORITY_DASHBOARD_ERROR" }, { status });
+    return Response.json({ error: "Request failed.", code: err.code || "AUTHORITY_DASHBOARD_ERROR" }, { status });
   }
 }

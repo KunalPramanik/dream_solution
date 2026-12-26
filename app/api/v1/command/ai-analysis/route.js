@@ -62,9 +62,10 @@ export async function GET(request) {
     insights.push({
       severity: unseenAlerts > 0 ? "warning" : "success",
       title: unseenAlerts > 0 ? `${unseenAlerts} Unacknowledged System Alerts` : "Zero Unresolved Critical Alerts",
-      detail: unseenAlerts > 0
-        ? "Review geofence, fault, or security alerts in the Command Hub feed."
-        : "All field telemetry and security checks are currently clear.",
+      detail:
+        unseenAlerts > 0
+          ? "Review geofence, fault, or security alerts in the Command Hub feed."
+          : "All field telemetry and security checks are currently clear.",
       targetSection: "audit",
     });
 
@@ -83,6 +84,6 @@ export async function GET(request) {
       insights,
     });
   } catch (err) {
-    return Response.json({ error: err.message || "AI analysis failed." }, { status: 500 });
+    return Response.json({ error: "AI analysis failed." }, { status: 500 });
   }
 }

@@ -45,7 +45,16 @@ export default function PackagePriceSummary({
         color: "var(--color-text)",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 8,
+          marginBottom: 16,
+        }}
+      >
         <h3 style={{ margin: 0, fontSize: 18, color: "var(--color-text)" }}>Order Summary</h3>
         <span
           style={{
@@ -87,9 +96,7 @@ export default function PackagePriceSummary({
                     {item.quantity} × {formatRupees(item.unitRate)}
                   </div>
                 </div>
-                <div style={{ fontWeight: 600, color: "var(--color-text)" }}>
-                  {formatRupees(item.totalCost)}
-                </div>
+                <div style={{ fontWeight: 600, color: "var(--color-text)" }}>{formatRupees(item.totalCost)}</div>
               </div>
             ))}
 
@@ -115,11 +122,27 @@ export default function PackagePriceSummary({
           <div style={{ borderTop: "1px solid var(--color-border)", paddingTop: 12 }}>
             {estimate?.hasConfiguredPricing ? (
               <>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 4 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 13,
+                    color: "var(--color-text-muted)",
+                    marginBottom: 4,
+                  }}
+                >
                   <span>Subtotal (Before Tax)</span>
                   <span>{formatRupees(subtotalBeforeTax)}</span>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "var(--color-text-muted)", marginBottom: 8 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: 13,
+                    color: "var(--color-text-muted)",
+                    marginBottom: 8,
+                  }}
+                >
                   <span>GST (18% standard)</span>
                   <span>{formatRupees(gstAmount)}</span>
                 </div>

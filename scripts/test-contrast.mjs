@@ -5,11 +5,7 @@ import path from "path";
 function hexToRgb(hex) {
   const clean = hex.replace("#", "").trim();
   if (clean.length === 3) {
-    return [
-      parseInt(clean[0] + clean[0], 16),
-      parseInt(clean[1] + clean[1], 16),
-      parseInt(clean[2] + clean[2], 16),
-    ];
+    return [parseInt(clean[0] + clean[0], 16), parseInt(clean[1] + clean[1], 16), parseInt(clean[2] + clean[2], 16)];
   }
   return [
     parseInt(clean.substring(0, 2), 16),
@@ -105,9 +101,13 @@ export function runContrastAudit() {
       const passed = ratio >= min;
 
       if (passed) {
-        console.log(`  ✓ [PASS] ${desc.padEnd(36)} ${fgColor} on ${bgColor}: ${ratio.toFixed(2)}:1 (Target: >= ${min}:1)`);
+        console.log(
+          `  ✓ [PASS] ${desc.padEnd(36)} ${fgColor} on ${bgColor}: ${ratio.toFixed(2)}:1 (Target: >= ${min}:1)`
+        );
       } else {
-        console.error(`  ❌ [FAIL] ${desc.padEnd(36)} ${fgColor} on ${bgColor}: ${ratio.toFixed(2)}:1 (Required: >= ${min}:1)`);
+        console.error(
+          `  ❌ [FAIL] ${desc.padEnd(36)} ${fgColor} on ${bgColor}: ${ratio.toFixed(2)}:1 (Required: >= ${min}:1)`
+        );
         failures++;
       }
     }
