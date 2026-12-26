@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -11,21 +11,21 @@ import { useTranslation, SUPPORTED_LANGUAGES } from "../lib/i18n";
 
 const NAV_LINKS = [
   { href: "/", key: "home", label: "Home" },
+  { href: "/overview", key: null, label: "Solutions" },
+  { href: "/cameras", key: null, label: "Products" },
   { href: "/services", key: "services", label: "Services" },
-  { href: "/cameras", key: "cameras", label: "Cameras" },
-  { href: "/packages", key: "packages", label: "Plan my cameras" },
+  { href: "/about", key: "about", label: "About" },
   { href: "/contact", key: "contact", label: "Contact" },
 ];
 
 const MORE_LINKS = [
+  { href: "/packages", label: "Plan my cameras" },
   { href: "/booking", label: "Book a visit" },
   { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
   { href: "/live-feeds", label: "Live Feeds Demo" },
   { href: "/requests", label: "Requests & Repairs" },
   { href: "/clients", label: "Clients" },
   { href: "/why-us", label: "Why Us" },
-  { href: "/overview", label: "Overview" },
   { href: "/verify/id", label: "Verify Staff ID" },
 ];
 
@@ -128,7 +128,7 @@ export default function SiteHeader() {
                   className={`ds-nav-link${active ? " is-active" : ""}`}
                   aria-current={active ? "page" : undefined}
                 >
-                  <span>{t(`nav.${key}`) || label}</span>
+                  <span>{key ? t(`nav.${key}`) || label : label}</span>
                 </Link>
               );
             })}
@@ -220,8 +220,8 @@ export default function SiteHeader() {
               <span>WhatsApp</span>
             </a>
 
-            <Link href="/packages" className="ds-header-cta">
-              <span>{t("common.bookNow") || "Book Now"}</span>
+            <Link href="/booking" className="ds-header-cta">
+              <span>Get a Quote</span>
               <svg
                 width="13"
                 height="13"
@@ -320,7 +320,7 @@ export default function SiteHeader() {
                     className={`mob-nav-link${active ? " is-active" : ""}`}
                     aria-current={active ? "page" : undefined}
                   >
-                    <span>{t(`nav.${key}`) || label}</span>
+                    <span>{key ? t(`nav.${key}`) || label : label}</span>
                     <span aria-hidden="true">&rarr;</span>
                   </Link>
                 );
@@ -371,8 +371,8 @@ export default function SiteHeader() {
                   <Icons.Phone width={15} height={15} />
                   {t("common.callBack") || "Request a Call Back"}
                 </button>
-                <Link href="/packages" className="ds-btn-signal" onClick={() => setMenuOpen(false)}>
-                  {t("common.bookNow") || "Book Now"}
+                <Link href="/booking" className="ds-btn-signal" onClick={() => setMenuOpen(false)}>
+                  Get a Quote
                 </Link>
               </div>
               <a

@@ -39,7 +39,9 @@ export default function HeroSpatialCarousel3D({ activeIndex = 0, nightMode = fal
         antialias: true,
         powerPreference: "high-performance",
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const cores = navigator.hardwareConcurrency || 4;
+      const maxPixelRatio = cores < 4 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      renderer.setPixelRatio(maxPixelRatio);
       renderer.setSize(width, heightPx);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.2;

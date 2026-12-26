@@ -3,6 +3,56 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "../../lib/i18n";
+import {
+  AlertTriangle,
+  Boxes,
+  Building2,
+  CalendarCheck,
+  Cctv,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Clock,
+  CreditCard,
+  IndianRupee,
+  Landmark,
+  LayoutDashboard,
+  Lock,
+  MessageSquare,
+  MonitorPlay,
+  ReceiptIndianRupee,
+  ScanLine,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+  UserCheck,
+  UserCog,
+  Users,
+} from "lucide-react";
+
+const NAV_ICONS = {
+  hub: LayoutDashboard,
+  deployments: ClipboardList,
+  manifest: ScanLine,
+  stock: Boxes,
+  loss: AlertTriangle,
+  config: SlidersHorizontal,
+  roster: Users,
+  inquiries: MessageSquare,
+  bookings: CalendarCheck,
+  cameras: Cctv,
+  rates: IndianRupee,
+  billing: ReceiptIndianRupee,
+  attendance: UserCheck,
+  expenses: CreditCard,
+  audit: ShieldCheck,
+  tenants: Building2,
+  delegates: UserCog,
+  authority: Landmark,
+  feeds: MonitorPlay,
+  gate: Lock,
+  profile: Settings,
+};
 
 export const PORTAL_NAV_ITEMS = [
   {
@@ -241,8 +291,8 @@ export function PortalSidebar({
     <aside
       className="ds-portal-sidebar"
       style={{
-        width: collapsed ? 68 : 300,
-        minWidth: collapsed ? 68 : 300,
+        width: collapsed ? 68 : 332,
+        minWidth: collapsed ? 68 : 332,
         height: "100dvh",
         background: "var(--color-surface)",
         borderRight: "1px solid var(--color-border-subtle)",
@@ -266,8 +316,8 @@ export function PortalSidebar({
       >
         {!collapsed && (
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 16, color: "var(--color-primary)" }} aria-hidden="true">
-              ◉
+            <span style={{ display: "inline-flex", color: "var(--color-primary)" }} aria-hidden="true">
+              <ShieldCheck size={18} strokeWidth={2} />
             </span>
             <div>
               <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--color-text)", letterSpacing: "0.07em" }}>
@@ -303,7 +353,7 @@ export function PortalSidebar({
             fontSize: 16,
           }}
         >
-          {collapsed ? "»" : "«"}
+          {collapsed ? <ChevronRight size={16} aria-hidden="true" /> : <ChevronLeft size={16} aria-hidden="true" />}
         </button>
       </div>
 
@@ -351,18 +401,33 @@ export function PortalSidebar({
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                 <span
+                  aria-hidden="true"
                   style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11,
-                    fontWeight: 700,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     color: isActive ? "var(--color-primary)" : "var(--color-text-muted)",
                     flexShrink: 0,
                   }}
                 >
-                  {item.icon}
+                  {(() => {
+                    const NavIcon = NAV_ICONS[item.id] || LayoutDashboard;
+                    return <NavIcon size={16} strokeWidth={1.9} />;
+                  })()}
                 </span>
                 {!collapsed && (
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+                  <span
+                    style={{
+                      overflow: "visible",
+                      textOverflow: "clip",
+                      whiteSpace: "normal",
+                      lineHeight: 1.25,
+                      minWidth: 0,
+                      flex: 1,
+                    }}
+                  >
+                    {label}
+                  </span>
                 )}
               </div>
 

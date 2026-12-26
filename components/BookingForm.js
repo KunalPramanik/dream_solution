@@ -11,6 +11,7 @@ import { getTodayIST } from "../lib/time";
 import CameraFloorPlanner from "./booking/CameraFloorPlanner";
 import { FocusMarks } from "./motion/MotionKit";
 import { GlassPanel } from "./ui/index";
+import { AlertTriangle, Check, MessageCircle } from "lucide-react";
 
 function addDaysToIso(isoDate, daysToAdd) {
   const base = isoDate ? new Date(`${isoDate}T00:00:00Z`) : new Date();
@@ -363,7 +364,7 @@ function BookingFormContent() {
                 justifyContent: "center",
               }}
             >
-              ✓
+              <Check size={22} strokeWidth={2.8} aria-hidden="true" />
             </div>
           </div>
           <h2 style={{ margin: "0 0 8px", fontSize: 24, color: "var(--text)" }}>Booking Request Received!</h2>
@@ -431,7 +432,7 @@ function BookingFormContent() {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <a href={waUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
               <Button variant="primary" size="md">
-                💬 Open WhatsApp Confirmation
+                <MessageCircle size={16} strokeWidth={2.2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Open WhatsApp Confirmation
               </Button>
             </a>
             <Button
@@ -541,7 +542,7 @@ function BookingFormContent() {
                   marginBottom: 4,
                 }}
               >
-                {isDone ? "✓" : step.num}
+                {isDone ? <Check size={14} strokeWidth={2.8} aria-hidden="true" /> : step.num}
               </div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text)" }}>{step.title}</div>
               <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{step.desc}</div>
@@ -562,7 +563,7 @@ function BookingFormContent() {
             marginBottom: 20,
           }}
         >
-          ⚠️ {errorMessage}
+          <AlertTriangle size={15} strokeWidth={2.2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 4 }} /> {errorMessage}
         </div>
       )}
 
@@ -583,14 +584,18 @@ function BookingFormContent() {
                     }}
                     style={{
                       display: "flex",
+                      flexDirection: "row",
                       alignItems: "center",
                       justifyContent: "space-between",
+                      gap: 12,
                       padding: "12px 16px",
                       borderRadius: 8,
                       border: `1.5px solid ${isSelected ? "var(--primary)" : "var(--border)"}`,
-                      background: isSelected ? "rgba(0, 229, 255, 0.08)" : "var(--surface-raised)",
+                      background: isSelected
+                        ? "color-mix(in srgb, var(--color-primary) 9%, var(--color-surface))"
+                        : "var(--color-surface)",
                       cursor: "pointer",
-                      transition: "border-color 0.15s ease",
+                      transition: "border-color 0.15s ease, background-color 0.15s ease",
                     }}
                   >
                     <div>
@@ -706,6 +711,7 @@ function BookingFormContent() {
               <label
                 style={{
                   display: "flex",
+                  flexDirection: "row",
                   alignItems: "center",
                   gap: 8,
                   marginTop: 8,

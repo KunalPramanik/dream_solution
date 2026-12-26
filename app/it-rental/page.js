@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Route3DBanner from "../../components/3d/Route3DBanner";
+import { ArtPageHero, CatalogVisual } from "../../components/art/ArtPageHero";
 import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
@@ -37,69 +37,81 @@ const IT_SPECS = [
 
 export default function ItRentalPage() {
   return (
-    <section style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
-      <div style={{ maxWidth: 740, marginBottom: 30 }}>
-        <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
-          IT &amp; CONTROL-ROOM HARDWARE
-        </span>
-        <h1
-          style={{
-            margin: "10px 0 12px",
-            fontSize: "clamp(32px, 4.4vw, 52px)",
-            lineHeight: 1.06,
-            color: "var(--color-text)",
-          }}
-        >
-          Workstations, displays &amp; backup power on demand.
-        </h1>
-        <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-          Pre-tested laptops, control-room displays, printers, and UPS units rented alongside CCTV deployments or as
-          standalone office infrastructure.
-        </p>
-      </div>
+    <main className="art-page">
+      <div className="art-page-inner">
+        <ArtPageHero
+          index="06"
+          kicker="IT & CONTROL-ROOM HARDWARE"
+          title="Workstations, displays and backup power on demand."
+          lede="Pre-tested laptops, control-room displays, printers and UPS units rented alongside CCTV deployments or as standalone office infrastructure."
+          variant="catalog"
+          actions={[
+            { href: "/booking", label: "Request IT rental", primary: true },
+            { href: "/packages", label: "Estimate bundle" },
+          ]}
+          visual={
+            <CatalogVisual
+              name="Control-room workstation"
+              specs={[
+                { label: "Display", value: "HD HDMI/VGA" },
+                { label: "Compute", value: "NVR-ready" },
+                { label: "Backup", value: "Load-matched UPS" },
+                { label: "Term", value: "Daily/monthly" },
+              ]}
+            />
+          }
+        />
 
-      <Reveal>
-        <div style={{ marginBottom: 28 }}>
-          <Route3DBanner
-            variant="packages"
-            kicker="CONTROL ROOM HARDWARE"
-            caption="Workstations, displays & backup power units"
-            height={190}
-          />
-        </div>
-      </Reveal>
-
-      <div className="ds-arch-frame" style={{ overflowX: "auto", marginBottom: 28 }}>
-        <table className="ds-spec-ledger">
-          <thead>
-            <tr>
-              <th>Equipment Class</th>
-              <th>Technical Readiness</th>
-              <th>Typical Deployment</th>
-              <th>Rental Structure</th>
-            </tr>
-          </thead>
-          <tbody>
-            {IT_SPECS.map((item) => (
-              <tr key={item.category}>
-                <td style={{ fontWeight: 700, color: "var(--color-text)" }}>{item.category}</td>
-                <td style={{ color: "var(--color-text-muted)" }}>{item.spec}</td>
-                <td style={{ color: "var(--color-text-muted)" }}>{item.useCase}</td>
-                <td style={{ color: "var(--color-accent)", fontWeight: 600 }}>{item.term}</td>
-              </tr>
+        <section className="art-section" aria-labelledby="it-catalogue-title">
+          <div className="art-section-head">
+            <div>
+              <div className="art-eyebrow">IT rental catalogue</div>
+              <h2 className="art-section-title" id="it-catalogue-title">
+                Hardware matched to the room, load and term.
+              </h2>
+            </div>
+          </div>
+          <div className="art-ledger">
+            {IT_SPECS.map((item, i) => (
+              <article className="art-ledger-row" key={item.category}>
+                <div className="art-ledger-num">{String(i + 1).padStart(2, "0")}</div>
+                <h2>{item.category}</h2>
+                <p>
+                  <b>{item.spec}</b>
+                  <br />
+                  {item.useCase}
+                </p>
+                <span className="art-ledger-tag">{item.term}</span>
+              </article>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </section>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Link href="/booking" className="ds-btn-signal" style={{ minHeight: 44 }}>
-          Request IT Rental ↗
-        </Link>
-        <Link href="/packages" className="ds-btn-glass" style={{ minHeight: 44 }}>
-          Estimate Bundle
-        </Link>
+        <section className="art-band" aria-labelledby="it-support-title">
+          <div className="art-page-inner art-two-col">
+            <div>
+              <div className="art-eyebrow">Commissioned readiness</div>
+              <h2 className="art-section-title" id="it-support-title">
+                Delivered prepared, not merely delivered.
+              </h2>
+            </div>
+            <div>
+              <p className="art-section-lede">
+                Systems can be prepared for election control rooms, exam verification desks, temporary offices and
+                surveillance monitoring.
+              </p>
+              <div className="art-cta-row">
+                <Link href="/booking" className="ds-btn-signal">
+                  Request rental
+                </Link>
+                <Link href="/contact" className="ds-btn-glass">
+                  Ask about configuration
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </main>
   );
 }

@@ -1078,7 +1078,12 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-width: 0;
+  height: calc((100vw - 360px) / 16 * 9);
   aspect-ratio: 16 / 9;
+  min-height: 180px;
+  max-height: 460px;
+  contain: layout paint size;
   overflow: hidden;
   background: radial-gradient(circle at 50% 45%, #1b4a37 0%, #0b1f17 55%, #050b08 100%) !important;
   color: #f4f8f5 !important;

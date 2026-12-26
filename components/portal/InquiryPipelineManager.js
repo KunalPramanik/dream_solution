@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { MessageCircle } from "lucide-react";
 
 const InquiryStatus = {
   NEW: "NEW",
@@ -150,7 +151,7 @@ export default function InquiryPipelineManager({ onConvertLead }) {
                             }}
                             className="text-[10px] text-emerald-400 hover:underline"
                           >
-                            💬 WhatsApp
+                            <MessageCircle size={13} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> WhatsApp
                           </button>
                           <select
                             value={item.status}

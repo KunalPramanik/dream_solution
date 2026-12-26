@@ -48,7 +48,7 @@ export async function POST(req) {
       address,
       budget,
       source,
-      captchaToken: captchaToken || "",
+      captchaToken: captchaToken || undefined,
       clientIp,
     });
 

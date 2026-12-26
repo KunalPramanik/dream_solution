@@ -8,6 +8,7 @@ import { Badge } from "../ui/Badge";
 import { Field } from "../ui/Field";
 import { ScannerSheet } from "../scanner/ScannerSheet";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { Camera } from "lucide-react";
 
 const CATEGORIES = ["ALL", "Camera", "Recorder", "IT_Hardware", "Fire_Safety", "Power_Infra", "Cable"];
 
@@ -151,7 +152,7 @@ export function InventoryStockManager({ user }) {
 
         <div style={{ display: "flex", gap: 10 }}>
           <Button variant="primary" size="md" onClick={() => setScannerOpen(true)}>
-            📷 Scan-To-Find
+            <Camera size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> Scan-To-Find
           </Button>
           <Button variant="secondary" size="md" onClick={() => setIsRegisterOpen(true)}>
             + Register Asset

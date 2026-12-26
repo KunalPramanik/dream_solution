@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { CAMERA_BRANDS, IT_BRANDS, FIRE_SAFETY_BRANDS, CAMERA_RESOLUTIONS, MEMORY_CARDS, ITEMS } from "../../lib/data";
 import { Field } from "../ui/Field";
 import { Select } from "../ui/Select";
+import { Calendar, Tag } from "lucide-react";
 
 export default function PackageEquipmentSelector({
   billingMode,
@@ -174,7 +175,7 @@ export default function PackageEquipmentSelector({
                   transition: "all 0.15s ease",
                 }}
               >
-                {m === "Rent" ? "📅 Equipment Rental (Per Day)" : "🏷️ Permanent Purchase"}
+                {m === "Rent" ? (<><Calendar size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Equipment Rental (Per Day)</>) : (<><Tag size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Permanent Purchase</>)}
               </button>
             );
           })}

@@ -16,6 +16,7 @@ import { KpiCard } from "../../components/ui/AnalyticsCards";
 import { EmptyState } from "../../components/ui/FeedbackStates";
 import { useTranslation, SUPPORTED_LANGUAGES } from "../../lib/i18n";
 import { setPortalTokens, clearPortalTokens } from "../../lib/api/portal-client.js";
+import { Check, Circle } from "lucide-react";
 
 const DynamicModuleLoader = () => (
   <div style={{ padding: 32, textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
@@ -55,7 +56,6 @@ const ExpenseManagementHub = dynamic(() => import("../../components/portal/Expen
 const FirstLoginGate = dynamic(() => import("../../components/portal/FirstLoginGate"), {
   loading: DynamicModuleLoader,
 });
-const CameraModel3D = dynamic(() => import("../../components/3d/CameraModel3D"), { ssr: false, loading: () => null });
 const InquiryPipelineManager = dynamic(() => import("../../components/portal/InquiryPipelineManager"), {
   loading: DynamicModuleLoader,
 });
@@ -474,14 +474,14 @@ export default function PortalPage() {
               }}
             >
               <span style={{ color: newPassword.length >= 12 ? "var(--color-success)" : "inherit" }}>
-                {newPassword.length >= 12 ? "✓" : "○"} At least 12 characters long
+                {newPassword.length >= 12 ? <Check size={14} strokeWidth={2.8} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> : <Circle size={14} strokeWidth={2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />} At least 12 characters long
               </span>
               <span
                 style={{
                   color: /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? "var(--color-success)" : "inherit",
                 }}
               >
-                {/[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? "✓" : "○"} Upper and lowercase letters
+                {/[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? <Check size={14} strokeWidth={2.8} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> : <Circle size={14} strokeWidth={2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />} Upper and lowercase letters
               </span>
               <span
                 style={{
@@ -489,7 +489,7 @@ export default function PortalPage() {
                     /[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? "var(--color-success)" : "inherit",
                 }}
               >
-                {/[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? "✓" : "○"} Numbers and symbols
+                {/[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? <Check size={14} strokeWidth={2.8} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> : <Circle size={14} strokeWidth={2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />} Numbers and symbols
               </span>
             </div>
 
@@ -524,7 +524,7 @@ export default function PortalPage() {
           fontFamily: "var(--font-sans)",
           display: "flex",
           flexDirection: "column",
-          padding: "24px clamp(16px, 4vw, 64px) 48px",
+          padding: "24px clamp(12px, 4vw, 64px) 48px",
         }}
       >
         {/* Authentication Header */}
@@ -633,16 +633,10 @@ export default function PortalPage() {
                 <img
                   src="/assets/showcase/ptz-dome-studio.jpg"
                   alt="Surveillance Operations Dome"
-                  style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.42, display: "block" }}
+                  width={1280}
+                  height={720}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.9, display: "block" }}
                 />
-                <div style={{ position: "absolute", inset: 0 }}>
-                  <CameraModel3D
-                    model="turret"
-                    nightMode={step === 2 && authMode === "otp"}
-                    interactive={false}
-                    height={180}
-                  />
-                </div>
               </div>
               <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>Identity → Verification → Workspace</div>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "var(--color-text-muted)" }}>

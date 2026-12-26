@@ -6,6 +6,7 @@ import { Badge } from "../ui/Badge";
 import { KpiCard } from "../ui/AnalyticsCards";
 import { ScannerSheet } from "../scanner/ScannerSheet";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { Check, CheckCircle2, RefreshCw } from "lucide-react";
 
 export function ExecutiveCommandHub({ user, onNavigate }) {
   const [kpiData, setKpiData] = useState(null);
@@ -109,7 +110,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
                 </span>
               </div>
               <Button type="button" size="sm" variant="outline" onClick={fetchHubData}>
-                ↻ Refresh AI Analysis
+                <RefreshCw size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Refresh AI Analysis
               </Button>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
@@ -231,7 +232,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
             fontWeight: 600,
           }}
         >
-          ✓ {scannedFeedback}
+          <Check size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> {scannedFeedback}
         </div>
       )}
 
@@ -428,7 +429,7 @@ export function ExecutiveCommandHub({ user, onNavigate }) {
       >
         {alerts.length === 0 ? (
           <div style={{ padding: "20px 0", textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
-            ✓ Zero unresolved alerts. All operational parameters within normal thresholds.
+            <CheckCircle2 size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6, color: "var(--color-success)" }} /> Zero unresolved alerts. All operational parameters within normal thresholds.
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

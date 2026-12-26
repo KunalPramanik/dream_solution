@@ -9,6 +9,7 @@ import { Select } from "../ui/Select";
 import { Button } from "../ui/Button";
 import CascadingGeoDropdown from "../vault-lens/CascadingGeoDropdown";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { BarChart3, Camera, Package } from "lucide-react";
 
 export const StaffType = {
   PERMANENT: "PERMANENT",
@@ -304,7 +305,7 @@ export default function StaffRosterManager({ onOpenScanner }) {
               size="md"
               onClick={() => onOpenScanner((val) => setSearchQuery(val))}
             >
-              📷 Scan Staff ID
+              <Camera size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> Scan Staff ID
             </Button>
           )}
           <Button type="button" variant="primary" size="md" onClick={() => setShowAddModal(true)}>
@@ -820,7 +821,7 @@ export default function StaffRosterManager({ onOpenScanner }) {
       >
         <div>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-            📊 Staff Product Load &amp; Busy Rate
+            <BarChart3 size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Product Load &amp; Busy Rate
           </h3>
           <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
             Live count of active products assigned per person and current field busy rate.
@@ -909,7 +910,7 @@ export default function StaffRosterManager({ onOpenScanner }) {
         >
           <div>
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-              📦 Staff Equipment &amp; Kit Dispatch Ledger
+              <Package size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Equipment &amp; Kit Dispatch Ledger
             </h3>
             <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
               Track which person was assigned how many cameras, adapters, bags, powerbanks, custom items, and

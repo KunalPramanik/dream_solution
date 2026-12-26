@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LocalizedText from "../../components/ui/LocalizedText";
-import Route3DBanner from "../../components/3d/Route3DBanner";
+import { ArtPageHero, EditorialVisual } from "../../components/art/ArtPageHero";
 import { Reveal } from "../../components/motion/MotionKit";
 import { CO, BRANDS } from "../../lib/data";
 
@@ -32,106 +32,86 @@ const PILLARS = [
 
 export default function AboutPage() {
   return (
-    <section style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
-      <Reveal>
-        <div style={{ marginBottom: 28 }}>
-          <Route3DBanner
-            variant="about"
-            kicker="FIELD ACCOUNTABILITY"
-            caption="Proprietor-led surveillance engineering across West Bengal"
-            height={180}
-          />
-        </div>
-      </Reveal>
-      <div className="ds-editorial-split" style={{ marginBottom: 36 }}>
-        <div>
-          <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
-            ABOUT M/S DREAM SOLUTIONS
-          </span>
-          <h1
-            style={{
-              margin: "10px 0 14px",
-              fontSize: "clamp(34px, 4.6vw, 56px)",
-              lineHeight: 1.04,
-              color: "var(--color-text)",
-            }}
-          >
-            <LocalizedText k="pages.aboutTitle" fallback="People behind the picture." />
-          </h1>
-          <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.65, color: "var(--color-text-muted)", maxWidth: 620 }}>
-            {CO.name} is a proprietorship directed by {CO.owner} ({CO.title}), delivering permanent CCTV engineering,
-            live election/exam webcasting, and IT hardware rental across West Bengal and pan-India.
-          </p>
-        </div>
-
-        <div className="ds-arch-frame" style={{ padding: "22px 24px" }}>
-          <div
-            style={{
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              color: "var(--color-accent)",
-              marginBottom: 8,
-            }}
-          >
-            AUTHORIZED HARDWARE ECOSYSTEM
-          </div>
-          <p style={{ margin: "0 0 14px", fontSize: 14, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
-            We deploy original, manufacturer-backed cameras, NVRs, and surveillance-grade drives from verified partners:
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {BRANDS.slice(0, 8).map((brand) => (
-              <span
-                key={brand}
-                style={{
-                  fontSize: 12,
-                  fontWeight: 600,
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  background: "var(--color-surface-2)",
-                  color: "var(--color-text)",
-                  border: "1px solid var(--color-border-subtle)",
-                }}
-              >
-                {brand}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-          gap: 18,
-          marginBottom: 32,
-        }}
-      >
-        {PILLARS.map((p) => (
-          <div key={p.code} className="ds-arch-frame" style={{ padding: "20px 22px" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)" }}>
-              {p.code}
+    <div className="art-page board-page">
+      <div className="art-page-inner">
+        <header className="board-page-hero">
+          <div className="board-page-hero-inner">
+            <div className="board-page-hero-copy">
+              <div className="board-page-eyebrow">
+                <span>01</span> ABOUT US
+              </div>
+              <h1>
+                Innovating Security,
+                <br />
+                Building Trust
+              </h1>
+              <p>
+                M/S Dream Solutions is your trusted security partner, delivering CCTV and surveillance solutions for
+                homes, offices, businesses and institutions.
+              </p>
+              <div className="board-page-actions">
+                <Link href="/services" className="ds-btn-signal art-btn-lg">
+                  Discover More
+                </Link>
+                <Link href="/contact" className="ds-btn-glass art-btn-lg">
+                  Contact Dispatch
+                </Link>
+              </div>
             </div>
-            <h2 style={{ margin: "8px 0 6px", fontSize: 19, fontWeight: 700, color: "var(--color-text)" }}>
-              {p.title}
-            </h2>
-            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--color-text-muted)" }}>{p.detail}</p>
+            <div className="board-page-visual" aria-label="Procedural architectural security environment">
+              <div className="board-building-art" />
+            </div>
           </div>
-        ))}
-      </div>
+        </header>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Link className="ds-btn-signal" href="/services" style={{ minHeight: 44 }}>
-          View All Services →
-        </Link>
-        <Link className="ds-btn-glass" href="/packages" style={{ minHeight: 44 }}>
-          Live Cost Estimator
-        </Link>
-        <Link className="ds-btn-glass" href="/contact" style={{ minHeight: 44 }}>
-          Contact Dispatch Desk
-        </Link>
+        <section className="art-section" aria-labelledby="about-metrics">
+          <div className="board-card-strip">
+            <article className="board-card">
+              <span>Leadership</span>
+              <h3>Proprietor-led</h3>
+              <p>{CO.owner}, {CO.title}</p>
+            </article>
+            <article className="board-card">
+              <span>Coverage</span>
+              <h3>23 Districts</h3>
+              <p>West Bengal base with pan-India mobile teams</p>
+            </article>
+            <article className="board-card">
+              <span>Hardware</span>
+              <h3>Authorized Brands</h3>
+              <p>CP Plus, TrueView &amp; NexusView systems</p>
+            </article>
+            <article className="board-card">
+              <span>Support</span>
+              <h3>24/7</h3>
+              <p>Monitoring and support readiness</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="art-section" aria-labelledby="about-mission">
+          <div className="art-two-col">
+            <div>
+              <div className="board-page-eyebrow">Our mission</div>
+              <h2 className="art-section-title">A considered security environment for every site.</h2>
+            </div>
+            <div>
+              <p className="art-section-lede">
+                Our work is led by proprietor Gopal Chakraborty and supported by field engineering, transparent terms
+                and clear handover.
+              </p>
+              <div className="art-cta-row">
+                <Link href="/booking" className="ds-btn-signal">
+                  Schedule Survey
+                </Link>
+                <Link href="/packages" className="ds-btn-glass">
+                  Plan Cameras
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }

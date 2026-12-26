@@ -28,6 +28,9 @@
     "migrate:legacy": "node scripts/migrate-legacy-db.js"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^9.2.1",
     "@fontsource/archivo": "^5.3.1",
     "@fontsource/geist": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
@@ -35,8 +38,10 @@
     "@fontsource/noto-sans-devanagari": "^5.3.2",
     "@fontsource/source-sans-3": "^5.3.2",
     "@prisma/client": "^7.10.1",
+    "gsap": "^3.15.1",
     "jspdf": "^4.2.1",
     "jsqr": "^1.4.0",
+    "lucide-react": "^1.96.0",
     "next": "^16.4.6",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
@@ -54,6 +59,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^16.4.0",
+    "lighthouse": "^12.8.2",
     "prettier": "^3.10.3",
     "prisma": "^7.10.1",
     "typescript": "^7.0.2"

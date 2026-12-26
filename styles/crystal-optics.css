@@ -1899,17 +1899,63 @@ textarea::placeholder {
   background: var(--color-danger-bg);
 }
 
+/* UI-DEF-001: dedicated ribbon row. Quick Jump chips wrap in their own column;
+   Role Permissions sits in a fixed sibling column and can never cover a chip. */
+.ds-portal-ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 14px;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.ds-portal-ribbon-col {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ds-portal-ribbon-admin {
+  flex: 0 0 auto;
+  padding: 6px 0;
+}
+
+.ds-portal-root .ds-portal-ribbon-row .ds-portal-ribbon {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  padding: 6px 14px !important;
+}
+
 .ds-portal-ribbon {
   padding: 7px 16px !important;
   gap: 6px !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto;
-  overflow-y: hidden;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
   scrollbar-width: none;
   -ms-overflow-style: none;
   background: var(--color-surface-2) !important;
   border-bottom: 1px solid var(--color-border-subtle) !important;
   -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .ds-portal-ribbon-row {
+    flex-wrap: wrap;
+    padding-right: 8px;
+    gap: 0;
+  }
+
+  .ds-portal-ribbon-col {
+    flex-basis: 100%;
+  }
+
+  .ds-portal-ribbon-admin {
+    padding: 0 0 6px 14px;
+  }
 }
 
 .ds-portal-ribbon::-webkit-scrollbar {
@@ -2104,6 +2150,42 @@ textarea::placeholder {
   .ds-topbar-logout {
     padding: 0 9px;
     font-size: 10.5px;
+  }
+
+  .ds-login-shell,
+  .ds-login-shell > * {
+    max-width: 100vw;
+    min-width: 0;
+  }
+
+  .ds-login-shell {
+    padding: 16px 12px 32px !important;
+    overflow-x: hidden;
+  }
+
+  .ds-login-shell [style*="display: grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ds-login-shell form,
+  .ds-login-shell input,
+  .ds-login-shell button,
+  .ds-login-shell label {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ds-portal-root .ds-feed-surface {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ds-portal-root .ds-feed-hud {
+    left: 6px;
+    right: 6px;
   }
 }
 

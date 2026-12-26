@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { ShieldAlert, ShieldCheck } from "lucide-react";
 
 // Mirrors lib/alerts/alert-center.js AlertSeverity (kept local so server code is not bundled).
 const AlertSeverity = {
@@ -134,7 +135,7 @@ export default function AuditAlertCenter() {
               }`}
             >
               <div className="flex items-center gap-2 font-bold text-sm">
-                <span>{chainAudit.valid ? "✅ CHAIN INTEGRITY INTACT" : "❌ INTEGRITY VIOLATION DETECTED"}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>{chainAudit.valid ? <ShieldCheck size={16} aria-hidden="true" /> : <ShieldAlert size={16} aria-hidden="true" />}{chainAudit.valid ? "CHAIN INTEGRITY INTACT" : "INTEGRITY VIOLATION DETECTED"}</span>
                 <span>({chainAudit.chainLength || logs.length} Blocks Verified)</span>
               </div>
               <div className="text-[11px] opacity-80">

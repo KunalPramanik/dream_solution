@@ -141,16 +141,9 @@ export function PortalLayout({ user, onLogout, children, activeSection = "hub", 
             onLogout={onLogout}
           />
 
-          {/* Quick Action Ribbon */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              background: "var(--color-surface-2)",
-              borderBottom: "1px solid var(--color-border-subtle)",
-            }}
-          >
-            <div style={{ flex: 1, minWidth: 0 }}>
+          {/* Quick Action Ribbon — ribbon wraps inside its own column so Role Permissions never overlaps chips */}
+          <div className="ds-portal-ribbon-row">
+            <div className="ds-portal-ribbon-col">
               <PortalNavRibbon
                 activeSection={activeSection}
                 onSelectSection={onSelectSection}
@@ -159,7 +152,7 @@ export function PortalLayout({ user, onLogout, children, activeSection = "hub", 
               />
             </div>
             {isAdmin && (
-              <div style={{ padding: "0 14px", flexShrink: 0 }}>
+              <div className="ds-portal-ribbon-admin">
                 <Button type="button" size="sm" variant="outline" onClick={() => setPermModalOpen(true)}>
                   Role Permissions
                 </Button>

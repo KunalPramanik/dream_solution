@@ -1,0 +1,579 @@
+/* ============================================================================
+   OPTICAL DAYLIGHT — Light theme composition layer (public site + portal)
+   Imported last in app/layout.js so it owns the light-mode visual decisions.
+   Uses deep emerald ink, optical white surfaces, sage borders, and lime only
+   as a high-contrast marker (never lime text on light backgrounds).
+   ========================================================================== */
+
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(1100px 520px at 84% -8%, rgba(199, 255, 69, 0.16), transparent 62%),
+    radial-gradient(900px 480px at 0% 16%, rgba(21, 90, 107, 0.07), transparent 60%),
+    #edf3ee;
+  color: #0c2419;
+}
+
+:root[data-theme="light"] ::selection {
+  background: #0f3a2a;
+  color: #ffffff;
+}
+
+/* ----------------------------------------------------------------------------
+   1. Site header
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] nav.site-nav {
+  background: rgba(249, 252, 249, 0.9);
+  border-bottom: 1px solid #c9d9d0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+}
+
+:root[data-theme="light"] nav.site-nav.is-scrolled {
+  background: rgba(251, 253, 251, 0.96);
+  border-bottom-color: #a9c2b5;
+  box-shadow: 0 16px 36px -28px rgba(8, 38, 26, 0.55);
+}
+
+:root[data-theme="light"] .site-brand-mark {
+  background: linear-gradient(150deg, #ffffff, #e3ede7);
+  border-color: #b9cfc2;
+  box-shadow: 0 10px 20px -14px rgba(8, 38, 26, 0.55);
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-nav-link,
+:root[data-theme="light"] nav.site-nav button.ds-nav-link {
+  color: #2c4a3c;
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-nav-link:hover,
+:root[data-theme="light"] nav.site-nav button.ds-nav-link:hover,
+:root[data-theme="light"] nav.site-nav a.ds-nav-link:focus-visible,
+:root[data-theme="light"] nav.site-nav button.ds-nav-link:focus-visible {
+  color: #0c2419;
+  background: #e3ede7;
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-nav-link.is-active,
+:root[data-theme="light"] nav.site-nav button.ds-nav-link.is-active {
+  color: #ffffff;
+  background: #0f3a2a;
+  border-color: #0f3a2a;
+  box-shadow: 0 10px 20px -14px rgba(8, 38, 26, 0.75);
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-more-item {
+  color: #0c2419;
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-more-item:hover,
+:root[data-theme="light"] nav.site-nav a.ds-more-item:focus-visible {
+  background: #e8f1ea;
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-more-item.is-active {
+  background: #e3f2e9;
+  color: #0f3a2a;
+  font-weight: 700;
+}
+
+:root[data-theme="light"] .ds-more-menu {
+  background: #ffffff;
+  border-color: #b9cfc2;
+  box-shadow: 0 28px 58px -30px rgba(8, 38, 26, 0.55);
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-header-cta {
+  background: linear-gradient(135deg, #14503a, #0b2b1f);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 14px 26px -16px rgba(8, 38, 26, 0.75);
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-header-cta:hover {
+  background: linear-gradient(135deg, #186047, #0d3526);
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-header-action,
+:root[data-theme="light"] nav.site-nav button.ds-header-action {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #b9cfc2;
+  color: #16382a;
+}
+
+:root[data-theme="light"] nav.site-nav a.ds-header-action:hover,
+:root[data-theme="light"] nav.site-nav button.ds-header-action:hover {
+  background: #ffffff;
+  border-color: #0f3a2a;
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .ds-lang-field,
+:root[data-theme="light"] nav.site-nav .ds-theme-switch {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #b9cfc2;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Public page shells, heroes & cards
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] .art-page,
+:root[data-theme="light"] .art-home-interactive {
+  background: transparent;
+}
+
+:root[data-theme="light"] .board-page-hero,
+:root[data-theme="light"] .art-page-hero {
+  background-color: #e9f2eb;
+  background-image:
+    linear-gradient(rgba(15, 58, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 58, 42, 0.045) 1px, transparent 1px),
+    radial-gradient(600px 320px at 82% 30%, rgba(199, 255, 69, 0.34), transparent 62%),
+    radial-gradient(520px 320px at 92% 88%, rgba(21, 90, 107, 0.14), transparent 64%),
+    linear-gradient(150deg, #fbfdfb 0%, #e8f1ea 52%, #d7e8dd 100%);
+  background-size:
+    56px 56px,
+    56px 56px,
+    auto,
+    auto,
+    auto;
+  border: 1px solid #b6cdc0;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 34px 74px -46px rgba(8, 38, 26, 0.5);
+}
+
+:root[data-theme="light"] .board-page-hero-copy h1,
+:root[data-theme="light"] .board-page-hero-copy h2 {
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .board-page-hero-copy p,
+:root[data-theme="light"] .art-page-hero-lede {
+  color: #35523f;
+}
+
+:root[data-theme="light"] .board-page-eyebrow,
+:root[data-theme="light"] .art-page-hero-kicker,
+:root[data-theme="light"] .art-eyebrow {
+  color: #155a6b;
+}
+
+:root[data-theme="light"] .board-page-visual {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.96), transparent 58%),
+    linear-gradient(150deg, #f7fbf8, #e2eee7);
+  border: 1px solid #b9cfc2;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 24px 50px -34px rgba(8, 38, 26, 0.5);
+}
+
+:root[data-theme="light"] .board-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+  border: 1px solid #bdd2c5;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 20px 42px -30px rgba(8, 38, 26, 0.42);
+  border-radius: 18px;
+  padding: 20px;
+  transition:
+    transform 200ms var(--ease-standard, ease),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+:root[data-theme="light"] .board-card:hover {
+  transform: translateY(-3px);
+  border-color: #0f3a2a;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 28px 50px -28px rgba(8, 38, 26, 0.5);
+}
+
+:root[data-theme="light"] .board-card span {
+  color: #155a6b;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="light"] .board-card h3 {
+  color: #0f3a2a;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+:root[data-theme="light"] .board-card p {
+  color: #35523f;
+  font-size: 13px;
+}
+
+:root[data-theme="light"] .art-section-title {
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .art-section-lede {
+  color: #35523f;
+}
+
+:root[data-theme="light"] .art-band {
+  background: linear-gradient(180deg, #e6f0e9 0%, #edf4ef 100%);
+  border-top: 1px solid #c9dad0;
+  border-bottom: 1px solid #c9dad0;
+}
+
+/* Services ledger: each row is a legible white card instead of a hairline wall. */
+:root[data-theme="light"] .board-service-list {
+  border-top: 0;
+  gap: 12px;
+}
+
+:root[data-theme="light"] .board-service-row {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcf9 100%);
+  border: 1px solid #c6d8cd;
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 18px 38px -30px rgba(8, 38, 26, 0.4);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+:root[data-theme="light"] .board-service-row:hover {
+  border-color: #0f3a2a;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 24px 44px -28px rgba(8, 38, 26, 0.45);
+}
+
+:root[data-theme="light"] .board-service-row .board-index {
+  background: linear-gradient(145deg, #14503a, #0b2b1f);
+  color: #c7ff45;
+  box-shadow: 0 10px 20px -12px rgba(8, 38, 26, 0.75);
+}
+
+:root[data-theme="light"] .board-service-row h3 {
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .board-service-row p {
+  color: #3c594a;
+}
+
+:root[data-theme="light"] .board-service-row ul {
+  color: #1b3a2b;
+}
+
+/* Glass / figma panels across public pages */
+:root[data-theme="light"] .ds-glass-panel,
+:root[data-theme="light"] .ds-figma-card {
+  background: #ffffff;
+  border: 1px solid #c2d6ca;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 22px 48px -34px rgba(8, 38, 26, 0.45);
+}
+
+:root[data-theme="light"] .ds-card {
+  background: #ffffff;
+  border-color: #c2d6ca;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 16px 36px -28px rgba(8, 38, 26, 0.4);
+}
+
+:root[data-theme="light"] .ds-btn-signal {
+  background: linear-gradient(135deg, #14503a, #0b2b1f);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 16px 30px -18px rgba(8, 38, 26, 0.72);
+}
+
+:root[data-theme="light"] .ds-btn-signal:hover {
+  background: linear-gradient(135deg, #186047, #0d3526);
+  box-shadow: 0 20px 36px -18px rgba(8, 38, 26, 0.8);
+}
+
+:root[data-theme="light"] .ds-btn-glass {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid #9db8aa;
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .ds-btn-glass:hover {
+  background: #ffffff;
+  border-color: #0f3a2a;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Forms & controls (public + portal)
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea {
+  background-color: #ffffff;
+  color: #0c2419;
+  border: 1px solid #8aa697;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 2px rgba(8, 38, 26, 0.06);
+}
+
+:root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+:root[data-theme="light"] select:focus,
+:root[data-theme="light"] textarea:focus {
+  border-color: #0f3a2a;
+  box-shadow: 0 0 0 3px rgba(15, 58, 42, 0.18);
+  outline: none;
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
+  color: #5f7a6b;
+  opacity: 1;
+}
+
+:root[data-theme="light"] input[type="checkbox"],
+:root[data-theme="light"] input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0f3a2a;
+  cursor: pointer;
+}
+
+:root[data-theme="light"] input[type="checkbox"]:focus-visible,
+:root[data-theme="light"] input[type="radio"]:focus-visible {
+  outline: 2px solid #0f3a2a;
+  outline-offset: 2px;
+}
+
+:root[data-theme="light"] .booking-wizard-container {
+  background: #ffffff;
+  border: 1px solid #c2d6ca;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 28px 60px -40px rgba(8, 38, 26, 0.5);
+}
+
+/* ----------------------------------------------------------------------------
+   4. Footer
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] footer.site-footer {
+  background: linear-gradient(180deg, #ffffff 0%, #eaf2ec 100%);
+  border-top: 1px solid #c9dad0;
+}
+
+:root[data-theme="light"] footer.site-footer .footer-nav-link,
+:root[data-theme="light"] footer.site-footer a.footer-email {
+  color: #1b3a2b;
+}
+
+:root[data-theme="light"] footer.site-footer .footer-nav-link:hover,
+:root[data-theme="light"] footer.site-footer a.footer-email:hover {
+  color: #0f3a2a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Portal workspace (light)
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] .ds-portal-root {
+  --portal-topbar-bg: rgba(250, 252, 250, 0.94);
+  background: #edf3ee !important;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-topbar {
+  background: rgba(250, 252, 250, 0.92) !important;
+  border-bottom-color: #c9dad0 !important;
+  box-shadow: 0 12px 30px -28px rgba(8, 38, 26, 0.55);
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-main {
+  background:
+    radial-gradient(820px 360px at 88% 0%, rgba(199, 255, 69, 0.2), transparent 64%),
+    linear-gradient(180deg, #f3f8f4 0%, #edf3ee 100%) !important;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon-row {
+  background: #e8f0ea;
+  border-bottom-color: #c3d3c9;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon {
+  background: transparent !important;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon button {
+  background: #ffffff;
+  border-color: #b9cfc2;
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon button:hover {
+  border-color: #0f3a2a;
+  background: #f4f9f6;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon button[aria-pressed="true"],
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon button.is-active {
+  background: #0f3a2a;
+  border-color: #0f3a2a;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon button[aria-pressed="true"] span,
+:root[data-theme="light"] .ds-portal-root .ds-portal-ribbon button.is-active span {
+  color: #c7ff45 !important;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-surface,
+:root[data-theme="light"] .ds-portal-root .ds-figma-card,
+:root[data-theme="light"] .ds-portal-root .ds-card,
+:root[data-theme="light"] .ds-portal-root .ds-kpi-card {
+  background: #ffffff !important;
+  border-color: #c2d6ca !important;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 20px 44px -34px rgba(8, 38, 26, 0.4) !important;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-topbar-search {
+  background: #ffffff;
+  border-color: #b9cfc2;
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-topbar-search:hover {
+  border-color: #0f3a2a;
+  background: #ffffff;
+}
+
+:root[data-theme="light"] .ds-portal-root table th {
+  background: #e8f0ea;
+  color: #0c2419;
+}
+
+:root[data-theme="light"] .ds-portal-root table td {
+  border-color: #d6e3db;
+}
+
+:root[data-theme="light"] .ds-portal-root .ds-portal-bottom-bar {
+  background: #ffffff;
+  border-top-color: #b9cfc2;
+  box-shadow: 0 -12px 30px -24px rgba(8, 38, 26, 0.5);
+}
+
+/* Portal login / welcome screen */
+:root[data-theme="light"] .ds-portal-root .ds-auth-shell,
+:root[data-theme="light"] .ds-portal-root .ds-login-card,
+:root[data-theme="light"] .ds-portal-root .ds-welcome-card {
+  background: #ffffff;
+  border-color: #c2d6ca;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 30px 70px -44px rgba(8, 38, 26, 0.5);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Shared visual fixes (both themes) — loaded last for highest cascade order
+   -------------------------------------------------------------------------- */
+
+/* Booking wizard: section is a column flex container, so give the wizard an
+   explicit full width up to its 760px max instead of shrink-to-fit. */
+.art-section > .booking-wizard-container {
+  width: 100%;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* Booking step-1 sector choices: radio on the right, text block on the left. */
+.art-section .booking-wizard-container label:has(> input[type="radio"]) > div {
+  min-width: 0;
+}
+
+/* Contact page deployment-arrangement radio chips (label default is column). */
+.contact-radio-chip {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.contact-radio-chip:hover {
+  border-color: var(--color-primary) !important;
+}
+
+.contact-radio-chip.is-selected {
+  border-color: var(--color-primary) !important;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)) !important;
+  box-shadow: 0 0 0 1px var(--color-primary) inset;
+}
+
+.contact-radio-chip input {
+  margin: 0 !important;
+}
+
+/* Floating callback: the sticky header already exposes Call Back + Get a Quote
+   on desktop, so the floating pill is reserved for phones/tablets where it
+   would otherwise cover cards and forms. */
+@media (min-width: 1100px) {
+  .ds-float-callback-wrap {
+    display: none;
+  }
+}
+
+/* Board card strips with 3 items should fill the row (booking steps). */
+.board-card-strip:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .board-card-strip:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .board-card-strip:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Long values in board cards (e.g. email address) wrap cleanly. */
+.board-card h3 {
+  overflow-wrap: anywhere;
+}
+
+:root[data-theme="light"] .board-card--compact h3 {
+  font-size: clamp(17px, 1.45vw, 20px);
+  letter-spacing: -0.01em;
+}
+
+/* Light-mode orbit rings around board hero visuals. */
+:root[data-theme="light"] .board-page-visual::before {
+  border-color: rgba(15, 58, 42, 0.34);
+  box-shadow: 0 0 22px rgba(15, 58, 42, 0.08);
+  background-image: radial-gradient(circle, #0f3a2a 0 3.5px, rgba(15, 58, 42, 0.45) 4px, transparent 5px);
+}
+
+:root[data-theme="light"] .board-page-visual::after {
+  border-color: rgba(21, 90, 107, 0.32);
+  background-image: radial-gradient(circle, #155a6b 0 3px, rgba(21, 90, 107, 0.45) 3.5px, transparent 4.5px);
+}

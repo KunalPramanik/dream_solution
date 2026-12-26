@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { portalFetch } from "../../lib/api/portal-client.js";
+import { Play, Video } from "lucide-react";
 
 export default function LiveStreamQuadViewer({ user }) {
   const [streams, setStreams] = useState([]);
@@ -75,7 +76,7 @@ export default function LiveStreamQuadViewer({ user }) {
       {streams.length === 0 ? (
         <div className="p-12 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-3">
           <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-400 text-xl">
-            📹
+            <Video size={20} aria-hidden="true" />
           </div>
           <h3 className="text-sm font-bold text-white">No Active Camera Streams Registered</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -92,7 +93,10 @@ export default function LiveStreamQuadViewer({ user }) {
               className="ds-feed-card group relative bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-2xl cursor-pointer hover:border-rose-500/80 transition"
             >
               {/* Video Surface Container */}
-              <div className="ds-feed-surface aspect-video bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center relative">
+              <div
+                className="ds-feed-surface bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center relative"
+                style={{ width: "100%", aspectRatio: "16 / 9", height: "auto", minHeight: 0, maxHeight: "none" }}
+              >
                 {/* Center Crosshair Target */}
                 <div className="ds-feed-crosshair w-8 h-8 border border-white/20 rounded-full flex items-center justify-center">
                   <div className="w-1.5 h-1.5 bg-rose-500 rounded-full"></div>
@@ -158,10 +162,13 @@ export default function LiveStreamQuadViewer({ user }) {
             </div>
 
             {/* Large Stream View */}
-            <div className="ds-feed-surface ds-feed-focus aspect-video bg-black rounded-xl border border-slate-700 relative flex items-center justify-center overflow-hidden">
+            <div
+              className="ds-feed-surface ds-feed-focus bg-black rounded-xl border border-slate-700 relative flex items-center justify-center overflow-hidden"
+              style={{ width: "100%", aspectRatio: "16 / 9", height: "auto", minHeight: 0, maxHeight: "none" }}
+            >
               <div className="text-center space-y-2">
                 <div className="w-16 h-16 rounded-full border-2 border-rose-500/50 flex items-center justify-center mx-auto text-rose-500">
-                  ▶
+                  <Play size={16} fill="currentColor" aria-hidden="true" />
                 </div>
                 <div className="text-slate-300 font-mono text-xs">{focusedStream.streamUrl}</div>
                 <div className="text-[10px] text-slate-500">Live HLS/WebRTC RTSP Proxy Engine Active</div>

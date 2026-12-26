@@ -10,11 +10,16 @@ import "@fontsource/noto-sans-devanagari/400.css";
 import "@fontsource/noto-sans-devanagari/600.css";
 import "./globals.css";
 import "../styles/crystal-optics.css";
-import "../styles/portal-utilities.css";
+import "../styles/art-direction.css";
+import "../styles/reference-board-home.css";
+import "../styles/board-nine-pages.css";
+import "../styles/light-theme.css";
+import "../styles/dream-global-system.css";
 import Script from "next/script";
 import { headers } from "next/headers";
 import ThemeScriptFilter from "../components/ThemeScriptFilter";
 import BackgroundMount from "../components/background/BackgroundMount";
+import Ambient3DBackdrop from "../components/background/Ambient3DBackdrop";
 import CinematicIntro from "../components/motion/CinematicIntro";
 import PageTransitionShell from "../components/motion/PageTransitionShell";
 import ThemeManager from "../components/ThemeManager";
@@ -202,13 +207,14 @@ export default async function RootLayout({ children }) {
           nonce={nonce}
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var keys=['theme','ds_theme'],mode=null,v;for(var i=0;i<keys.length;i++){v=localStorage.getItem(keys[i]);if(v==='light'||v==='dark'||v==='system'){mode=v;break;}}mode=mode||'system';var dark=mode==='dark'||(mode==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var theme=dark?'dark':'light';var root=document.documentElement;root.dataset.theme=theme;root.dataset.themeMode=mode;root.style.colorScheme=theme;}catch(e){}})();`,
+            __html: `(function(){try{var keys=['theme','ds_theme'],mode=null,v;for(var i=0;i<keys.length;i++){v=localStorage.getItem(keys[i]);if(v==='light'||v==='dark'){mode=v;break;}}mode=mode||'dark';var root=document.documentElement;root.dataset.theme=mode;root.dataset.themeMode=mode;root.style.colorScheme=mode;}catch(e){}})();`,
           }}
         />
         <ThemeScriptFilter />
         <I18nProvider>
           <ThemeManager />
           <BackgroundMount />
+          <Ambient3DBackdrop />
           <CinematicIntro />
           <div className="site-shell">
             <a href="#main-content" className="skip-to-content">

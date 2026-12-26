@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Route3DBanner from "../../components/3d/Route3DBanner";
+import { ArtPageHero, WorkflowVisual } from "../../components/art/ArtPageHero";
 import { Reveal } from "../../components/motion/MotionKit";
 
 export const metadata = {
@@ -37,95 +37,86 @@ const DEPLOYMENT_PHASES = [
 
 export default function ElectionCctvPage() {
   return (
-    <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(96px, 10vw, 128px) var(--site-pad-x) 64px" }}>
-      <Reveal>
-        <div style={{ marginBottom: 28 }}>
-          <Route3DBanner
-            variant="booking"
-            kicker="ELECTION & EXAM COMMAND"
-            caption="Rapid 4G failover & strongroom telemetry"
-            height={190}
-          />
-        </div>
-      </Reveal>
-      <div className="ds-editorial-split">
-        <div>
-          <span className="ds-kicker" style={{ color: "var(--color-accent)" }}>
-            TEMPORARY HIGH-COMPLIANCE DEPLOYMENT
-          </span>
-          <h1
-            style={{
-              margin: "10px 0 14px",
-              fontSize: "clamp(32px, 4.4vw, 52px)",
-              lineHeight: 1.06,
-              color: "var(--color-text)",
-            }}
-          >
-            Election, Examination &amp; Festival CCTV.
-          </h1>
-          <p style={{ margin: "0 0 24px", fontSize: 16, lineHeight: 1.6, color: "var(--color-text-muted)" }}>
-            Turnkey temporary surveillance and live webcasting engineered for Parliamentary/Assembly booths, board exam
-            halls, and high-traffic Puja pandals.
-          </p>
+    <main className="art-page">
+      <div className="art-page-inner">
+        <ArtPageHero
+          index="05"
+          kicker="TEMPORARY HIGH-COMPLIANCE DEPLOYMENT"
+          title="Election, examination and festival CCTV."
+          lede="Turnkey temporary surveillance and live webcasting engineered for Parliamentary/Assembly booths, board exam halls and high-traffic public events."
+          variant="workflow"
+          actions={[
+            { href: "/booking", label: "Book event rental", primary: true },
+            { href: "/packages", label: "View election bundles" },
+          ]}
+          visual={
+            <WorkflowVisual steps={DEPLOYMENT_PHASES.map((step) => ({ title: step.title, detail: step.detail }))} />
+          }
+        />
 
-          <div className="ds-arch-frame" style={{ padding: "20px 22px", marginBottom: 24 }}>
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                color: "var(--color-accent)",
-                marginBottom: 8,
-              }}
-            >
-              MISSION-CRITICAL READINESS
+        <section className="art-section" aria-labelledby="deployment-lifecycle-title">
+          <div className="art-section-head">
+            <div>
+              <div className="art-eyebrow">Deployment lifecycle</div>
+              <h2 className="art-section-title" id="deployment-lifecycle-title">
+                Readiness from survey to verified handover.
+              </h2>
             </div>
-            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14.5, lineHeight: 1.75, color: "var(--color-text)" }}>
-              <li>Multi-SIM 4G failover routers for remote polling stations</li>
-              <li>UPS battery backup paired with every NVR/DVR rack</li>
-              <li>Pan-India mobile engineering teams for multi-district tenders</li>
-            </ul>
           </div>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <Link href="/booking" className="ds-btn-signal" style={{ minHeight: 44 }}>
-              Book Event Rental ↗
-            </Link>
-            <Link href="/packages" className="ds-btn-glass" style={{ minHeight: 44 }}>
-              View Election Bundles
-            </Link>
-          </div>
-        </div>
-
-        <div className="ds-arch-frame" style={{ padding: "22px 26px" }}>
-          <div
-            style={{
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              color: "var(--color-text-muted)",
-              marginBottom: 10,
-            }}
-          >
-            DEPLOYMENT LIFECYCLE
-          </div>
-          <div className="ds-timeline-rail">
-            {DEPLOYMENT_PHASES.map((step) => (
-              <div key={step.phase} className="ds-timeline-step">
-                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "var(--color-accent)" }}>
-                  {step.phase}
-                </div>
-                <h2 style={{ margin: "4px 0 6px", fontSize: 17, fontWeight: 700, color: "var(--color-text)" }}>
-                  {step.title}
-                </h2>
-                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--color-text-muted)" }}>
-                  {step.detail}
-                </p>
-              </div>
+          <div className="art-timeline">
+            {DEPLOYMENT_PHASES.map((step, i) => (
+              <article className="art-timeline-step" key={step.phase}>
+                <small>{step.phase}</small>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </article>
             ))}
           </div>
-        </div>
+        </section>
+
+        <section className="art-band" aria-labelledby="mission-readiness-title">
+          <div className="art-page-inner art-two-col">
+            <div>
+              <div className="art-eyebrow">Mission-critical readiness</div>
+              <h2 className="art-section-title" id="mission-readiness-title">
+                Failover, field support and archive handover.
+              </h2>
+            </div>
+            <div className="art-kv-grid">
+              <div className="art-kv">
+                <span>Connectivity</span>
+                <b>Multi-SIM 4G failover</b>
+              </div>
+              <div className="art-kv">
+                <span>Power</span>
+                <b>UPS at every NVR/DVR rack</b>
+              </div>
+              <div className="art-kv">
+                <span>Coverage</span>
+                <b>Pan-India mobile engineers</b>
+              </div>
+              <div className="art-kv">
+                <span>Handover</span>
+                <b>Clean dismantling and archive verification</b>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="art-section">
+          <div className="art-cta-row">
+            <Link href="/booking" className="ds-btn-signal">
+              Book event rental
+            </Link>
+            <Link href="/packages" className="ds-btn-glass">
+              View event packages
+            </Link>
+            <Link href="/contact" className="ds-btn-glass">
+              Contact dispatch desk
+            </Link>
+          </div>
+        </section>
       </div>
-    </section>
+    </main>
   );
 }

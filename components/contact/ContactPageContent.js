@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CO, SERVICES } from "../../lib/data";
 import { Icons } from "../UI";
 import { CallbackModal } from "../CallbackModal";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 
 const WB_DISTRICTS = [
   "Purba Bardhaman (Headquarters)",
@@ -195,7 +196,7 @@ export default function ContactPageContent() {
                     color: submitResult.ok ? "var(--color-success, #0f7b3f)" : "var(--color-danger, #c0262d)",
                   }}
                 >
-                  {submitResult.ok ? "✓" : "⚠"}
+                  {submitResult.ok ? <CheckCircle2 size={20} aria-hidden="true" /> : <AlertTriangle size={20} aria-hidden="true" />}
                 </span>
                 <span style={{ fontWeight: 700, fontSize: 15, color: "var(--fg)" }}>
                   {submitResult.ok ? "Inquiry Registered Successfully" : "Submission Notice"}
@@ -421,18 +422,8 @@ export default function ContactPageContent() {
                 ].map((type) => (
                   <label
                     key={type.id}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 8,
-                      fontSize: 13,
-                      color: "var(--fg)",
-                      cursor: "pointer",
-                      padding: "8px 12px",
-                      borderRadius: "var(--radius-md, 8px)",
-                      border: "1px solid var(--line)",
-                      background: formData.scale === type.id ? "rgba(0, 229, 255, 0.08)" : "transparent",
-                    }}
+                    className={`contact-radio-chip${formData.scale === type.id ? " is-selected" : ""}`}
+                    style={{ flexDirection: "row" }}
                   >
                     <input
                       type="radio"
