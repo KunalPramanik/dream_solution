@@ -169,7 +169,10 @@ export function ScannerSheet({
           }}
         >
           {cameraError ? (
-            <div style={{ textAlign: "center", padding: 24, color: "#ff6b6b", fontSize: 13 }}><AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> {cameraError}</div>
+            <div style={{ textAlign: "center", padding: 24, color: "#ff6b6b", fontSize: 13 }}>
+              <AlertTriangle size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} />{" "}
+              {cameraError}
+            </div>
           ) : (
             <video
               ref={videoRef}
@@ -272,7 +275,8 @@ export function ScannerSheet({
                   cursor: "pointer",
                 }}
               >
-                <Flashlight size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} />{torchOn ? "Torch ON" : "Torch OFF"}
+                <Flashlight size={14} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} />
+                {torchOn ? "Torch ON" : "Torch OFF"}
               </button>
             )}
 
@@ -308,7 +312,8 @@ export function ScannerSheet({
             }}
           >
             <span>
-              <Check size={15} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Scanned: <b>{lastFeedback.code}</b>
+              <Check size={15} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Scanned:{" "}
+              <b>{lastFeedback.code}</b>
             </span>
             <span>{lastFeedback.time}</span>
           </div>
@@ -350,7 +355,8 @@ export function ScannerSheet({
                 padding: 0,
               }}
             >
-              <Camera size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Upload barcode image
+              <Camera size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Upload barcode
+              image
             </button>
 
             {continuous && (

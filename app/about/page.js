@@ -69,7 +69,9 @@ export default function AboutPage() {
             <article className="board-card">
               <span>Leadership</span>
               <h3>Proprietor-led</h3>
-              <p>{CO.owner}, {CO.title}</p>
+              <p>
+                {CO.owner}, {CO.title}
+              </p>
             </article>
             <article className="board-card">
               <span>Coverage</span>

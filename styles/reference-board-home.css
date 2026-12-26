@@ -28,8 +28,7 @@
   --rh-accent: #0f3a2a;
   --rh-card: #ffffff;
   --rh-card-line: #c2d6ca;
-  --rh-card-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 38px -28px rgba(8, 38, 26, 0.42);
+  --rh-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 38px -28px rgba(8, 38, 26, 0.42);
   --rh-icon-bg: linear-gradient(145deg, #14503a, #0b2b1f);
   --rh-icon-ink: #c7ff45;
   --rh-link-underline: rgba(15, 58, 42, 0.35);
@@ -143,7 +142,12 @@
 /* Light headline highlight: lime marker behind deep emerald ink (contrast-safe). */
 :root[data-theme="light"] .ref-home-copy h1 b {
   color: #0c2419;
-  background: linear-gradient(transparent 56%, rgba(199, 255, 69, 0.92) 56%, rgba(199, 255, 69, 0.92) 92%, transparent 92%);
+  background: linear-gradient(
+    transparent 56%,
+    rgba(199, 255, 69, 0.92) 56%,
+    rgba(199, 255, 69, 0.92) 92%,
+    transparent 92%
+  );
   padding: 0 0.06em;
   margin: 0 -0.03em;
   -webkit-box-decoration-break: clone;

@@ -308,8 +308,8 @@ export default function DreamFlagshipHome() {
             </h1>
 
             <p className="ds-v2-hero-lead ds-v2-hero-reveal">
-              Precision surveillance installation, election webcasting, and rapid rental deployment —
-              engineered with authorized CP Plus, TrueView &amp; NexusView hardware.
+              Precision surveillance installation, election webcasting, and rapid rental deployment — engineered with
+              authorized CP Plus, TrueView &amp; NexusView hardware.
             </p>
 
             <div className="ds-v2-hero-actions ds-v2-hero-reveal">
@@ -373,8 +373,8 @@ export default function DreamFlagshipHome() {
               </h2>
             </div>
             <p className="ds-v2-section-note">
-              From single-store installations to district-wide election deployments, every camera layout
-              is configured around real lighting, power, and retention constraints.
+              From single-store installations to district-wide election deployments, every camera layout is configured
+              around real lighting, power, and retention constraints.
             </p>
           </div>
 
@@ -428,8 +428,8 @@ export default function DreamFlagshipHome() {
               </h2>
             </div>
             <p className="ds-v2-section-note">
-              Every rental and permanent installation follows structured cabling, power backup, and
-              documented handover protocols across West Bengal and nationwide venues.
+              Every rental and permanent installation follows structured cabling, power backup, and documented handover
+              protocols across West Bengal and nationwide venues.
             </p>
           </div>
 
@@ -472,11 +472,7 @@ export default function DreamFlagshipHome() {
             {HARDWARE_HIGHLIGHTS.map((hw) => {
               const Icon = hw.Icon;
               return (
-                <Link
-                  key={hw.name}
-                  href={hw.href}
-                  className={`ds-v2-hw-item ds-v2-hw-item--${hw.variant}`}
-                >
+                <Link key={hw.name} href={hw.href} className={`ds-v2-hw-item ds-v2-hw-item--${hw.variant}`}>
                   <div className="ds-v2-hw-media">
                     <img src={hw.image} alt={`${hw.brand} ${hw.name}`} />
                   </div>
@@ -504,13 +500,13 @@ export default function DreamFlagshipHome() {
               Unified <span>command</span> portal
             </h2>
             <p className="ds-v2-section-note" style={{ marginTop: "1rem", marginBottom: "1.8rem" }}>
-              Authorized teams and clients manage deployments, equipment manifests, stock reconciliation,
-              staff ID verification, and GST-compliant invoices from one role-protected portal.
+              Authorized teams and clients manage deployments, equipment manifests, stock reconciliation, staff ID
+              verification, and GST-compliant invoices from one role-protected portal.
             </p>
             <div className="ds-v2-hero-actions" style={{ marginBottom: 0 }}>
-              <Link href="/portal" className="ds-v2-btn-primary">
+              <Link href="/booking" className="ds-v2-btn-primary">
                 <ShieldCheck size={17} aria-hidden="true" />
-                <span>Open Portal</span>
+                <span>Request Site Survey</span>
               </Link>
               <Link href="/verify/id" className="ds-v2-btn-secondary">
                 <ScanLine size={16} aria-hidden="true" />

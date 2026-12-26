@@ -8,8 +8,7 @@
 :root[data-theme="light"] body {
   background:
     radial-gradient(1100px 520px at 84% -8%, rgba(199, 255, 69, 0.16), transparent 62%),
-    radial-gradient(900px 480px at 0% 16%, rgba(21, 90, 107, 0.07), transparent 60%),
-    #edf3ee;
+    radial-gradient(900px 480px at 0% 16%, rgba(21, 90, 107, 0.07), transparent 60%), #edf3ee;
   color: #0c2419;
 }
 

@@ -91,7 +91,7 @@ export default function Ambient3DBackdrop() {
       ctx.clearRect(0, 0, w, h);
 
       // Sweeping diagonal optical scanner beam
-      const sweepX = ((Math.sin(time * 0.35) + 1) * 0.5) * (w + 420) - 210;
+      const sweepX = (Math.sin(time * 0.35) + 1) * 0.5 * (w + 420) - 210;
       const beam = ctx.createLinearGradient(sweepX - 180, 0, sweepX + 180, h * 0.6);
       if (isLight) {
         beam.addColorStop(0, "rgba(5, 150, 105, 0)");

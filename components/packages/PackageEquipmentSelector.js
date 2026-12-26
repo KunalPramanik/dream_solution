@@ -175,7 +175,17 @@ export default function PackageEquipmentSelector({
                   transition: "all 0.15s ease",
                 }}
               >
-                {m === "Rent" ? (<><Calendar size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Equipment Rental (Per Day)</>) : (<><Tag size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Permanent Purchase</>)}
+                {m === "Rent" ? (
+                  <>
+                    <Calendar size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} />{" "}
+                    Equipment Rental (Per Day)
+                  </>
+                ) : (
+                  <>
+                    <Tag size={15} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Permanent
+                    Purchase
+                  </>
+                )}
               </button>
             );
           })}

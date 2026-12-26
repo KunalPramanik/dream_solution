@@ -196,7 +196,11 @@ export default function ContactPageContent() {
                     color: submitResult.ok ? "var(--color-success, #0f7b3f)" : "var(--color-danger, #c0262d)",
                   }}
                 >
-                  {submitResult.ok ? <CheckCircle2 size={20} aria-hidden="true" /> : <AlertTriangle size={20} aria-hidden="true" />}
+                  {submitResult.ok ? (
+                    <CheckCircle2 size={20} aria-hidden="true" />
+                  ) : (
+                    <AlertTriangle size={20} aria-hidden="true" />
+                  )}
                 </span>
                 <span style={{ fontWeight: 700, fontSize: 15, color: "var(--fg)" }}>
                   {submitResult.ok ? "Inquiry Registered Successfully" : "Submission Notice"}

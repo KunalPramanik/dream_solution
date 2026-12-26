@@ -432,7 +432,13 @@ function BookingFormContent() {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <a href={waUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
               <Button variant="primary" size="md">
-                <MessageCircle size={16} strokeWidth={2.2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 6 }} /> Open WhatsApp Confirmation
+                <MessageCircle
+                  size={16}
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                  style={{ verticalAlign: "-2px", marginRight: 6 }}
+                />{" "}
+                Open WhatsApp Confirmation
               </Button>
             </a>
             <Button
@@ -563,7 +569,13 @@ function BookingFormContent() {
             marginBottom: 20,
           }}
         >
-          <AlertTriangle size={15} strokeWidth={2.2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 4 }} /> {errorMessage}
+          <AlertTriangle
+            size={15}
+            strokeWidth={2.2}
+            aria-hidden="true"
+            style={{ verticalAlign: "-2px", marginRight: 4 }}
+          />{" "}
+          {errorMessage}
         </div>
       )}
 

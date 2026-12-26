@@ -24,17 +24,25 @@ export default function PackagesPage() {
                 System Package
               </h1>
               <p>
-                Select cameras, recorder channels, storage capacity, and on-site installation with live GST
-                calculation.
+                Select cameras, recorder channels, storage capacity, and on-site installation with live GST calculation.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "1.4rem" }}>
-                <span className="board-card" style={{ padding: "0.6rem 1rem", display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <span
+                  className="board-card"
+                  style={{ padding: "0.6rem 1rem", display: "inline-flex", alignItems: "center", gap: 8 }}
+                >
                   <Layers size={15} /> Scalable Channels
                 </span>
-                <span className="board-card" style={{ padding: "0.6rem 1rem", display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <span
+                  className="board-card"
+                  style={{ padding: "0.6rem 1rem", display: "inline-flex", alignItems: "center", gap: 8 }}
+                >
                   <HardDrive size={15} /> Configured Storage
                 </span>
-                <span className="board-card" style={{ padding: "0.6rem 1rem", display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <span
+                  className="board-card"
+                  style={{ padding: "0.6rem 1rem", display: "inline-flex", alignItems: "center", gap: 8 }}
+                >
                   <Calculator size={15} /> Live GST Estimate
                 </span>
               </div>

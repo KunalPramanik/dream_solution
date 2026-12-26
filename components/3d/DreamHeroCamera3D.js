@@ -483,10 +483,7 @@ export default function DreamHeroCamera3D({ sectionRef }) {
         lastX = e.clientX;
         lastY = e.clientY;
         controlsRef.current.targetYaw += dx * 0.0085;
-        controlsRef.current.targetPitch = Math.max(
-          -0.38,
-          Math.min(0.42, controlsRef.current.targetPitch + dy * 0.006)
-        );
+        controlsRef.current.targetPitch = Math.max(-0.38, Math.min(0.42, controlsRef.current.targetPitch + dy * 0.006));
       }
     };
 

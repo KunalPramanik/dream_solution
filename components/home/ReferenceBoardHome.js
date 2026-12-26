@@ -65,11 +65,7 @@ const PORTAL_MODULES = [
   { label: "Billing & GST", detail: "Invoices", Icon: ReceiptIndianRupee },
 ];
 
-const PORTAL_TASKS = [
-  "Manifest & Scans",
-  "Stock & Assets",
-  "Reports & Analytics",
-];
+const PORTAL_TASKS = ["Manifest & Scans", "Stock & Assets", "Reports & Analytics"];
 
 export default function ReferenceBoardHome() {
   const [activeIndex, setActiveIndex] = useState(0);

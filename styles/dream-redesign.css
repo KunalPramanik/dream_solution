@@ -19,11 +19,20 @@
   --ds-ink-muted: #6c8396;
   --ds-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --ds-hero-bg:
-    radial-gradient(ellipse 68% 60% at 72% 48%, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 72%),
+    radial-gradient(
+      ellipse 68% 60% at 72% 48%,
+      rgba(16, 185, 129, 0.18) 0%,
+      rgba(16, 185, 129, 0.04) 45%,
+      transparent 72%
+    ),
     radial-gradient(ellipse 52% 48% at 18% 18%, rgba(56, 189, 248, 0.1) 0%, transparent 62%),
     linear-gradient(180deg, #040911 0%, #071222 58%, #040911 100%);
-  --ds-stage-bg:
-    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(16, 185, 129, 0.14) 0%, rgba(7, 18, 34, 0.24) 55%, rgba(4, 9, 17, 0.72) 100%);
+  --ds-stage-bg: radial-gradient(
+    ellipse 68% 62% at 50% 48%,
+    rgba(16, 185, 129, 0.14) 0%,
+    rgba(7, 18, 34, 0.24) 55%,
+    rgba(4, 9, 17, 0.72) 100%
+  );
   --ds-grid-line: rgba(148, 197, 205, 0.045);
 
   position: relative;
@@ -31,7 +40,9 @@
   background: transparent;
   color: var(--ds-ink);
   overflow-x: clip;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 :root[data-theme="light"] .ds-v2-root {
@@ -51,8 +62,12 @@
     radial-gradient(ellipse 62% 58% at 72% 48%, rgba(16, 185, 129, 0.14) 0%, transparent 66%),
     radial-gradient(ellipse 46% 44% at 18% 18%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
     linear-gradient(180deg, #f8fafc 0%, #eef3f7 62%, #f4f7f9 100%);
-  --ds-stage-bg:
-    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.03) 56%, rgba(10, 22, 38, 0.08) 100%);
+  --ds-stage-bg: radial-gradient(
+    ellipse 68% 62% at 50% 48%,
+    rgba(16, 185, 129, 0.12) 0%,
+    rgba(15, 23, 42, 0.03) 56%,
+    rgba(10, 22, 38, 0.08) 100%
+  );
   --ds-grid-line: rgba(15, 23, 42, 0.045);
 }
 
@@ -97,7 +112,10 @@
   text-decoration: none;
   border: 1px solid var(--ds-emerald);
   box-shadow: 0 8px 26px rgba(16, 185, 129, 0.28);
-  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    filter 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .ds-v2-btn-primary:hover {
@@ -117,7 +135,9 @@
   font-size: 0.95rem;
   text-decoration: none;
   border: 1px solid var(--ds-border);
-  transition: border-color 0.22s ease, color 0.22s ease;
+  transition:
+    border-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .ds-v2-btn-secondary:hover {
@@ -185,7 +205,12 @@
   height: 220px;
   right: -8%;
   top: 14%;
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.55), rgba(6, 182, 212, 0.18) 55%, transparent 75%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.55),
+    rgba(6, 182, 212, 0.18) 55%,
+    transparent 75%
+  );
   transform: rotate(-18deg);
   animation: dsWaveFloat1 14s ease-in-out infinite alternate;
 }
@@ -195,7 +220,12 @@
   height: 190px;
   left: -6%;
   bottom: 10%;
-  background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.42), rgba(56, 189, 248, 0.16) 55%, transparent 78%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(52, 211, 153, 0.42),
+    rgba(56, 189, 248, 0.16) 55%,
+    transparent 78%
+  );
   transform: rotate(12deg);
   animation: dsWaveFloat2 17s ease-in-out infinite alternate;
 }
@@ -205,7 +235,9 @@
   position: absolute;
   border-radius: 999px;
   border: 1.5px solid rgba(52, 211, 153, 0.26);
-  box-shadow: 0 0 28px rgba(16, 185, 129, 0.2), inset 0 0 24px rgba(16, 185, 129, 0.1);
+  box-shadow:
+    0 0 28px rgba(16, 185, 129, 0.2),
+    inset 0 0 24px rgba(16, 185, 129, 0.1);
   pointer-events: none;
 }
 
@@ -234,34 +266,80 @@
   animation: dsBokehPulse 9s ease-in-out infinite alternate;
 }
 
-.ds-v2-bokeh--a { width: 14px; height: 14px; left: 16%; top: 24%; animation-delay: 0s; }
-.ds-v2-bokeh--b { width: 22px; height: 22px; left: 48%; top: 18%; animation-delay: 2.2s; }
-.ds-v2-bokeh--c { width: 12px; height: 12px; right: 14%; bottom: 26%; animation-delay: 4.1s; }
-.ds-v2-bokeh--d { width: 18px; height: 18px; left: 28%; bottom: 22%; animation-delay: 1.5s; }
+.ds-v2-bokeh--a {
+  width: 14px;
+  height: 14px;
+  left: 16%;
+  top: 24%;
+  animation-delay: 0s;
+}
+.ds-v2-bokeh--b {
+  width: 22px;
+  height: 22px;
+  left: 48%;
+  top: 18%;
+  animation-delay: 2.2s;
+}
+.ds-v2-bokeh--c {
+  width: 12px;
+  height: 12px;
+  right: 14%;
+  bottom: 26%;
+  animation-delay: 4.1s;
+}
+.ds-v2-bokeh--d {
+  width: 18px;
+  height: 18px;
+  left: 28%;
+  bottom: 22%;
+  animation-delay: 1.5s;
+}
 
 @keyframes dsArchDrift {
-  0% { transform: scale(1.06) translate3d(0, 0, 0); }
-  100% { transform: scale(1.12) translate3d(-1.5%, -1.2%, 0); }
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1.2%, 0);
+  }
 }
 
 @keyframes dsWaveFloat1 {
-  0% { transform: rotate(-18deg) translate3d(0, 0, 0) scaleX(1); }
-  100% { transform: rotate(-12deg) translate3d(-4%, 6%, 0) scaleX(1.12); }
+  0% {
+    transform: rotate(-18deg) translate3d(0, 0, 0) scaleX(1);
+  }
+  100% {
+    transform: rotate(-12deg) translate3d(-4%, 6%, 0) scaleX(1.12);
+  }
 }
 
 @keyframes dsWaveFloat2 {
-  0% { transform: rotate(12deg) translate3d(0, 0, 0) scaleX(1); }
-  100% { transform: rotate(17deg) translate3d(5%, -5%, 0) scaleX(1.1); }
+  0% {
+    transform: rotate(12deg) translate3d(0, 0, 0) scaleX(1);
+  }
+  100% {
+    transform: rotate(17deg) translate3d(5%, -5%, 0) scaleX(1.1);
+  }
 }
 
 @keyframes dsOrbitSpin {
-  from { transform: rotate(0deg) scale(1); }
-  to { transform: rotate(360deg) scale(1.03); }
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1.03);
+  }
 }
 
 @keyframes dsBokehPulse {
-  0% { opacity: 0.25; transform: translate3d(0, 0, 0) scale(0.85); }
-  100% { opacity: 0.85; transform: translate3d(8px, -18px, 0) scale(1.25); }
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(8px, -18px, 0) scale(1.25);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -690,9 +768,13 @@
   border: 1.5px solid rgba(52, 211, 153, 0.5);
   color: var(--ds-emerald-bright);
   flex-shrink: 0;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 18px rgba(16, 185, 129, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   animation: dsChipGlow 3.6s ease-in-out infinite;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
 }
 
 .ds-v2-icon-chip svg {
@@ -716,7 +798,8 @@
 }
 
 @keyframes dsChipGlow {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 14px rgba(16, 185, 129, 0.18);
   }
   50% {
@@ -753,7 +836,10 @@
   border-bottom: 1px solid var(--ds-border);
   text-decoration: none;
   color: inherit;
-  transition: padding-left 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+  transition:
+    padding-left 0.24s ease,
+    border-color 0.24s ease,
+    background 0.24s ease;
 }
 
 .ds-v2-solution-row:hover,
@@ -890,7 +976,9 @@
   overflow: hidden;
   will-change: transform;
   transform-style: preserve-3d;
-  transition: border-top-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    border-top-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 :root[data-theme="light"] .ds-v2-hw-item {

@@ -151,7 +151,12 @@ export default function InquiryPipelineManager({ onConvertLead }) {
                             }}
                             className="text-[10px] text-emerald-400 hover:underline"
                           >
-                            <MessageCircle size={13} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> WhatsApp
+                            <MessageCircle
+                              size={13}
+                              aria-hidden="true"
+                              style={{ verticalAlign: "-2px", marginRight: 5 }}
+                            />{" "}
+                            WhatsApp
                           </button>
                           <select
                             value={item.status}

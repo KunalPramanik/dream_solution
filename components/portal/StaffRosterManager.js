@@ -821,7 +821,8 @@ export default function StaffRosterManager({ onOpenScanner }) {
       >
         <div>
           <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-            <BarChart3 size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Product Load &amp; Busy Rate
+            <BarChart3 size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Product
+            Load &amp; Busy Rate
           </h3>
           <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
             Live count of active products assigned per person and current field busy rate.
@@ -910,7 +911,8 @@ export default function StaffRosterManager({ onOpenScanner }) {
         >
           <div>
             <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--color-text)" }}>
-              <Package size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Equipment &amp; Kit Dispatch Ledger
+              <Package size={16} aria-hidden="true" style={{ verticalAlign: "-3px", marginRight: 6 }} /> Staff Equipment
+              &amp; Kit Dispatch Ledger
             </h3>
             <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--color-text-muted)" }}>
               Track which person was assigned how many cameras, adapters, bags, powerbanks, custom items, and

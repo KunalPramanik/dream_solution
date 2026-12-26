@@ -90,7 +90,9 @@ html,
 body {
   background: var(--ds-sys-bg) !important;
   color: var(--ds-sys-ink) !important;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .bg-layer {
@@ -415,7 +417,10 @@ body {
   color: var(--ds-sys-ink) !important;
   border-radius: 14px !important;
   box-shadow: 0 18px 36px -28px rgba(0, 0, 0, 0.65) !important;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.28s ease, box-shadow 0.28s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-top-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .board-card:hover,
@@ -490,7 +495,9 @@ body {
   font-size: 0.95rem;
   line-height: 1.4;
   box-sizing: border-box;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .art-page textarea {
@@ -587,16 +594,22 @@ body {
   border: 1.5px solid rgba(52, 211, 153, 0.52);
   color: #34d399;
   margin-bottom: 0.95rem;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 18px rgba(16, 185, 129, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   animation: dsIconGlowPulse 3.6s ease-in-out infinite;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
 }
 
 :root[data-theme="light"] .art-page .board-card-icon {
   background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.08));
   border-color: rgba(5, 150, 105, 0.48);
   color: #047857;
-  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 6px 18px rgba(5, 150, 105, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .art-page .board-card-icon svg {
@@ -607,15 +620,22 @@ body {
 
 .art-page .board-card:hover .board-card-icon {
   transform: scale(1.1) rotate(-3deg);
-  box-shadow: 0 0 28px rgba(52, 211, 153, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 0 28px rgba(52, 211, 153, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 @keyframes dsIconGlowPulse {
-  0%, 100% {
-    box-shadow: 0 0 14px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  0%,
+  100% {
+    box-shadow:
+      0 0 14px rgba(16, 185, 129, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
   50% {
-    box-shadow: 0 0 26px rgba(52, 211, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 0 26px rgba(52, 211, 153, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 }
 
@@ -708,7 +728,12 @@ body {
   height: 26vh;
   right: -12vw;
   top: 6vh;
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.38), rgba(6, 182, 212, 0.16) 55%, transparent 78%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.38),
+    rgba(6, 182, 212, 0.16) 55%,
+    transparent 78%
+  );
   transform: rotate(-16deg);
   animation: dsGlobalWave1 16s ease-in-out infinite alternate;
 }
@@ -718,7 +743,12 @@ body {
   height: 24vh;
   left: -14vw;
   bottom: 8vh;
-  background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.28), rgba(56, 189, 248, 0.14) 55%, transparent 78%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(52, 211, 153, 0.28),
+    rgba(56, 189, 248, 0.14) 55%,
+    transparent 78%
+  );
   transform: rotate(14deg);
   animation: dsGlobalWave2 19s ease-in-out infinite alternate;
 }
@@ -728,21 +758,41 @@ body {
   height: 20vh;
   left: 26vw;
   top: 42vh;
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.08) 58%, transparent 80%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.18),
+    rgba(14, 165, 233, 0.08) 58%,
+    transparent 80%
+  );
   animation: dsGlobalWave1 22s ease-in-out infinite alternate-reverse;
 }
 
 /* Light Mode color combination: Mint Emerald + Sky Teal + Soft Pearl */
 :root[data-theme="light"] .ds-g-wave--1 {
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.24), rgba(14, 165, 233, 0.14) 58%, transparent 80%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.24),
+    rgba(14, 165, 233, 0.14) 58%,
+    transparent 80%
+  );
 }
 
 :root[data-theme="light"] .ds-g-wave--2 {
-  background: radial-gradient(ellipse at center, rgba(5, 150, 105, 0.18), rgba(56, 189, 248, 0.12) 58%, transparent 80%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 150, 105, 0.18),
+    rgba(56, 189, 248, 0.12) 58%,
+    transparent 80%
+  );
 }
 
 :root[data-theme="light"] .ds-g-wave--3 {
-  background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.09) 60%, transparent 82%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 185, 129, 0.12),
+    rgba(14, 165, 233, 0.09) 60%,
+    transparent 82%
+  );
 }
 
 /* Rotating geometric orbital rings */
@@ -787,35 +837,87 @@ body {
   background: radial-gradient(circle, rgba(5, 150, 105, 0.42), rgba(14, 165, 233, 0) 72%);
 }
 
-.ds-g-bokeh--1 { width: 18px; height: 18px; left: 12%; top: 20%; animation-delay: 0s; }
-.ds-g-bokeh--2 { width: 26px; height: 26px; left: 44%; top: 14%; animation-delay: 2.1s; }
-.ds-g-bokeh--3 { width: 14px; height: 14px; right: 16%; top: 34%; animation-delay: 4.3s; }
-.ds-g-bokeh--4 { width: 22px; height: 22px; left: 24%; bottom: 18%; animation-delay: 1.4s; }
-.ds-g-bokeh--5 { width: 16px; height: 16px; right: 28%; bottom: 14%; animation-delay: 3.2s; }
+.ds-g-bokeh--1 {
+  width: 18px;
+  height: 18px;
+  left: 12%;
+  top: 20%;
+  animation-delay: 0s;
+}
+.ds-g-bokeh--2 {
+  width: 26px;
+  height: 26px;
+  left: 44%;
+  top: 14%;
+  animation-delay: 2.1s;
+}
+.ds-g-bokeh--3 {
+  width: 14px;
+  height: 14px;
+  right: 16%;
+  top: 34%;
+  animation-delay: 4.3s;
+}
+.ds-g-bokeh--4 {
+  width: 22px;
+  height: 22px;
+  left: 24%;
+  bottom: 18%;
+  animation-delay: 1.4s;
+}
+.ds-g-bokeh--5 {
+  width: 16px;
+  height: 16px;
+  right: 28%;
+  bottom: 14%;
+  animation-delay: 3.2s;
+}
 
 @keyframes dsGlobalPhotoDrift {
-  0% { transform: scale(1.04) translate3d(0, 0, 0); }
-  100% { transform: scale(1.1) translate3d(-1.2%, -1%, 0); }
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.2%, -1%, 0);
+  }
 }
 
 @keyframes dsGlobalWave1 {
-  0% { transform: rotate(-16deg) translate3d(0, 0, 0) scaleX(1); }
-  100% { transform: rotate(-10deg) translate3d(-3.5%, 5%, 0) scaleX(1.1); }
+  0% {
+    transform: rotate(-16deg) translate3d(0, 0, 0) scaleX(1);
+  }
+  100% {
+    transform: rotate(-10deg) translate3d(-3.5%, 5%, 0) scaleX(1.1);
+  }
 }
 
 @keyframes dsGlobalWave2 {
-  0% { transform: rotate(14deg) translate3d(0, 0, 0) scaleX(1); }
-  100% { transform: rotate(18deg) translate3d(4%, -4%, 0) scaleX(1.08); }
+  0% {
+    transform: rotate(14deg) translate3d(0, 0, 0) scaleX(1);
+  }
+  100% {
+    transform: rotate(18deg) translate3d(4%, -4%, 0) scaleX(1.08);
+  }
 }
 
 @keyframes dsGlobalOrbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes dsGlobalBokeh {
-  0% { opacity: 0.2; transform: translate3d(0, 0, 0) scale(0.85); }
-  100% { opacity: 0.78; transform: translate3d(10px, -22px, 0) scale(1.22); }
+  0% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  100% {
+    opacity: 0.78;
+    transform: translate3d(10px, -22px, 0) scale(1.22);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

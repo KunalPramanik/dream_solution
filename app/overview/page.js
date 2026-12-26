@@ -1,15 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Building2,
-  Camera,
-  CheckCircle2,
-  Landmark,
-  MapPin,
-  Server,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Building2, Camera, CheckCircle2, Landmark, MapPin, Server, ShieldCheck, Zap } from "lucide-react";
 import { SERVICES } from "../../lib/data";
 
 export const metadata = {
@@ -80,8 +70,8 @@ export default function OverviewPage() {
                 Ecosystem
               </h1>
               <p>
-                From site survey and camera design to rapid field deployment and portal oversight — one accountable
-                team for West Bengal and pan-India surveillance infrastructure.
+                From site survey and camera design to rapid field deployment and portal oversight — one accountable team
+                for West Bengal and pan-India surveillance infrastructure.
               </p>
               <div className="board-page-actions">
                 <Link href="/packages" className="ds-btn-signal art-btn-lg">
@@ -101,12 +91,7 @@ export default function OverviewPage() {
         <section className="art-section" aria-label="Quick solution routes">
           <div className="board-card-strip">
             {QUICK_ROUTES.map(({ title, desc, href, Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="board-card"
-                style={{ textDecoration: "none", display: "block" }}
-              >
+              <Link key={href} href={href} className="board-card" style={{ textDecoration: "none", display: "block" }}>
                 <span className="board-card-icon" aria-hidden="true">
                   <Icon size={18} />
                 </span>

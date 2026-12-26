@@ -474,14 +474,44 @@ export default function PortalPage() {
               }}
             >
               <span style={{ color: newPassword.length >= 12 ? "var(--color-success)" : "inherit" }}>
-                {newPassword.length >= 12 ? <Check size={14} strokeWidth={2.8} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> : <Circle size={14} strokeWidth={2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />} At least 12 characters long
+                {newPassword.length >= 12 ? (
+                  <Check
+                    size={14}
+                    strokeWidth={2.8}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: 5 }}
+                  />
+                ) : (
+                  <Circle
+                    size={14}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: 5 }}
+                  />
+                )}{" "}
+                At least 12 characters long
               </span>
               <span
                 style={{
                   color: /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? "var(--color-success)" : "inherit",
                 }}
               >
-                {/[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? <Check size={14} strokeWidth={2.8} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> : <Circle size={14} strokeWidth={2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />} Upper and lowercase letters
+                {/[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) ? (
+                  <Check
+                    size={14}
+                    strokeWidth={2.8}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: 5 }}
+                  />
+                ) : (
+                  <Circle
+                    size={14}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: 5 }}
+                  />
+                )}{" "}
+                Upper and lowercase letters
               </span>
               <span
                 style={{
@@ -489,7 +519,22 @@ export default function PortalPage() {
                     /[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? "var(--color-success)" : "inherit",
                 }}
               >
-                {/[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? <Check size={14} strokeWidth={2.8} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} /> : <Circle size={14} strokeWidth={2} aria-hidden="true" style={{ verticalAlign: "-2px", marginRight: 5 }} />} Numbers and symbols
+                {/[0-9]/.test(newPassword) && /[^A-Za-z0-9]/.test(newPassword) ? (
+                  <Check
+                    size={14}
+                    strokeWidth={2.8}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: 5 }}
+                  />
+                ) : (
+                  <Circle
+                    size={14}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    style={{ verticalAlign: "-2px", marginRight: 5 }}
+                  />
+                )}{" "}
+                Numbers and symbols
               </span>
             </div>
 
